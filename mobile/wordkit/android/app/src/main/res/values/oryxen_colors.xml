@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Oryxen Labs navy: shown behind the status and navigation bars (edge-to-edge) -->
+    <color name="oryxen_navy">#10243A</color>
+</resources>

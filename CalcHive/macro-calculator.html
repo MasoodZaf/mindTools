@@ -1,40 +1,134 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Macro Calculator — Free Online Tool | CalcHive</title>
-<meta name="description" content="Daily protein, carbs and fat targets for your fitness goal. Calculate your macro calculator instantly online for free.">
-<meta name="keywords" content="free online calculator, EMI calculator, BMI calculator, GPA calculator, age calculator, financial calculator, health calculator">
-<meta name="author" content="CalcHive">
-<meta property="og:title" content="CalcHive — Free Online Calculators">
-<meta property="og:description" content="Calculate EMI, BMI, GPA, age, and more with our free online tools. No signup required.">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#10243A">
+<title>Macro Calculator — Protein, Carbs & Fat Grams | CalcHive</title>
+<meta name="description" content="Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/macro-calculator">
-
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="Macro Calculator — Protein, Carbs & Fat Grams | CalcHive">
+<meta property="og:description" content="Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecalchive.com/macro-calculator">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Macro Calculator — Protein, Carbs & Fat Grams | CalcHive">
+<meta name="twitter:description" content="Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Macro Calculator",
-  "url": "https://thecalchive.com/macro-calculator",
-  "description": "Daily protein, carbs and fat targets for your fitness goal. Calculate your macro calculator instantly online for free.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All"
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://thecalchive.com/macro-calculator#app",
+      "name": "Macro Calculator (Protein, Carbs & Fats)",
+      "url": "https://thecalchive.com/macro-calculator",
+      "description": "Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CalcHive",
+          "item": "https://thecalchive.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Health Calculators",
+          "item": "https://thecalchive.com/?cat=health"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Macro Calculator (Protein, Carbs & Fats)",
+          "item": "https://thecalchive.com/macro-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why anchor protein to body weight instead of a fixed percentage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fixed 30% protein split over-prescribes protein on 4,000 kcal bulks and under-prescribes it on 1,500 kcal cuts; g/kg scaling matches physiological muscle protein synthesis needs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I have high body fat—should I use total weight or goal weight for protein?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If body fat exceeds ~30%, using your target healthy weight or height-in-cm as grams of protein avoids overestimating protein requirements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is dietary fat below 20% of calories safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chronically dropping fat below 0.6 g/kg (~15%–20% of calories) can impair fat-soluble vitamin absorption (A, D, E, K) and endocrine function."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do fiber calories count?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Soluble fiber yields ~2 kcal/g; tracking total carbs consistently within ±5g is accurate enough for body composition."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
-<body>
-<nav>
-  <div class="logo" onclick="window.location.href='/'"><span class="logo-dot"></span>CalcHive</div>
+<body data-calc-id="macro">
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
   <div class="nav-right">
-    <button class="nav-btn" onclick="window.location.href='/'">Home</button>
-    <button class="nav-btn" onclick="switchTab('finance')">Finance</button>
-    <button class="nav-btn" onclick="switchTab('health')">Health</button>
-    <button class="nav-btn" onclick="switchTab('student')">Student</button>
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn on" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
   </div>
 </nav>
 <div class="top-bar">
@@ -43,108 +137,133 @@
     <div class="top-bar-right" id="recent-row"></div>
   </div>
 </div>
-<div id="home-view">
-  <div class="hero">
-    <div>
-      <div class="hero-tag">100% Free · No Signup</div>
-      <h1>Macro Calculator</h1>
-      <p class="hero-sub">From BMI to EMI, GPA to Zodiac — all your calculations in one fast, free place.</p>
-      <div class="hero-stats">
-        <div><span class="hstat-n" id="hero-count">31</span><span class="hstat-l">Calculators</span></div>
-        <div><span class="hstat-n">0</span><span class="hstat-l">Signups needed</span></div>
-        <div><span class="hstat-n">Free</span><span class="hstat-l">Always</span></div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="mini-calc"><div class="mc-label">Age Calculator</div><div class="mc-result" id="hero-age">-- yrs</div><div class="mc-sub">based on today's date</div></div>
-      <div class="mini-row">
-        <div class="mini-calc"><div class="mc-label">BMI</div><div class="mc-result" style="font-size:17px">Normal</div><div class="mc-sub">18.5 – 24.9</div></div>
-        <div class="mini-calc"><div class="mc-label">EMI/mo</div><div class="mc-result" style="font-size:17px">₹9,650</div><div class="mc-sub">₹5L, 5yr, 10%</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="pers-wrap" id="pers-pinned-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">★ Pinned tools</div><div class="pin-strip" id="pinned-strip"></div></div>
-  </div>
-  <div class="pers-wrap" id="pers-freq-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">Frequently used</div><div class="pin-strip" id="freq-strip"></div></div>
-  </div>
-  <div class="search-wrap">
-    <div class="search-box">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      <input type="text" placeholder="Search — BMI, EMI, salary, pregnancy, GPA…" id="searchInput" oninput="handleSearch()">
-    </div>
-  </div>
-  <div class="daily-wrap">
-    <div class="daily-card">
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Daily Challenge</div>
-        <div id="daily-q" style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.75rem;line-height:1.55"></div>
-        <div id="daily-opts"></div>
-      </div>
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Word of the Day</div>
-        <div id="wotd-word" style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:.2rem"></div>
-        <div id="wotd-pos" style="font-family:var(--font-mono);font-size:10px;color:var(--ink3);margin-bottom:.4rem"></div>
-        <div id="wotd-def" style="font-size:12px;color:var(--ink2);line-height:1.55"></div>
-      </div>
-    </div>
-  </div>
-  <div class="cats">
-    <div class="cats-header">
-      <div class="section-title" id="count-label">All calculators</div>
-      <button class="compact-btn" id="compact-btn" onclick="toggleCompact()">⊞ Compact</button>
-    </div>
-    <div class="tab-bar" id="tab-bar">
-      <button class="cat-tab on" data-cat="all">All <span class="ct" id="ct-all"></span></button>
-      <button class="cat-tab" data-cat="finance">💰 Finance <span class="ct" id="ct-finance"></span></button>
-      <button class="cat-tab" data-cat="health">❤ Health <span class="ct" id="ct-health"></span></button>
-      <button class="cat-tab" data-cat="student">🎓 Student <span class="ct" id="ct-student"></span></button>
-      <button class="cat-tab" data-cat="fun">✦ Fun <span class="ct" id="ct-fun"></span></button>
-      <button class="cat-tab" data-cat="utility">⚙ Utility <span class="ct" id="ct-utility"></span></button>
-    </div>
-    <div class="calc-grid" id="calc-grid"></div>
-  </div>
+<main>
+  <div class="calc-view">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/?cat=health">Health</a> <span>›</span>
+      <span aria-current="page">Macro Calculator (Protein, Carbs & Fats)</span>
+    </nav>
+    <div class="cv-layout">
+      <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
+        <h1 class="cv-title" id="page-h1">Macro Calculator (Protein, Carbs & Fats)</h1>
+        <p class="cv-desc">Split daily calories into optimal protein, carbohydrate, and fat grams based on body weight and goal.</p>
+        <div class="field-group"><label class="field-label" for="mac-goal">Fitness Goal</label><select id="mac-goal"><option value="cut">Fat Loss / Cut (−500 kcal, high protein)</option><option value="maintain" selected>Body Recomp / Maintain</option><option value="bulk">Lean Muscle Gain / Bulk (+300 kcal)</option></select></div>
+<div class="field-group"><label class="field-label" for="mac-wt">Body Weight <span>kg</span></label><input type="number" id="mac-wt" value="72" min="30" max="220" step="0.5"></div>
+<div class="field-group"><label class="field-label" for="mac-cals">Maintenance TDEE Calories <span>kcal</span></label><input type="number" id="mac-cals" value="2400" min="1000" max="7000" step="50"></div>
+<button type="button" class="calc-btn" onclick="calcMacro()">Calculate Macros</button>
+<div class="result-panel on" id="mac-res"><div class="rp-main" id="mac-main">2,400 kcal</div><div class="rp-sub" id="mac-sub">Daily maintenance split</div>
+<div class="rp-grid">
+  <div class="rp-item"><div class="rp-item-l">Protein (4 kcal/g)</div><div class="rp-item-v" id="mac-pro">115 g</div></div>
+  <div class="rp-item"><div class="rp-item-l">Carbohydrates (4 kcal/g)</div><div class="rp-item-v" id="mac-carb">323 g</div></div>
+  <div class="rp-item"><div class="rp-item-l">Dietary Fats (9 kcal/g)</div><div class="rp-item-v" id="mac-fat">72 g</div></div>
+  <div class="rp-item"><div class="rp-item-l">Protein Density</div><div class="rp-item-v" id="mac-pkg">1.6 g/kg</div></div>
 </div>
-<div class="calc-view" id="calc-view">
-  <div class="related-panel" id="related-panel" style="display:none">
-    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:.6rem">You might also like</div>
-    <div id="related-items" style="display:flex;flex-direction:column;gap:6px"></div>
+<div style="margin-top:1rem"><div style="height:12px;border-radius:6px;overflow:hidden;display:flex"><div id="mac-pb" style="background:var(--accent3);height:100%;width:19%"></div><div id="mac-cb" style="background:var(--accent2);height:100%;width:54%"></div><div id="mac-fb" style="background:var(--accent);height:100%;width:27%"></div></div><div style="display:flex;gap:1rem;margin-top:5px;font-size:11px"><span style="color:var(--accent3);font-weight:600">■ Protein</span><span style="color:var(--accent2);font-weight:600">■ Carbs</span><span style="color:var(--accent);font-weight:600">■ Fats</span></div></div>
+<div class="share-actions">
+  <button type="button" class="share-btn-sm" onclick="shareResult('Daily Macros','mac-main','Macro Split')">Copy Result Summary</button>
+  <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
+</div></div>
+      </section>
+      <aside class="cv-side">
+        <div class="cv-info" id="calc-info">
+          <div class="cv-info-title">Atwater Energy Values</div>
+<div class="info-block"><h4>Caloric Density</h4><ul><li>Protein: 4 kcal per gram</li><li>Carbohydrates: 4 kcal per gram</li><li>Fats: 9 kcal per gram</li></ul></div>
+<div class="info-block"><h4>Why Protein Rises on a Cut</h4><p>Higher protein (2.0–2.2 g/kg) preserves lean muscle mass and increases satiety while in a calorie deficit.</p></div>
+        </div>
+        <div class="related-panel">
+          <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/calorie-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate daily maintenance calories (TDEE), resting BMR, and safe de</span></span>
+      </a>
+<a class="related-link" href="/bmi-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute Body Mass Index in Metric or Imperial units with WHO categor</span></span>
+      </a>
+<a class="related-link" href="/water-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Determine daily fluid targets in liters and glasses adjusted for bod</span></span>
+      </a></div>
+        </div>
+      </aside>
+    </div>
   </div>
-  <button class="back-btn" onclick="window.location.href='/'">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
-    Back to all calculators
-  </button>
-  <div class="cv-layout">
-    <div><div class="cv-main" id="calc-widget"></div></div>
-    <div class="cv-info" id="calc-info"></div>
-  </div>
-</div>
 
-<article style="max-width:800px; margin: 4rem auto; padding: 0 2rem; color: var(--ink2); line-height: 1.8; font-size: 15px;">
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">What is the Macro Calculator?</h2>
-  <p style="margin-bottom: 1.5rem;">The Macro Calculator is a free, fast, and easy-to-use digital tool designed to help you calculate your macro instantly. Whether you are using it for personal finance, health tracking, academic purposes, or daily utility, this calculator provides accurate results without the need for manual math or complex spreadsheets. Built to be responsive, it works perfectly on both mobile and desktop browsers.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">How to Use This Online Tool</h2>
-  <p style="margin-bottom: 1.5rem;">Using our macro calculator is incredibly straightforward. Simply enter your specific values into the input fields provided at the top of the page. The calculator relies on standard mathematical formulas and industry-accepted algorithms to compute the results in real-time. Once you input the data, the final output is immediately generated, allowing you to make quick, informed decisions based on accurate data.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">Why Choose CalcHive?</h2>
-  <p style="margin-bottom: 1.5rem;">CalcHive provides a suite of 100% free online calculators spanning health, finance, education, and lifestyle. We respect your privacy—there are no sign-ups required, no apps to download, and all calculations are processed securely in your browser. Bookmark this page to keep your Macro Calculator easily accessible whenever you need it!</p>
-</article>
+  <article class="aeo-guide">
+    <div class="aeo-card">
+      <h2>What Is the Macro Calculator (Protein, Carbs & Fats) &amp; How Does It Work?</h2>
+      <p>Macronutrient partitioning sets protein by body mass (1.6–2.2 g/kg), allocates ~25%–30% of total energy to essential dietary fats for hormone health, and fills remaining energy with carbohydrates to fuel training.</p>
+      <div class="formula-callout">
+        <div class="formula-callout-label">Verified Formula</div>
+        <code>Calories = (4 × Protein_g) + (4 × Carbs_g) + (9 × Fat_g)</code>
+        <div class="formula-example">Worked example: On a 1,900 kcal cut at 72 kg, protein is set to 2.2 g/kg = 158 g (632 kcal), fat at 27% = 57 g (513 kcal), and carbs take the remaining 755 kcal = 189 g.</div>
+      </div>
 
+      <h2>Evidence-Based Protein & Calorie Targets by Goal</h2>
+      <div class="aeo-table-wrap">
+        <table class="aeo-table">
+          <thead><tr><th>Goal</th><th>Calorie Adjustment</th><th>Protein Target</th><th>Fat Share</th><th>Carbohydrates</th></tr></thead>
+          <tbody>
+            <tr><td>Fat Loss (Cut)</td><td>TDEE − 500 kcal</td><td>2.2 g / kg</td><td>27% of kcal</td><td>Remainder of kcal</td></tr>
+<tr><td>Maintenance</td><td>100% of TDEE</td><td>1.6 g / kg</td><td>27% of kcal</td><td>Remainder of kcal</td></tr>
+<tr><td>Lean Bulk</td><td>TDEE + 300 kcal</td><td>1.9 g / kg</td><td>27% of kcal</td><td>Remainder of kcal</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-details" open><summary>Why anchor protein to body weight instead of a fixed percentage?</summary><p>A fixed 30% protein split over-prescribes protein on 4,000 kcal bulks and under-prescribes it on 1,500 kcal cuts; g/kg scaling matches physiological muscle protein synthesis needs.</p></details>
+<details class="faq-details"><summary>What if I have high body fat—should I use total weight or goal weight for protein?</summary><p>If body fat exceeds ~30%, using your target healthy weight or height-in-cm as grams of protein avoids overestimating protein requirements.</p></details>
+<details class="faq-details"><summary>Is dietary fat below 20% of calories safe?</summary><p>Chronically dropping fat below 0.6 g/kg (~15%–20% of calories) can impair fat-soluble vitamin absorption (A, D, E, K) and endocrine function.</p></details>
+<details class="faq-details"><summary>Do fiber calories count?</summary><p>Soluble fiber yields ~2 kcal/g; tracking total carbs consistently within ±5g is accurate enough for body composition.</p></details>
+      </div>
+
+      <div class="methodology-box">
+        <span><strong>Methodology &amp; Source:</strong> International Society of Sports Nutrition (ISSN) Position Stand on Diets & Body Composition</span>
+        <span>Last verified: December 2026</span>
+      </div>
+    </div>
+  </article>
+</main>
 <footer>
   <div class="footer-inner">
-    <div><div class="footer-brand">CalcHive</div><div class="footer-desc">Free online calculators for health, finance, education and everyday life. No signup required.</div></div>
-    <div class="footer-col"><h4>Popular</h4><a href="emi-calculator" onclick="openCalc('emi'); return false;">EMI Calculator</a><a href="bmi-calculator" onclick="openCalc('bmi'); return false;">BMI Calculator</a><a href="salary-calculator" onclick="openCalc('salary'); return false;">Salary Calculator</a><a href="gpa-calculator" onclick="openCalc('gpa'); return false;">GPA Calculator</a><a href="sip-calculator" onclick="openCalc('sip'); return false;">SIP Calculator</a></div>
-    <div class="footer-col"><h4>Categories</h4><a href="#" onclick="switchTab('finance'); return false;">Finance</a><a href="#" onclick="switchTab('health'); return false;">Health</a><a href="#" onclick="switchTab('student'); return false;">Student</a><a href="#" onclick="switchTab('fun'); return false;">Fun</a><a href="#" onclick="switchTab('utility'); return false;">Utility</a></div>
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">Income Tax FY 2025-26</a>
+      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About & Methodology</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
   </div>
-  <div class="footer-bottom"><span>© 2025 CalcHive. For informational purposes only.</span><span>Free forever.</span></div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>100% Free · Zero Signup</span>
+  </div>
 </footer>
-<script src="app.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => openCalc('macro'), 50);
-});
-</script>
+<script src="/app.js"></script>
 </body>
 </html>

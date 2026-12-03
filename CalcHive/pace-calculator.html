@@ -1,40 +1,134 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Running Pace Calculator — Free Online Tool | CalcHive</title>
-<meta name="description" content="Pace, speed and finish time for 5K, 10K, half and full marathon. Calculate your running pace calc instantly online for free.">
-<meta name="keywords" content="free online calculator, EMI calculator, BMI calculator, GPA calculator, age calculator, financial calculator, health calculator">
-<meta name="author" content="CalcHive">
-<meta property="og:title" content="CalcHive — Free Online Calculators">
-<meta property="og:description" content="Calculate EMI, BMI, GPA, age, and more with our free online tools. No signup required.">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#10243A">
+<title>Running Pace Calculator — Min/km & Race Splits | CalcHive</title>
+<meta name="description" content="Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/pace-calculator">
-
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="Running Pace Calculator — Min/km & Race Splits | CalcHive">
+<meta property="og:description" content="Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecalchive.com/pace-calculator">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Running Pace Calculator — Min/km & Race Splits | CalcHive">
+<meta name="twitter:description" content="Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Running Pace Calc",
-  "url": "https://thecalchive.com/pace-calculator",
-  "description": "Pace, speed and finish time for 5K, 10K, half and full marathon. Calculate your running pace calc instantly online for free.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All"
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://thecalchive.com/pace-calculator#app",
+      "name": "Running Pace Calculator",
+      "url": "https://thecalchive.com/pace-calculator",
+      "description": "Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CalcHive",
+          "item": "https://thecalchive.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Health Calculators",
+          "item": "https://thecalchive.com/?cat=health"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Running Pace Calculator",
+          "item": "https://thecalchive.com/pace-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What pace breaks a 4-hour marathon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need an average pace of 5:41 per kilometer (9:09 per mile) across all 42.195 kilometers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What pace breaks a 2-hour half marathon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An even pace of 5:41 per kilometer (9:09 per mile) finishes 21.0975 km in 1:59:55."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did this calculator use 42.195 km instead of 42.2 km?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "World Athletics defines the official marathon as exactly 42.195 km (26 miles, 385 yards); rounding to 42.2 km skews finish times by several seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I extrapolate my 5K pace directly to a marathon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No—aerobic fatigue slows sustainable pace by ~4.5%–6% each time race distance doubles (Riegel's endurance formula: T2 = T1 × (D2/D1)^1.06)."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
-<body>
-<nav>
-  <div class="logo" onclick="window.location.href='/'"><span class="logo-dot"></span>CalcHive</div>
+<body data-calc-id="pace">
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
   <div class="nav-right">
-    <button class="nav-btn" onclick="window.location.href='/'">Home</button>
-    <button class="nav-btn" onclick="switchTab('finance')">Finance</button>
-    <button class="nav-btn" onclick="switchTab('health')">Health</button>
-    <button class="nav-btn" onclick="switchTab('student')">Student</button>
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn on" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
   </div>
 </nav>
 <div class="top-bar">
@@ -43,108 +137,133 @@
     <div class="top-bar-right" id="recent-row"></div>
   </div>
 </div>
-<div id="home-view">
-  <div class="hero">
-    <div>
-      <div class="hero-tag">100% Free · No Signup</div>
-      <h1>Running Pace Calculator</h1>
-      <p class="hero-sub">From BMI to EMI, GPA to Zodiac — all your calculations in one fast, free place.</p>
-      <div class="hero-stats">
-        <div><span class="hstat-n" id="hero-count">31</span><span class="hstat-l">Calculators</span></div>
-        <div><span class="hstat-n">0</span><span class="hstat-l">Signups needed</span></div>
-        <div><span class="hstat-n">Free</span><span class="hstat-l">Always</span></div>
-      </div>
+<main>
+  <div class="calc-view">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/?cat=health">Health</a> <span>›</span>
+      <span aria-current="page">Running Pace Calculator</span>
+    </nav>
+    <div class="cv-layout">
+      <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
+        <h1 class="cv-title" id="page-h1">Running Pace Calculator</h1>
+        <p class="cv-desc">Convert between race finish time, min/km pace, min/mile pace, and km/h speed.</p>
+        <div class="field-group"><label class="field-label" for="pace-dist">Race Distance</label><select id="pace-dist" onchange="document.getElementById('pace-cust-f').style.display=this.value==='custom'?'':'none';calcPace()"><option value="5">5K (5.0 km)</option><option value="10" selected>10K (10.0 km)</option><option value="21.0975">Half Marathon (21.1 km)</option><option value="42.195">Full Marathon (42.2 km)</option><option value="custom">Custom Distance (km)</option></select></div>
+<div class="field-group" id="pace-cust-f" style="display:none"><label class="field-label" for="pace-cust">Custom Distance <span>km</span></label><input type="number" id="pace-cust" value="15" min="0.1" step="0.1"></div>
+<div class="field-group"><div class="field-label">Input Mode</div><div class="toggle-group"><button type="button" class="tg-btn on" id="pace-mt" onclick="setPaceMode('time')">From Finish Time</button><button type="button" class="tg-btn" id="pace-mp" onclick="setPaceMode('pace')">From Target Pace</button></div></div>
+<div id="pace-time-f"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px" class="field-group"><div><label class="field-label" for="pace-h">Hours</label><input type="number" id="pace-h" value="0" min="0"></div><div><label class="field-label" for="pace-m">Minutes</label><input type="number" id="pace-m" value="52" min="0" max="59"></div><div><label class="field-label" for="pace-s">Seconds</label><input type="number" id="pace-s" value="30" min="0" max="59"></div></div></div>
+<div id="pace-pace-f" style="display:none"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" class="field-group"><div><label class="field-label" for="pace-pm">Min / km</label><input type="number" id="pace-pm" value="5" min="1"></div><div><label class="field-label" for="pace-ps">Sec / km</label><input type="number" id="pace-ps" value="15" min="0" max="59"></div></div></div>
+<button type="button" class="calc-btn" onclick="calcPace()">Calculate Pace & Splits</button>
+<div class="result-panel on" id="pace-res"><div class="rp-main" id="pace-main">5:15 /km</div><div class="rp-sub" id="pace-sub">0h 52m 30s total for 10 km</div>
+<div class="rp-grid">
+  <div class="rp-item"><div class="rp-item-l">Metric Pace</div><div class="rp-item-v" id="pace-pkm">5:15 min/km</div></div>
+  <div class="rp-item"><div class="rp-item-l">Imperial Pace</div><div class="rp-item-v" id="pace-pmi">8:27 min/mi</div></div>
+  <div class="rp-item"><div class="rp-item-l">Average Speed</div><div class="rp-item-v" id="pace-spd">11.43 km/h</div></div>
+  <div class="rp-item"><div class="rp-item-l">Finish Time</div><div class="rp-item-v" id="pace-fin">0h 52m 30s</div></div>
+</div><div class="share-actions">
+  <button type="button" class="share-btn-sm" onclick="shareResult('Running Pace','pace-main','Race Pace')">Copy Result Summary</button>
+  <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
+</div></div>
+      </section>
+      <aside class="cv-side">
+        <div class="cv-info" id="calc-info">
+          <div class="cv-info-title">Exact Race Distances</div>
+<div class="info-block"><ul><li>5K: 5.000 km (3.107 mi)</li><li>10K: 10.000 km (6.214 mi)</li><li>Half Marathon: 21.0975 km (13.109 mi)</li><li>Marathon: 42.195 km (26.219 mi)</li></ul></div>
+        </div>
+        <div class="related-panel">
+          <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/calorie-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate daily maintenance calories (TDEE), resting BMR, and safe de</span></span>
+      </a>
+<a class="related-link" href="/bmi-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute Body Mass Index in Metric or Imperial units with WHO categor</span></span>
+      </a>
+<a class="related-link" href="/water-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Determine daily fluid targets in liters and glasses adjusted for bod</span></span>
+      </a></div>
+        </div>
+      </aside>
     </div>
-    <div class="hero-visual">
-      <div class="mini-calc"><div class="mc-label">Age Calculator</div><div class="mc-result" id="hero-age">-- yrs</div><div class="mc-sub">based on today's date</div></div>
-      <div class="mini-row">
-        <div class="mini-calc"><div class="mc-label">BMI</div><div class="mc-result" style="font-size:17px">Normal</div><div class="mc-sub">18.5 – 24.9</div></div>
-        <div class="mini-calc"><div class="mc-label">EMI/mo</div><div class="mc-result" style="font-size:17px">₹9,650</div><div class="mc-sub">₹5L, 5yr, 10%</div></div>
-      </div>
-    </div>
   </div>
-  <div class="pers-wrap" id="pers-pinned-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">★ Pinned tools</div><div class="pin-strip" id="pinned-strip"></div></div>
-  </div>
-  <div class="pers-wrap" id="pers-freq-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">Frequently used</div><div class="pin-strip" id="freq-strip"></div></div>
-  </div>
-  <div class="search-wrap">
-    <div class="search-box">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      <input type="text" placeholder="Search — BMI, EMI, salary, pregnancy, GPA…" id="searchInput" oninput="handleSearch()">
-    </div>
-  </div>
-  <div class="daily-wrap">
-    <div class="daily-card">
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Daily Challenge</div>
-        <div id="daily-q" style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.75rem;line-height:1.55"></div>
-        <div id="daily-opts"></div>
-      </div>
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Word of the Day</div>
-        <div id="wotd-word" style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:.2rem"></div>
-        <div id="wotd-pos" style="font-family:var(--font-mono);font-size:10px;color:var(--ink3);margin-bottom:.4rem"></div>
-        <div id="wotd-def" style="font-size:12px;color:var(--ink2);line-height:1.55"></div>
-      </div>
-    </div>
-  </div>
-  <div class="cats">
-    <div class="cats-header">
-      <div class="section-title" id="count-label">All calculators</div>
-      <button class="compact-btn" id="compact-btn" onclick="toggleCompact()">⊞ Compact</button>
-    </div>
-    <div class="tab-bar" id="tab-bar">
-      <button class="cat-tab on" data-cat="all">All <span class="ct" id="ct-all"></span></button>
-      <button class="cat-tab" data-cat="finance">💰 Finance <span class="ct" id="ct-finance"></span></button>
-      <button class="cat-tab" data-cat="health">❤ Health <span class="ct" id="ct-health"></span></button>
-      <button class="cat-tab" data-cat="student">🎓 Student <span class="ct" id="ct-student"></span></button>
-      <button class="cat-tab" data-cat="fun">✦ Fun <span class="ct" id="ct-fun"></span></button>
-      <button class="cat-tab" data-cat="utility">⚙ Utility <span class="ct" id="ct-utility"></span></button>
-    </div>
-    <div class="calc-grid" id="calc-grid"></div>
-  </div>
-</div>
-<div class="calc-view" id="calc-view">
-  <div class="related-panel" id="related-panel" style="display:none">
-    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:.6rem">You might also like</div>
-    <div id="related-items" style="display:flex;flex-direction:column;gap:6px"></div>
-  </div>
-  <button class="back-btn" onclick="window.location.href='/'">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
-    Back to all calculators
-  </button>
-  <div class="cv-layout">
-    <div><div class="cv-main" id="calc-widget"></div></div>
-    <div class="cv-info" id="calc-info"></div>
-  </div>
-</div>
 
-<article style="max-width:800px; margin: 4rem auto; padding: 0 2rem; color: var(--ink2); line-height: 1.8; font-size: 15px;">
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">What is the Running Pace Calc?</h2>
-  <p style="margin-bottom: 1.5rem;">The Running Pace Calc is a free, fast, and easy-to-use digital tool designed to help you calculate your running pace calc instantly. Whether you are using it for personal finance, health tracking, academic purposes, or daily utility, this calculator provides accurate results without the need for manual math or complex spreadsheets. Built to be responsive, it works perfectly on both mobile and desktop browsers.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">How to Use This Online Tool</h2>
-  <p style="margin-bottom: 1.5rem;">Using our running pace calc calculator is incredibly straightforward. Simply enter your specific values into the input fields provided at the top of the page. The calculator relies on standard mathematical formulas and industry-accepted algorithms to compute the results in real-time. Once you input the data, the final output is immediately generated, allowing you to make quick, informed decisions based on accurate data.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">Why Choose CalcHive?</h2>
-  <p style="margin-bottom: 1.5rem;">CalcHive provides a suite of 100% free online calculators spanning health, finance, education, and lifestyle. We respect your privacy—there are no sign-ups required, no apps to download, and all calculations are processed securely in your browser. Bookmark this page to keep your Running Pace Calc easily accessible whenever you need it!</p>
-</article>
+  <article class="aeo-guide">
+    <div class="aeo-card">
+      <h2>What Is the Running Pace Calculator &amp; How Does It Work?</h2>
+      <p>Running pace is the time required to cover one unit of distance (minutes per kilometer or minutes per mile), equal to total elapsed seconds divided by race distance.</p>
+      <div class="formula-callout">
+        <div class="formula-callout-label">Verified Formula</div>
+        <code>Pace (sec/km) = Total Seconds ÷ Distance_km   |   Pace (/mi) = Pace (/km) × 1.609344</code>
+        <div class="formula-example">Worked example: Finishing a 10K in 50:00 (3,000 seconds) averages 300 sec/km = 5:00 min/km (8:03 min/mile) at 12.0 km/h.</div>
+      </div>
 
+      <h2>Common Race Finish Times by Even Split Pace</h2>
+      <div class="aeo-table-wrap">
+        <table class="aeo-table">
+          <thead><tr><th>Pace (min/km)</th><th>Pace (min/mi)</th><th>5K Finish</th><th>10K Finish</th><th>Half Marathon</th><th>Full Marathon</th></tr></thead>
+          <tbody>
+            <tr><td>4:15 /km</td><td>6:50 /mi</td><td>21:15</td><td>42:30</td><td>1:29:40</td><td>2:59:20</td></tr>
+<tr><td>5:00 /km</td><td>8:03 /mi</td><td>25:00</td><td>50:00</td><td>1:45:29</td><td>3:30:59</td></tr>
+<tr><td>5:41 /km</td><td>9:09 /mi</td><td>28:25</td><td>56:50</td><td>1:59:55</td><td>3:59:50</td></tr>
+<tr><td>6:30 /km</td><td>10:28 /mi</td><td>32:30</td><td>1:05:00</td><td>2:17:08</td><td>4:34:16</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-details" open><summary>What pace breaks a 4-hour marathon?</summary><p>You need an average pace of 5:41 per kilometer (9:09 per mile) across all 42.195 kilometers.</p></details>
+<details class="faq-details"><summary>What pace breaks a 2-hour half marathon?</summary><p>An even pace of 5:41 per kilometer (9:09 per mile) finishes 21.0975 km in 1:59:55.</p></details>
+<details class="faq-details"><summary>Why did this calculator use 42.195 km instead of 42.2 km?</summary><p>World Athletics defines the official marathon as exactly 42.195 km (26 miles, 385 yards); rounding to 42.2 km skews finish times by several seconds.</p></details>
+<details class="faq-details"><summary>Can I extrapolate my 5K pace directly to a marathon?</summary><p>No—aerobic fatigue slows sustainable pace by ~4.5%–6% each time race distance doubles (Riegel's endurance formula: T2 = T1 × (D2/D1)^1.06).</p></details>
+      </div>
+
+      <div class="methodology-box">
+        <span><strong>Methodology &amp; Source:</strong> World Athletics Official Road Race Distance Standards</span>
+        <span>Last verified: December 2026</span>
+      </div>
+    </div>
+  </article>
+</main>
 <footer>
   <div class="footer-inner">
-    <div><div class="footer-brand">CalcHive</div><div class="footer-desc">Free online calculators for health, finance, education and everyday life. No signup required.</div></div>
-    <div class="footer-col"><h4>Popular</h4><a href="emi-calculator" onclick="openCalc('emi'); return false;">EMI Calculator</a><a href="bmi-calculator" onclick="openCalc('bmi'); return false;">BMI Calculator</a><a href="salary-calculator" onclick="openCalc('salary'); return false;">Salary Calculator</a><a href="gpa-calculator" onclick="openCalc('gpa'); return false;">GPA Calculator</a><a href="sip-calculator" onclick="openCalc('sip'); return false;">SIP Calculator</a></div>
-    <div class="footer-col"><h4>Categories</h4><a href="#" onclick="switchTab('finance'); return false;">Finance</a><a href="#" onclick="switchTab('health'); return false;">Health</a><a href="#" onclick="switchTab('student'); return false;">Student</a><a href="#" onclick="switchTab('fun'); return false;">Fun</a><a href="#" onclick="switchTab('utility'); return false;">Utility</a></div>
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">Income Tax FY 2025-26</a>
+      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About & Methodology</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
   </div>
-  <div class="footer-bottom"><span>© 2025 CalcHive. For informational purposes only.</span><span>Free forever.</span></div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>100% Free · Zero Signup</span>
+  </div>
 </footer>
-<script src="app.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => openCalc('pace'), 50);
-});
-</script>
+<script src="/app.js"></script>
 </body>
 </html>

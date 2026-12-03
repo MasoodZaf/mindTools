@@ -1,40 +1,134 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debt Payoff Calculator — Free Online Tool | CalcHive</title>
-<meta name="description" content="Avalanche vs snowball comparison. See when you will be debt-free. Calculate your debt payoff planner instantly online for free.">
-<meta name="keywords" content="free online calculator, EMI calculator, BMI calculator, GPA calculator, age calculator, financial calculator, health calculator">
-<meta name="author" content="CalcHive">
-<meta property="og:title" content="CalcHive — Free Online Calculators">
-<meta property="og:description" content="Calculate EMI, BMI, GPA, age, and more with our free online tools. No signup required.">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#10243A">
+<title>Debt Payoff Calculator — Avalanche vs Snowball | CalcHive</title>
+<meta name="description" content="Compare Debt Avalanche (highest interest first) vs Debt Snowball (smallest balance first) to see exact months to debt freedom and interest saved.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/debt-calculator">
-
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="Debt Payoff Calculator — Avalanche vs Snowball | CalcHive">
+<meta property="og:description" content="Compare Debt Avalanche (highest interest first) vs Debt Snowball (smallest balance first) to see exact months to debt freedom and interest saved.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecalchive.com/debt-calculator">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Payoff Calculator — Avalanche vs Snowball | CalcHive">
+<meta name="twitter:description" content="Compare Debt Avalanche (highest interest first) vs Debt Snowball (smallest balance first) to see exact months to debt freedom and interest saved.">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Debt Payoff Planner",
-  "url": "https://thecalchive.com/debt-calculator",
-  "description": "Avalanche vs snowball comparison. See when you will be debt-free. Calculate your debt payoff planner instantly online for free.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All"
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://thecalchive.com/debt-calculator#app",
+      "name": "Debt Payoff Planner (Avalanche vs Snowball)",
+      "url": "https://thecalchive.com/debt-calculator",
+      "description": "Compare Debt Avalanche (highest interest first) vs Debt Snowball (smallest balance first) to see exact months to debt freedom and interest saved.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CalcHive",
+          "item": "https://thecalchive.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Finance Calculators",
+          "item": "https://thecalchive.com/?cat=finance"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Debt Payoff Planner (Avalanche vs Snowball)",
+          "item": "https://thecalchive.com/debt-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does rolling over minimum payments happen automatically in this simulator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. As soon as a debt is paid off, its former minimum monthly payment is added to your extra payment pool for the remaining debts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my minimum payment is less than monthly interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That causes negative amortization where the balance grows each month; increase your extra monthly payment so total payments exceed monthly interest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I build a starter emergency fund before aggressive debt payoff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keeping 1 month of essential expenses in liquid savings prevents unexpected bills from forcing you back onto high-APR credit cards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When do Avalanche and Snowball give the exact same result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whenever your smallest balance also happens to carry your highest interest rate (which is very common with credit cards)."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
-<body>
-<nav>
-  <div class="logo" onclick="window.location.href='/'"><span class="logo-dot"></span>CalcHive</div>
+<body data-calc-id="debt">
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
   <div class="nav-right">
-    <button class="nav-btn" onclick="window.location.href='/'">Home</button>
-    <button class="nav-btn" onclick="switchTab('finance')">Finance</button>
-    <button class="nav-btn" onclick="switchTab('health')">Health</button>
-    <button class="nav-btn" onclick="switchTab('student')">Student</button>
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn on" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
   </div>
 </nav>
 <div class="top-bar">
@@ -43,108 +137,135 @@
     <div class="top-bar-right" id="recent-row"></div>
   </div>
 </div>
-<div id="home-view">
-  <div class="hero">
-    <div>
-      <div class="hero-tag">100% Free · No Signup</div>
-      <h1>Debt Payoff Calculator</h1>
-      <p class="hero-sub">From BMI to EMI, GPA to Zodiac — all your calculations in one fast, free place.</p>
-      <div class="hero-stats">
-        <div><span class="hstat-n" id="hero-count">31</span><span class="hstat-l">Calculators</span></div>
-        <div><span class="hstat-n">0</span><span class="hstat-l">Signups needed</span></div>
-        <div><span class="hstat-n">Free</span><span class="hstat-l">Always</span></div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="mini-calc"><div class="mc-label">Age Calculator</div><div class="mc-result" id="hero-age">-- yrs</div><div class="mc-sub">based on today's date</div></div>
-      <div class="mini-row">
-        <div class="mini-calc"><div class="mc-label">BMI</div><div class="mc-result" style="font-size:17px">Normal</div><div class="mc-sub">18.5 – 24.9</div></div>
-        <div class="mini-calc"><div class="mc-label">EMI/mo</div><div class="mc-result" style="font-size:17px">₹9,650</div><div class="mc-sub">₹5L, 5yr, 10%</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="pers-wrap" id="pers-pinned-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">★ Pinned tools</div><div class="pin-strip" id="pinned-strip"></div></div>
-  </div>
-  <div class="pers-wrap" id="pers-freq-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">Frequently used</div><div class="pin-strip" id="freq-strip"></div></div>
-  </div>
-  <div class="search-wrap">
-    <div class="search-box">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      <input type="text" placeholder="Search — BMI, EMI, salary, pregnancy, GPA…" id="searchInput" oninput="handleSearch()">
-    </div>
-  </div>
-  <div class="daily-wrap">
-    <div class="daily-card">
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Daily Challenge</div>
-        <div id="daily-q" style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.75rem;line-height:1.55"></div>
-        <div id="daily-opts"></div>
-      </div>
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Word of the Day</div>
-        <div id="wotd-word" style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:.2rem"></div>
-        <div id="wotd-pos" style="font-family:var(--font-mono);font-size:10px;color:var(--ink3);margin-bottom:.4rem"></div>
-        <div id="wotd-def" style="font-size:12px;color:var(--ink2);line-height:1.55"></div>
-      </div>
-    </div>
-  </div>
-  <div class="cats">
-    <div class="cats-header">
-      <div class="section-title" id="count-label">All calculators</div>
-      <button class="compact-btn" id="compact-btn" onclick="toggleCompact()">⊞ Compact</button>
-    </div>
-    <div class="tab-bar" id="tab-bar">
-      <button class="cat-tab on" data-cat="all">All <span class="ct" id="ct-all"></span></button>
-      <button class="cat-tab" data-cat="finance">💰 Finance <span class="ct" id="ct-finance"></span></button>
-      <button class="cat-tab" data-cat="health">❤ Health <span class="ct" id="ct-health"></span></button>
-      <button class="cat-tab" data-cat="student">🎓 Student <span class="ct" id="ct-student"></span></button>
-      <button class="cat-tab" data-cat="fun">✦ Fun <span class="ct" id="ct-fun"></span></button>
-      <button class="cat-tab" data-cat="utility">⚙ Utility <span class="ct" id="ct-utility"></span></button>
-    </div>
-    <div class="calc-grid" id="calc-grid"></div>
-  </div>
+<main>
+  <div class="calc-view">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/?cat=finance">Finance</a> <span>›</span>
+      <span aria-current="page">Debt Payoff Planner (Avalanche vs Snowball)</span>
+    </nav>
+    <div class="cv-layout">
+      <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
+        <h1 class="cv-title" id="page-h1">Debt Payoff Planner (Avalanche vs Snowball)</h1>
+        <p class="cv-desc">Simulate multi-loan payoff timelines and interest savings using rollover Debt Avalanche and Debt Snowball strategies.</p>
+        <div style="display:grid;grid-template-columns:1.8fr 1.1fr .9fr 1fr;gap:6px;margin-bottom:6px"><div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase">Debt</div><div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase">Balance</div><div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase">APR %</div><div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase">Min/mo</div></div>
+<div id="debt-rows"></div>
+<button type="button" onclick="addDebtRow()" style="font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:4px 0;margin-bottom:.75rem;font-family:var(--font-sans)">+ Add another debt</button>
+<div class="field-group"><label class="field-label" for="debt-extra">Extra Monthly Payment Toward Debt <span class="cur-sym">₹</span></label><input type="number" id="debt-extra" value="3000" min="0" step="any"></div>
+<button type="button" class="calc-btn" onclick="calcDebt()">Compare Payoff Strategies</button>
+<div class="result-panel on" id="debt-res">
+<div class="rp-grid" style="margin-top:0">
+  <div class="rp-item"><div class="rp-item-l">Avalanche Time</div><div class="rp-item-v" id="debt-av-m">33 mos</div></div>
+  <div class="rp-item"><div class="rp-item-l">Avalanche Interest</div><div class="rp-item-v" id="debt-av-i">₹58,420</div></div>
+  <div class="rp-item"><div class="rp-item-l">Snowball Time</div><div class="rp-item-v" id="debt-sb-m">33 mos</div></div>
+  <div class="rp-item"><div class="rp-item-l">Snowball Interest</div><div class="rp-item-v" id="debt-sb-i">₹58,420</div></div>
 </div>
-<div class="calc-view" id="calc-view">
-  <div class="related-panel" id="related-panel" style="display:none">
-    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:.6rem">You might also like</div>
-    <div id="related-items" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="debt-winner" style="margin-top:1rem;padding:.85rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface)"></div>
+<div class="share-actions">
+  <button type="button" class="share-btn-sm" onclick="shareResult('Debt Payoff','debt-av-m','Avalanche vs Snowball')">Copy Result Summary</button>
+  <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
+</div></div>
+      </section>
+      <aside class="cv-side">
+        <div class="cv-info" id="calc-info">
+          <div class="cv-info-title">Rollover Acceleration</div>
+<div class="info-block"><h4>How Payment Rollover Works</h4><p>Whenever one loan hits zero, its old minimum payment is automatically rolled into the next target debt—creating a compounding payoff snowball.</p></div>
+<div class="info-block"><h4>Avalanche vs Snowball</h4><p>Avalanche orders by highest APR (saves the most money); Snowball orders by lowest balance (delivers quick psychological wins).</p></div>
+        </div>
+        <div class="related-panel">
+          <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/emi-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">EMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute exact Equated Monthly Installments (EMI), total interest cos</span></span>
+      </a>
+<a class="related-link" href="/networth-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Net Worth Tracker</strong><span style="font-size:11.5px;color:var(--ink3)">Tally liquid cash, investments, and property against loans and credi</span></span>
+      </a>
+<a class="related-link" href="/compound-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Compound Interest Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Model lump-sum wealth compounding across custom interest rates, hori</span></span>
+      </a></div>
+        </div>
+      </aside>
+    </div>
   </div>
-  <button class="back-btn" onclick="window.location.href='/'">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
-    Back to all calculators
-  </button>
-  <div class="cv-layout">
-    <div><div class="cv-main" id="calc-widget"></div></div>
-    <div class="cv-info" id="calc-info"></div>
-  </div>
-</div>
 
-<article style="max-width:800px; margin: 4rem auto; padding: 0 2rem; color: var(--ink2); line-height: 1.8; font-size: 15px;">
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">What is the Debt Payoff Planner?</h2>
-  <p style="margin-bottom: 1.5rem;">The Debt Payoff Planner is a free, fast, and easy-to-use digital tool designed to help you calculate your debt payoff planner instantly. Whether you are using it for personal finance, health tracking, academic purposes, or daily utility, this calculator provides accurate results without the need for manual math or complex spreadsheets. Built to be responsive, it works perfectly on both mobile and desktop browsers.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">How to Use This Online Tool</h2>
-  <p style="margin-bottom: 1.5rem;">Using our debt payoff planner calculator is incredibly straightforward. Simply enter your specific values into the input fields provided at the top of the page. The calculator relies on standard mathematical formulas and industry-accepted algorithms to compute the results in real-time. Once you input the data, the final output is immediately generated, allowing you to make quick, informed decisions based on accurate data.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">Why Choose CalcHive?</h2>
-  <p style="margin-bottom: 1.5rem;">CalcHive provides a suite of 100% free online calculators spanning health, finance, education, and lifestyle. We respect your privacy—there are no sign-ups required, no apps to download, and all calculations are processed securely in your browser. Bookmark this page to keep your Debt Payoff Planner easily accessible whenever you need it!</p>
-</article>
+  <article class="aeo-guide">
+    <div class="aeo-card">
+      <h2>What Is the Debt Payoff Planner (Avalanche vs Snowball) &amp; How Does It Work?</h2>
+      <p>Debt Avalanche and Debt Snowball are structured debt-elimination methods where you pay minimums on every account, direct all extra cash (plus freed-up minimums from paid-off accounts) at a single priority debt, and repeat until debt-free.</p>
+      <div class="formula-callout">
+        <div class="formula-callout-label">Verified Formula</div>
+        <code>Monthly Interest_i = Balance_i × (APR_i / 12 / 100)   |   Total Outflow = Σ Minimums + Extra</code>
+        <div class="formula-example">Worked example: If you carry a 24% APR credit card and a 9% auto loan, directing extra monthly cash to the 24% card first (Avalanche) avoids 24% annual compounding before tackling the cheaper 9% loan.</div>
+      </div>
 
+      <h2>Debt Avalanche vs Debt Snowball Comparison</h2>
+      <div class="aeo-table-wrap">
+        <table class="aeo-table">
+          <thead><tr><th>Feature</th><th>Debt Avalanche</th><th>Debt Snowball</th></tr></thead>
+          <tbody>
+            <tr><td>Sorting Rule</td><td>Highest interest rate (APR) first</td><td>Smallest balance first</td></tr>
+<tr><td>Total Interest Paid</td><td>Mathematically lowest possible</td><td>Slightly higher if small debts have low APR</td></tr>
+<tr><td>Time to First Closed Account</td><td>Slower if highest-APR debt is large</td><td>Fastest — builds behavioral momentum</td></tr>
+<tr><td>Best Suited For</td><td>High-APR credit cards & rate optimizers</td><td>Multiple small nuisance balances</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-details" open><summary>Does rolling over minimum payments happen automatically in this simulator?</summary><p>Yes. As soon as a debt is paid off, its former minimum monthly payment is added to your extra payment pool for the remaining debts.</p></details>
+<details class="faq-details"><summary>What if my minimum payment is less than monthly interest?</summary><p>That causes negative amortization where the balance grows each month; increase your extra monthly payment so total payments exceed monthly interest.</p></details>
+<details class="faq-details"><summary>Should I build a starter emergency fund before aggressive debt payoff?</summary><p>Keeping 1 month of essential expenses in liquid savings prevents unexpected bills from forcing you back onto high-APR credit cards.</p></details>
+<details class="faq-details"><summary>When do Avalanche and Snowball give the exact same result?</summary><p>Whenever your smallest balance also happens to carry your highest interest rate (which is very common with credit cards).</p></details>
+      </div>
+
+      <div class="methodology-box">
+        <span><strong>Methodology &amp; Source:</strong> Monthly Rollover Amortization Simulation & Harvard Business Review Debt-Snowball Research</span>
+        <span>Last verified: December 2026</span>
+      </div>
+    </div>
+  </article>
+</main>
 <footer>
   <div class="footer-inner">
-    <div><div class="footer-brand">CalcHive</div><div class="footer-desc">Free online calculators for health, finance, education and everyday life. No signup required.</div></div>
-    <div class="footer-col"><h4>Popular</h4><a href="emi-calculator" onclick="openCalc('emi'); return false;">EMI Calculator</a><a href="bmi-calculator" onclick="openCalc('bmi'); return false;">BMI Calculator</a><a href="salary-calculator" onclick="openCalc('salary'); return false;">Salary Calculator</a><a href="gpa-calculator" onclick="openCalc('gpa'); return false;">GPA Calculator</a><a href="sip-calculator" onclick="openCalc('sip'); return false;">SIP Calculator</a></div>
-    <div class="footer-col"><h4>Categories</h4><a href="#" onclick="switchTab('finance'); return false;">Finance</a><a href="#" onclick="switchTab('health'); return false;">Health</a><a href="#" onclick="switchTab('student'); return false;">Student</a><a href="#" onclick="switchTab('fun'); return false;">Fun</a><a href="#" onclick="switchTab('utility'); return false;">Utility</a></div>
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">Income Tax FY 2025-26</a>
+      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About & Methodology</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
   </div>
-  <div class="footer-bottom"><span>© 2025 CalcHive. For informational purposes only.</span><span>Free forever.</span></div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>100% Free · Zero Signup</span>
+  </div>
 </footer>
-<script src="app.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => openCalc('debt'), 50);
-});
-</script>
+<script src="/app.js"></script>
 </body>
 </html>

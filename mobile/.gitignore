@@ -1,0 +1,5 @@
+# generated per build
+*/www/
+*/node_modules/
+*/ios/App/build-sim/
+release/

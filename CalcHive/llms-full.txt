@@ -1,0 +1,313 @@
+# CalcHive — Complete Formula, Benchmark & FAQ Reference
+Canonical Base: https://thecalchive.com
+
+## EMI Calculator (https://thecalchive.com/emi-calculator)
+- **Definition:** An Equated Monthly Installment (EMI) is the fixed monthly payment a borrower pays a lender to amortize both principal and compound interest over a set loan tenure. Standard retail loans (home, auto, education, and personal loans) use the monthly reducing-balance amortization formula.
+- **Formula:** `EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`
+- **Worked Example:** Worked example: On a ₹5,00,000 loan at 10% annual interest (r = 0.10 / 12 = 0.008333) for 5 years (n = 60 months), EMI = ₹10,624/month, total repayment = ₹6,37,411, and total interest = ₹1,37,411.
+- **Source:** Standard Actuarial Reducing-Balance Amortization Formula
+  - **Q: How is monthly rate r calculated in the EMI formula?** — Divide the annual nominal interest rate by 12 and by 100. For example, 9% p.a. equals r = 9 / 12 / 100 = 0.0075 per month.
+  - **Q: Does making part-prepayments reduce EMI or tenure?** — Most banks reduce the remaining loan tenure by default while keeping EMI constant, which saves significantly more total interest than lowering the monthly EMI.
+  - **Q: What is the difference between flat-rate interest and reducing-balance EMI?** — A flat rate charges interest on the original principal for the entire tenure (making a 10% flat rate roughly equivalent to a 17.9%–18.5% reducing-balance APR). Our EMI calculator uses true monthly reducing-balance math.
+  - **Q: What happens if the interest rate is 0% (no-cost EMI)?** — At 0% interest, EMI is simply Principal divided by Total Months (P / n), though lenders may still charge a one-time processing fee.
+
+## Salary Calculator (India FY 2025-26) (https://thecalchive.com/salary-calculator)
+- **Definition:** Monthly take-home (in-hand) salary in India equals annual gross salary minus annual income tax (including 4% Health & Education Cess) and mandatory employee Provident Fund (EPF) contributions, divided by 12 months.
+- **Formula:** `Monthly In-Hand = (Annual Gross − Income Tax − Employee EPF) ÷ 12`
+- **Worked Example:** Worked example: At ₹12,00,000 gross salary in FY 2025-26 under the New Regime, taxable income after the ₹75,000 standard deduction is ₹11,25,000 (≤ ₹12L), so Income Tax is ₹0. With 12% EPF on ₹6,00,000 basic (₹72,000/yr), monthly in-hand pay is ₹94,000.
+- **Source:** Finance Act 2025 (India Union Budget FY 2025-26 / AY 2026-27) & EPFO Rules
+  - **Q: Why is income tax zero up to ₹12.75 lakh for salaried employees in FY 2025-26?** — The ₹75,000 standard deduction lowers ₹12,75,000 gross salary to ₹12,00,000 net taxable income, which qualifies for the enhanced ₹60,000 Section 87A rebate under Union Budget 2025.
+  - **Q: Does this calculator apply marginal relief just above ₹12,75,000?** — Yes. If taxable income slightly exceeds ₹12,00,000, Section 87A marginal relief caps base tax at the income excess above ₹12,00,000 before 4% cess.
+  - **Q: Is Employer PF part of CTC?** — Many companies include both Employer PF (12% of basic) and gratuity inside headline CTC. Enter your Gross Salary (CTC minus employer PF/gratuity) for exact payslip matching.
+  - **Q: Is Professional Tax included?** — State-level Professional Tax (typically ₹200/month or ₹2,400–₹2,500/year in states like Maharashtra, Karnataka, and West Bengal) is deducted separately on payslips.
+
+## Income Tax Calculator (FY 2025-26) (https://thecalchive.com/tax-calculator)
+- **Definition:** India's personal income tax system offers taxpayers a choice between the default New Tax Regime (lower slab rates in ₹4,00,000 increments with ₹75,000 standard deduction and zero tax up to ₹12,00,000 taxable income) and the Old Tax Regime (higher rates but allowing Chapter VI-A deductions like 80C, 80D, and HRA).
+- **Formula:** `Total Tax Payable = (Slab Tax − Section 87A Rebate / Marginal Relief) × 1.04`
+- **Worked Example:** Worked example: On ₹16,00,000 salaried income in the New Regime, taxable income is ₹15,25,000. Slab tax = ₹0 (0–4L) + ₹20,000 (4–8L) + ₹40,000 (8–12L) + ₹48,750 (15% on ₹3.25L) = ₹1,08,750; adding 4% cess gives ₹1,13,100.
+- **Source:** Income Tax Department of India — Finance Act 2025 (Section 115BAC & Section 87A)
+  - **Q: How much deduction do I need for the Old Regime to beat the New Regime in FY 2025-26?** — For gross incomes above ₹24.75 lakh, you generally need more than ₹8,00,000 in combined exemptions (HRA + 80C + 80D + Home Loan interest) for the Old Regime to beat the New Regime.
+  - **Q: Does Section 87A rebate apply to capital gains?** — No. Under the Finance Act, Section 87A rebate applies to normal slab income and does not offset special-rate taxes such as Section 111A (STCG) or Section 112A (LTCG) on equity.
+  - **Q: Can salaried employees switch between Old and New Regime every year?** — Yes. Salaried individuals without business/professional income can choose the more beneficial regime every assessment year when filing ITR-1 or ITR-2.
+  - **Q: Are employer NPS contributions (Section 80CCD(2)) allowed in the New Regime?** — Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.
+
+## SIP Calculator (https://thecalchive.com/sip-calculator)
+- **Definition:** A Systematic Investment Plan (SIP) invests a fixed sum at monthly intervals into a mutual fund or index ETF. Mathematically, SIP maturity value follows the future value of an annuity-due formula where each monthly contribution compounds independently.
+- **Formula:** `FV = P × [((1 + r)^n − 1) / r] × (1 + r)`
+- **Worked Example:** Worked example: Investing P = ₹10,000/month at 12% p.a. (r = 0.01/month) for 10 years (n = 120 months) invests ₹12,00,000 total and grows to ₹23,23,391 (₹11,23,391 gain).
+- **Source:** AMFI Standard Annuity-Due SIP Valuation Formula
+  - **Q: What monthly rate r is used in SIP calculations?** — Standard AMFI mutual fund calculators divide nominal annual return by 12 (r = R / 12 / 100); some platforms use effective monthly rate (1 + R)^(1/12) − 1, which yields slightly lower estimates.
+  - **Q: Are SIP returns guaranteed?** — No. Equity and hybrid mutual fund returns fluctuate with market performance; historical Nifty 50 10-to-15-year rolling returns have averaged ~11%–13% p.a.
+  - **Q: How are equity SIP gains taxed in India?** — Long-Term Capital Gains (units held >12 months) above ₹1.25 lakh per financial year are taxed at 12.5% without indexation; each SIP installment has its own 12-month holding clock.
+  - **Q: Can I pause or step up a SIP?** — Yes. Most fund houses allow penalty-free SIP pause and annual Step-Up SIPs (e.g., increasing contributions by 10% each year).
+
+## Compound Interest Calculator (https://thecalchive.com/compound-calculator)
+- **Definition:** Compound interest is interest calculated on both the initial principal and all previously accumulated interest from prior periods, creating exponential rather than linear wealth growth.
+- **Formula:** `A = P × (1 + r / n)^(n × t)   |   APY = (1 + r / n)^n − 1`
+- **Worked Example:** Worked example: Investing 100,000 at 10% annual interest compounded monthly (n = 12) for 10 years yields A = 100,000 × (1 + 0.10/12)^120 = 270,704 (an effective yield of 10.47% APY).
+- **Source:** Standard Discrete Compound Interest & Effective Annual Rate (EAR) Formulas
+  - **Q: Why does monthly compounding beat annual compounding at the same nominal rate?** — Interest is credited 12 times a year instead of once, allowing each month's interest payout to earn interest for the rest of the year.
+  - **Q: How accurate is the Rule of 72?** — For rates between 6% and 10%, 72 ÷ rate is accurate within ~0.1 years of the exact logarithmic doubling formula ln(2) / ln(1 + r).
+  - **Q: How do Indian bank Fixed Deposits (FDs) compound?** — Most cumulative bank FDs in India compound quarterly (n = 4), even when interest rates are quoted per annum.
+  - **Q: Does inflation reduce real compound returns?** — Yes. Real annual return equals ((1 + nominal rate) / (1 + inflation rate)) − 1.
+
+## Mortgage / Home Loan Calculator (https://thecalchive.com/mortgage-calculator)
+- **Definition:** A mortgage calculator computes the monthly principal-and-interest payment on real estate financing after subtracting your upfront down payment from the purchase price.
+- **Formula:** `Loan = Price − Down Payment   |   M = Loan × [r(1 + r)^n] / [(1 + r)^n − 1]`
+- **Worked Example:** Worked example: Buying a 5,000,000 home with a 20% down payment (1,000,000) leaves a 4,000,000 loan. At 8.5% over 20 years (240 months), the monthly payment is 34,713 and total interest is 4,331,103.
+- **Source:** Fixed-Rate Mortgage Amortization Formula
+  - **Q: What costs are not included in principal-and-interest EMI?** — Property taxes, homeowner insurance, HOA/maintenance dues, stamp duty, and registration fees are paid on top of loan EMI.
+  - **Q: Why does total interest exceed principal on a 20-year home loan?** — Over 240 months at 8.5%, compound interest accrues on a large unpaid balance during the first decade, making total interest ~108% of the borrowed amount.
+  - **Q: Should I choose a 15-year or 20-year mortgage?** — A 15-year term raises monthly EMI by ~13.5% at 8.5% but cuts total lifetime interest by nearly 29%. Another flexible approach is taking a 20-year term and making voluntary principal prepayments.
+  - **Q: How does switching currency in the top bar affect this calculator?** — Selecting $, ₹, €, or £ scales default examples and formats numbers in your local currency convention using the exact same mortgage math.
+
+## ROI & CAGR Calculator (https://thecalchive.com/roi-calculator)
+- **Definition:** Return on Investment (ROI) measures net gain or loss relative to initial capital cost, while Compound Annual Growth Rate (CAGR) normalizes that return across multi-year holding periods.
+- **Formula:** `ROI (%) = ((Final Value − Cost) / Cost) × 100   |   CAGR = (Final / Cost)^(1 / Years) − 1`
+- **Worked Example:** Worked example: Growing 100,000 to 145,000 over 3 years yields a net profit of 45,000, an absolute ROI of +45.00%, and an annualized CAGR of (1.45^(1/3) − 1) = 13.19% per year.
+- **Source:** Corporate Finance Standard ROI & Geometric CAGR Formulas
+  - **Q: What is a good annualized ROI?** — Broad equity indices historically return 9%–12% nominal CAGR; residential real estate averages 7%–10% including rental yield; operating business projects typically target 15%–25%+ IRR.
+  - **Q: Can ROI be negative?** — Yes. If Final Value is less than Initial Cost, ROI is negative (up to −100% for an unleveraged asset wipeout).
+  - **Q: What is the difference between ROI and ROAS in marketing?** — ROAS (Return on Ad Spend) is Gross Revenue ÷ Ad Cost, whereas ROI subtracts product cost and ad spend first: (Net Profit ÷ Total Cost) × 100.
+  - **Q: When does CAGR not work?** — CAGR applies to single lump-sum investments with positive ending values; for irregular cash flows (like monthly SIPs), use XIRR instead.
+
+## Debt Payoff Planner (Avalanche vs Snowball) (https://thecalchive.com/debt-calculator)
+- **Definition:** Debt Avalanche and Debt Snowball are structured debt-elimination methods where you pay minimums on every account, direct all extra cash (plus freed-up minimums from paid-off accounts) at a single priority debt, and repeat until debt-free.
+- **Formula:** `Monthly Interest_i = Balance_i × (APR_i / 12 / 100)   |   Total Outflow = Σ Minimums + Extra`
+- **Worked Example:** Worked example: If you carry a 24% APR credit card and a 9% auto loan, directing extra monthly cash to the 24% card first (Avalanche) avoids 24% annual compounding before tackling the cheaper 9% loan.
+- **Source:** Monthly Rollover Amortization Simulation & Harvard Business Review Debt-Snowball Research
+  - **Q: Does rolling over minimum payments happen automatically in this simulator?** — Yes. As soon as a debt is paid off, its former minimum monthly payment is added to your extra payment pool for the remaining debts.
+  - **Q: What if my minimum payment is less than monthly interest?** — That causes negative amortization where the balance grows each month; increase your extra monthly payment so total payments exceed monthly interest.
+  - **Q: Should I build a starter emergency fund before aggressive debt payoff?** — Keeping 1 month of essential expenses in liquid savings prevents unexpected bills from forcing you back onto high-APR credit cards.
+  - **Q: When do Avalanche and Snowball give the exact same result?** — Whenever your smallest balance also happens to carry your highest interest rate (which is very common with credit cards).
+
+## Net Worth Tracker (https://thecalchive.com/networth-calculator)
+- **Definition:** Personal net worth is the single clearest scorecard of financial health, calculated by subtracting every outstanding debt or liability from the current market value of everything you own.
+- **Formula:** `Net Worth = Total Assets − Total Liabilities   |   Debt-to-Asset Ratio = Liabilities ÷ Assets`
+- **Worked Example:** Worked example: Owning 300,000 in cash, retirement funds, and home value while owing 153,500 on a mortgage and car loan yields a net worth of +146,500 and a 51.2% debt-to-asset ratio.
+- **Source:** Personal Financial Planning Balance-Sheet Accounting Standards
+  - **Q: Is it normal to have negative net worth in your twenties?** — Yes—recent graduates with education loans often start negative; steady career savings and principal payoff flip net worth positive quickly.
+  - **Q: What is a healthy debt-to-asset ratio?** — Under 35% is considered strong solvency (especially as you approach retirement); 35%–60% is typical for homeowners carrying an active mortgage.
+  - **Q: Should I include my primary residence in net worth?** — Include your home equity (market value minus mortgage) in total net worth, and also track 'Liquid Investable Net Worth' separately for retirement planning.
+  - **Q: How often should I track net worth?** — Quarterly or semi-annually filters out daily market noise while keeping long-term progress visible.
+
+## BMI Calculator (https://thecalchive.com/bmi-calculator)
+- **Definition:** Body Mass Index (BMI), formulated by Adolphe Quetelet and standardized by the World Health Organization (WHO), is an adult weight-for-height index expressed in kilograms per square meter (kg/m²).
+- **Formula:** `Metric: BMI = weight (kg) ÷ [height (m)]²   |   Imperial: BMI = 703 × weight (lbs) ÷ [height (in)]²`
+- **Worked Example:** Worked example: An adult weighing 70 kg at 172 cm (1.72 m) has BMI = 70 ÷ (1.72 × 1.72) = 70 ÷ 2.9584 = 23.66 kg/m² (Normal weight).
+- **Source:** World Health Organization (WHO) Adult BMI Classification & CDC Anthropometric Standards
+  - **Q: Why can strength athletes show an 'Overweight' BMI despite low body fat?** — Muscle tissue is denser than fat; BMI only uses total scale weight and height, so muscular athletes often score 25–28 with <15% body fat.
+  - **Q: Does this adult BMI table apply to children and teens?** — No. For ages 2–19, clinicians interpret BMI using age- and sex-specific CDC/WHO percentiles rather than fixed adult cut-offs.
+  - **Q: Why do Asian health agencies use a lower 23.0 overweight threshold?** — Epidemiological studies show South and East Asian populations carry higher visceral fat and type-2 diabetes risk at lower BMI levels.
+  - **Q: How is my Healthy Weight Range calculated?** — We multiply 18.5 × height²(m²) for the lower bound and 24.9 × height²(m²) for the upper bound.
+
+## Calorie & TDEE Calculator (https://thecalchive.com/calorie-calculator)
+- **Definition:** Total Daily Energy Expenditure (TDEE) is the total number of kilocalories your body burns in 24 hours, combining Basal Metabolic Rate (BMR), Non-Exercise Activity Thermogenesis (NEAT), exercise, and the Thermic Effect of Food.
+- **Formula:** `Male BMR = 10W + 6.25H − 5A + 5   |   Female BMR = 10W + 6.25H − 5A − 161   |   TDEE = BMR × Activity`
+- **Worked Example:** Worked example: A 28-year-old male weighing 72 kg at 175 cm has BMR = 720 + 1,093.75 − 140 + 5 = 1,679 kcal/day. At Moderate Activity (×1.55), TDEE = 2,602 kcal/day.
+- **Source:** Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition (1990)
+  - **Q: Why use Mifflin-St Jeor instead of Harris-Benedict?** — The American Dietetic Association found Mifflin-St Jeor (1990) predicts measured resting metabolic rate within 10% more often than the 1919 Harris-Benedict equation.
+  - **Q: What is the safe minimum daily calorie floor?** — Clinical nutrition guidelines advise staying above 1,200 kcal/day for women and 1,500 kcal/day for men unless supervised by a physician.
+  - **Q: How often should I recalculate TDEE during weight loss?** — Re-estimate every 4–5 kg lost, as a lighter body requires slightly fewer calories at rest and during movement.
+  - **Q: How do I turn my TDEE into protein, carb, and fat grams?** — Pass your TDEE straight into CalcHive's Macro Calculator to split calories into gram targets.
+
+## Pregnancy Due Date Calculator (https://thecalchive.com/pregnancy-calculator)
+- **Definition:** An Estimated Due Date (EDD) projects full-term delivery at 40 weeks (280 days) of gestational age measured from the first day of the last menstrual period (LMP), assuming a regular 28-day ovulatory cycle.
+- **Formula:** `EDD (from LMP) = LMP + 280 days   |   EDD (from Conception) = Conception + 266 days`
+- **Worked Example:** Worked example: If the first day of your last period was March 1, adding 280 days (40 weeks) places the Estimated Due Date on December 6.
+- **Source:** ACOG Committee Opinion on Methods for Estimating the Due Date (Naegele's Rule)
+  - **Q: Why am I already '4 weeks pregnant' when I miss my period?** — Obstetricians date pregnancy from LMP (roughly 2 weeks before ovulation) because LMP is usually known more reliably than exact ovulation day.
+  - **Q: What if my menstrual cycle is longer or shorter than 28 days?** — Each day your cycle exceeds 28 days pushes ovulation—and likely your due date—roughly one day later; a first-trimester crown-rump length ultrasound confirms exact dating.
+  - **Q: What gestational age is considered full term?** — ACOG defines Early Term as 37w0d–38w6d, Full Term as 39w0d–40w6d, and Late Term as 41w0d–41w6d.
+  - **Q: How is IVF due date calculated?** — Day-5 blastocyst transfer adds 261 days to the transfer date; Day-3 embryo transfer adds 263 days.
+
+## Sleep Cycle Calculator (https://thecalchive.com/sleep-calculator)
+- **Definition:** A sleep cycle calculator schedules lights-out or alarm times in multiples of 90 minutes plus sleep-onset latency so your alarm rings during light sleep at the end of a REM phase rather than mid-slow-wave sleep.
+- **Formula:** `Bedtime = Wake Time − (90 min × Cycles + Sleep Latency)`
+- **Worked Example:** Worked example: To wake at 6:30 AM with 5 full cycles (450 min = 7.5 hours) and 14 minutes to fall asleep, turn lights out at 10:46 PM.
+- **Source:** National Sleep Foundation & AASM Ultradian Sleep Architecture Guidelines
+  - **Q: Are all sleep cycles exactly 90 minutes?** — 90 minutes is the population average; individual cycles naturally range between 80 and 110 minutes across the night.
+  - **Q: Why do I feel groggy after sleeping 8 hours?** — If 8 hours interrupts the middle of a deep N3 slow-wave phase, you experience 'sleep inertia'—often avoided at 7.5 or 9 hours.
+  - **Q: How much sleep do adults officially need?** — The American Academy of Sleep Medicine and National Sleep Foundation recommend 7 to 9 hours per night for adults aged 18–64.
+  - **Q: Does snoozing help recovery?** — Fragmented 9-minute snooze intervals prevent restorative REM/N3 re-entry and typically prolong grogginess.
+
+## Ideal Weight Calculator (https://thecalchive.com/ideal-calculator)
+- **Definition:** Ideal Body Weight (IBW) equations estimate a reference adult weight from height above 5 feet (60 inches / 152.4 cm), originally created for clinical pharmacology and mortality-risk research.
+- **Formula:** `Devine Male: 50 + 2.3 × (in − 60) kg   |   Devine Female: 45.5 + 2.3 × (in − 60) kg`
+- **Worked Example:** Worked example: At 172 cm (67.72 inches, or 7.72 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.72 = 67.8 kg.
+- **Source:** Devine BJ (1974), Robinson JD (1983), Miller DR (1983), Hamwi GJ (1964)
+  - **Q: Why do the four formulas give slightly different weights?** — Devine and Hamwi have steeper slopes per inch (favoring taller frames), whereas Miller and Robinson align closer to BMI ~21–22 medians.
+  - **Q: Does body frame size affect Ideal Body Weight?** — Clinicians traditionally allow ±10% around the Hamwi/Devine estimate for small vs large skeletal frame sizes.
+  - **Q: What if someone is shorter than 5 feet (152.4 cm)?** — Linear inch-over-60 equations plateau at 5 feet; for heights under 152 cm, use the BMI healthy range (18.5–24.9 × height²) instead.
+  - **Q: Should athletes aim for clinical IBW?** — Not necessarily—athletes with above-average lean mass should prioritize body fat percentage and performance markers.
+
+## Daily Water Intake Calculator (https://thecalchive.com/water-calculator)
+- **Definition:** Daily hydration needs scale primarily with body mass (~35 ml per kilogram of body weight at rest) plus sweat replacement for physical exercise and warm or humid climates.
+- **Formula:** `Daily Water (L) = (Weight_kg × 0.035) + Exercise Allowance + Climate Allowance`
+- **Worked Example:** Worked example: A 70 kg adult has a resting baseline of 70 × 0.035 = 2.45 L/day; adding moderate exercise and warm weather brings total target intake to ~2.90 L (12 standard 250 ml glasses).
+- **Source:** EFSA & National Academies (IOM) Dietary Reference Intakes for Water
+  - **Q: Is the '8 glasses a day' rule accurate for everyone?** — Eight 250 ml glasses (2.0 L) fits a sedentary 57 kg person in cool weather, but underestimates needs for larger or active adults in warm climates.
+  - **Q: Do coffee and tea count toward daily hydration?** — Yes. Moderate caffeinated beverages contribute net positive fluid in habitual drinkers.
+  - **Q: Can you drink too much plain water?** — Drinking several liters rapidly during endurance events without electrolytes can cause hyponatremia (low blood sodium); include electrolytes during prolonged heavy sweating.
+  - **Q: What is the easiest real-time check for hydration?** — Pale straw-colored urine throughout the day reliably indicates adequate hydration.
+
+## Macro Calculator (Protein, Carbs & Fats) (https://thecalchive.com/macro-calculator)
+- **Definition:** Macronutrient partitioning sets protein by body mass (1.6–2.2 g/kg), allocates ~25%–30% of total energy to essential dietary fats for hormone health, and fills remaining energy with carbohydrates to fuel training.
+- **Formula:** `Calories = (4 × Protein_g) + (4 × Carbs_g) + (9 × Fat_g)`
+- **Worked Example:** Worked example: On a 1,900 kcal cut at 72 kg, protein is set to 2.2 g/kg = 158 g (632 kcal), fat at 27% = 57 g (513 kcal), and carbs take the remaining 755 kcal = 189 g.
+- **Source:** International Society of Sports Nutrition (ISSN) Position Stand on Diets & Body Composition
+  - **Q: Why anchor protein to body weight instead of a fixed percentage?** — A fixed 30% protein split over-prescribes protein on 4,000 kcal bulks and under-prescribes it on 1,500 kcal cuts; g/kg scaling matches physiological muscle protein synthesis needs.
+  - **Q: What if I have high body fat—should I use total weight or goal weight for protein?** — If body fat exceeds ~30%, using your target healthy weight or height-in-cm as grams of protein avoids overestimating protein requirements.
+  - **Q: Is dietary fat below 20% of calories safe?** — Chronically dropping fat below 0.6 g/kg (~15%–20% of calories) can impair fat-soluble vitamin absorption (A, D, E, K) and endocrine function.
+  - **Q: Do fiber calories count?** — Soluble fiber yields ~2 kcal/g; tracking total carbs consistently within ±5g is accurate enough for body composition.
+
+## Running Pace Calculator (https://thecalchive.com/pace-calculator)
+- **Definition:** Running pace is the time required to cover one unit of distance (minutes per kilometer or minutes per mile), equal to total elapsed seconds divided by race distance.
+- **Formula:** `Pace (sec/km) = Total Seconds ÷ Distance_km   |   Pace (/mi) = Pace (/km) × 1.609344`
+- **Worked Example:** Worked example: Finishing a 10K in 50:00 (3,000 seconds) averages 300 sec/km = 5:00 min/km (8:03 min/mile) at 12.0 km/h.
+- **Source:** World Athletics Official Road Race Distance Standards
+  - **Q: What pace breaks a 4-hour marathon?** — You need an average pace of 5:41 per kilometer (9:09 per mile) across all 42.195 kilometers.
+  - **Q: What pace breaks a 2-hour half marathon?** — An even pace of 5:41 per kilometer (9:09 per mile) finishes 21.0975 km in 1:59:55.
+  - **Q: Why did this calculator use 42.195 km instead of 42.2 km?** — World Athletics defines the official marathon as exactly 42.195 km (26 miles, 385 yards); rounding to 42.2 km skews finish times by several seconds.
+  - **Q: Can I extrapolate my 5K pace directly to a marathon?** — No—aerobic fatigue slows sustainable pace by ~4.5%–6% each time race distance doubles (Riegel's endurance formula: T2 = T1 × (D2/D1)^1.06).
+
+## GPA Calculator (4.0 & 10-Point) (https://thecalchive.com/gpa-calculator)
+- **Definition:** A credit-weighted Grade Point Average (GPA) multiplies each course's numeric grade points by its credit hours, sums those quality points, and divides by total attempted credits.
+- **Formula:** `GPA = Σ (Course Grade Points × Course Credits) ÷ Σ Course Credits`
+- **Worked Example:** Worked example: Earning 4.0 in a 4-credit CS course (16 pts) and 3.0 in a 2-credit elective (6 pts) gives 22 quality points ÷ 6 credits = 3.67 GPA (higher than an unweighted 3.50 average).
+- **Source:** AACRAO / Standard Credit-Hour Quality Point Weighting
+  - **Q: What is the difference between unweighted and weighted high school GPA?** — Unweighted GPA caps all courses at 4.0, whereas weighted high school GPA adds +0.5 for Honors and +1.0 for AP/IB courses (up to 5.0).
+  - **Q: Do Pass/Fail courses affect GPA?** — A 'Pass' awards credit hours toward graduation without adding quality points or credits to the GPA denominator; a 'Fail' usually counts as 0.0.
+  - **Q: How do I combine my previous cumulative GPA with this semester?** — Add one row where 'Course' is 'Prior Credits', 'Grade Pts' is your current cumulative GPA, and 'Credits' is your total completed credits so far.
+  - **Q: Should I convert my 10-point Indian CGPA directly to 4.0 by dividing by 2.5?** — Never divide by 2.5—most US admissions offices and WES map Indian First Class (7.5–8.5+ CGPA) much higher (3.3–3.8+ on 4.0).
+
+## CGPA to Percentage Calculator (https://thecalchive.com/cgpa-calculator)
+- **Definition:** CGPA-to-percentage conversion translates a 10-point Cumulative Grade Point Average into equivalent percentage marks using the specific linear formula mandated by your examining board or university.
+- **Formula:** `CBSE: % = CGPA × 9.5   |   VTU/GTU: % = (CGPA − 0.75) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11`
+- **Worked Example:** Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), and 70.64% under Mumbai University.
+- **Source:** CBSE Circular, UGC CBCS Guidelines, VTU, GTU & University of Mumbai Ordinances
+  - **Q: Which formula should I use for CAT, GATE, or PSU job forms?** — Always use the formula printed on the back of your university transcript. Only if your university specifies no conversion formula do AICTE/CAT guidelines default to direct × 10 (or CBSE × 9.5 for Class 10 certificates).
+  - **Q: Why can CBSE × 9.5 never reach 100%?** — Because a perfect 10.0 CGPA represents the 91–100 marks band whose midpoint is 95%, capping converted percentage at 95.0%.
+  - **Q: What is First Class with Distinction in CGPA?** — At most AICTE/UGC universities, 6.5+ CGPA (60%+) is First Class and 7.5+ or 8.0+ CGPA without backlogs qualifies for First Class with Distinction.
+  - **Q: How do I convert percentage back to 10-point CGPA?** — Divide your percentage by 9.5 (for CBSE) or by 10 (for UGC 10-point scales).
+
+## Percentage Calculator (https://thecalchive.com/percent-calculator)
+- **Definition:** A percentage expresses a dimensionless ratio as parts per hundred ('per centum'). Different everyday problems require distinct denominators—especially distinguishing percentage of a total from percentage change over time.
+- **Formula:** `X% of Y = (X/100)×Y   |   % Change = ((New − Old) ÷ |Old|) × 100`
+- **Worked Example:** Worked example: Rising from 120 to 156 is a gain of +36; dividing 36 by the original value 120 gives +30.00% change.
+- **Source:** Standard Arithmetic Ratio & Relative Change Identities
+  - **Q: Why doesn't a 20% loss followed by a 20% gain get me back to 100?** — 20% off 100 drops you to 80; a 20% gain on 80 only adds 16, leaving you at 96. Recovering from a 20% drop requires a +25% gain.
+  - **Q: What is the difference between percentage change and percentage points?** — Moving an interest rate from 4% to 6% is a +2 percentage-point (200 bps) increase, but a +50% relative percentage increase.
+  - **Q: How do I calculate pre-tax price from a GST/VAT-inclusive bill?** — Divide the tax-inclusive total by (1 + tax_rate/100). For an 18% GST bill of 1,180, pre-tax price = 1,180 ÷ 1.18 = 1,000.
+  - **Q: Is X% of Y really always equal to Y% of X?** — Yes, because multiplication is commutative: (X/100)×Y = (X×Y)/100 = (Y/100)×X.
+
+## Number to Words Converter (https://thecalchive.com/num2words-calculator)
+- **Definition:** Number-to-words conversion maps positional digits into English cardinal words using either 3-2-2 Indian grouping (Thousand, Lakh, Crore) or 3-3-3 International grouping (Thousand, Million, Billion).
+- **Formula:** `1 Lakh = 1,00,000 (10^5)   |   1 Million = 1,000,000 (10^6)   |   1 Crore = 1,00,00,000 (10^7)`
+- **Worked Example:** Worked example: 1,25,400 reads 'One lakh twenty-five thousand four hundred' in the Indian system and 'One hundred and twenty-five thousand four hundred' internationally.
+- **Source:** Reserve Bank of India Cheque Standards & ISO Positional Numbering
+  - **Q: How many lakhs make 1 million?** — Exactly 10 lakhs equal 1 million (1,000,000).
+  - **Q: How many crores make 1 billion?** — Exactly 100 crores equal 1 billion (1,000,000,000).
+  - **Q: What happens if words and figures differ on a bank cheque?** — Under Section 18 of the Negotiable Instruments Act, the amount stated in words is the legally binding amount.
+  - **Q: Should numbers like 25 be hyphenated?** — Standard English style hyphenates compound numbers from twenty-one through ninety-nine.
+
+## Love Compatibility Calculator (https://thecalchive.com/love-calculator)
+- **Definition:** A name love calculator is a classic party-game algorithm that hashes the characters of two normalized names into a deterministic percentage for lighthearted social sharing.
+- **Formula:** `Pair = sort(lower(Name1), lower(Name2))   |   Score = 56 + (|DJB2Hash(Pair)| mod 41)`
+- **Worked Example:** Worked example: Because both names are sorted alphabetically prior to character hashing, swapping who types their name first never alters your pair's playful score.
+- **Source:** Deterministic Symmetric Character Hash (Entertainment Only)
+  - **Q: Does swapping Name 1 and Name 2 change the score?** — No—we sort both names alphabetically first so the result is 100% symmetric.
+  - **Q: Are the names stored anywhere?** — Never. Calculation runs locally in JavaScript in your browser.
+  - **Q: Is there any scientific validity to name compatibility?** — None at all—psychologists find relationship satisfaction is driven by emotional responsiveness, conflict repair, and shared goals.
+  - **Q: Want a habit-based comparison instead?** — Try our 5-question Couple Compatibility Quiz to compare real lifestyle preferences.
+
+## Life Path & Numerology Calculator (https://thecalchive.com/lucky-calculator)
+- **Definition:** In Western Pythagorean numerology, the Life Path Number is the digital root of your Gregorian birth date (reduced to 1–9 or Master Numbers 11, 22, 33), while the Expression Number reduces the letter values of your name.
+- **Formula:** `Digital Root(YYYYMMDD) → 1..9 or {11, 22, 33}   |   Letter Value = ((CharCode − 65) mod 9) + 1`
+- **Worked Example:** Worked example: Birth date 1994-11-18 sums digits 1+9+9+4+1+1+1+8 = 34 → 3 + 4 = Life Path 7.
+- **Source:** Traditional Western Pythagorean Numerology (Entertainment Only)
+  - **Q: What are Master Numbers 11, 22, and 33?** — In traditional numerology, double-digit totals of 11, 22, and 33 are not reduced further to 2, 4, or 6 because they carry distinct symbolic archetypes.
+  - **Q: Should I enter my birth certificate name or everyday nickname?** — Traditional practitioners use the full birth-certificate name for Expression Number and everyday name for 'Minor Expression'.
+  - **Q: Is numerology scientific?** — No—numerology is a symbolic folkloric tradition based on modular arithmetic (mod 9) and is intended purely for entertainment.
+  - **Q: Why does summing digits equal modulo 9?** — In base-10 arithmetic, 10 ≡ 1 (mod 9), so repeatedly summing digits computes n mod 9 (mapping multiples of 9 to 9).
+
+## Zodiac Sign & Birth Chart Calculator (https://thecalchive.com/zodiac-calculator)
+- **Definition:** Your Western Sun Sign reflects which of the twelve 30° tropical ecliptic segments the Sun occupied on your calendar date of birth, grouped into four classical elements: Fire, Earth, Air, and Water.
+- **Formula:** `Tropical Ecliptic = 12 Signs × 30°   |   Mean Moon Motion ≈ 13.18° / day (~2.25 days per sign)`
+- **Worked Example:** Worked example: August 4 falls inside July 23 – August 22, placing the Sun in Leo (Fire element, ruled by the Sun).
+- **Source:** Tropical Ecliptic Calendar & J2000 Mean Lunar Longitude (Entertainment Only)
+  - **Q: What if I was born on a cusp day (e.g., 19th–23rd of a month)?** — Exact Sun ingress shifts by a few hours across leap-year cycles; births on cusp dates depend on birth hour and timezone.
+  - **Q: Why does Vedic (Jyotish) astrology show a different sign?** — Vedic astrology uses the Sidereal zodiac adjusted for axial precession (~24° lahiri ayanamsa), shifting most dates back by roughly one sign.
+  - **Q: When does the Chinese Zodiac year actually change?** — The lunar New Year falls between Jan 21 and Feb 20; births in January/early February belong to the prior lunar animal year.
+  - **Q: Why does Moon sign require birth hour?** — The Moon moves ~13.2° per day and crosses sign boundaries roughly every 54 hours.
+
+## Couple Compatibility Quiz (https://thecalchive.com/wyr-calculator)
+- **Definition:** This 5-question side-by-side quiz measures lifestyle overlap across social energy, sleep chronotype, travel planning, conflict processing, and financial priorities.
+- **Formula:** `Alignment (%) = (Matching Dimensions ÷ 5) × 100`
+- **Worked Example:** Worked example: Agreeing on 4 out of 5 dimensions yields 80% alignment while highlighting the 1 dimension where explicit compromise helps.
+- **Source:** Behavioral Lifestyle Alignment Prompt Set
+  - **Q: Do happy couples need 100% identical preferences?** — Not at all—relationship research (such as Gottman Institute studies) shows how couples negotiate perpetual differences matters far more than being identical.
+  - **Q: Which single difference causes the most misunderstanding?** — Conflict timing—when one partner wants to resolve an issue immediately while the other needs quiet time to prevent emotional flooding.
+  - **Q: Can friends or roommates use this quiz?** — Yes! Chronotype, social hosting, conflict style, and shared budgeting apply directly to roommates and travel buddies.
+  - **Q: Is any quiz data stored?** — No—selections stay entirely in your browser tab.
+
+## Age Calculator (https://thecalchive.com/age-calculator)
+- **Definition:** Chronological age measures completed Gregorian calendar years, months, and remaining days from date of birth to a reference date—required on exam eligibility forms, passports, insurance policies, and pediatric charts.
+- **Formula:** `Years = ΔY − borrow_M   |   Months = (ΔM + 12×borrow_M) − borrow_D   |   Days = ΔD + DaysInPrevMonth`
+- **Worked Example:** Worked example: From June 15, 1995 to December 3, 2026 is 31 years, 5 months, and 18 days (377 completed months, or 11,494 total days including 8 leap days).
+- **Source:** Gregorian Calendar Chronological Age Algorithm (ISO 8601)
+  - **Q: Why can't you just divide total days by 365.25?** — Dividing days by 365.25 gives a decimal approximation, whereas legal and exam cut-offs count exact calendar anniversaries (completed years, months, and days).
+  - **Q: How does this calculator avoid timezone off-by-one bugs?** — Dates are parsed directly in local calendar year-month-day components rather than UTC midnight timestamps, preventing Western Hemisphere date shifts.
+  - **Q: When do Feb 29 'leapling' birthdays celebrate in non-leap years?** — Most jurisdictions recognize March 1 (or Feb 28 in the UK/Hong Kong for certain statutory purposes) when a common year lacks Feb 29.
+  - **Q: Can I check my exact age on a past or future exam cut-off date?** — Yes—change the 'Calculate Age As Of' field to any past or future eligibility date.
+
+## Date Duration & Business Days Calculator (https://thecalchive.com/date-calculator)
+- **Definition:** A date duration calculator computes exact elapsed days (end minus start) along with Monday–Friday weekday counts, or offsets a calendar date forward or backward by N days.
+- **Formula:** `Elapsed Days = |End Date − Start Date|   |   Target Date = Base Date ± N Calendar Days`
+- **Worked Example:** Worked example: Adding 90 days to March 1 lands on May 30 (since March has 31 days and April has 30 days).
+- **Source:** ISO 8601 Calendar Date Arithmetic
+  - **Q: Is the end date included in 'Days Between Dates'?** — Standard subtraction counts elapsed nights/days (e.g., Jan 1 to Jan 2 = 1 day). Add 1 if you need inclusive calendar days.
+  - **Q: Does the weekday count exclude public holidays?** — It excludes all Saturdays and Sundays; subtract any local bank holidays that fall Monday–Friday in your region.
+  - **Q: How do I subtract days from a date?** — Switch to 'Add / Subtract Days' and enter a negative number such as -30 or -90.
+  - **Q: Why is 1 average month equal to 30.4375 days?** — 365.25 average Gregorian days per year divided by 12 months equals 30.4375 days/month.
+
+## Tip & Bill Splitter Calculator (https://thecalchive.com/tip-calculator)
+- **Definition:** A tip and bill-splitting calculator multiplies your check subtotal by the chosen gratuity percentage and divides both the tip and grand total evenly across your group.
+- **Formula:** `Tip = Bill × (Tip% ÷ 100)   |   Per Person = (Bill + Tip) ÷ Party Size`
+- **Worked Example:** Worked example: On an $85.00 dinner with an 18% tip ($15.30), the $100.30 grand total split between 2 diners is $50.15 each.
+- **Source:** Hospitality Gratuity & Even-Split Arithmetic
+  - **Q: How do I calculate a 15% or 20% tip in my head?** — Move the decimal one place left for 10% ($85 → $8.50): double it for 20% ($17.00), or add half of 10% ($4.25) for 15% ($12.75).
+  - **Q: Should I tip on sales tax?** — Standard etiquette calculates tip on the pre-tax subtotal before VAT, GST, or state sales tax.
+  - **Q: What if a restaurant already adds a Service Charge?** — An itemized Service Charge goes to staff/house; additional cash tipping on top is completely optional.
+  - **Q: Can I switch the currency symbol from $ to ₹, €, or £?** — Yes—use the currency selector in the top navigation bar.
+
+## Discount & Sale Price Calculator (https://thecalchive.com/discount-calculator)
+- **Definition:** A markdown or retail discount subtracts a percentage of the original list price, leaving you paying (100% − Discount%) of the sticker price.
+- **Formula:** `Savings = Price × (Discount% ÷ 100)   |   Final Price = Price − Savings`
+- **Worked Example:** Worked example: 20% off 2,500 saves 500 and reduces the final price to 2,000.
+- **Source:** Retail Markdown & Multiplicative Discount Arithmetic
+  - **Q: Why is '50% off + extra 20% off' equal to 60% off instead of 70%?** — The extra 20% applies to the already-reduced 50% balance (20% of 50% = 10%), giving 50% + 10% = 60% total off.
+  - **Q: Does sales tax apply before or after a store discount?** — For regular store markdowns, sales tax / GST is charged on the discounted transaction price.
+  - **Q: Why does 'Buy 1 Get 1 Free' save less if the two items have different prices?** — Retailers always make the cheaper item free, so buying a $100 jacket and $40 shirt for $100 is only 28.6% off ($40 saved on $140 value).
+  - **Q: How do I find the original price from a sale price?** — Divide the sale price by (1 − Discount%/100). For example, $75 after 25% off was originally $75 ÷ 0.75 = $100.
+
+## Currency Converter (30 World Currencies) (https://thecalchive.com/currency-calculator)
+- **Definition:** Foreign exchange (FX) cross-conversion translates a value from Currency A to Currency B via USD-normalized reference mid-market rates—the midpoint between wholesale institutional buy and sell quotes.
+- **Formula:** `Cross Rate (A → B) = (USD → B) ÷ (USD → A)   |   Converted = Amount × Cross Rate`
+- **Worked Example:** Worked example: If 1 USD = 0.92 EUR and 1 USD = 84.20 INR, then 1 EUR = 84.20 ÷ 0.92 = 91.52 INR.
+- **Source:** ISO 4217 Currency Standards & Reference Mid-Market Cross-Rate Math
+  - **Q: Why do airport exchange booths give less than mid-market calculators?** — Retail exchange desks earn revenue via a bid-ask spread (often 5%–12% at airports vs 0%–2% on zero-forex travel cards).
+  - **Q: Which currencies have fixed pegs to the US Dollar?** — The UAE Dirham (3.6725), Saudi Riyal (3.75), Qatari Riyal (3.64), Omani Rial (0.385), and Hong Kong Dollar (7.75–7.85 band) maintain official USD pegs.
+  - **Q: What is Dynamic Currency Conversion (DCC) on card machines?** — DCC offers to bill your card in your home currency at a steep 3%–7% markup; declining DCC and paying in local currency is almost always cheaper.
+  - **Q: Are these live tick-by-tick trading quotes?** — No—this offline-capable tool uses curated mid-market reference benchmarks for travel budgeting and quick comparisons, not forex trading.
+
+## All-in-One Unit Converter (https://thecalchive.com/unit-calculator)
+- **Definition:** Unit conversion translates physical quantities between the International System of Units (SI / Metric) and Imperial / US Customary systems using exact NIST-defined conversion constants.
+- **Formula:** `Base SI = Input ÷ Factor_from   |   Target = Base SI × Factor_to   |   °F = °C × 9/5 + 32`
+- **Worked Example:** Worked example: 10 kg × 2.20462262 = 22.0462 lbs (or 352.74 oz), and 25 °C = (25 × 1.8) + 32 = 77 °F (298.15 K).
+- **Source:** NIST Special Publication 811 & BIPM SI Brochure
+  - **Q: At what temperature are Celsius and Fahrenheit exactly equal?** — At −40 degrees (−40 °C = −40 °F).
+  - **Q: What is the difference between a US Gallon and a UK Imperial Gallon?** — A US liquid gallon is 3.78541 Litres (128 US fl oz), whereas a UK Imperial gallon is ~20% larger at 4.54609 Litres.
+  - **Q: How many square feet are in 1 Acre and 1 Hectare?** — 1 Acre = 43,560 sq ft; 1 Hectare = 107,639 sq ft (~2.471 Acres).
+  - **Q: What is 1 knot in km/h and mph?** — One knot (1 nautical mile per hour) equals exactly 1.852 km/h or 1.15078 mph.
+
