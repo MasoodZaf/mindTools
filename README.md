@@ -1,16 +1,26 @@
 # Utility Gamble
 
-A collection of lightweight, high-performance, single-page utility applications built with HTML, CSS, and vanilla JavaScript.
+Two lightweight, zero-dependency, static multi-page web applications optimized for Core Web Vitals, SEO, and Answer Engine Optimization (AEO).
 
-## Utilities
+## Applications
 
-1. **[CalcHive](calchive.html)**
-   A comprehensive suite of free online calculators for finance, health, math, and everyday utility. Calculate EMI, BMI, GPA, age, and more with zero signup.
-2. **[WordKit](wordkit.html)**
-   The ultimate free toolkit for word games. Features a word unscrambler, anagram finder, rhyme dictionary, Wordle helper, crossword solver, and Scrabble tools.
+1. **[CalcHive](CalcHive/index.html)** (`https://thecalchive.com`)
+   31 verified calculators across Finance (EMI, FY 2025-26 India Income Tax, Salary, SIP, Compound Interest, Mortgage, ROI, Debt Payoff, Net Worth), Health (BMI, TDEE Calories, Macros, Ideal Weight, Hydration, Sleep Cycles, Pregnancy Due Date, Running Pace), Student (GPA, CGPA to Percentage, Percentage, Number to Words), Utility (Age, Date Duration, Currency, Unit Converter, Tip Splitter, Discount), and Fun.
+2. **[WordKit](WordKit/index.html)** (`https://wordkitapp.com`)
+   12 word solvers & playable browser games (Word Unscrambler, Anagram Finder, Phonetic Rhyme Finder, Wordle Helper, Scrabble Word Finder, Spelling Bee Solver, Random Word Generator, Daily 5-Letter Word, 5×5 Mini Crossword, Word Search, Hangman, Word Ladder) plus 5 standalone tournament Scrabble & Wordle reference word-list pages, powered by a clean 240,257-word lexicon.
 
-## Development
-These applications are entirely static. To view them, simply open the `.html` files in any web browser or serve them using a local HTTP server:
+## Static Build & Local Preview
+
+Regenerate all pre-rendered HTML pages, JSON-LD `@graph` schemas, `sitemap.xml`, `robots.txt`, and `llms.txt` files deterministically:
+
 ```bash
-python3 -m http.server 8080
+python3 build_calchive.py
+python3 build_wordkit.py
+```
+
+Serve either site locally (with clean URL resolution):
+
+```bash
+npx serve CalcHive -l 8080
+npx serve WordKit -l 8081
 ```

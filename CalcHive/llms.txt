@@ -1,0 +1,52 @@
+# CalcHive
+
+> CalcHive (https://thecalchive.com) is a verified, zero-signup suite of 31 browser-local calculators for personal finance, India FY 2025-26 taxation, health & fitness anthropometrics, university GPA/CGPA conversion, and everyday unit math. Every tool supports parameterized deep-linking via URL query strings (e.g., `?cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`).
+
+## Finance Calculators
+- [EMI Calculator](https://thecalchive.com/emi-calculator): Calculate your monthly loan EMI, total interest payable, and principal-to-interest ratio instantly for home, car, or personal loans. Formula: `EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`
+- [Salary Calculator (India FY 2025-26)](https://thecalchive.com/salary-calculator): Calculate monthly take-home salary in India for FY 2025-26 (AY 2026-27) after New or Old Regime income tax, ₹75,000 standard deduction, and EPF. Formula: `Monthly In-Hand = (Annual Gross − Income Tax − Employee EPF) ÷ 12`
+- [Income Tax Calculator (FY 2025-26)](https://thecalchive.com/tax-calculator): Compare India Old vs New Income Tax Regime for FY 2025-26 with updated ₹4L slab intervals, ₹12L Section 87A rebate, marginal relief, and 80C/HRA deductions. Formula: `Total Tax Payable = (Slab Tax − Section 87A Rebate / Marginal Relief) × 1.04`
+- [SIP Calculator](https://thecalchive.com/sip-calculator): Calculate mutual fund SIP maturity value, total capital invested, and compounded wealth gain over 5 to 40 years. Formula: `FV = P × [((1 + r)^n − 1) / r] × (1 + r)`
+- [Compound Interest Calculator](https://thecalchive.com/compound-calculator): Calculate compound interest, final maturity value, growth multiple, and effective annual yield (APY) across daily, monthly, quarterly, or yearly compounding. Formula: `A = P × (1 + r / n)^(n × t)   |   APY = (1 + r / n)^n − 1`
+- [Mortgage / Home Loan Calculator](https://thecalchive.com/mortgage-calculator): Calculate monthly mortgage or home loan payments after down payment, total lifetime interest cost, and loan-to-value breakdown. Formula: `Loan = Price − Down Payment   |   M = Loan × [r(1 + r)^n] / [(1 + r)^n − 1]`
+- [ROI & CAGR Calculator](https://thecalchive.com/roi-calculator): Calculate net profit, percentage Return on Investment (ROI), and annualized CAGR for stocks, real estate, marketing campaigns, or business projects. Formula: `ROI (%) = ((Final Value − Cost) / Cost) × 100   |   CAGR = (Final / Cost)^(1 / Years) − 1`
+- [Debt Payoff Planner (Avalanche vs Snowball)](https://thecalchive.com/debt-calculator): Compare Debt Avalanche (highest interest first) vs Debt Snowball (smallest balance first) to see exact months to debt freedom and interest saved. Formula: `Monthly Interest_i = Balance_i × (APR_i / 12 / 100)   |   Total Outflow = Σ Minimums + Extra`
+- [Net Worth Tracker](https://thecalchive.com/networth-calculator): Calculate your personal net worth and debt-to-asset ratio privately in your browser with zero login or cloud data uploads. Formula: `Net Worth = Total Assets − Total Liabilities   |   Debt-to-Asset Ratio = Liabilities ÷ Assets`
+
+## Health Calculators
+- [BMI Calculator](https://thecalchive.com/bmi-calculator): Calculate your Body Mass Index (BMI) in metric (kg/cm) or imperial (lbs/in), view WHO weight categories, and check your healthy weight range. Formula: `Metric: BMI = weight (kg) ÷ [height (m)]²   |   Imperial: BMI = 703 × weight (lbs) ÷ [height (in)]²`
+- [Calorie & TDEE Calculator](https://thecalchive.com/calorie-calculator): Calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) with the Mifflin-St Jeor equation for maintenance, fat loss or muscle gain. Formula: `Male BMR = 10W + 6.25H − 5A + 5   |   Female BMR = 10W + 6.25H − 5A − 161   |   TDEE = BMR × Activity`
+- [Pregnancy Due Date Calculator](https://thecalchive.com/pregnancy-calculator): Calculate estimated delivery date (EDD), current gestational week, trimester timeline, and key prenatal scan milestones from LMP or conception date. Formula: `EDD (from LMP) = LMP + 280 days   |   EDD (from Conception) = Conception + 266 days`
+- [Sleep Cycle Calculator](https://thecalchive.com/sleep-calculator): Find the best bedtime or wake-up time aligned to 90-minute NREM/REM sleep cycles and sleep-onset latency so you wake up alert. Formula: `Bedtime = Wake Time − (90 min × Cycles + Sleep Latency)`
+- [Ideal Weight Calculator](https://thecalchive.com/ideal-calculator): Compare your Ideal Body Weight (IBW) across four peer-reviewed clinical formulas: Devine (1974), Robinson (1983), Miller (1983), and Hamwi (1964). Formula: `Devine Male: 50 + 2.3 × (in − 60) kg   |   Devine Female: 45.5 + 2.3 × (in − 60) kg`
+- [Daily Water Intake Calculator](https://thecalchive.com/water-calculator): Calculate your optimal daily water intake in liters, milliliters, and 250 ml glasses based on body weight, exercise intensity, and ambient climate. Formula: `Daily Water (L) = (Weight_kg × 0.035) + Exercise Allowance + Climate Allowance`
+- [Macro Calculator (Protein, Carbs & Fats)](https://thecalchive.com/macro-calculator): Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets. Formula: `Calories = (4 × Protein_g) + (4 × Carbs_g) + (9 × Fat_g)`
+- [Running Pace Calculator](https://thecalchive.com/pace-calculator): Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km). Formula: `Pace (sec/km) = Total Seconds ÷ Distance_km   |   Pace (/mi) = Pace (/km) × 1.609344`
+
+## Student Calculators
+- [GPA Calculator (4.0 & 10-Point)](https://thecalchive.com/gpa-calculator): Calculate your credit-weighted semester or cumulative GPA on a 4.0 US scale or 10-point university SGPA scale with unlimited courses. Formula: `GPA = Σ (Course Grade Points × Course Credits) ÷ Σ Course Credits`
+- [CGPA to Percentage Calculator](https://thecalchive.com/cgpa-calculator): Convert 10-point or 5-point CGPA into exact marks percentage using official CBSE (×9.5), UGC (×10), VTU, and Mumbai University conversion formulas. Formula: `CBSE: % = CGPA × 9.5   |   VTU/GTU: % = (CGPA − 0.75) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11`
+- [Percentage Calculator](https://thecalchive.com/percent-calculator): Solve all 4 percentage formulas instantly: What is X% of Y, X is what % of Y, percentage increase/decrease between two numbers, and adding X%. Formula: `X% of Y = (X/100)×Y   |   % Change = ((New − Old) ÷ |Old|) × 100`
+- [Number to Words Converter](https://thecalchive.com/num2words-calculator): Convert any number into English words instantly in both Indian (Lakh / Crore) and International (Million / Billion) cheque-writing formats. Formula: `1 Lakh = 1,00,000 (10^5)   |   1 Million = 1,000,000 (10^6)   |   1 Crore = 1,00,00,000 (10^7)`
+
+## Fun Calculators
+- [Love Compatibility Calculator](https://thecalchive.com/love-calculator): Test playful name compatibility with our deterministic, order-independent Love Calculator and share the lighthearted score with your partner. Formula: `Pair = sort(lower(Name1), lower(Name2))   |   Score = 56 + (|DJB2Hash(Pair)| mod 41)`
+- [Life Path & Numerology Calculator](https://thecalchive.com/lucky-calculator): Calculate your Pythagorean Life Path Number (1–9 and Master Numbers 11, 22, 33), Destiny Name Number, and traditional color association. Formula: `Digital Root(YYYYMMDD) → 1..9 or {11, 22, 33}   |   Letter Value = ((CharCode − 65) mod 9) + 1`
+- [Zodiac Sign & Birth Chart Calculator](https://thecalchive.com/zodiac-calculator): Find your Western Tropical Sun Sign, approximate Moon Sign, Chinese Zodiac animal, classical element, and ruling planet from your birth date. Formula: `Tropical Ecliptic = 12 Signs × 30°   |   Mean Moon Motion ≈ 13.18° / day (~2.25 days per sign)`
+- [Couple Compatibility Quiz](https://thecalchive.com/wyr-calculator): Compare daily habits, conflict style, travel preferences, and money mindset side-by-side with our 5-question Couple Compatibility Quiz. Formula: `Alignment (%) = (Matching Dimensions ÷ 5) × 100`
+
+## Utility Calculators
+- [Age Calculator](https://thecalchive.com/age-calculator): Calculate exact chronological age in years, months, and days between your date of birth and any target date, accounting for leap years. Formula: `Years = ΔY − borrow_M   |   Months = (ΔM + 12×borrow_M) − borrow_D   |   Days = ΔD + DaysInPrevMonth`
+- [Date Duration & Business Days Calculator](https://thecalchive.com/date-calculator): Count exact calendar days, business weekdays, weekends, and weeks between two dates, or add/subtract days from any start date. Formula: `Elapsed Days = |End Date − Start Date|   |   Target Date = Base Date ± N Calendar Days`
+- [Tip & Bill Splitter Calculator](https://thecalchive.com/tip-calculator): Calculate restaurant tip amount and split the total check evenly across 1 to 20 guests in seconds. Formula: `Tip = Bill × (Tip% ÷ 100)   |   Per Person = (Bill + Tip) ÷ Party Size`
+- [Discount & Sale Price Calculator](https://thecalchive.com/discount-calculator): Calculate the final sale price and exact money saved after any percentage markdown. Formula: `Savings = Price × (Discount% ÷ 100)   |   Final Price = Price − Savings`
+- [Currency Converter (30 World Currencies)](https://thecalchive.com/currency-calculator): Convert between USD, EUR, GBP, INR, JPY, AED, CAD, AUD, SGD, and 20+ other world currencies instantly with cross-rate benchmarks. Formula: `Cross Rate (A → B) = (USD → B) ÷ (USD → A)   |   Converted = Amount × Cross Rate`
+- [All-in-One Unit Converter](https://thecalchive.com/unit-calculator): Convert metric and imperial units simultaneously across Weight (kg/lbs), Length (m/ft/mi), Temperature (°C/°F/K), Volume, Speed, and Area. Formula: `Base SI = Input ÷ Factor_from   |   Target = Base SI × Factor_to   |   °F = °C × 9/5 + 32`
+
+## Guides & Worked Examples
+- [How is EMI Calculated? Formula with a Worked Example](https://thecalchive.com/blog/emi-calculated-formula-worked-example): Learn how EMI is calculated, see the formula used, and follow a clear worked example. Understand each step and try online calculators for quick answers.
+
+## Reference & Policy
+- [Full Formula & FAQ Compendium](https://thecalchive.com/llms-full.txt)
+- [About & Methodology](https://thecalchive.com/about)
+- [Terms & Disclaimer](https://thecalchive.com/terms)

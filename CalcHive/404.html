@@ -1,175 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243A">
 <title>Page Not Found (404) | CalcHive</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lora:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #FFFDF8;
-    --surface: #FFFFFF;
-    --ink: #2C2825;
-    --ink2: #6A605A;
-    --ink3: #A89F95;
-    --accent: #E07A5F;
-    --border: #F4EBE1;
-    --radius: 20px;
-    --radius-sm: 14px;
-    --font-sans: 'Quicksand', sans-serif;
-    --font-mono: 'Space Mono', monospace;
-    --font-serif: 'Lora', serif;
-  }
-  
-  html[data-theme="dark"] {
-    --bg: #2B2523;
-    --surface: #362F2C;
-    --ink: #F4ECE6;
-    --ink2: #C2B5AA;
-    --ink3: #8C7F75;
-    --border: #4A413D;
-    --accent: #F4A261;
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: 0;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  nav {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-  }
-
-  .logo {
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .logo-dot {
-    width: 9px;
-    height: 9px;
-    background: var(--accent);
-    border-radius: 50%;
-  }
-
-  .container {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    box-sizing: border-box;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 3rem 2rem;
-    max-width: 480px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(44, 40, 37, 0.04);
-  }
-
-  .err-code {
-    font-family: var(--font-serif);
-    font-size: 96px;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 1rem;
-    letter-spacing: -0.04em;
-  }
-
-  h1 {
-    font-family: var(--font-serif);
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 1rem;
-  }
-
-  p {
-    color: var(--ink2);
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-  }
-
-  .btn {
-    display: inline-block;
-    background: var(--ink);
-    color: var(--surface);
-    text-decoration: none;
-    padding: 12px 28px;
-    border-radius: var(--radius-sm);
-    font-weight: 600;
-    font-size: 14px;
-    transition: opacity 0.15s, transform 0.15s;
-  }
-
-  .btn:hover {
-    opacity: 0.85;
-    transform: translateY(-1px);
-  }
-
-  .btn:active {
-    transform: translateY(0);
-  }
-
-  footer {
-    border-top: 1px solid var(--border);
-    background: var(--surface);
-    padding: 1.5rem 2rem;
-    font-size: 11px;
-    color: var(--ink3);
-    text-align: center;
-  }
-</style>
+<meta name="description" content="The requested page could not be found on CalcHive.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://thecalchive.com/404">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="Page Not Found (404) | CalcHive">
+<meta property="og:description" content="The requested page could not be found on CalcHive.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecalchive.com/404">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page Not Found (404) | CalcHive">
+<meta name="twitter:description" content="The requested page could not be found on CalcHive.">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
 <script>
-  if (localStorage.getItem('ch-theme') === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
 </script>
+
 </head>
 <body>
-
-<nav>
-  <a href="/" class="logo"><span class="logo-dot"></span>CalcHive</a>
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
+  <div class="nav-right">
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+  </div>
 </nav>
-
-<div class="container">
-  <div class="card">
-    <div class="err-code">404</div>
-    <h1>Calculation error</h1>
-    <p>The page you are trying to compute doesn't exist. It might have been moved or doesn't exist.</p>
-    <a href="/" class="btn">Back to Home</a>
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span class="streak-pill" id="streak-el"></span>
+    <div class="top-bar-right" id="recent-row"></div>
   </div>
 </div>
-
+<main class="prose-page" style="text-align:center">
+  <div class="prose-card">
+    <div style="font-family:var(--font-serif);font-size:80px;font-weight:700;color:var(--accent);line-height:1">404</div>
+    <h1 style="margin-top:.5rem">Page Not Found</h1>
+    <p>That URL doesn't match any of our 31 calculators. Jump straight into one of our most-used tools below:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:1.5rem 0">
+      <a class="pin-btn" href="/emi-calculator">EMI Calculator</a>
+      <a class="pin-btn" href="/tax-calculator">Income Tax FY 25-26</a>
+      <a class="pin-btn" href="/bmi-calculator">BMI Calculator</a>
+      <a class="pin-btn" href="/sip-calculator">SIP Calculator</a>
+      <a class="pin-btn" href="/age-calculator">Age Calculator</a>
+    </div>
+    <a href="/" class="calc-btn" style="display:inline-block;width:auto;padding:12px 28px;text-decoration:none">Browse All 31 Calculators</a>
+  </div>
+</main>
 <footer>
-  <div>© 2026 CalcHive. All rights reserved.</div>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">Income Tax FY 2025-26</a>
+      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About & Methodology</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>100% Free · Zero Signup</span>
+  </div>
 </footer>
-
+<script src="/app.js"></script>
 </body>
 </html>

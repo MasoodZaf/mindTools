@@ -1,0 +1,29 @@
+# WordKit
+
+> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit powered by a curated 240,257-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).
+
+## Interactive Word Solvers
+- [Word Unscrambler](https://wordkitapp.com/unscramble-tool): Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.
+- [Anagram Finder](https://wordkitapp.com/anagram-tool): Find all exact anagrams that use every letter of your input word once. Ideal for cryptic crosswords, Scrabble 7-letter Bingos, and word puzzles.
+- [Rhyme Finder & Songwriting Dictionary](https://wordkitapp.com/rhyme-tool): Find phonetic perfect rhymes, near family rhymes, and slant rhymes for songwriting, poetry, and rap—matching sound, not just spelling.
+- [Wordle Helper & Solver](https://wordkitapp.com/wordle-tool): Narrow down today's Wordle answer in seconds. Enter your guesses, toggle Grey/Yellow/Green tiles (with exact duplicate-letter logic), and rank likely words.
+- [Scrabble Word Finder & Rack Calculator](https://wordkitapp.com/scrabble-tool): Find the highest-scoring legal Scrabble words from your rack tiles (including '?' blank tiles and +50 7-letter Bingo bonuses).
+- [Spelling Bee Solver & Pangram Finder](https://wordkitapp.com/spellingbee-tool): Enter the 7 Spelling Bee letters and mandatory center letter to find all valid 4+ letter words, +7 bonus Pangrams, and the 70% Genius point target.
+- [Random Word Generator](https://wordkitapp.com/random-tool): Generate random English words by count, letter length, starting prefix, or Scrabble value—for Pictionary, writing prompts, and passphrases.
+
+## Playable Browser Word Games
+- [Daily 5-Letter Word Game](https://wordkitapp.com/wordleplay-tool): Play today's 5-letter Daily Word puzzle in 6 tries with keyboard & touch controls, streak tracking, emoji sharing, and unlimited Practice Mode.
+- [Free Mini Crossword Puzzle](https://wordkitapp.com/crossword-tool): Play fast, fully interlocked 5×5 Mini Crossword puzzles online for free with keyboard navigation, mobile touch typing, Check, and Reveal.
+- [Online Word Search Generator](https://wordkitapp.com/wordsearch-tool): Play unlimited randomized 12×12 Word Search puzzles across Animals, Countries, Sports, Fruits, and Colors with mouse drag or two-tap touch controls.
+- [Play Hangman Online](https://wordkitapp.com/hangman-tool): Play classic Hangman online for free across Animals, Countries, Technology, Food, and Sports with physical or on-screen keyboard controls.
+- [Word Ladder Solver & Game](https://wordkitapp.com/wordladder-tool): Find the shortest Word Ladder bridge between any two equal-length words (like COLD → WARM or LOVE → HATE) using Breadth-First Search, or play it yourself.
+
+## Static Reference Word-List Tables
+- [All 107 Official 2-Letter Scrabble Words](https://wordkitapp.com/2-letter-scrabble-words): Complete reference table of all 107 valid 2-letter Scrabble words (AA to ZA, including QI, XI, XU, JO, OK, EW) with exact point values and definitions.
+- [Q Without U Scrabble Words](https://wordkitapp.com/q-without-u-words): Stuck with the 10-point Q and no U? Browse Q-without-U Scrabble words (QI, QAT, QOPH, QANAT, TRANQ, FAQIR, SUQ) with lengths, scores, and meanings.
+- [5-Letter Wordle Words & High-Frequency Bank](https://wordkitapp.com/5-letter-wordle-words): Browse curated common 5-letter English words ideal for daily Wordle openers, pattern training, and deduction—sorted by vowel/consonant coverage.
+- [High-Scoring Scrabble Words (J, Q, X, Z & K)](https://wordkitapp.com/high-scoring-scrabble-words): Memorize 100 short, high-scoring 3-to-7-letter Scrabble words worth 18+ base points before board multipliers—packed with Z, Q, J, X, and K.
+- [Vowel-Heavy Words (4+ Vowels) for Tile Dumps](https://wordkitapp.com/vowel-heavy-words): Stuck with a rack full of A, E, I, O, U? Use these 4-to-7-letter vowel-heavy words (ADIEU, AUDIO, LOUIE, AUREI, QUEUE, MIAOU) to balance your rack.
+
+## Full Lexicon Guide & Rules
+- [Complete Word Lists & Rules Compendium](https://wordkitapp.com/llms-full.txt)

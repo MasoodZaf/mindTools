@@ -1,0 +1,105 @@
+# WordKit — Reference Word Lists, Solver Rules & FAQs
+Canonical Base: https://wordkitapp.com
+
+## Official 107 Two-Letter Scrabble Words (NWL/TWL)
+AA (2pt: Rough basaltic volcanic lava), AB (4pt: Abdominal muscle), AD (3pt: Advertisement), AE (2pt: One (Scots)), AG (3pt: Agriculture), AH (5pt: Exclamation), AI (2pt: Three-toed sloth), AL (2pt: East Indian tree), AM (4pt: Present of be), AN (2pt: Indefinite article), AR (2pt: Letter R), AS (2pt: To the same degree), AT (2pt: In the position of), AW (5pt: Expression of protest), AX (9pt: Cutting tool), AY (5pt: Affirmative vote), BA (4pt: Eternal soul in Egyptian myth), BE (4pt: To exist), BI (4pt: Bisexual; two), BO (4pt: Pal, friend), BY (7pt: Near; side issue), DA (3pt: Dad), DE (3pt: Of, from (names)), DO (3pt: Musical first tone), ED (3pt: Education), EF (5pt: Letter F), EH (5pt: Interjection), EL (2pt: Elevated railway), EM (4pt: Typographic quad), EN (2pt: Half an em), ER (2pt: Hesitation sound), ES (2pt: Letter S), ET (2pt: Past tense of eat), EW (5pt: Expression of disgust), EX (9pt: Former partner; letter X), FA (5pt: Fourth musical tone), FE (5pt: Hebrew letter), GI (3pt: Martial arts uniform), GO (3pt: Classic board game; depart), HA (5pt: Sound of surprise), HE (5pt: Male person), HI (5pt: Greeting), HM (7pt: Thoughtful sound), HO (5pt: Attention call), ID (3pt: Freudian instinctual psyche), IF (5pt: Condition), IN (2pt: Inside), IS (2pt: Present of be), IT (2pt: Neuter pronoun), JO (9pt: Sweetheart (Scots)), KA (6pt: Egyptian spiritual double), KI (6pt: Vital life force (qi)), LA (2pt: Sixth musical tone), LI (2pt: Chinese distance unit), LO (2pt: Look, behold), MA (4pt: Mother), ME (4pt: Objective pronoun), MI (4pt: Third musical tone), MM (6pt: Assent murmur), MO (4pt: Moment), MU (4pt: 12th Greek letter), MY (7pt: Possessive), NA (2pt: No, not), NE (2pt: Born with the name of), NO (2pt: Negative vote), NU (2pt: 13th Greek letter), OD (3pt: Hypothetical natural force), OE (2pt: Faroe whirlwind), OF (5pt: Belonging to), OH (5pt: Surprise cry), OI (2pt: Hey!), OK (6pt: Approval), OM (4pt: Meditative mantra), ON (2pt: Atop; active), OP (4pt: Abstract art style), OR (2pt: Heraldic gold; conjunction), OS (2pt: Bone, or glacial ridge), OW (5pt: Cry of pain), OX (9pt: Draft bovine), OY (5pt: Dismay cry), PA (4pt: Father), PE (4pt: 17th Hebrew letter), PI (4pt: Ratio C/d (π)), PO (4pt: Chamber pot), QI (11pt: Circulating life energy (11 pts!)), RE (2pt: Second musical tone), SH (5pt: Quiet!), SI (2pt: Seventh musical tone), SO (2pt: Fifth musical tone), TA (2pt: Thanks), TE (2pt: Musical tone ti), TI (2pt: Seventh musical tone), TO (2pt: Toward), UH (5pt: Hesitation), UM (4pt: Doubt sound), UN (2pt: One), UP (4pt: Raise), US (2pt: Objective we), UT (2pt: Musical tone do), WE (5pt: First-person plural), WO (5pt: Woe), XI (9pt: 14th Greek letter (9 pts!)), XU (9pt: Vietnamese monetary unit (9 pts!)), YA (5pt: You), YE (5pt: Plural you), YO (5pt: Greeting), ZA (11pt: Slang for pizza (11 pts!))
+
+## Official Q-Without-U Words
+QI (11 pts: Vital life force in Chinese philosophy — #1 most-played Scrabble word), QIS (12 pts: Plural of qi), QAT (12 pts: Evergreen shrub chewed as a stimulant (also kat)), QATS (13 pts: Plural of qat), QADI (14 pts: Islamic civil judge), QADIS (15 pts: Plural of qadi), QAID (14 pts: Tribal chieftain or fortress commander), QAIDS (15 pts: Plural of qaid), QOPH (18 pts: 19th letter of the Hebrew alphabet), QOPHS (19 pts: Plural of qoph), QANAT (14 pts: Ancient gently sloping underground aqueduct), QANATS (15 pts: Plural of qanat), TRANQ (14 pts: Short for tranquilizer), TRANQS (15 pts: Plural of tranq), UMIAQ (16 pts: Open Inuit skin boat), UMIAQS (17 pts: Plural of umiaq), CINQ (15 pts: The number five on dice or cards), COQ (14 pts: Trimming of cock feathers), FAQIR (17 pts: Ascetic mendicant monk (also fakir)), FIQH (19 pts: Traditional Islamic jurisprudence), NIQAB (16 pts: Face veil leaving the eyes uncovered), SUQ (12 pts: Open-air Middle Eastern marketplace (souk)), TALAQ (14 pts: Traditional unilateral divorce), WAQF (19 pts: Charitable endowment under Islamic law), QIGONG (17 pts: Chinese system of breathing and meditative movement), QINTAR (15 pts: Monetary subunit of Albania (1/100 lek))
+
+## Word Unscrambler (https://wordkitapp.com/unscramble-tool)
+- **Summary:** A word unscrambler tests every multiset subset of your input rack against a curated tournament lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.
+- **Logic:** `Valid Play ⟺ ∀ char c: count(word, c) − count(rack, c) ≤ blanks_available`
+  - **Q: How do blank tiles (?) affect the score shown?** — WordKit subtracts the letter value of any character supplied by a '?' blank tile (since blank tiles score 0 points in Scrabble) and adds +50 points whenever all 7 rack tiles are played.
+  - **Q: What is the difference between Word Unscrambler and Anagram Finder?** — Word Unscrambler finds words of ALL lengths (2 letters up to your full rack), whereas Anagram Finder strictly finds words that rearrange 100% of the input letters.
+  - **Q: Are offensive words, brand names, and abbreviations filtered out?** — Yes—WordKit's 240,257-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms.
+  - **Q: Can I link directly to an unscrambled rack?** — Yes! Append ?q=YOURLETTERS (e.g., /unscramble-tool?q=planet) to share a pre-solved rack.
+
+## Anagram Finder (https://wordkitapp.com/anagram-tool)
+- **Summary:** An anagram is a strict letter permutation where every character of the source word is reused exactly once to form a distinct valid word of identical length—a staple of British cryptic crosswords and 7-tile Scrabble Bingos.
+- **Logic:** `Anagram(A, B) ⟺ length(A) = length(B) ∧ sort(A) = sort(B) ∧ A ≠ B`
+  - **Q: What is an 'alphagram'?** — An alphagram is a word's letters arranged in alphabetical order (e.g., LISTEN → EILNST). Competitive word players study alphagrams so they can spot all anagrams from a single mental key.
+  - **Q: How do cryptic crosswords clue anagrams?** — Cryptic clues pair the fodder letters with an 'anagram indicator' verb or adjective such as 'broken', 'confused', 'wild', 'rearranged', or 'dancing'.
+  - **Q: Does Anagram Finder support a '?' blank tile?** — Yes! Entering 6 letters plus '?' (e.g., LISTEN?) finds all 7-letter words you can form using those 6 letters plus any wildcard letter.
+  - **Q: Why did my word return zero anagrams?** — Many English words have unique letter combinations with no same-length permutation; use Word Unscrambler to find shorter sub-words instead.
+
+## Rhyme Finder & Songwriting Dictionary (https://wordkitapp.com/rhyme-tool)
+- **Summary:** A phonetic rhyming dictionary matches words by acoustic pronunciation (stressed vowel nucleus + coda consonants) rather than surface spelling—grouping 'rhyme', 'time', and 'climb' together while separating eye-rhymes like 'cough' and 'bough'.
+- **Logic:** `Perfect Rhyme ⟺ StressedNucleus(A) = StressedNucleus(B) ∧ Coda(A) = Coda(B) ∧ Onset(A) ≠ Onset(B)`
+  - **Q: Which English words famously have no exact perfect rhyme?** — Words such as 'orange', 'silver', 'purple', and 'month' lack common everyday single-word perfect rhymes—lyricists pair them with multi-word mosaic rhymes (e.g., 'orange / door hinge') or slant rhymes.
+  - **Q: How does WordKit find rhymes offline vs online?** — Online, WordKit queries CMU Pronouncing Dictionary phonetics via Datamuse and automatically falls back to its built-in vowel-digraph phonetic engine when offline.
+  - **Q: Why do modern songwriters prefer near rhymes over perfect rhymes?** — Perfect rhymes on common words ('love / above', 'fire / desire') can sound predictable; near rhymes ('love / enough', 'time / mind') multiply vocabulary options fivefold.
+  - **Q: What is an eye rhyme?** — Words that look identical in spelling at the end—such as 'move' and 'love' or 'wind' (breeze) and 'find'—but have different vowel sounds when spoken.
+
+## Wordle Helper & Solver (https://wordkitapp.com/wordle-tool)
+- **Summary:** A Wordle constraint solver filters 5-letter dictionary candidates against positional inclusion (Green), non-positional inclusion (Yellow), positional exclusion, and exact per-guess duplicate-letter cardinality bounds (Grey).
+- **Logic:** `If Guess has k Green/Yellow copies of c and ≥1 Grey copy of c ⟹ Answer contains EXACTLY k copies of c`
+  - **Q: How does Wordle score duplicate letters in a guess?** — Green matches lock first, then Yellow matches claim remaining unmatched copies left-to-right; any surplus copy of that letter in your guess turns Grey.
+  - **Q: Why are some result chips highlighted in gold?** — Highlighted chips belong to our curated everyday 5-letter vocabulary list (excluding obscure plurals ending in -S), making them far more likely to be official daily answers.
+  - **Q: Does NYT Wordle ever use 4-letter plurals ending in S (like CATS + S)?** — Standard curated Wordle answer lists avoid regular plural nouns ending in -S or -ES (though words naturally ending in -SS like GLASS or BRASS are valid solutions!).
+  - **Q: What should I do in the '_IGHT' or '_ATCH' rhyme trap?** — Instead of testing one consonant per turn (MIGHT, SIGHT, TIGHT), play an 'eliminator' word like WOMBS or CHUMP that tests 4–5 candidate starting consonants at once!
+
+## Scrabble Word Finder & Rack Calculator (https://wordkitapp.com/scrabble-tool)
+- **Summary:** A Scrabble rack solver identifies every legal dictionary word constructible from your tiles, summing face tile values (excluding 0-point '?' blanks) and adding the 50-point bonus whenever 7 rack tiles are played in one turn.
+- **Logic:** `Play Score = Σ FaceValue(non-blank tiles) + (50 if 7 rack tiles used else 0)`
+  - **Q: How many total tiles are in an official Scrabble bag?** — Exactly 100 tiles: 98 lettered tiles (42 vowels, 56 consonants) plus 2 zero-point blank tiles.
+  - **Q: Why are 2-letter words like QI, ZA, XI, and XU so important?** — They let you play a 8- or 10-point power tile parallel to an existing word, scoring the power tile TWICE (both Across and Down) in a single turn—often netting 30–62 points from just two tiles!
+  - **Q: When should I spend a blank tile?** — Tournament players hold a blank unless using it gains at least 25–30 extra points over the next-best play (most commonly to complete a +50 Bingo).
+  - **Q: Does Scrabble allow proper nouns, hyphens, or apostrophes?** — No—words requiring capitalization, hyphens, apostrophes, or diacritics are illegal in tournament Scrabble.
+
+## Spelling Bee Solver & Pangram Finder (https://wordkitapp.com/spellingbee-tool)
+- **Summary:** In a 7-letter honeycomb Spelling Bee puzzle, letters may be reused an unlimited number of times per word (unlike Scrabble), provided every word has at least 4 letters, contains the center letter, and uses no outside letters.
+- **Logic:** `Score(w) = (1 if |w|=4 else |w|) + (7 if unique_chars(w) = 7 else 0)   |   Genius ≈ 0.70 × MaxScore`
+  - **Q: Why doesn't the letter 'S' ever appear in NYT Spelling Bee?** — Puzzle editors exclude the letter S so players cannot trivially pluralize dozens of nouns or conjugate third-person verbs.
+  - **Q: Can a puzzle have more than one Pangram?** — Yes! Many 7-letter honeycombs contain 2 to 5 distinct pangrams (including 8- or 9-letter pangrams that repeat vowels).
+  - **Q: Can letters be used more than once in the same word?** — Yes—unlike Scrabble or Anagrams, a single honeycomb letter like 'E' or 'N' can appear two or three times in a word (e.g., NINETEEN).
+  - **Q: Which prefixes and suffixes unlock the fastest points?** — Look for UN-, RE-, IN-, NON-, OUT- prefixes and -ING, -ED, -ER, -TION, -ABLE, -LESS, -NESS suffixes whenever those letters are in the hive.
+
+## Random Word Generator (https://wordkitapp.com/random-tool)
+- **Summary:** A random word generator draws uniform, unbiased samples without replacement from a filtered dictionary subset using the Fisher-Yates shuffle—used for creative lateral thinking, party games, and memorable multi-word passphrases.
+- **Logic:** `Entropy per Word = log₂(|Filtered Pool|) bits   |   4 words from 32,768 pool ≈ 60 bits entropy`
+  - **Q: Why use Fisher-Yates instead of Array.sort(() => Math.random() - 0.5)?** — Sorting with a random comparator introduces severe positional bias in JavaScript engines; Fisher-Yates guarantees every word in the filtered pool has an identical probability of selection.
+  - **Q: Is this word pool family- and classroom-safe?** — Yes—proper names, slurs, adult terms, and web-scrape junk have been stripped from the underlying dictionary.
+  - **Q: Can I copy individual words or the entire list?** — Click any individual word chip to copy just that word, or click 'Copy All Words' for a comma-separated list.
+  - **Q: Should I use Math.random() for cryptographic master keys?** — For casual prompts it is ideal; for high-security cryptographic passphrases, pair random word lists with physical dice (Diceware) or window.crypto.getRandomValues().
+
+## Daily 5-Letter Word Game (https://wordkitapp.com/wordleplay-tool)
+- **Summary:** WordKit's Daily Word Game challenges everyone to deduce the same curated 5-letter English word in six guesses using positional color feedback—plus an instant Practice Unlimited mode for extra rounds.
+- **Logic:** `Green = Exact Match   |   Yellow = Present Elsewhere   |   Grey = Absent / Surplus Copy`
+  - **Q: Is my Daily Word progress saved if I refresh the tab?** — Yes—your guesses on today's Daily Word are stored locally for the calendar day so you won't lose your board.
+  - **Q: Can I play more than one puzzle a day?** — Click 'Practice Word ↻' anytime to play unlimited randomized 5-letter puzzles without affecting your daily streak!
+  - **Q: Are obscure archaic words used as answers?** — No—solutions are drawn strictly from our curated 829-word everyday 5-letter list (while all 8,000+ valid 5-letter dictionary words are accepted as guesses).
+  - **Q: Does spoiler-free emoji sharing reveal my letters?** — Never—clicking 'Share Grid' copies only 🟩🟨⬛ emoji squares and your attempt score.
+
+## Free Mini Crossword Puzzle (https://wordkitapp.com/crossword-tool)
+- **Summary:** A 5×5 American-style Mini Crossword features 180-degree rotational symmetry and 100% checked squares—meaning every white cell belongs to both an Across word and a Down word, giving you two independent clues for every letter.
+- **Logic:** `5×5 Symmetric Grid = 5 Across Words + 5 Down Words (23–25 Checked Letters)`
+  - **Q: Does this crossword work on iPhone and Android touchscreens?** — Yes—tapping any cell focuses a dedicated mobile keyboard input so your on-screen keyboard opens immediately.
+  - **Q: How do I switch between Across and Down on the same square?** — Tap the currently highlighted square a second time (or click any clue in the Across / Down tabs).
+  - **Q: How many Mini Crossword puzzles are included?** — Five handcrafted, 100% intersection-verified 5×5 Mini puzzles rotate via 'Next Puzzle ↻'.
+  - **Q: What does 'Check' do?** — Check highlights any verified correct letters in green and reports how many complete words you've solved without spoiling remaining empty cells.
+
+## Online Word Search Generator (https://wordkitapp.com/wordsearch-tool)
+- **Summary:** A word search puzzle embeds a themed word list along eight compass vectors (E, W, N, S, NE, NW, SE, SW) inside a 12×12 character matrix before filling remaining cells with uniform random letters.
+- **Logic:** `8 Search Vectors = {(0,±1), (±1,0), (±1,±1)} across 144 Grid Cells`
+  - **Q: Is every 'New Grid' freshly generated?** — Yes—words are randomly re-positioned and rotated across all 8 directions every time you click 'New Grid ↻'.
+  - **Q: Can words overlap and share a letter?** — Yes! Just like newspaper word searches, two crossing words may share a common intersecting letter.
+  - **Q: Can I either drag OR click two endpoints?** — Both work seamlessly—drag straight from start to end, or tap the first letter and then tap the last letter.
+  - **Q: Are backward and diagonal words included?** — Yes—words can run forward, backward, vertically, or diagonally.
+
+## Play Hangman Online (https://wordkitapp.com/hangman-tool)
+- **Summary:** Hangman is a classic letter-deduction game of imperfect information where optimal strategy follows conditional letter-frequency probabilities given word length and revealed vowel positions.
+- **Logic:** `Optimal Next Guess = argmax_c P(c ∈ CandidateWords | Revealed Pattern & Misses)`
+  - **Q: Why are long words actually easier to win in Hangman than 3-letter words?** — Long words (8–11 letters) contain almost guaranteed high-frequency vowels and common suffixes (-ING, -TION), whereas 3-letter words like JAZ/BOX/GYM hide rare consonants with minimal vowel clues!
+  - **Q: Can I type directly on my laptop keyboard?** — Yes—press A–Z on your physical keyboard or tap the on-screen buttons.
+  - **Q: How many misses end the game?** — Six incorrect letters (head, torso, left arm, right arm, left leg, right leg).
+  - **Q: Are wins saved across sessions?** — Yes—your Wins and Losses tally persists locally in your browser.
+
+## Word Ladder Solver & Game (https://wordkitapp.com/wordladder-tool)
+- **Summary:** Invented by Lewis Carroll ('Doublets', 1877), a Word Ladder models equal-length English words as vertices in an unweighted graph connected whenever their Hamming distance equals 1, solved optimally via Breadth-First Search (BFS).
+- **Logic:** `Edge(u, v) ⟺ HammingDistance(u, v) = 1   |   Shortest Path = Unweighted BFS(Start, Target)`
+  - **Q: Who invented Word Ladders?** — Author and mathematician Charles Lutwidge Dodgson (Lewis Carroll) invented the game on Christmas Day 1877 under the name 'Doublets' for Vanity Fair magazine.
+  - **Q: Does Breadth-First Search guarantee the minimum number of steps?** — Yes—because every single-letter substitution has equal cost 1, BFS explores 1-step, 2-step, and k-step neighbors in strict order, guaranteeing a shortest path.
+  - **Q: Can you add, remove, or rearrange letters in a standard Word Ladder?** — No—standard rules keep word length fixed and substitute exactly one character position per turn without rearranging letters.
+  - **Q: Are there English words with zero neighbors ('aloof' words)?** — Yes! Donald Knuth studied 5-letter words like 'ALOOF' and 'KHAKI' that have zero single-letter Hamming neighbors in small dictionaries.
+

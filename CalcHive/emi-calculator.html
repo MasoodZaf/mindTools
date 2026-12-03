@@ -1,40 +1,130 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EMI Calculator — Free Online Tool | CalcHive</title>
-<meta name="description" content="Monthly loan EMI, total interest paid, and full payment breakdown. Calculate your emi calculator instantly online for free.">
-<meta name="keywords" content="free online calculator, EMI calculator, BMI calculator, GPA calculator, age calculator, financial calculator, health calculator">
-<meta name="author" content="CalcHive">
-<meta property="og:title" content="CalcHive — Free Online Calculators">
-<meta property="og:description" content="Calculate EMI, BMI, GPA, age, and more with our free online tools. No signup required.">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#10243A">
+<title>EMI Calculator — Monthly Loan Payment & Interest | CalcHive</title>
+<meta name="description" content="Calculate your monthly loan EMI, total interest payable, and principal-to-interest ratio instantly for home, car, or personal loans.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/emi-calculator">
-
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="EMI Calculator — Monthly Loan Payment & Interest | CalcHive">
+<meta property="og:description" content="Calculate your monthly loan EMI, total interest payable, and principal-to-interest ratio instantly for home, car, or personal loans.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecalchive.com/emi-calculator">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EMI Calculator — Monthly Loan Payment & Interest | CalcHive">
+<meta name="twitter:description" content="Calculate your monthly loan EMI, total interest payable, and principal-to-interest ratio instantly for home, car, or personal loans.">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "EMI Calculator",
-  "url": "https://thecalchive.com/emi-calculator",
-  "description": "Monthly loan EMI, total interest paid, and full payment breakdown. Calculate your emi calculator instantly online for free.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All"
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://thecalchive.com/emi-calculator#app",
+      "name": "EMI Calculator",
+      "url": "https://thecalchive.com/emi-calculator",
+      "description": "Calculate your monthly loan EMI, total interest payable, and principal-to-interest ratio instantly for home, car, or personal loans.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CalcHive",
+          "item": "https://thecalchive.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Finance Calculators",
+          "item": "https://thecalchive.com/?cat=finance"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "EMI Calculator",
+          "item": "https://thecalchive.com/emi-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is monthly rate r calculated in the EMI formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the annual nominal interest rate by 12 and by 100. For example, 9% p.a. equals r = 9 / 12 / 100 = 0.0075 per month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does making part-prepayments reduce EMI or tenure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most banks reduce the remaining loan tenure by default while keeping EMI constant, which saves significantly more total interest than lowering the monthly EMI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between flat-rate interest and reducing-balance EMI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A flat rate charges interest on the original principal for the entire tenure (making a 10% flat rate roughly equivalent to a 17.9%–18.5% reducing-balance APR). Our EMI calculator uses true monthly reducing-balance math."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the interest rate is 0% (no-cost EMI)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At 0% interest, EMI is simply Principal divided by Total Months (P / n), though lenders may still charge a one-time processing fee."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
-<body>
-<nav>
-  <div class="logo" onclick="window.location.href='/'"><span class="logo-dot"></span>CalcHive</div>
+<body data-calc-id="emi">
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
   <div class="nav-right">
-    <button class="nav-btn" onclick="window.location.href='/'">Home</button>
-    <button class="nav-btn" onclick="switchTab('finance')">Finance</button>
-    <button class="nav-btn" onclick="switchTab('health')">Health</button>
-    <button class="nav-btn" onclick="switchTab('student')">Student</button>
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn on" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
   </div>
 </nav>
 <div class="top-bar">
@@ -43,108 +133,135 @@
     <div class="top-bar-right" id="recent-row"></div>
   </div>
 </div>
-<div id="home-view">
-  <div class="hero">
-    <div>
-      <div class="hero-tag">100% Free · No Signup</div>
-      <h1>Every calculator<br>you'll ever <em>need</em></h1>
-      <p class="hero-sub">From BMI to EMI, GPA to Zodiac — all your calculations in one fast, free place.</p>
-      <div class="hero-stats">
-        <div><span class="hstat-n" id="hero-count">31</span><span class="hstat-l">Calculators</span></div>
-        <div><span class="hstat-n">0</span><span class="hstat-l">Signups needed</span></div>
-        <div><span class="hstat-n">Free</span><span class="hstat-l">Always</span></div>
-      </div>
+<main>
+  <div class="calc-view">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/?cat=finance">Finance</a> <span>›</span>
+      <span aria-current="page">EMI Calculator</span>
+    </nav>
+    <div class="cv-layout">
+      <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
+        <h1 class="cv-title" id="page-h1">EMI Calculator</h1>
+        <p class="cv-desc">Compute exact Equated Monthly Installments (EMI), total interest cost, and principal-vs-interest split.</p>
+        <div class="field-group"><label class="field-label" for="emi-p">Loan Principal Amount <span class="cur-sym">₹</span></label><input type="number" id="emi-p" value="500000" min="100" step="any"></div>
+<div class="field-group"><label class="field-label" for="emi-r">Annual Interest Rate <span>% p.a.</span></label><input type="number" id="emi-r" value="8.5" min="0" max="60" step="0.1"></div>
+<div class="field-group"><label class="field-label" for="emi-n">Loan Tenure <span>years</span></label><input type="number" id="emi-n" value="5" min="0.5" max="40" step="0.5"></div>
+<button type="button" class="calc-btn" onclick="calcEMI()">Calculate EMI</button>
+<div class="result-panel on" id="emi-res"><div class="rp-main" id="emi-main">₹10,258</div><div class="rp-sub">Monthly EMI payment</div>
+<div style="margin-top:1rem;height:14px;border-radius:7px;overflow:hidden;display:flex"><div id="emi-p-bar" style="background:var(--accent3);height:100%;width:81%"></div><div id="emi-i-bar" style="background:var(--accent);height:100%;width:19%"></div></div>
+<div style="display:flex;gap:1rem;margin-top:5px;font-size:11px"><span style="color:var(--accent3);font-weight:600">■ Principal</span><span style="color:var(--accent);font-weight:600">■ Total Interest</span></div>
+<div class="rp-grid">
+  <div class="rp-item"><div class="rp-item-l">Loan Principal</div><div class="rp-item-v" id="emi-pr">₹5,00,000</div></div>
+  <div class="rp-item"><div class="rp-item-l">Total Interest</div><div class="rp-item-v" id="emi-int">₹1,15,498</div></div>
+  <div class="rp-item"><div class="rp-item-l">Total Repayment</div><div class="rp-item-v" id="emi-tot">₹6,15,498</div></div>
+  <div class="rp-item"><div class="rp-item-l">Interest Share</div><div class="rp-item-v" id="emi-pct">18.8%</div></div>
+</div><div class="share-actions">
+  <button type="button" class="share-btn-sm" onclick="shareResult('Monthly EMI','emi-main','Loan EMI')">Copy Result Summary</button>
+  <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
+</div></div>
+      </section>
+      <aside class="cv-side">
+        <div class="cv-info" id="calc-info">
+          <div class="cv-info-title">EMI Quick Guide</div>
+<div class="info-block"><h4>Reducing-Balance Method</h4><p>Banks compute EMI on a monthly reducing principal balance. Early payments go mostly toward interest; later payments retire principal faster.</p></div>
+<div class="info-block"><h4>28/36 Safe Debt Rule</h4><p>Financial planners recommend keeping housing EMI below 28% of gross monthly pay and all combined EMIs under 36%.</p></div>
+        </div>
+        <div class="related-panel">
+          <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/mortgage-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Mortgage / Home Loan Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate monthly home loan principal & interest payments from proper</span></span>
+      </a>
+<a class="related-link" href="/sip-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">SIP Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Project future mutual fund corpus from monthly Systematic Investment</span></span>
+      </a>
+<a class="related-link" href="/compound-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Compound Interest Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Model lump-sum wealth compounding across custom interest rates, hori</span></span>
+      </a></div>
+        </div>
+      </aside>
     </div>
-    <div class="hero-visual">
-      <div class="mini-calc"><div class="mc-label">Age Calculator</div><div class="mc-result" id="hero-age">-- yrs</div><div class="mc-sub">based on today's date</div></div>
-      <div class="mini-row">
-        <div class="mini-calc"><div class="mc-label">BMI</div><div class="mc-result" style="font-size:17px">Normal</div><div class="mc-sub">18.5 – 24.9</div></div>
-        <div class="mini-calc"><div class="mc-label">EMI/mo</div><div class="mc-result" style="font-size:17px">₹9,650</div><div class="mc-sub">₹5L, 5yr, 10%</div></div>
-      </div>
-    </div>
   </div>
-  <div class="pers-wrap" id="pers-pinned-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">★ Pinned tools</div><div class="pin-strip" id="pinned-strip"></div></div>
-  </div>
-  <div class="pers-wrap" id="pers-freq-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">Frequently used</div><div class="pin-strip" id="freq-strip"></div></div>
-  </div>
-  <div class="search-wrap">
-    <div class="search-box">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      <input type="text" placeholder="Search — BMI, EMI, salary, pregnancy, GPA…" id="searchInput" oninput="handleSearch()">
-    </div>
-  </div>
-  <div class="daily-wrap">
-    <div class="daily-card">
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Daily Challenge</div>
-        <div id="daily-q" style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.75rem;line-height:1.55"></div>
-        <div id="daily-opts"></div>
-      </div>
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Word of the Day</div>
-        <div id="wotd-word" style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:.2rem"></div>
-        <div id="wotd-pos" style="font-family:var(--font-mono);font-size:10px;color:var(--ink3);margin-bottom:.4rem"></div>
-        <div id="wotd-def" style="font-size:12px;color:var(--ink2);line-height:1.55"></div>
-      </div>
-    </div>
-  </div>
-  <div class="cats">
-    <div class="cats-header">
-      <div class="section-title" id="count-label">All calculators</div>
-      <button class="compact-btn" id="compact-btn" onclick="toggleCompact()">⊞ Compact</button>
-    </div>
-    <div class="tab-bar" id="tab-bar">
-      <button class="cat-tab on" data-cat="all">All <span class="ct" id="ct-all"></span></button>
-      <button class="cat-tab" data-cat="finance">💰 Finance <span class="ct" id="ct-finance"></span></button>
-      <button class="cat-tab" data-cat="health">❤ Health <span class="ct" id="ct-health"></span></button>
-      <button class="cat-tab" data-cat="student">🎓 Student <span class="ct" id="ct-student"></span></button>
-      <button class="cat-tab" data-cat="fun">✦ Fun <span class="ct" id="ct-fun"></span></button>
-      <button class="cat-tab" data-cat="utility">⚙ Utility <span class="ct" id="ct-utility"></span></button>
-    </div>
-    <div class="calc-grid" id="calc-grid"></div>
-  </div>
-</div>
-<div class="calc-view" id="calc-view">
-  <div class="related-panel" id="related-panel" style="display:none">
-    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:.6rem">You might also like</div>
-    <div id="related-items" style="display:flex;flex-direction:column;gap:6px"></div>
-  </div>
-  <button class="back-btn" onclick="window.location.href='/'">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
-    Back to all calculators
-  </button>
-  <div class="cv-layout">
-    <div><div class="cv-main" id="calc-widget"></div></div>
-    <div class="cv-info" id="calc-info"></div>
-  </div>
-</div>
 
-<article style="max-width:800px; margin: 4rem auto; padding: 0 2rem; color: var(--ink2); line-height: 1.8; font-size: 15px;">
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">Understanding Your EMI (Equated Monthly Installment)</h2>
-  <p style="margin-bottom: 1.5rem;">An Equated Monthly Installment (EMI) is a fixed payment amount made by a borrower to a lender at a specified date each calendar month. Equated monthly installments are used to pay off both interest and principal each month so that over a specified number of years, the loan is paid off in full. Our EMI calculator helps you instantly figure out your monthly obligations before taking out a car loan, home loan, or personal loan.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">How Does an EMI Calculator Work?</h2>
-  <p style="margin-bottom: 1.5rem;">The mathematical formula to calculate EMI involves three main variables: the Principal Loan Amount (P), the Rate of Interest (R), and the Loan Tenure in months (N). Because manual calculations involving compounding interest can be complex and prone to human error, an online EMI calculator automates the process, giving you the precise breakdown of your monthly payment, total interest payable, and the total payment amount.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">Why You Should Calculate EMI Before Borrowing</h2>
-  <p style="margin-bottom: 1.5rem;">Knowing your EMI is crucial for personal financial planning. It allows you to assess your monthly cash flow and determine if you can comfortably afford the loan. By experimenting with different tenures and interest rates in the calculator above, you can find the perfect balance between keeping your monthly payments affordable and minimizing the total interest paid over the life of the loan.</p>
-</article>
+  <article class="aeo-guide">
+    <div class="aeo-card">
+      <h2>What Is the EMI Calculator &amp; How Does It Work?</h2>
+      <p>An Equated Monthly Installment (EMI) is the fixed monthly payment a borrower pays a lender to amortize both principal and compound interest over a set loan tenure. Standard retail loans (home, auto, education, and personal loans) use the monthly reducing-balance amortization formula.</p>
+      <div class="formula-callout">
+        <div class="formula-callout-label">Verified Formula</div>
+        <code>EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)</code>
+        <div class="formula-example">Worked example: On a ₹5,00,000 loan at 10% annual interest (r = 0.10 / 12 = 0.008333) for 5 years (n = 60 months), EMI = ₹10,624/month, total repayment = ₹6,37,411, and total interest = ₹1,37,411.</div>
+      </div>
 
+      <h2>Sample Monthly EMI per 100,000 Borrowed Across Rates & Tenures</h2>
+      <div class="aeo-table-wrap">
+        <table class="aeo-table">
+          <thead><tr><th>Interest Rate (p.a.)</th><th>3 Years (36 mos)</th><th>5 Years (60 mos)</th><th>10 Years (120 mos)</th><th>20 Years (240 mos)</th></tr></thead>
+          <tbody>
+            <tr><td>7.5%</td><td>3,111</td><td>2,004</td><td>1,187</td><td>806</td></tr>
+<tr><td>8.5%</td><td>3,157</td><td>2,052</td><td>1,240</td><td>868</td></tr>
+<tr><td>10.0%</td><td>3,227</td><td>2,125</td><td>1,322</td><td>965</td></tr>
+<tr><td>12.0%</td><td>3,321</td><td>2,224</td><td>1,435</td><td>1,101</td></tr>
+<tr><td>15.0%</td><td>3,467</td><td>2,379</td><td>1,613</td><td>1,317</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-details" open><summary>How is monthly rate r calculated in the EMI formula?</summary><p>Divide the annual nominal interest rate by 12 and by 100. For example, 9% p.a. equals r = 9 / 12 / 100 = 0.0075 per month.</p></details>
+<details class="faq-details"><summary>Does making part-prepayments reduce EMI or tenure?</summary><p>Most banks reduce the remaining loan tenure by default while keeping EMI constant, which saves significantly more total interest than lowering the monthly EMI.</p></details>
+<details class="faq-details"><summary>What is the difference between flat-rate interest and reducing-balance EMI?</summary><p>A flat rate charges interest on the original principal for the entire tenure (making a 10% flat rate roughly equivalent to a 17.9%–18.5% reducing-balance APR). Our EMI calculator uses true monthly reducing-balance math.</p></details>
+<details class="faq-details"><summary>What happens if the interest rate is 0% (no-cost EMI)?</summary><p>At 0% interest, EMI is simply Principal divided by Total Months (P / n), though lenders may still charge a one-time processing fee.</p></details>
+      </div>
+
+      <div class="methodology-box">
+        <span><strong>Methodology &amp; Source:</strong> Standard Actuarial Reducing-Balance Amortization Formula</span>
+        <span>Last verified: December 2026</span>
+      </div>
+    </div>
+  </article>
+</main>
 <footer>
   <div class="footer-inner">
-    <div><div class="footer-brand">CalcHive</div><div class="footer-desc">Free online calculators for health, finance, education and everyday life. No signup required.</div></div>
-    <div class="footer-col"><h4>Popular</h4><a href="emi-calculator" onclick="openCalc('emi'); return false;">EMI Calculator</a><a href="bmi-calculator" onclick="openCalc('bmi'); return false;">BMI Calculator</a><a href="salary-calculator" onclick="openCalc('salary'); return false;">Salary Calculator</a><a href="gpa-calculator" onclick="openCalc('gpa'); return false;">GPA Calculator</a><a href="sip-calculator" onclick="openCalc('sip'); return false;">SIP Calculator</a></div>
-    <div class="footer-col"><h4>Categories</h4><a href="#" onclick="switchTab('finance'); return false;">Finance</a><a href="#" onclick="switchTab('health'); return false;">Health</a><a href="#" onclick="switchTab('student'); return false;">Student</a><a href="#" onclick="switchTab('fun'); return false;">Fun</a><a href="#" onclick="switchTab('utility'); return false;">Utility</a></div>
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">Income Tax FY 2025-26</a>
+      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About & Methodology</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
   </div>
-  <div class="footer-bottom"><span>© 2025 CalcHive. For informational purposes only.</span><span>Free forever.</span></div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>100% Free · Zero Signup</span>
+  </div>
 </footer>
-<script src="app.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => openCalc('emi'), 50);
-});
-</script>
+<script src="/app.js"></script>
 </body>
 </html>

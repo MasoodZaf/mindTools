@@ -1,40 +1,130 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucky Number — Free Online Tool | CalcHive</title>
-<meta name="description" content="Life path number, name number and lucky colour from numerology. Calculate your lucky number instantly online for free.">
-<meta name="keywords" content="free online calculator, EMI calculator, BMI calculator, GPA calculator, age calculator, financial calculator, health calculator">
-<meta name="author" content="CalcHive">
-<meta property="og:title" content="CalcHive — Free Online Calculators">
-<meta property="og:description" content="Calculate EMI, BMI, GPA, age, and more with our free online tools. No signup required.">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#10243A">
+<title>Life Path Number Calculator — Numerology | CalcHive</title>
+<meta name="description" content="Calculate your Pythagorean Life Path Number (1–9 and Master Numbers 11, 22, 33), Destiny Name Number, and traditional color association.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/lucky-calculator">
-
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="Life Path Number Calculator — Numerology | CalcHive">
+<meta property="og:description" content="Calculate your Pythagorean Life Path Number (1–9 and Master Numbers 11, 22, 33), Destiny Name Number, and traditional color association.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecalchive.com/lucky-calculator">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Life Path Number Calculator — Numerology | CalcHive">
+<meta name="twitter:description" content="Calculate your Pythagorean Life Path Number (1–9 and Master Numbers 11, 22, 33), Destiny Name Number, and traditional color association.">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "Lucky Number",
-  "url": "https://thecalchive.com/lucky-calculator",
-  "description": "Life path number, name number and lucky colour from numerology. Calculate your lucky number instantly online for free.",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "All"
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://thecalchive.com/lucky-calculator#app",
+      "name": "Life Path & Numerology Calculator",
+      "url": "https://thecalchive.com/lucky-calculator",
+      "description": "Calculate your Pythagorean Life Path Number (1–9 and Master Numbers 11, 22, 33), Destiny Name Number, and traditional color association.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CalcHive",
+          "item": "https://thecalchive.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fun Calculators",
+          "item": "https://thecalchive.com/?cat=fun"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Life Path & Numerology Calculator",
+          "item": "https://thecalchive.com/lucky-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are Master Numbers 11, 22, and 33?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In traditional numerology, double-digit totals of 11, 22, and 33 are not reduced further to 2, 4, or 6 because they carry distinct symbolic archetypes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I enter my birth certificate name or everyday nickname?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traditional practitioners use the full birth-certificate name for Expression Number and everyday name for 'Minor Expression'."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is numerology scientific?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No—numerology is a symbolic folkloric tradition based on modular arithmetic (mod 9) and is intended purely for entertainment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does summing digits equal modulo 9?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In base-10 arithmetic, 10 ≡ 1 (mod 9), so repeatedly summing digits computes n mod 9 (mapping multiples of 9 to 9)."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
-<body>
-<nav>
-  <div class="logo" onclick="window.location.href='/'"><span class="logo-dot"></span>CalcHive</div>
+<body data-calc-id="lucky">
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
   <div class="nav-right">
-    <button class="nav-btn" onclick="window.location.href='/'">Home</button>
-    <button class="nav-btn" onclick="switchTab('finance')">Finance</button>
-    <button class="nav-btn" onclick="switchTab('health')">Health</button>
-    <button class="nav-btn" onclick="switchTab('student')">Student</button>
-    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
   </div>
 </nav>
 <div class="top-bar">
@@ -43,108 +133,129 @@
     <div class="top-bar-right" id="recent-row"></div>
   </div>
 </div>
-<div id="home-view">
-  <div class="hero">
-    <div>
-      <div class="hero-tag">100% Free · No Signup</div>
-      <h1>Every calculator<br>you'll ever <em>need</em></h1>
-      <p class="hero-sub">From BMI to EMI, GPA to Zodiac — all your calculations in one fast, free place.</p>
-      <div class="hero-stats">
-        <div><span class="hstat-n" id="hero-count">31</span><span class="hstat-l">Calculators</span></div>
-        <div><span class="hstat-n">0</span><span class="hstat-l">Signups needed</span></div>
-        <div><span class="hstat-n">Free</span><span class="hstat-l">Always</span></div>
-      </div>
+<main>
+  <div class="calc-view">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>›</span>
+      <a href="/?cat=fun">Fun</a> <span>›</span>
+      <span aria-current="page">Life Path & Numerology Calculator</span>
+    </nav>
+    <div class="cv-layout">
+      <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
+        <h1 class="cv-title" id="page-h1">Life Path & Numerology Calculator</h1>
+        <p class="cv-desc">Compute your birth-date Life Path Number (preserving Master Numbers 11, 22, 33) and Pythagorean Name Number.</p>
+        <div class="field-group"><label class="field-label" for="lk-name">Full Name</label><input type="text" id="lk-name" value="Alex Rivera"></div>
+<div class="field-group"><label class="field-label" for="lk-dob">Date of Birth</label><input type="date" id="lk-dob" value="1994-11-18"></div>
+<button type="button" class="calc-btn" onclick="calcLucky()">Calculate Life Path</button>
+<div class="result-panel on" id="lk-res"><div class="rp-main" id="lk-main" style="color:var(--accent)">Life Path 7</div><div class="rp-sub" id="lk-desc">Analytical Seeker</div>
+<div class="rp-grid">
+  <div class="rp-item"><div class="rp-item-l">Life Path Number</div><div class="rp-item-v" id="lk-life">7</div></div>
+  <div class="rp-item"><div class="rp-item-l">Expression / Name #</div><div class="rp-item-v" id="lk-namenum">6</div></div>
+  <div class="rp-item"><div class="rp-item-l">Combined Lucky #</div><div class="rp-item-v" id="lk-lucky">4</div></div>
+  <div class="rp-item"><div class="rp-item-l">Color Motif</div><div class="rp-item-v" id="lk-colour">Emerald Green</div></div>
+</div><div class="share-actions">
+  <button type="button" class="share-btn-sm" onclick="shareResult('Life Path','lk-main','Numerology')">Copy Result Summary</button>
+  <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
+</div></div>
+      </section>
+      <aside class="cv-side">
+        <div class="cv-info" id="calc-info">
+          <div class="cv-info-title">Pythagorean Cipher</div>
+<div class="info-block"><p>Letters map cyclically 1–9 (A=1, B=2 … I=9, J=1 … Z=8), and birth-date digits undergo digital-root reduction while preserving Master Numbers 11, 22, and 33.</p></div>
+        </div>
+        <div class="related-panel">
+          <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/zodiac-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Zodiac Sign & Birth Chart Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Look up your Tropical Sun Sign, Chinese Zodiac animal, element, and </span></span>
+      </a>
+<a class="related-link" href="/wyr-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Couple Compatibility Quiz</strong><span style="font-size:11.5px;color:var(--ink3)">Compare two partners across five everyday lifestyle dimensions side </span></span>
+      </a>
+<a class="related-link" href="/love-calculator">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Love Compatibility Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter two names for a lighthearted, order-independent compatibility </span></span>
+      </a></div>
+        </div>
+      </aside>
     </div>
-    <div class="hero-visual">
-      <div class="mini-calc"><div class="mc-label">Age Calculator</div><div class="mc-result" id="hero-age">-- yrs</div><div class="mc-sub">based on today's date</div></div>
-      <div class="mini-row">
-        <div class="mini-calc"><div class="mc-label">BMI</div><div class="mc-result" style="font-size:17px">Normal</div><div class="mc-sub">18.5 – 24.9</div></div>
-        <div class="mini-calc"><div class="mc-label">EMI/mo</div><div class="mc-result" style="font-size:17px">₹9,650</div><div class="mc-sub">₹5L, 5yr, 10%</div></div>
-      </div>
-    </div>
   </div>
-  <div class="pers-wrap" id="pers-pinned-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">★ Pinned tools</div><div class="pin-strip" id="pinned-strip"></div></div>
-  </div>
-  <div class="pers-wrap" id="pers-freq-section" style="display:none">
-    <div class="pers-row"><div class="pers-label">Frequently used</div><div class="pin-strip" id="freq-strip"></div></div>
-  </div>
-  <div class="search-wrap">
-    <div class="search-box">
-      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      <input type="text" placeholder="Search — BMI, EMI, salary, pregnancy, GPA…" id="searchInput" oninput="handleSearch()">
-    </div>
-  </div>
-  <div class="daily-wrap">
-    <div class="daily-card">
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Daily Challenge</div>
-        <div id="daily-q" style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.75rem;line-height:1.55"></div>
-        <div id="daily-opts"></div>
-      </div>
-      <div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">Word of the Day</div>
-        <div id="wotd-word" style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:.2rem"></div>
-        <div id="wotd-pos" style="font-family:var(--font-mono);font-size:10px;color:var(--ink3);margin-bottom:.4rem"></div>
-        <div id="wotd-def" style="font-size:12px;color:var(--ink2);line-height:1.55"></div>
-      </div>
-    </div>
-  </div>
-  <div class="cats">
-    <div class="cats-header">
-      <div class="section-title" id="count-label">All calculators</div>
-      <button class="compact-btn" id="compact-btn" onclick="toggleCompact()">⊞ Compact</button>
-    </div>
-    <div class="tab-bar" id="tab-bar">
-      <button class="cat-tab on" data-cat="all">All <span class="ct" id="ct-all"></span></button>
-      <button class="cat-tab" data-cat="finance">💰 Finance <span class="ct" id="ct-finance"></span></button>
-      <button class="cat-tab" data-cat="health">❤ Health <span class="ct" id="ct-health"></span></button>
-      <button class="cat-tab" data-cat="student">🎓 Student <span class="ct" id="ct-student"></span></button>
-      <button class="cat-tab" data-cat="fun">✦ Fun <span class="ct" id="ct-fun"></span></button>
-      <button class="cat-tab" data-cat="utility">⚙ Utility <span class="ct" id="ct-utility"></span></button>
-    </div>
-    <div class="calc-grid" id="calc-grid"></div>
-  </div>
-</div>
-<div class="calc-view" id="calc-view">
-  <div class="related-panel" id="related-panel" style="display:none">
-    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:.6rem">You might also like</div>
-    <div id="related-items" style="display:flex;flex-direction:column;gap:6px"></div>
-  </div>
-  <button class="back-btn" onclick="window.location.href='/'">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg>
-    Back to all calculators
-  </button>
-  <div class="cv-layout">
-    <div><div class="cv-main" id="calc-widget"></div></div>
-    <div class="cv-info" id="calc-info"></div>
-  </div>
-</div>
 
-<article style="max-width:800px; margin: 4rem auto; padding: 0 2rem; color: var(--ink2); line-height: 1.8; font-size: 15px;">
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">What is the Lucky Number?</h2>
-  <p style="margin-bottom: 1.5rem;">The Lucky Number is a free, fast, and easy-to-use digital tool designed to help you calculate your lucky number instantly. Whether you are using it for personal finance, health tracking, academic purposes, or daily utility, this calculator provides accurate results without the need for manual math or complex spreadsheets. Built to be responsive, it works perfectly on both mobile and desktop browsers.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">How to Use This Online Tool</h2>
-  <p style="margin-bottom: 1.5rem;">Using our lucky number calculator is incredibly straightforward. Simply enter your specific values into the input fields provided at the top of the page. The calculator relies on standard mathematical formulas and industry-accepted algorithms to compute the results in real-time. Once you input the data, the final output is immediately generated, allowing you to make quick, informed decisions based on accurate data.</p>
-  
-  <h2 style="font-family: 'Fraunces', serif; font-size: 24px; color: var(--ink); margin-bottom: 1rem;">Why Choose CalcHive?</h2>
-  <p style="margin-bottom: 1.5rem;">CalcHive provides a suite of 100% free online calculators spanning health, finance, education, and lifestyle. We respect your privacy—there are no sign-ups required, no apps to download, and all calculations are processed securely in your browser. Bookmark this page to keep your Lucky Number easily accessible whenever you need it!</p>
-</article>
+  <article class="aeo-guide">
+    <div class="aeo-card">
+      <h2>What Is the Life Path & Numerology Calculator &amp; How Does It Work?</h2>
+      <p>In Western Pythagorean numerology, the Life Path Number is the digital root of your Gregorian birth date (reduced to 1–9 or Master Numbers 11, 22, 33), while the Expression Number reduces the letter values of your name.</p>
+      <div class="formula-callout">
+        <div class="formula-callout-label">Verified Formula</div>
+        <code>Digital Root(YYYYMMDD) → 1..9 or {11, 22, 33}   |   Letter Value = ((CharCode − 65) mod 9) + 1</code>
+        <div class="formula-example">Worked example: Birth date 1994-11-18 sums digits 1+9+9+4+1+1+1+8 = 34 → 3 + 4 = Life Path 7.</div>
+      </div>
 
+      <h2>Pythagorean Letter-to-Number Mapping Table</h2>
+      <div class="aeo-table-wrap">
+        <table class="aeo-table">
+          <thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td></tr>
+<tr><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td></tr>
+<tr><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-details" open><summary>What are Master Numbers 11, 22, and 33?</summary><p>In traditional numerology, double-digit totals of 11, 22, and 33 are not reduced further to 2, 4, or 6 because they carry distinct symbolic archetypes.</p></details>
+<details class="faq-details"><summary>Should I enter my birth certificate name or everyday nickname?</summary><p>Traditional practitioners use the full birth-certificate name for Expression Number and everyday name for 'Minor Expression'.</p></details>
+<details class="faq-details"><summary>Is numerology scientific?</summary><p>No—numerology is a symbolic folkloric tradition based on modular arithmetic (mod 9) and is intended purely for entertainment.</p></details>
+<details class="faq-details"><summary>Why does summing digits equal modulo 9?</summary><p>In base-10 arithmetic, 10 ≡ 1 (mod 9), so repeatedly summing digits computes n mod 9 (mapping multiples of 9 to 9).</p></details>
+      </div>
+
+      <div class="methodology-box">
+        <span><strong>Methodology &amp; Source:</strong> Traditional Western Pythagorean Numerology (Entertainment Only)</span>
+        <span>Last verified: December 2026</span>
+      </div>
+    </div>
+  </article>
+</main>
 <footer>
   <div class="footer-inner">
-    <div><div class="footer-brand">CalcHive</div><div class="footer-desc">Free online calculators for health, finance, education and everyday life. No signup required.</div></div>
-    <div class="footer-col"><h4>Popular</h4><a href="emi-calculator" onclick="openCalc('emi'); return false;">EMI Calculator</a><a href="bmi-calculator" onclick="openCalc('bmi'); return false;">BMI Calculator</a><a href="salary-calculator" onclick="openCalc('salary'); return false;">Salary Calculator</a><a href="gpa-calculator" onclick="openCalc('gpa'); return false;">GPA Calculator</a><a href="sip-calculator" onclick="openCalc('sip'); return false;">SIP Calculator</a></div>
-    <div class="footer-col"><h4>Categories</h4><a href="#" onclick="switchTab('finance'); return false;">Finance</a><a href="#" onclick="switchTab('health'); return false;">Health</a><a href="#" onclick="switchTab('student'); return false;">Student</a><a href="#" onclick="switchTab('fun'); return false;">Fun</a><a href="#" onclick="switchTab('utility'); return false;">Utility</a></div>
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">Income Tax FY 2025-26</a>
+      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About & Methodology</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
   </div>
-  <div class="footer-bottom"><span>© 2025 CalcHive. For informational purposes only.</span><span>Free forever.</span></div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>100% Free · Zero Signup</span>
+  </div>
 </footer>
-<script src="app.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => openCalc('lucky'), 50);
-});
-</script>
+<script src="/app.js"></script>
 </body>
 </html>

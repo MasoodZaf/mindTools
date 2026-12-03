@@ -1,0 +1,8 @@
+/wk-dict.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/wk-app.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/wk-style.css
+  Cache-Control: public, max-age=3600, must-revalidate

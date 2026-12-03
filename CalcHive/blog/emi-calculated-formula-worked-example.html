@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243A">
+<title>How is EMI Calculated? Formula with a Worked Example</title>
+<meta name="description" content="Learn how EMI is calculated, see the formula used, and follow a clear worked example. Understand each step and try online calculators for quick answers.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://thecalchive.com/blog/emi-calculated-formula-worked-example">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="How is EMI Calculated? Formula with a Worked Example">
+<meta property="og:description" content="Learn how EMI is calculated, see the formula used, and follow a clear worked example. Understand each step and try online calculators for quick answers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thecalchive.com/blog/emi-calculated-formula-worked-example">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How is EMI Calculated? Formula with a Worked Example">
+<meta name="twitter:description" content="Learn how EMI is calculated, see the formula used, and follow a clear worked example. Understand each step and try online calculators for quick answers.">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How is EMI Calculated? Formula with a Worked Example",
+  "description": "Learn how EMI is calculated, see the formula used, and follow a clear worked example. Understand each step and try online calculators for quick answers.",
+  "author": {
+    "@type": "Person",
+    "name": "Masood Zafar"
+  },
+  "datePublished": "2026-11-05",
+  "mainEntityOfPage": "https://thecalchive.com/blog/emi-calculated-formula-worked-example",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalcHive",
+    "url": "https://thecalchive.com"
+  }
+}
+</script>
+<style>.seo-post{max-width:760px;margin:3rem auto 4rem;padding:0 1.5rem;box-sizing:border-box;color:var(--ink2,inherit);font-family:var(--font-sans,inherit);font-size:16px;line-height:1.75;overflow-wrap:break-word}.seo-post h1,.seo-post h2,.seo-post h3{font-family:var(--font-serif,inherit);color:var(--ink,inherit);line-height:1.2;text-wrap:balance}.seo-post h1{font-size:clamp(28px,4vw,40px);margin:0 0 .5rem}.seo-post h2{font-size:24px;margin:2.5rem 0 .75rem}.seo-post h3{font-size:19px;margin:2rem 0 .5rem}.seo-post p,.seo-post ul,.seo-post ol,.seo-post pre{margin:0 0 1.25rem}.seo-post .seo-post-byline{color:var(--ink3,inherit);font-size:14px;margin-bottom:2rem}.seo-post ul,.seo-post ol{padding-left:1.5rem}.seo-post li{margin:.35rem 0}.seo-post li>ul,.seo-post li>ol{margin:.35rem 0 0}.seo-post pre{overflow-x:auto;padding:1rem 1.25rem;border:1px solid var(--border,currentColor);border-radius:var(--radius-sm,6px);background:var(--surface,transparent);line-height:1.5}.seo-post code{font-family:var(--font-mono,ui-monospace,monospace);font-size:.9em}.seo-post a{color:var(--accent,inherit);text-decoration:underline;text-underline-offset:2px}</style>
+</head>
+<body>
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
+  <div class="nav-right">
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+  </div>
+</nav>
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span class="streak-pill" id="streak-el"></span>
+    <div class="top-bar-right" id="recent-row"></div>
+  </div>
+</div>
+<main>
+<article class="seo-post">
+<h1>How is EMI Calculated? Formula with a Worked Example</h1>
+<p class="seo-post-byline">By Masood Zafar · <time datetime="2026-11-05">2026-11-05</time></p>
+<p>Understanding how EMI (Equated Monthly Instalment) is calculated can help you make better decisions when taking out loans. This post explains the formula and provides a step-by-step worked example.</p>
+<h2>What is EMI?</h2>
+<p>EMI stands for Equated Monthly Instalment. It&#x27;s the fixed payment you make every month towards repaying a loan, which covers both principal and interest.</p>
+<h2>The EMI Calculation Formula</h2>
+<p>The standard formula to calculate EMI is:</p>
+<pre><code>EMI = [P × r × (1 + r)^n] / [(1 + r)^n – 1]</code></pre>
+<p>Where:</p>
+<ul><li><strong>P</strong> = Principal loan amount</li><li><strong>r</strong> = Monthly interest rate (annual interest rate divided by 12 and by 100)</li><li><strong>n</strong> = Number of monthly payments (loan tenure in months)</li></ul>
+<h2>Worked Example: Calculating EMI</h2>
+<p>Suppose you borrow a principal amount (<strong>P</strong>) of 100,000 units at an annual interest rate of 12% for 2 years (24 months).</p>
+<p>Let&#x27;s calculate the EMI step by step:</p>
+<ol><li><strong>Calculate the monthly interest rate (r):</strong><ul><li>Annual rate = 12% per year</li><li>Monthly rate (<strong>r</strong>) = 12 / 12 / 100 = 0.01</li></ul></li><li><strong>Total number of payments (n):</strong><ul><li>2 years = 24 monthly instalments</li></ul></li><li><strong>Plug values into the EMI formula:</strong><ul><li>P = 100,000</li><li>r = 0.01</li><li>n = 24</li></ul></li></ol>
+<pre><code>EMI = [100,000 × 0.01 × (1 + 0.01)^24] / [(1 + 0.01)^24 – 1]</code></pre>
+<p>Calculate (1 + 0.01)^24:</p>
+<ul><li>(1 + 0.01)^24 ≈ 1.2697346</li></ul>
+<p>Calculate numerator:</p>
+<ul><li>100,000 × 0.01 × 1.2697346 = 1,269.7346</li></ul>
+<p>Calculate denominator:</p>
+<ul><li>1.2697346 – 1 = 0.2697346</li></ul>
+<p>So,</p>
+<pre><code>EMI = 1,269.7346 / 0.2697346 ≈ 4,707.35</code></pre>
+<p>Your monthly EMI payment would be approximately <strong>4,707.35 units</strong> every month for 24 months. Over the whole loan you repay about 112,976.40 units, of which about 12,976.40 is interest.</p>
+<h2>Calculate EMI Instantly Online</h2>
+<p>For fast EMI calculation, use our <a href="/emi-calculator">EMI Calculator</a>. Simply plug in your loan amount, interest rate, and tenure to get your exact EMI in seconds. For mortgage-specific EMI, try the <a href="/mortgage-calculator">Mortgage Calculator</a>.</p>
+<h2>Summary</h2>
+<p>The EMI depends mainly on the loan amount, tenure, and interest rate. The above formula and example show you each step in detail. You can use free online tools to double-check your calculations anytime.</p>
+</article>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">Income Tax FY 2025-26</a>
+      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About & Methodology</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>100% Free · Zero Signup</span>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
