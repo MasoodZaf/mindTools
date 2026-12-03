@@ -7,10 +7,12 @@
    wkDeferUntilDict(), which queues the call until the list is decoded.
 
    wk-dict.js is front-coded: each '|'-separated entry is
-   <shared-prefix length char (0-9, A-Z = 10-35)><suffix>. A trailing '*' marks a
-   British -ise/-isation variant; a trailing '~' marks another British spelling. */
+   <shared-prefix length char (0-9, A-Z = 10-35)><suffix><markers>. Markers: '*' = British
+   -ise/-isation variant, '~' = other British spelling, '!' = not tournament-valid
+   (see scripts/build_wk_lexicon.py). */
 let DICT = [];
 let DICT_SET = new Set();
+let TOURNAMENT_WORDS = [];   // ENABLE + 107 official two-letter words: Scrabble & Spelling Bee
 let COMMON_5 = [];
 let WORDLE_POOL = [];
 const WK_UK_ONLY = new Set();
@@ -24,16 +26,14 @@ function unpackLexicon(packed){
   let prev = '';
   for(const e of packed.split('|')){
     const c = e.charCodeAt(0);
-    const word = prev.slice(0, c < 58 ? c - 48 : c - 55) + e.slice(1);
-    prev = word;
-    const last = word[word.length - 1];
-    if(last === '*' || last === '~'){
-      const clean = word.slice(0, -1);
-      WK_UK_ONLY.add(clean);
-      out.push(clean);
-    } else {
-      out.push(word);
-    }
+    const entry = prev.slice(0, c < 58 ? c - 48 : c - 55) + e.slice(1);
+    prev = entry;
+    let end = entry.length;
+    while(end > 0){ const ch = entry[end - 1]; if(ch === '*' || ch === '~' || ch === '!') end--; else break; }
+    const word = entry.slice(0, end), marks = entry.slice(end);
+    if(marks.includes('*') || marks.includes('~')) WK_UK_ONLY.add(word);
+    if(!marks.includes('!')) TOURNAMENT_WORDS.push(word);
+    out.push(word);
   }
   return out;
 }
@@ -1277,7 +1277,7 @@ function doSpellingBee(){
   if(letters.size < 4 || !center){ wkToast('Enter your honeycomb letters and center letter'); return; }
   if(!letters.has(center)){ wkToast(`Center letter "${center}" must be included in the 7 letters`); return; }
 
-  const valid = DICT.filter(w => {
+  const valid = TOURNAMENT_WORDS.filter(w => {
     if(w.length < 4) return false;
     const wU = w.toUpperCase();
     if(!wU.includes(center)) return false;
@@ -1329,11 +1329,11 @@ function doScrabble(){
   }
   let valid;
   if(twoOnly && !rack){
-    valid = DICT.filter(w => w.length === 2).map(w => ({w, ...scrabblePlayInfo(w, '')}));
+    valid = TOURNAMENT_WORDS.filter(w => w.length === 2).map(w => ({w, ...scrabblePlayInfo(w, '')}));
   } else if(twoOnly){
-    valid = DICT.filter(w => w.length === 2 && canMakeWord(w, rack)).map(w => ({w, ...scrabblePlayInfo(w, rack)}));
+    valid = TOURNAMENT_WORDS.filter(w => w.length === 2 && canMakeWord(w, rack)).map(w => ({w, ...scrabblePlayInfo(w, rack)}));
   } else {
-    valid = DICT.filter(w => w.length >= 2 && w.length <= rack.length && canMakeWord(w, rack)).map(w => ({w, ...scrabblePlayInfo(w, rack)}));
+    valid = TOURNAMENT_WORDS.filter(w => w.length >= 2 && w.length <= rack.length && canMakeWord(w, rack)).map(w => ({w, ...scrabblePlayInfo(w, rack)}));
   }
   valid.sort((a,b) => highFirst ? (b.pts - a.pts || b.w.length - a.w.length || a.w.localeCompare(b.w)) : (b.w.length - a.w.length || b.pts - a.pts || a.w.localeCompare(b.w)));
 
@@ -1342,7 +1342,7 @@ function doScrabble(){
     return;
   }
   const top = valid.slice(0, 90);
-  let html = `<div class="results-header"><div class="results-label">${valid.length} legal plays (blank tiles = 0 pts; 7-tile Bingo = +50)</div><div class="results-count">Sorted by ${highFirst?'highest score':'length'}</div></div>`;
+  let html = `<div class="results-header"><div class="results-label">${valid.length} tournament-valid plays (ENABLE list + official 2-letter words · blank tiles = 0 pts · 7-tile Bingo = +50)</div><div class="results-count">Sorted by ${highFirst?'highest score':'length'}</div></div>`;
   if(highFirst){
     html += `<div class="word-chips">${top.map(x => `<button type="button" class="word-chip${x.bingo?' highlight':''}" onclick="copyWord('${x.w.toUpperCase()}')" title="${x.pts} pts${x.bingo?' (includes +50 Bingo!)':''}">${x.w.toUpperCase()} <span style="font-size:10.5px;opacity:.7">${x.pts}</span></button>`).join('')}</div>`;
   } else {

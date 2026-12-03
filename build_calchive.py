@@ -1324,10 +1324,14 @@ def head_meta(title, desc, path, schema_obj, noindex=False):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{BASE_URL}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE_URL}/og-image.png">
+<meta name="twitter:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 {FONT_HEAD}
 <link rel="stylesheet" href="/style.css">
 {THEME_BOOT}

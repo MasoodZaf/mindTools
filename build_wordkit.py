@@ -33,14 +33,27 @@ with open(os.path.join(OUT_DIR, "wk-dict.js"), "r", encoding="utf-8") as f:
 # Content hash -> versioned URL, so wk-dict.js can be cached as immutable (see _headers)
 DICT_URL = "/wk-dict.js?v=" + hashlib.sha256(dict_src.encode("utf-8")).hexdigest()[:10]
 def unpack_lexicon(packed):
-    # Front-coded: <prefix-len char 0-9/A-Z><suffix>; trailing '*'/'~' = British variant marker
-    out, prev = [], ""
+    """Front-coded entries: <prefix-len char 0-9/A-Z><suffix><markers>. Markers: '*'/'~' =
+    British variant, '!' = not tournament-valid (see scripts/build_wk_lexicon.py).
+    Returns (all words, tournament-valid words)."""
+    words, tournament, prev = [], [], ""
     for e in packed.split("|"):
         n = int(e[0]) if e[0].isdigit() else ord(e[0]) - 55
         prev = prev[:n] + e[1:]
-        out.append(prev.rstrip("*~"))
-    return out
-DICT_WORDS = unpack_lexicon(re.search(r'window\.WK_LEX_PACKED = "([^"]+)"', dict_src).group(1))
+        w = prev.rstrip("*~!")
+        words.append(w)
+        if "!" not in prev[len(w):]:
+            tournament.append(w)
+    return words, tournament
+DICT_WORDS, TOURNAMENT_WORDS = unpack_lexicon(re.search(r'window\.WK_LEX_PACKED = "([^"]+)"', dict_src).group(1))
+TOURNAMENT_SET = set(TOURNAMENT_WORDS)
+# Copy uses %%TOKENS%% that apply_count_tokens() fills from the real dictionary, so counts never go stale.
+COUNT_TOKENS = {
+    "%%LEX_COUNT%%": f"{len(DICT_WORDS):,}",
+    "%%LEX_K%%": f"{round(len(DICT_WORDS) / 1000)}K",
+    "%%TOURN_COUNT%%": f"{len(TOURNAMENT_WORDS):,}",
+    "%%FIVE_COUNT%%": f"{sum(1 for w in DICT_WORDS if len(w) == 5):,}",
+}
 COMMON_5_WORDS = re.search(r'window\.WK_COMMON_5 = "([^"]+)"', dict_src).group(1).split(" ")
 
 # Only pages whose JS actually reads the lexicon load wk-dict.js (~1.2 MB raw / ~0.5 MB gzip).
@@ -89,7 +102,7 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "A word unscrambler tests every multiset subset of your input rack against a curated tournament lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.",
+    "definition": "A word unscrambler tests every multiset subset of your input rack against our %%LEX_COUNT%%-word lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.",
     "formula": "Valid Play ⟺ ∀ char c: count(word, c) − count(rack, c) ≤ blanks_available",
     "example": "Worked example: Unscrambling the 6-letter stem A-E-L-R-S-T yields 6-letter Bingos/stems (ALERTS, ALTERS, ARTELS, RATELS, SLATER, STAREL, TALERS) plus dozens of 5-, 4-, 3-, and 2-letter plays.",
     "table_title": "Top 6-Letter Scrabble 'Bingo Stems' Worth Memorizing",
@@ -103,7 +116,7 @@ TOOLS = [
     "faqs": [
       ("How do blank tiles (?) affect the score shown?", "WordKit subtracts the letter value of any character supplied by a '?' blank tile (since blank tiles score 0 points in Scrabble) and adds +50 points whenever all 7 rack tiles are played."),
       ("What is the difference between Word Unscrambler and Anagram Finder?", "Word Unscrambler finds words of ALL lengths (2 letters up to your full rack), whereas Anagram Finder strictly finds words that rearrange 100% of the input letters."),
-      ("Are offensive words, brand names, and abbreviations filtered out?", "Yes—WordKit's 240,257-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms."),
+      ("Are offensive words, brand names, and abbreviations filtered out?", "Yes—WordKit's %%LEX_COUNT%%-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms."),
       ("Can I link directly to an unscrambled rack?", "Yes! Append ?q=YOURLETTERS (e.g., /unscramble-tool?q=planet) to share a pre-solved rack.")
     ],
     "source": "Multiset Subset Frequency Matching & Official Tile Valuation"
@@ -338,7 +351,7 @@ TOOLS = [
       ("When should I spend a blank tile?", "Tournament players hold a blank unless using it gains at least 25–30 extra points over the next-best play (most commonly to complete a +50 Bingo)."),
       ("Does Scrabble allow proper nouns, hyphens, or apostrophes?", "No—words requiring capitalization, hyphens, apostrophes, or diacritics are illegal in tournament Scrabble.")
     ],
-    "source": "NASPA / Collins Official Scrabble Tile Values & Bingo Rules"
+    "source": "ENABLE tournament word list (%%TOURN_COUNT%% words) + the 107 official NWL two-letter words; standard tile values & Bingo rule"
   },
   {
     "id": "spellingbee", "kind": "tool", "slug": "spellingbee-tool",
@@ -393,7 +406,7 @@ TOOLS = [
       ("Can letters be used more than once in the same word?", "Yes—unlike Scrabble or Anagrams, a single honeycomb letter like 'E' or 'N' can appear two or three times in a word (e.g., NINETEEN)."),
       ("Which prefixes and suffixes unlock the fastest points?", "Look for UN-, RE-, IN-, NON-, OUT- prefixes and -ING, -ED, -ER, -TION, -ABLE, -LESS, -NESS suffixes whenever those letters are in the hive.")
     ],
-    "source": "7-Letter Honeycomb Set-Membership & Pangram Scoring Rules"
+    "source": "ENABLE tournament word list (%%TOURN_COUNT%% words); honeycomb set-membership & pangram scoring"
   },
   {
     "id": "random", "kind": "tool", "slug": "random-tool",
@@ -407,7 +420,7 @@ TOOLS = [
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Random Word Generator</h1>
-        <p class="tool-desc">Generates uniform Fisher-Yates random samples from our filtered 240,000+ word dictionary—offensive terms removed, ideal for classrooms, game nights, and creative prompts.</p>
+        <p class="tool-desc">Generates uniform Fisher-Yates random samples from our filtered %%LEX_COUNT%%-word dictionary—offensive terms removed, ideal for classrooms, game nights, and creative prompts.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem;margin-bottom:1rem">
           <div><label class="field-label" for="rw-count">Word Count</label><input type="number" class="wk-input" id="rw-count" value="12" min="1" max="50" style="text-transform:none"></div>
           <div><label class="field-label" for="rw-min">Min Letters</label><input type="number" class="wk-input" id="rw-min" value="4" min="2" max="12" style="text-transform:none"></div>
@@ -512,7 +525,7 @@ TOOLS = [
     "faqs": [
       ("Is my Daily Word progress saved if I refresh the tab?", "Yes—your guesses on today's Daily Word are stored locally for the calendar day so you won't lose your board."),
       ("Can I play more than one puzzle a day?", "Click 'Practice Word ↻' anytime to play unlimited randomized 5-letter puzzles without affecting your daily streak!"),
-      ("Are obscure archaic words used as answers?", "No—solutions are drawn strictly from our curated 829-word everyday 5-letter list (while all 8,000+ valid 5-letter dictionary words are accepted as guesses)."),
+      ("Are obscure archaic words used as answers?", "No—solutions are drawn strictly from our curated 829-word everyday 5-letter list (while all %%FIVE_COUNT%% valid 5-letter dictionary words are accepted as guesses)."),
       ("Does spoiler-free emoji sharing reveal my letters?", "Never—clicking 'Share Grid' copies only 🟩🟨⬛ emoji squares and your attempt score.")
     ],
     "source": "Mastermind / Lingo Positional Deduction Mechanics"
@@ -812,12 +825,12 @@ Q_NO_U_NOTES = [
 ]
 
 HIGH_SCORE_WORDS = sorted(
-  [w.upper() for w in DICT_WORDS if 3 <= len(w) <= 7 and scr_score(w) >= 18],
+  [w.upper() for w in TOURNAMENT_WORDS if 3 <= len(w) <= 7 and scr_score(w) >= 18],
   key=lambda x: (-scr_score(x), len(x), x)
 )[:100]
 
 VOWEL_HEAVY_WORDS = sorted(
-  [w.upper() for w in DICT_WORDS if 4 <= len(w) <= 7 and sum(1 for c in w if c in 'aeiou') >= 4],
+  [w.upper() for w in TOURNAMENT_WORDS if 4 <= len(w) <= 7 and sum(1 for c in w if c in 'aeiou') >= 4],
   key=lambda x: (-sum(1 for c in x.lower() if c in 'aeiou'), len(x), x)
 )[:100]
 
@@ -844,10 +857,10 @@ WORD_LIST_PAGES = [
     "badge": "Power Tile Rescue",
     "title": "Q Without U Words — Full Scrabble List & Points | WordKit",
     "meta_desc": "Stuck with the 10-point Q and no U? Browse Q-without-U Scrabble words (QI, QAT, QOPH, QANAT, TRANQ, FAQIR, SUQ) with lengths, scores, and meanings.",
-    "intro": "Drawing the <strong>10-point Q tile</strong> without a U doesn't have to freeze your rack. Below are the essential tournament-legal <strong>Q-without-U words</strong> sorted from shortest emergency hooks (QI, SUQ, QAT) to 5- and 6-letter scorers.",
+    "intro": "Drawing the <strong>10-point Q tile</strong> without a U doesn't have to freeze your rack. Below are the essential <strong>Q-without-U words</strong> sorted from shortest emergency hooks (QI, SUQ, QAT) to 5- and 6-letter scorers. The last column shows which are in WordKit's tournament list (ENABLE + the 107 official two-letter words); the rest are newer official NWL or Collins-only words, so check them against your tournament's list.",
     "words": [r[0] for r in Q_NO_U_NOTES],
-    "headers": ["Word", "Length", "Base Points", "Definition"],
-    "rows": [list(r) for r in Q_NO_U_NOTES],
+    "headers": ["Word", "Length", "Base Points", "Definition", "In WordKit Tournament List"],
+    "rows": [list(r) + ["Yes" if r[0].lower() in TOURNAMENT_SET else "No — newer NWL or Collins; check your list"] for r in Q_NO_U_NOTES],
     "faqs": [
       ("What is the single most useful Q-without-U word?", "QI (11 base points) is the most frequently played word in competitive Scrabble—dropping Q on a Triple Letter square parallel to an I scores 62 points in two letters!"),
       ("Which Q-without-U words end in Q?", "SUQ, COQ, CINQ, FIQH (ends in H), TRANQ, TALAQ, and UMIAQ let you dump Q at the end of a word."),
@@ -923,7 +936,7 @@ def nav_html(active_slug=""):
       f'    <a href="/{t["slug"]}">{t["h1"]}</a>' for t in TOOLS
     ) + '\n    <a href="/2-letter-scrabble-words">2-Letter Words</a>\n    <a href="/q-without-u-words">Q Without U</a>'
     return f"""<nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">240K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">%%LEX_K%% Lexicon</span></a>
   <div class="nav-links">
 {links}
   </div>
@@ -948,7 +961,7 @@ FOOTER_HTML = """<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean, ad-wall-free word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 240,257-word lexicon.</div>
+      <div class="footer-desc">Fast, clean, ad-wall-free word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated %%LEX_COUNT%%-word lexicon.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -1013,10 +1026,14 @@ def head_meta(title, desc, path, schema_obj, noindex=False, extra_head=""):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{BASE_URL}/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE_URL}/og-image.png">
+<meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 {FONT_HEAD}
 <link rel="stylesheet" href="/wk-style.css">
 {THEME_BOOT}
@@ -1079,7 +1096,7 @@ def build_index():
 {nav_html("")}
 <main id="home-view">
   <section class="hero">
-    <div class="hero-eyebrow">240,257-Word Clean Lexicon · Zero Signup · Instant Solvers</div>
+    <div class="hero-eyebrow">%%LEX_COUNT%%-Word Clean Lexicon · Zero Signup · Instant Solvers</div>
     <h1>The word<br>toolkit for<br><em>every game</em></h1>
     <p class="hero-sub">Unscramble blank-tile racks, solve tricky duplicate-letter Wordles, find phonetic rhymes, and play crisp 5×5 Mini Crosswords—all in one fast workspace.</p>
     <div class="tool-pills">
@@ -1351,12 +1368,13 @@ def build_word_list_page(lp):
 
 def build_legal_pages():
     pages = [
-      ("about", "About WordKit & Our 240,257-Word Lexicon | WordKit", "Learn how WordKit curates its family-safe 240,257-word tournament lexicon, verified 5×5 Mini Crosswords, and phonetic rhyme engine.",
+      ("about", "About WordKit & Our %%LEX_COUNT%%-Word Lexicon | WordKit", "Learn how WordKit curates its family-safe %%LEX_COUNT%%-word lexicon, verified 5×5 Mini Crosswords, and phonetic rhyme engine.",
        """<h1>About WordKit &amp; Our Lexicon</h1>
        <p>WordKit (<strong>wordkitapp.com</strong>) is a fast, distraction-free suite of word solvers, playable daily word games, and tournament cheat sheets built for Scrabble players, Wordle enthusiasts, crossword fans, and songwriters.</p>
        <h2>How Our Lexicon Is Curated</h2>
-       <p>Unlike generic word sites that dump unfiltered web-scrape text containing typos, HTML tags, brand names, and explicit terms, WordKit runs on a curated <strong>240,257-word English game lexicon</strong>:</p>
+       <p>Unlike generic word sites that dump unfiltered web-scrape text containing typos, HTML tags, brand names, and explicit terms, WordKit runs on a curated <strong>%%LEX_COUNT%%-word English game lexicon</strong>:</p>
        <ul>
+         <li><strong>Two Word Lists, Clearly Separated:</strong> Solvers like the Unscrambler and Anagram Finder use the full lexicon (American and British spellings). The Scrabble Word Finder, Spelling Bee Solver and Scrabble reference pages use only the <strong>%%TOURN_COUNT%% tournament-valid words</strong> from the public-domain ENABLE list plus the 107 official two-letter words. Official NWL and Collins lists differ slightly, so check close calls against your tournament's list.</li>
          <li><strong>Exact 107 2-Letter Tournament Words:</strong> Matches North American Scrabble (NWL / TWL) two-letter hooks from AA to ZA.</li>
          <li><strong>Complete Q-Without-U Coverage:</strong> Includes QI, QAT, QADI, QAID, QOPH, QANAT, TRANQ, UMIAQ, FAQIR, FIQH, NIQAB, SUQ, TALAQ, WAQF, QIGONG, and QINTAR.</li>
          <li><strong>Family- &amp; Classroom-Safe Filtering:</strong> Proper nouns, trademarks, abbreviations, and offensive terms are systematically stripped.</li>
@@ -1482,7 +1500,7 @@ Sitemap: {BASE_URL}/sitemap.xml
     llms = [
       "# WordKit",
       "",
-      "> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit powered by a curated 240,257-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).",
+      "> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit powered by a curated %%LEX_COUNT%%-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).",
       "",
       "## Interactive Word Solvers",
     ]
@@ -1546,6 +1564,20 @@ Sitemap: {BASE_URL}/sitemap.xml
     with open(os.path.join(OUT_DIR, "_headers"), "w", encoding="utf-8") as f:
         f.write("\n".join(headers) + "\n")
 
+def apply_count_tokens():
+    for name in os.listdir(OUT_DIR):
+        path = os.path.join(OUT_DIR, name)
+        if not (name.endswith(".html") or name.endswith(".txt")) or not os.path.isfile(path):
+            continue
+        text = open(path, encoding="utf-8").read()
+        new = text
+        for token, value in COUNT_TOKENS.items():
+            new = new.replace(token, value)
+        if "%%" in new and re.search(r"%%[A-Z_]+%%", new):
+            raise SystemExit(f"unfilled count token in {name}: {re.search(r'%%[A-Z_]+%%', new).group(0)}")
+        if new != text:
+            open(path, "w", encoding="utf-8").write(new)
+
 if __name__ == "__main__":
     build_index()
     for t in TOOLS:
@@ -1555,4 +1587,5 @@ if __name__ == "__main__":
     build_legal_pages()
     build_404()
     build_seo_and_aeo_files()
+    apply_count_tokens()
     print(f"Built WordKit: index + {len(TOOLS)} tools/games + {len(WORD_LIST_PAGES)} word-list pages + 4 legal pages + 404 + sitemap/robots/llms.txt")
