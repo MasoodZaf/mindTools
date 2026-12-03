@@ -1402,3 +1402,6 @@ footer {
 
 /* Couple quiz: each partner's answer buttons wrap inside their half-width column */
 #wyr-qs .toggle-group { flex-wrap: wrap; }
+
+/* First visit: no streak and no recent calculators yet, so hide the empty bar */
+.top-bar:has(#streak-el:empty):has(#recent-row:empty) { display: none; }

@@ -1,0 +1,21 @@
+{
+  "name": "calchive-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CalcHive for iOS and Android (Capacitor wrapper around the CalcHive website, bundled for offline use)",
+  "scripts": {
+    "www": "cd ../.. && python3 build_calchive.py && python3 mobile/prepare_www.py calchive",
+    "sync": "npm run www && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.3.7",
+    "@capacitor/core": "^8.3.7",
+    "@capacitor/ios": "^8.3.7",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.3.7"
+  }
+}

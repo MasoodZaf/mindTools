@@ -1,0 +1,30 @@
+{
+  "appId": "com.oryxenlabs.wordkit",
+  "appName": "WordKit",
+  "webDir": "www",
+  "backgroundColor": "#10243A",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#10243A",
+    "scrollEnabled": true
+  },
+  "android": {
+    "backgroundColor": "#10243A"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#10243A",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#10243A",
+      "overlaysWebView": false
+    },
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}
