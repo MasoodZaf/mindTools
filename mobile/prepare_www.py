@@ -24,10 +24,11 @@ SITES = {
     "wordkit": {"src": "WordKit", "origin": "https://wordkitapp.com", "js": "wk-app.js", "css": "wk-style.css", "name": "WordKit"},
     "calchive": {"src": "CalcHive", "origin": "https://thecalchive.com", "js": "app.js", "css": "style.css", "name": "CalcHive"},
 }
-# AdMob banner slots. Keep AD_TESTING on for every tester build: testers tapping real ads counts
-# as invalid traffic and can get the AdMob account suspended. Turn it off only for the public release.
-# Tester builds carry Google's public demo slots, so they can't request a real ad at all.
-AD_TESTING = True
+# AdMob banner slots. Tester builds carry Google's public demo slots, so they can't request a real ad:
+# testers tapping real ads counts as invalid traffic and can get the AdMob account suspended.
+# Only a public release asks for real ads, per platform: AD_LIVE=android (or ios, or android,ios).
+AD_LIVE = [p for p in os.environ.get("AD_LIVE", "").split(",") if p]
+assert set(AD_LIVE) <= {"android", "ios"}, f"AD_LIVE={AD_LIVE}"
 AD_DEMO_UNITS = {"android": "ca-app-pub-3940256099942544/9214589741", "ios": "ca-app-pub-3940256099942544/2435281174"}
 AD_UNITS = {
     "calchive": {"android": "ca-app-pub-5150877943376717/1253721851", "ios": "ca-app-pub-5150877943376717/8857266749"},
@@ -169,7 +170,7 @@ class App:
         theme = ("JSON.parse(localStorage.getItem('ch-theme'))" if key == "calchive" else "localStorage.getItem('wk-theme')")
         self.boot = (f"<script>(function(){{var t;try{{t={theme}}}catch(e){{}}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}})();"
                      f"window.__publicURL=function(){{return '{self.site['origin']}'+location.pathname.replace(/\\/index\\.html$/,'/').replace(/\\.html$/,'')+location.search}};"
-                     f"window.AD_CONFIG={json.dumps(AD_DEMO_UNITS if AD_TESTING else AD_UNITS[key])};"
+                     f"window.AD_CONFIG={json.dumps({p: (AD_UNITS[key] if p in AD_LIVE else AD_DEMO_UNITS)[p] for p in AD_DEMO_UNITS})};"
                      # Slide direction has to be known before the new screen first paints.
                      "addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation;"
                      "e.viewTransition.types.add(a&&a.navigationType==='traverse'?'back':'fwd')});"
