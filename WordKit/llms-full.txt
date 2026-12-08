@@ -8,11 +8,11 @@ AA (2pt: Rough basaltic volcanic lava), AB (4pt: Abdominal muscle), AD (3pt: Adv
 QI (11 pts: Vital life force in Chinese philosophy — #1 most-played Scrabble word), QIS (12 pts: Plural of qi), QAT (12 pts: Evergreen shrub chewed as a stimulant (also kat)), QATS (13 pts: Plural of qat), QADI (14 pts: Islamic civil judge), QADIS (15 pts: Plural of qadi), QAID (14 pts: Tribal chieftain or fortress commander), QAIDS (15 pts: Plural of qaid), QOPH (18 pts: 19th letter of the Hebrew alphabet), QOPHS (19 pts: Plural of qoph), QANAT (14 pts: Ancient gently sloping underground aqueduct), QANATS (15 pts: Plural of qanat), TRANQ (14 pts: Short for tranquilizer), TRANQS (15 pts: Plural of tranq), UMIAQ (16 pts: Open Inuit skin boat), UMIAQS (17 pts: Plural of umiaq), CINQ (15 pts: The number five on dice or cards), COQ (14 pts: Trimming of cock feathers), FAQIR (17 pts: Ascetic mendicant monk (also fakir)), FIQH (19 pts: Traditional Islamic jurisprudence), NIQAB (16 pts: Face veil leaving the eyes uncovered), SUQ (12 pts: Open-air Middle Eastern marketplace (souk)), TALAQ (14 pts: Traditional unilateral divorce), WAQF (19 pts: Charitable endowment under Islamic law), QIGONG (17 pts: Chinese system of breathing and meditative movement), QINTAR (15 pts: Monetary subunit of Albania (1/100 lek))
 
 ## Word Unscrambler (https://wordkitapp.com/unscramble-tool)
-- **Summary:** A word unscrambler tests every multiset subset of your input rack against our 329,679-word lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.
+- **Summary:** A word unscrambler tests every multiset subset of your input rack against our 329,598-word lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.
 - **Logic:** `Valid Play ⟺ ∀ char c: count(word, c) − count(rack, c) ≤ blanks_available`
   - **Q: How do blank tiles (?) affect the score shown?** — WordKit subtracts the letter value of any character supplied by a '?' blank tile (since blank tiles score 0 points in Scrabble) and adds +50 points whenever all 7 rack tiles are played.
   - **Q: What is the difference between Word Unscrambler and Anagram Finder?** — Word Unscrambler finds words of ALL lengths (2 letters up to your full rack), whereas Anagram Finder strictly finds words that rearrange 100% of the input letters.
-  - **Q: Are offensive words, brand names, and abbreviations filtered out?** — Yes—WordKit's 329,679-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms.
+  - **Q: Are offensive words, brand names, and abbreviations filtered out?** — Yes—WordKit's 329,598-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms.
   - **Q: Can I link directly to an unscrambled rack?** — Yes! Append ?q=YOURLETTERS (e.g., /unscramble-tool?q=planet) to share a pre-solved rack.
 
 ## Anagram Finder (https://wordkitapp.com/anagram-tool)
@@ -68,7 +68,7 @@ QI (11 pts: Vital life force in Chinese philosophy — #1 most-played Scrabble w
 - **Logic:** `Green = Exact Match   |   Yellow = Present Elsewhere   |   Grey = Absent / Surplus Copy`
   - **Q: Is my Daily Word progress saved if I refresh the tab?** — Yes—your guesses on today's Daily Word are stored locally for the calendar day so you won't lose your board.
   - **Q: Can I play more than one puzzle a day?** — Click 'Practice Word ↻' anytime to play unlimited randomized 5-letter puzzles without affecting your daily streak!
-  - **Q: Are obscure archaic words used as answers?** — No—solutions are drawn strictly from our curated 829-word everyday 5-letter list (while all 12,384 valid 5-letter dictionary words are accepted as guesses).
+  - **Q: Are obscure archaic words used as answers?** — No—solutions are drawn strictly from our curated 829-word everyday 5-letter list (while all 12,374 valid 5-letter dictionary words are accepted as guesses).
   - **Q: Does spoiler-free emoji sharing reveal my letters?** — Never—clicking 'Share Grid' copies only 🟩🟨⬛ emoji squares and your attempt score.
 
 ## Free Mini Crossword Puzzle (https://wordkitapp.com/crossword-tool)

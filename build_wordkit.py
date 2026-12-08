@@ -5,6 +5,7 @@ Generates index.html, 12 pre-rendered word tools & games, 5 standalone static
 word-list reference table pages, 4 legal/trust pages, 404.html, sitemap.xml,
 robots.txt, llms.txt, llms-full.txt, _redirects, and _headers.
 """
+import math
 import hashlib
 import json
 import os
@@ -773,7 +774,7 @@ TOOLS = [
       ["LOVE → HATE", "3 steps", "LOVE → LAVE → LATE → HATE"],
       ["LEAD → GOLD", "3 steps", "LEAD → LOAD → GOAD → GOLD"],
       ["COLD → WARM", "4 steps", "COLD → CORD → CARD → WARD → WARM"],
-      ["HEAD → TAIL", "4 steps", "HEAD → HEAL → TEAL → TELL → TALL → TAIL (or 4 via HEIR/HAIR)"]
+      ["HEAD → TAIL", "4 steps", "HEAD → TEAD → TEAL → TEIL → TAIL (5 with everyday words: HEAL, TEAL, TELL, TALL)"]
     ],
     "faqs": [
       ("Who invented Word Ladders?", "Author and mathematician Charles Lutwidge Dodgson (Lewis Carroll) invented the game on Christmas Day 1877 under the name 'Doublets' for Vanity Fair magazine."),
@@ -785,7 +786,7 @@ TOOLS = [
   }
 ]
 
-# Build 5 Standalone Reference Word-List Pages (Massive AEO / AI Citation Magnet!)
+# Standalone Reference Word-List Pages (Massive AEO / AI Citation Magnet!)
 TWL_2_NOTES = {
   'AA':'Rough basaltic volcanic lava','AB':'Abdominal muscle','AD':'Advertisement','AE':'One (Scots)','AG':'Agriculture','AH':'Exclamation','AI':'Three-toed sloth','AL':'East Indian tree','AM':'Present of be','AN':'Indefinite article','AR':'Letter R','AS':'To the same degree','AT':'In the position of','AW':'Expression of protest','AX':'Cutting tool','AY':'Affirmative vote',
   'BA':'Eternal soul in Egyptian myth','BE':'To exist','BI':'Bisexual; two','BO':'Pal, friend','BY':'Near; side issue','DA':'Dad','DE':'Of, from (names)','DO':'Musical first tone','ED':'Education','EF':'Letter F','EH':'Interjection','EL':'Elevated railway','EM':'Typographic quad','EN':'Half an em','ER':'Hesitation sound','ES':'Letter S','ET':'Past tense of eat','EW':'Expression of disgust','EX':'Former partner; letter X',
@@ -845,7 +846,7 @@ WORD_LIST_PAGES = [
     "headers": ["Word", "Scrabble Points", "Starting Hook", "Brief Definition"],
     "rows": [[w, f"{scr_score(w)} pts", f"Starts with {w[0]}", TWL_2_NOTES[w]] for w in sorted(TWL_2_NOTES.keys())],
     "faqs": [
-      ("How many 2-letter words are legal in North American Scrabble?", "There are 107 official 2-letter words in the NASPA Word List (NWL), including recent additions EW, OK, and ZE/KI."),
+      ("How many 2-letter words are legal in North American Scrabble?", "There are 107 official 2-letter words in the NASPA Word List (NWL), including EW and OK, both added in 2018."),
       ("What are the highest-scoring 2-letter Scrabble words?", "QI (11 pts) and ZA (11 pts) tie for highest base score, followed by JO (9 pts), XI (9 pts), XU (9 pts), EX (9 pts), AX (9 pts), and OX (9 pts)."),
       ("Are 2-letter words with C or V legal in North American Scrabble?", "No—there are zero valid 2-letter words containing C or V in North American NWL (though CH is valid in international Collins CSW).")
     ]
@@ -869,7 +870,7 @@ WORD_LIST_PAGES = [
   {
     "slug": "5-letter-wordle-words",
     "h1": "5-Letter Wordle Words & High-Frequency Bank",
-    "badge": "829 Everyday Words",
+    "badge": "Everyday Words",
     "title": "5-Letter Words for Wordle — Common Words & Openers | WordKit",
     "meta_desc": "Browse curated common 5-letter English words ideal for daily Wordle openers, pattern training, and deduction—sorted by vowel/consonant coverage.",
     "intro": "Official daily 5-letter word games choose solutions from ~2,300 familiar singular words rather than obscure plurals. Below are top high-information 5-letter words ranked by unique common-letter coverage, followed by our curated everyday 5-letter bank.",
@@ -893,8 +894,8 @@ WORD_LIST_PAGES = [
     "headers": ["Word", "Length", "Base Tile Score", "Power Tiles Used"],
     "rows": [[w, f"{len(w)} letters", f"{scr_score(w)} pts", ", ".join(sorted({c for c in w if c in 'JQXZK'})) or "High-density"] for w in HIGH_SCORE_WORDS[:75]],
     "faqs": [
-      ("What is the highest-scoring 4-letter word in Scrabble?", "QUIZ (22 base points: Q10 + U1 + I1 + Z10) and JAZZ (29 base points, requiring a blank tile since the bag only contains one Z!)."),
-      ("How many Z and J tiles are in a standard Scrabble bag?", "Only 1 Z, 1 Q, 1 J, 1 X, and 1 K—so any word containing two Z's (like PIZZAZZ or BUZZ) requires using one or two blank '?' tiles."),
+      ("What is the highest-scoring 4-letter word in Scrabble?", "QUIZ, worth 22 points (Q10 + U1 + I1 + Z10). JAZZ looks bigger, but the set has only one Z, so the second must be a blank and it scores 19."),
+      ("How many Z and J tiles are in a standard Scrabble bag?", "Only 1 Z, 1 Q, 1 J, 1 X, and 1 K—so a word with two Zs, like BUZZ, needs a blank for the second. PIZZAZZ has four Zs, so it can't be played at all: there are only two blanks."),
       ("How do Triple Word Scores multiply with Triple Letter Scores?", "Letter multipliers apply FIRST to the individual tile, and Word multipliers multiply the entire word sum afterward.")
     ]
   },
@@ -915,6 +916,128 @@ WORD_LIST_PAGES = [
     ]
   }
 ]
+
+# --- Grouped lists: "groups" is [(heading, words)]; the table explains the words worth learning first. ---
+def _with(letter, n):
+    return [w.upper() for w in TOURNAMENT_WORDS if len(w) == n and letter in w]
+
+def _letter_page(letter, pts, intro, notes, faqs):
+    L = letter.upper()
+    groups = [(f"{n}-letter words with {L}", _with(letter, n)) for n in (2, 3, 4, 5)]
+    total = sum(len(g) for _, g in groups)
+    assert all(w.lower() in TOURNAMENT_SET and letter in w.lower() for w, _ in notes), "note for a word not on the list"
+    return {
+      "slug": f"short-{letter}-words",
+      "h1": f"Short Scrabble Words with {L}",
+      "badge": f"{L} = {pts} points",
+      "card": f"{total} words with {L}, from 2 to 5 letters.",
+      "title": f"Scrabble Words with {L}: 2, 3, 4 & 5 Letters | WordKit",
+      "meta_desc": f"All {total} two- to five-letter words with {L} in WordKit's tournament list, grouped by length with Scrabble points, plus the short ones to learn first.",
+      "intro": intro,
+      "groups": groups,
+      "headers": ["Word", "Points", "Meaning"],
+      "rows": [[w, f"{scr_score(w)} pts", d] for w, d in notes],
+      "faqs": faqs(groups)
+    }
+
+NO_VOWEL_WORDS = [w.upper() for w in TOURNAMENT_WORDS if not set(w) & set("aeiou")]
+NO_VOWEL_NO_Y = [w for w in NO_VOWEL_WORDS if "Y" not in w]
+THREE_LETTER = [w.upper() for w in TOURNAMENT_WORDS if len(w) == 3]
+TOP_THREE = sorted(THREE_LETTER, key=lambda w: (-scr_score(w), w))
+TILE_BAG = dict(zip("abcdefghijklmnopqrstuvwxyz", (9,2,2,4,12,2,3,2,9,1,1,4,2,6,8,2,1,6,4,6,4,2,2,1,2,1)))
+def draw_ways(w):
+    """Ways to draw exactly these letters (no blanks) from a full 100-tile bag."""
+    return math.prod(math.comb(TILE_BAG[c], w.count(c)) for c in set(w))
+SEVENS = [w for w in TOURNAMENT_WORDS if len(w) == 7]
+LIKELY_BINGOS = sorted(SEVENS, key=lambda w: (-draw_ways(w), w))[:200]
+def stem_count(stem):
+    return sum(1 for w in SEVENS if all(w.count(c) >= stem.count(c) for c in set(stem)))
+NEWER = "Our list is ENABLE plus the 107 official two-letter words, so a few newer official words"
+
+WORD_LIST_PAGES += [
+  {
+    "slug": "3-letter-scrabble-words",
+    "h1": "3-Letter Scrabble Words",
+    "badge": f"{len(THREE_LETTER)} Words, A to Z",
+    "card": f"{len(THREE_LETTER)} three-letter words, A to Z, with points.",
+    "title": "3-Letter Scrabble Words: Full A–Z List with Points | WordKit",
+    "meta_desc": f"{len(THREE_LETTER)} three-letter Scrabble words grouped A to Z with points, plus the highest scorers and which two-letter words each one extends.",
+    "intro": f"These <strong>{len(THREE_LETTER)} three-letter words</strong> are the glue of a Scrabble game: they turn a two-letter word into a new play and fit where nothing longer will. {NEWER}, such as QIS, ZAS and ZEN, aren't shown.",
+    "groups": [(f"Starting with {c}", [w for w in THREE_LETTER if w[0] == c]) for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" if any(w[0] == c for w in THREE_LETTER)],
+    "table_title": "The 40 Highest-Scoring 3-Letter Words",
+    "headers": ["Word", "Points", "Add a letter to the front of", "Add a letter to the end of"],
+    "rows": [[w, f"{scr_score(w)} pts", w[1:] if w[1:] in TWL_2_NOTES else "–", w[:2] if w[:2] in TWL_2_NOTES else "–"] for w in TOP_THREE[:40]],
+    "faqs": [
+      ("What is the highest-scoring 3-letter Scrabble word?", f"{TOP_THREE[0]}, worth {scr_score(TOP_THREE[0])} points before any bonus squares. Next are " + ", ".join(f"{w} ({scr_score(w)})" for w in TOP_THREE[1:5]) + "."),
+      ("What are the 3-letter words with Q?", ", ".join(_with("q", 3)) + " are in our list. QIS, the plural of QI, is also valid in official North American play."),
+      ("Which 3-letter words have no vowels?", ", ".join(w for w in THREE_LETTER if w in NO_VOWEL_NO_Y) + " have no A, E, I, O, U or Y.")
+    ]
+  },
+  _letter_page("j", 8,
+    f"The <strong>J is worth 8 points</strong> and is hard to place, because JO is the only two-letter word that uses it. Learn the three-letter words first, then the four-letter words that hold a J in the middle or at the end. {NEWER} may be missing.",
+    [("JO", "A sweetheart (Scots)"), ("HAJ", "The pilgrimage to Mecca"), ("RAJ", "Rule or sovereignty, in India"), ("TAJ", "A tall cone-shaped cap"), ("JEU", "A game (from French); plural JEUX"), ("JUS", "The juices from cooked meat"), ("JOW", "To toll a bell"), ("JEE", "To turn to the right"), ("DJIN", "A spirit in Islamic belief"), ("HAJJ", "Another spelling of haj"), ("JATO", "A jet-assisted takeoff"), ("JIAO", "A Chinese unit of money"), ("JUGA", "A plural of jugum, a paired part of a plant or wing"), ("PUJA", "A Hindu act of worship"), ("SOJA", "The soybean"), ("AJEE", "Off to one side"), ("MOJO", "A magic charm"), ("DOJO", "A martial arts school")],
+    lambda g: [
+      ("What 2-letter words have a J?", "Only one: JO, worth 9 points. It takes an E to make JOE and a B, G, T, W or Y to make JOB, JOG, JOT, JOW or JOY."),
+      ("What 3-letter words end in J?", ", ".join(w for w in g[1][1] if w[-1] == "J") + ". Each lets you drop the J after two common letters."),
+      ("How many J tiles are in Scrabble?", "One, worth 8 points. A word with two Js, such as HAJJ or JUJU, needs a blank for the second.")
+    ]),
+  _letter_page("x", 8,
+    f"The <strong>X is the friendliest big tile</strong>: 8 points, and five two-letter words to play it in. On a bonus square where it counts both across and down, a two-letter X play can beat a much longer word. {NEWER} may be missing.",
+    [("AX", "A chopping tool"), ("EX", "A former partner; the letter X"), ("OX", "A work animal of the cattle family"), ("XI", "A Greek letter"), ("XU", "A Vietnamese coin"), ("PYX", "A container for Communion bread"), ("ZAX", "A tool for cutting roof slates"), ("KEX", "A dry, hollow plant stalk"), ("RAX", "To stretch out (Scots)"), ("GOX", "Oxygen in gas form"), ("LOX", "Smoked salmon; liquid oxygen"), ("PAX", "A ceremonial kiss of peace"), ("OXO", "Containing oxygen"), ("XYST", "A covered walk or garden path"), ("CALX", "The residue left after heating a mineral"), ("ILEX", "The holly genus"), ("IXIA", "A South African flower"), ("FALX", "A sickle-shaped body part"), ("ROUX", "Flour and fat cooked to thicken a sauce"), ("CRUX", "The key point")],
+    lambda g: [
+      ("What 2-letter words have an X?", "Five: AX, EX, OX, XI and XU. Each scores 9 points before bonus squares."),
+      ("What short words start with X?", ", ".join(w for _, ws in g for w in ws if w[0] == "X") + "."),
+      ("How many points can a 2-letter X word score?", "Up to 50 from a triple-letter square. With X on the triple and AX or OX made both across and down, each word is worth 25 (24 for X plus 1).")
+    ]),
+  _letter_page("z", 10,
+    f"The <strong>Z is worth 10 points</strong>, level with Q for the highest tile, but it's far easier to play. Start with ZA and the three-letter words, then the four-letter ones that end in Z. {NEWER}, such as ZAS and ZEN, aren't shown.",
+    [("ZA", "Pizza, informally"), ("ADZ", "A tool for shaping wood"), ("AZO", "Containing nitrogen, in chemistry"), ("COZ", "A cousin, informally"), ("FEZ", "A brimless felt hat"), ("ZEK", "A prisoner in a Soviet labour camp"), ("ZAX", "A tool for cutting roof slates"), ("ZEE", "The letter Z"), ("ZIN", "Zinfandel wine"), ("ZOA", "Plural of zoon, a whole product of one fertilised egg"), ("PHIZ", "A face"), ("FRIZ", "To form into tight curls"), ("PREZ", "A president, informally"), ("OYEZ", "A court crier's call for silence"), ("CZAR", "A Russian emperor"), ("TZAR", "Another spelling of czar"), ("IZAR", "A long cotton garment worn by Muslim women"), ("ZARF", "A metal holder for a coffee cup"), ("ZORI", "A Japanese sandal"), ("ORZO", "Rice-shaped pasta")],
+    lambda g: [
+      ("What 2-letter words have a Z?", "ZA, short for pizza, is the only one in our list. It scores 11 points before bonus squares."),
+      ("What 3-letter words end in Z?", ", ".join(w for w in g[1][1] if w[-1] == "Z") + "."),
+      ("Can you play JAZZ, FUZZ or BUZZ in Scrabble?", "Yes, but the set has only one Z, so the second must be a blank worth 0. BUZZ then scores 14, FUZZ 15 and JAZZ 19.")
+    ]),
+  {
+    "slug": "words-without-vowels",
+    "h1": "Words Without Vowels",
+    "badge": "No A, E, I, O or U",
+    "card": f"{len(NO_VOWEL_WORDS)} words with no A, E, I, O or U.",
+    "title": f"{len(NO_VOWEL_WORDS)} Words Without Vowels (and {len(NO_VOWEL_NO_Y)} Without Y) | WordKit",
+    "meta_desc": f"{len(NO_VOWEL_WORDS)} valid words with no A, E, I, O or U, from HMM and NTH to RHYTHMS, including {len(NO_VOWEL_NO_Y)} with no Y either. With Scrabble points and meanings.",
+    "intro": f"Stuck with a rack of consonants? These <strong>{len(NO_VOWEL_WORDS)} tournament words have no A, E, I, O or U</strong>. Most use Y as the vowel sound, but {len(NO_VOWEL_NO_Y)} don't even have a Y.",
+    "groups": [("No vowels and no Y", sorted(NO_VOWEL_NO_Y, key=lambda w: (len(w), w)))] + [
+      (f"{n} letters, with Y", [w for w in NO_VOWEL_WORDS if len(w) == n and "Y" in w]) for n in range(2, 8) if any(len(w) == n and "Y" in w for w in NO_VOWEL_WORDS)],
+    "headers": ["Word", "Points", "Meaning"],
+    "rows": [[w, f"{scr_score(w)} pts", d] for w, d in [
+      ("CWM", "A steep-sided hollow on a mountain (Welsh)"), ("CRWTH", "An old Welsh stringed instrument"), ("NTH", "Being the last in a long series"), ("PHT", "A sound of mild annoyance"), ("PHPHT", "Another spelling of pht"), ("BRR", "A sound made when cold"), ("TSK", "To make a sound of disapproval"), ("TSKTSK", "To tsk again and again"), ("PSST", "A sound to catch someone's attention"),
+      ("PYX", "A container for Communion bread"), ("XYST", "A covered walk or garden path"), ("WYN", "An Old English letter"), ("WYND", "A narrow lane (Scots)"), ("SYZYGY", "Three bodies in space in a straight line"), ("XYLYL", "A chemical group"), ("FLYSCH", "A layered sandy rock"), ("GHYLL", "A ravine"), ("RHYTHM", "A regular beat"), ("SYLPH", "A slim, graceful person"), ("TRYST", "A meeting between lovers")]],
+    "faqs": [
+      ("What is the longest word without A, E, I, O or U?", "RHYTHMS, at 7 letters, is the longest everyday one. " + " and ".join(w for w in NO_VOWEL_WORDS if len(w) == 7 and w != "RHYTHMS") + " are the same length."),
+      ("Which words have no vowels and no Y?", ", ".join(sorted(NO_VOWEL_NO_Y, key=lambda w: (len(w), w))) + "."),
+      ("Is Y a vowel?", "It's both. Y is a consonant in YES and stands for a vowel sound in MYTH, which is why words like RHYTHM can be spelled without A, E, I, O or U.")
+    ]
+  },
+  {
+    "slug": "7-letter-bingo-words",
+    "h1": "The 200 Most Likely 7-Letter Bingo Words",
+    "badge": "+50 Bonus Plays",
+    "card": "The 200 seven-letter words you're most likely to draw.",
+    "title": "7-Letter Scrabble Words: 200 Likeliest Bingos | WordKit",
+    "meta_desc": f"Which 7-letter words are you most likely to draw in Scrabble? We ranked all {len(SEVENS):,} in our tournament list by tile odds. Learn these 200 bingos first.",
+    "intro": f"Playing all seven tiles earns a <strong>50-point bonus</strong>, called a bingo. We took all {len(SEVENS):,} seven-letter words in our tournament list and worked out how many ways each can be drawn from a full bag of 100 tiles, without blanks. These 200 come up most often, so they're the ones to learn first.",
+    "groups": [("Most likely: 1 to 50", [w.upper() for w in LIKELY_BINGOS[:50]]), ("51 to 100", [w.upper() for w in LIKELY_BINGOS[50:100]]), ("101 to 200", [w.upper() for w in LIKELY_BINGOS[100:]])],
+    "table_title": "The 30 Likeliest Bingos and Their Odds",
+    "headers": ["Word", "Points with bonus", "Chance of drawing it first"],
+    "rows": [[w.upper(), f"{scr_score(w) + 50} pts", f"1 in {round(math.comb(100, 7) / draw_ways(w), -2):,.0f}"] for w in LIKELY_BINGOS[:30]],
+    "faqs": [
+      ("What is the most likely 7-letter word in Scrabble?", f"ARENITE, RETINAE and TRAINEE share first place, as they're made of the same letters. The chance of drawing exactly those seven from a full bag is about 1 in {round(math.comb(100, 7) / draw_ways('trainee'), -2):,.0f}."),
+      ("Which six letters make the most bingos?", f"Of the well-known stems, SATIRE completes {stem_count('satire')} seven-letter words in our list, SATINE {stem_count('satine')} and RETINA {stem_count('retina')}. Keep those letters when you can and play off the rest."),
+      ("How many points is a bingo worth?", "50 points on top of the word's normal score, including any bonus squares. The 50 is added at the end and isn't doubled or tripled.")
+    ]
+  },
+]
+for lp in WORD_LIST_PAGES:
+    lp.setdefault("words", [w for _, ws in lp.get("groups", []) for w in ws])
 
 def nav_html(active_slug=""):
     primary = [
@@ -1283,10 +1406,17 @@ def build_tool_page(t):
         f.write(html)
 
 def build_word_list_page(lp):
-    chips = "".join(
-      f'<button type="button" class="word-chip" onclick="copyWord(\'{w}\')" title="Click to copy {w}">{w} <span style="font-size:10.5px;opacity:.65">{scr_score(w)}</span></button>'
-      for w in lp["words"]
-    )
+    def chip_row(words, gap="2rem"):
+        return f'<div class="word-chips" style="margin-bottom:{gap}">' + "".join(
+          f'<button type="button" class="word-chip" onclick="copyWord(\'{w}\')" title="Click to copy {w}">{w} <span style="font-size:10.5px;opacity:.65">{scr_score(w)}</span></button>'
+          for w in words
+        ) + "</div>"
+    if "groups" in lp:
+        chips = "\n".join(f'<h2 style="font-family:var(--font-serif);font-size:18px;margin-bottom:.6rem">{name} <span style="font-size:13px;color:var(--ink3)">({len(ws)})</span></h2>\n{chip_row(ws, "1.4rem")}' for name, ws in lp["groups"])
+    else:
+        chips = chip_row(lp["words"])
+    table_title = lp.get("table_title", "Worth Learning First" if "groups" in lp else "Complete Reference Table")
+    related = " · ".join(f'<a href="/{o["slug"]}">{o["h1"]}</a>' for o in WORD_LIST_PAGES if o is not lp)
     th_cells = "".join(f"<th>{h}</th>" for h in lp["headers"])
     tr_rows = "\n".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in lp["rows"])
     faq_html = "\n".join(
@@ -1341,9 +1471,9 @@ def build_word_list_page(lp):
         <div class="results-label">{len(lp["words"])} Quick-Copy Words (number = base Scrabble points)</div>
         <div class="results-count">Click any word chip to copy</div>
       </div>
-      <div class="word-chips" style="margin-bottom:2rem">{chips}</div>
+      {chips}
 
-      <h2 style="font-family:var(--font-serif);font-size:21px;margin-bottom:.75rem">Complete Reference Table</h2>
+      <h2 style="font-family:var(--font-serif);font-size:21px;margin-bottom:.75rem">{table_title}</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
           <thead><tr>{th_cells}</tr></thead>
@@ -1357,6 +1487,9 @@ def build_word_list_page(lp):
       <div class="faq-list">
         {faq_html}
       </div>
+      <h2 style="font-family:var(--font-serif);font-size:21px;margin:1.75rem 0 .75rem">More Word Lists</h2>
+      <p class="more-lists" style="line-height:1.9">{related}</p>
+      <p class="more-lists" style="margin-top:.75rem">Have your own letters? Try the <a href="/scrabble-tool">Scrabble word finder</a> or the <a href="/unscramble-tool">word unscrambler</a>.</p>
     </section>
   </div>
 </main>

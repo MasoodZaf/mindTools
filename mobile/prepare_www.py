@@ -77,6 +77,7 @@ LUCIDE = "1.89.0"
 # id: (name in the app, icon)
 CALCS = {
     "emi": ("Loan EMI", "landmark"), "salary": ("Salary", "wallet"), "tax": ("Income tax", "receipt-text"),
+    "pakistan-salary": ("Salary", "wallet"), "pakistan-income-tax": ("Income tax", "receipt-text"),
     "sip": ("SIP", "trending-up"), "compound": ("Compound interest", "chart-column"), "mortgage": ("Mortgage", "house"),
     "roi": ("ROI", "target"), "debt": ("Debt payoff", "credit-card"), "networth": ("Net worth", "scale"),
     "bmi": ("BMI", "activity"), "calorie": ("Calories", "flame"), "pregnancy": ("Due date", "baby"),
@@ -88,6 +89,7 @@ CALCS = {
     "tip": ("Tip and split", "hand-coins"), "discount": ("Discount", "tag"), "currency": ("Currency", "arrow-left-right"),
     "unit": ("Units", "ruler"),
 }
+REGION_NOTES = {"India": "Uses Indian tax rules and rupees.", "Pakistan": "Uses Pakistani tax rules for 1 July 2026 to 30 June 2027, in Pakistani rupees."}
 CATS = [("finance", "Finance"), ("health", "Health"), ("student", "Study"), ("utility", "Everyday"), ("fun", "Fun")]
 # No single headline number, or a deliberate button press: inputs first, then the result.
 INPUTS_FIRST = {"debt", "sleep", "unit", "love", "wyr"}
@@ -108,7 +110,9 @@ SOLVE = ["unscramble", "scrabble", "wordle", "anagram", "spellingbee", "rhyme", 
 PLAY = ["wordleplay", "crossword", "wordsearch", "hangman", "wordladder"]
 FULLSCREEN = {"wordleplay", "hangman"}
 WORD_LISTS = {"2-letter-scrabble-words": "Two-letter words", "q-without-u-words": "Q without U", "5-letter-wordle-words": "Five-letter words",
-              "high-scoring-scrabble-words": "High-scoring words", "vowel-heavy-words": "Vowel-heavy words"}
+              "high-scoring-scrabble-words": "High-scoring words", "vowel-heavy-words": "Vowel-heavy words",
+              "3-letter-scrabble-words": "Three-letter words", "short-j-words": "Short J words", "short-x-words": "Short X words",
+              "short-z-words": "Short Z words", "words-without-vowels": "Words without vowels", "7-letter-bingo-words": "Likeliest bingos"}
 PROSE = {"about": ("About", "info"), "contact": ("Contact", "mail"), "privacy": ("Privacy policy", "shield"), "terms": ("Terms of use", "file-text")}
 UI_ICONS = ["chevron-left", "chevron-right", "star", "share-2", "info", "x", "search", "house", "layout-grid", "settings", "sun-moon",
             "coins", "arrow-right", "calendar-days", "wand-sparkles", "gamepad-2", "list"]
@@ -234,7 +238,7 @@ class App:
 
 def calchive(app):
     js = app.read("app.js")
-    meta = {m[0]: m[1:] for m in re.findall(r"\{id:'(\w+)',(?:region:'(\w+)',)?cat:'(\w+)',title:'[^']*',desc:'([^']*)',tags:\[([^\]]*)\]", js)}
+    meta = {m[0]: m[1:] for m in re.findall(r"\{id:'([\w-]+)',(?:region:'(\w+)',)?cat:'(\w+)',title:'[^']*',desc:'([^']*)',tags:\[([^\]]*)\]", js)}
     if set(meta) != set(CALCS):
         raise SystemExit(f"calculator list changed: {set(meta) ^ set(CALCS)}")
     tools = []
@@ -255,13 +259,14 @@ def calchive(app):
         plain = " plain" if 'class="rp-main"' not in result else ""
         ans = f'<div class="ans{plain}" aria-live="polite">{result}</div>'
         fields = f'<div class="fields">{inputs}</div>'
-        india = f'<p class="note">{"Uses Indian university formulas." if cid == "cgpa" else "Uses Indian tax rules and rupees."}</p>' if region else ""
+        rules = "Uses Indian university formulas." if cid == "cgpa" else REGION_NOTES.get(region, "")
+        rules = f'<p class="note">{rules}</p>' if region else ""
         order = f'{fields}<div style="height:12px"></div>{ans}' if cid in INPUTS_FIRST else f'{ans}{fields}<div class="more">{grid}</div>'
         info = between(page, '<div class="cv-info" id="calc-info">', '<div class="related-panel">', cid).strip()
         info = info[:info.rindex("</div>")]
         formula = re.search(r"<code>(.*?)</code>", page[page.index('<div class="formula-callout">'):], re.S).group(1)
-        app.screen(f"{cid}-calculator.html", name + (" (India)" if region else ""),
-                   f'<main class="tool{" manual" if cid in MANUAL else ""}" id="calc-widget">{order}{india}<div class="duo"><button id="share">{icon("share-2")}Share</button><button id="info">{icon("info")}How it works</button></div></main>',
+        app.screen(f"{cid}-calculator.html", name + (f" ({region})" if region else ""),
+                   f'<main class="tool{" manual" if cid in MANUAL else ""}" id="calc-widget">{order}{rules}<div class="duo"><button id="share">{icon("share-2")}Share</button><button id="info">{icon("info")}How it works</button></div></main>',
                    sheet=f"<p>{desc_html}</p><h4>Formula</h4><code>{formula}</code>{info}",
                    actions=f'<button class="ib" id="fav" aria-label="Favourite">{icon("star")}</button>', info_in_bar=False,
                    attrs=f' data-calc-id="{cid}" data-ads')
@@ -319,8 +324,9 @@ def wordkit(app):
     for slug, name in WORD_LISTS.items():
         sec = between(app.read(f"{slug}.html"), '<section class="tl-main">', "</section>", slug)
         intro = re.search(r'<p class="tool-desc">(.*?)</p>', sec, re.S).group(1)
-        chips = sec[sec.index('<div class="word-chips"'):]
-        chips = chips[:chips.index("</div>") + 6]
+        # Each group of words, with its heading when the list has more than one.
+        chips = "".join((f'<h2 class="sec">{h.strip()}</h2>' if h else "") + c for h, c in
+                        re.findall(r'(?:<h2[^>]*>([^<]*)<span[^>]*>\(\d+\)</span></h2>\s*)?(<div class="word-chips".*?</div>)', sec, re.S))
         app.screen(f"{slug}.html", name, f'<main class="tool">{chips}</main>', sheet=f"<p>{intro}</p>")
     rows = lambda ids: '<div class="list">' + "".join(app.row(f"/{t}-tool.html", *TOOLS[t]) for t in ids) + "</div>"
     lists = "".join(app.row(f"/{s}.html", n, "list") for s, n in WORD_LISTS.items())
