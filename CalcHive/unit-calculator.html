@@ -23,9 +23,9 @@
 <meta name="twitter:description" content="Convert metric and imperial units simultaneously across Weight (kg/lbs), Length (m/ft/mi), Temperature (°C/°F/K), Volume, Speed, and Area.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
 <link rel="stylesheet" href="/style.css">
 <script>
 (function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
@@ -47,7 +47,13 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "dateModified": "2026-12-03"
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oryxenlabs.com/#organization",
+        "name": "Oryxen Labs",
+        "url": "https://oryxenlabs.com"
+      },
+      "dateModified": "2026-12-08"
     },
     {
       "@type": "BreadcrumbList",
@@ -218,7 +224,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-brand">CalcHive</div>
-      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. Calculations stay on your device. No signup.</div>
     </div>
     <div class="footer-col">
       <h4>Popular Tools</h4>
@@ -240,6 +246,7 @@
     <div class="footer-col">
       <h4>Company & Info</h4>
       <a href="/about">About & Methodology</a>
+      <a href="/blog/emi-calculated-formula-worked-example">Guide: How EMI Is Calculated</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms & Disclaimer</a>
       <a href="/contact">Contact</a>
@@ -247,7 +254,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>© 2026 Oryxen Labs. Calculations are for informational & educational use.</span>
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>

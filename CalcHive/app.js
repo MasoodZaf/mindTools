@@ -201,8 +201,14 @@ const CURRENCY_ZONES = {
   TTD:'America/Port_of_Spain'
 };
 
+/* Values from a shared link. New links carry them after '#', which browsers never send to a
+   server; older '?' links still work. The values are then taken out of the address bar, so ad
+   and analytics scripts that read the page address can't see someone's salary or weight. */
+const SHARED_PARAMS = new URLSearchParams(location.hash.includes('=') ? location.hash.slice(1) : location.search);
+if(document.body.dataset.calcId && (location.search || location.hash.includes('='))) history.replaceState(null, '', location.pathname);
+
 function detectDefaultCurrency(){
-  const shared = new URLSearchParams(location.search).get('cur');   /* a shared link keeps its sender's currency */
+  const shared = SHARED_PARAMS.get('cur');   /* a shared link keeps its sender's currency */
   if(shared && CURRENCIES[shared]) return shared;
   const saved = LS.get('ch-cur', null);
   if(saved && CURRENCIES[saved]) return saved;
@@ -456,22 +462,23 @@ function shareResult(title, valId, sub){
 
 function buildShareURL(){
   const url = new URL(window.location.href);
-  url.search = '';
-  if(activeCur) url.searchParams.set('cur', activeCur);
+  const params = new URLSearchParams();
+  if(activeCur) params.set('cur', activeCur);
   document.querySelectorAll('#calc-widget input, #calc-widget select').forEach(el => {
-    if(el.id && el.type !== 'button' && el.value !== '') url.searchParams.set(el.id, el.value);
+    if(el.id && el.type !== 'button' && el.value !== '') params.set(el.id, el.value);
   });
+  url.search = '';
+  url.hash = params.toString();
   return url.toString();
 }
 
 function copyDeepLink(){
   const link = buildShareURL();
-  history.replaceState(null, '', link);
-  navigator.clipboard.writeText(link).then(()=>toast('Parameterized calculation link copied!')).catch(()=>{});
+  navigator.clipboard.writeText(link).then(()=>toast('Link copied!')).catch(()=>{});
 }
 
 function applyURLParams(){
-  const params = new URLSearchParams(window.location.search);
+  const params = SHARED_PARAMS;
   let hasParams = false;
   if(params.get('cur') && CURRENCIES[params.get('cur')]){
     activeCur = params.get('cur');

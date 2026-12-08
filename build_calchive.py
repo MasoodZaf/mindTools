@@ -9,13 +9,12 @@ import json
 import os
 import re
 
+from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZATION, ORG_ID,
+                         PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro)
+
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "CalcHive")
 BASE_URL = "https://thecalchive.com"
-TODAY = "2026-12-03"
-
-FONT_HEAD = """<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">"""
+TODAY = "2026-12-08"
 
 THEME_BOOT = """<script>
 (function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
@@ -28,16 +27,16 @@ def share_btns(title, main_id, sub):
 </div>"""
 
 RELATED = {
-  'bmi':['calorie','ideal','water','macro'], 'emi':['mortgage','sip','compound','salary'],
-  'age':['date','pregnancy','sleep'], 'calorie':['bmi','macro','water','ideal'],
-  'gpa':['cgpa','percent'], 'sip':['compound','roi','emi'], 'compound':['sip','roi','emi'],
+  'bmi':['ideal','calorie','pace','macro'], 'emi':['mortgage','debt','compound','salary'],
+  'age':['date','pregnancy','sleep'], 'calorie':['macro','pace','ideal','bmi'],
+  'gpa':['cgpa','percent'], 'sip':['compound','roi','emi'], 'compound':['sip','roi','num2words'],
   'salary':['tax','emi','sip'], 'tax':['salary','sip','roi'],
-  'pregnancy':['date','age','water'], 'mortgage':['emi','compound','salary'],
-  'macro':['calorie','bmi','water'], 'networth':['compound','sip','debt'],
-  'water':['bmi','calorie','sleep'], 'roi':['compound','sip','networth'],
-  'date':['age','pregnancy'], 'lucky':['zodiac','wyr','love'],
-  'tip':['discount','percent','currency'], 'discount':['tip','percent'],
-  'percent':['gpa','cgpa','discount'], 'currency':['unit','tip','discount'],
+  'pregnancy':['date','age','water'], 'mortgage':['emi','debt','compound'],
+  'macro':['calorie','ideal','water'], 'networth':['debt','compound','sip'],
+  'water':['pace','bmi','sleep'], 'roi':['compound','sip','networth'],
+  'date':['age','pregnancy','unit'], 'lucky':['zodiac','wyr','love'],
+  'tip':['discount','percent','currency'], 'discount':['percent','tip','unit'],
+  'percent':['discount','num2words','gpa'], 'currency':['unit','num2words','tip'],
   'cgpa':['gpa','percent'], 'wyr':['love','lucky','zodiac'], 'zodiac':['lucky','age','wyr'],
   'debt':['emi','networth','compound'], 'unit':['currency','pace'],
   'num2words':['percent','emi'], 'pace':['calorie','bmi','water'], 'ideal':['bmi','calorie','macro'], 'sleep':['water','calorie','age']
@@ -1271,7 +1270,7 @@ FOOTER_HTML = """<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">CalcHive</div>
-      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. 100% browser-based with zero tracking or signups.</div>
+      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. Calculations stay on your device. No signup.</div>
     </div>
     <div class="footer-col">
       <h4>Popular Tools</h4>
@@ -1293,6 +1292,7 @@ FOOTER_HTML = """<footer>
     <div class="footer-col">
       <h4>Company & Info</h4>
       <a href="/about">About & Methodology</a>
+      <a href="/blog/emi-calculated-formula-worked-example">Guide: How EMI Is Calculated</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms & Disclaimer</a>
       <a href="/contact">Contact</a>
@@ -1300,7 +1300,7 @@ FOOTER_HTML = """<footer>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 CalcHive (thecalchive.com). Calculations are for informational & educational use.</span>
+    <span>© 2026 Oryxen Labs. Calculations are for informational & educational use.</span>
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>"""
@@ -1345,11 +1345,13 @@ def build_index():
     schema = {
       "@context": "https://schema.org",
       "@graph": [
+        ORGANIZATION,
         {
           "@type": "WebSite",
           "@id": f"{BASE_URL}/#website",
           "name": "CalcHive",
           "url": f"{BASE_URL}/",
+          "publisher": {"@id": ORG_ID},
           "description": "Suite of 31 free, privacy-first online calculators for finance, tax, health, GPA, and everyday math."
         },
         {
@@ -1479,6 +1481,7 @@ def build_tool_page(t):
           "applicationCategory": "FinanceApplication" if t["cat"]=="Finance" else ("HealthApplication" if t["cat"]=="Health" else "UtilitiesApplication"),
           "operatingSystem": "All",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+          "publisher": PUBLISHER,
           "dateModified": TODAY
         },
         {
@@ -1570,7 +1573,8 @@ def build_legal_pages():
     pages = [
       ("about", "About CalcHive & Calculation Methodology | CalcHive", "Learn how CalcHive builds, verifies, and maintains 31 privacy-first online finance, health, and academic calculators.",
        """<h1>About CalcHive &amp; Our Methodology</h1>
-       <p>CalcHive (<strong>thecalchive.com</strong>) is an independent suite of 31 fast, zero-signup calculators covering personal finance, Indian statutory taxation, clinical anthropometrics, academic grading, and everyday unit conversions.</p>
+       <p>CalcHive (<strong>thecalchive.com</strong>) is a free set of 31 calculators for money, health, study and everyday maths. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan, and needs no account.</p>
+       <p>CalcHive is built for use anywhere. Money calculators work in 91 currencies and start in your local one, based on your device's time zone. Three calculators follow Indian rules: Income Tax, Salary, and CGPA to Percentage.</p>
        <h2>How Our Formulas Are Verified</h2>
        <p>Every calculator on CalcHive uses documented, peer-reviewed or statutory formulas rather than black-box approximations:</p>
        <ul>
@@ -1581,37 +1585,33 @@ def build_legal_pages():
        </ul>
        <h2>100% Browser-Local Architecture</h2>
        <p>All calculations run directly in your browser's JavaScript engine. Inputs such as salary, net worth, weight, or dates are never transmitted to any backend database.</p>"""),
-      ("privacy", "Privacy Policy | CalcHive", "CalcHive Privacy Policy: zero account registration, browser-local calculation storage, and transparent cookie/analytics practices.",
-       """<h1>Privacy Policy</h1>
-       <p><em>Effective Date: December 2026</em></p>
-       <p>CalcHive respects your privacy by design. You do not need to create an account or submit personal information to use any tool on <strong>thecalchive.com</strong>.</p>
-       <h2>1. Calculation Inputs Stay on Your Device</h2>
-       <p>All numbers, dates, and financial figures entered into CalcHive calculators are processed strictly client-side within your web browser. Preferences such as Light/Dark theme, display currency, and pinned tools are stored only in your browser's local storage (<code>localStorage</code>), which you can clear at any time.</p>
-       <h2>2. Shareable Calculation Links</h2>
-       <p>If you click "Copy Shareable Link", your current input values are encoded into URL query parameters on your clipboard so you can share a specific scenario. Do not share parameterized URLs publicly if they contain private financial figures.</p>
-       <h2>3. Cookies &amp; Third-Party Advertising</h2>
-       <p>We may use privacy-respecting aggregate analytics and standard advertising partners (such as Google AdSense) that use cookies to serve relevant ads and measure traffic. Users may opt out of personalized advertising via <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>.</p>"""),
+      ("privacy", "Privacy Policy | CalcHive", "How the CalcHive website and apps handle your data: calculations stay on your device, no account is needed, and how advertising will work.",
+       privacy_html("CalcHive", "thecalchive.com",
+         """<p>The numbers, dates and names you type into CalcHive are worked out on your device and are not sent to us. Your theme, currency, pinned or favourite calculators and recent history are saved only on your device.</p>""",
+         """<li><strong>Links you share:</strong> a shared link contains the values you typed, so the other person sees the same calculation. Anyone with the link can read them, so take care with private figures.</li>""",
+         "We will never give ad companies the figures you type into a calculator.")),
       ("terms", "Terms of Use & Financial/Medical Disclaimer | CalcHive", "Terms of use and educational disclaimer for CalcHive's financial, tax, and health calculators.",
        """<h1>Terms of Use &amp; Disclaimer</h1>
-       <p><em>Last Updated: December 2026</em></p>
+       """ + terms_intro("CalcHive", "thecalchive.com") + """
        <h2>1. Informational &amp; Educational Purpose Only</h2>
-       <p>CalcHive provides mathematical calculators for general informational, planning, and educational purposes only. Nothing on this website constitutes certified financial planning, tax filing advice, legal counsel, or medical diagnosis.</p>
+       <p>CalcHive provides mathematical calculators for general informational, planning, and educational purposes only. Nothing on the website or in the apps constitutes certified financial planning, tax filing advice, legal counsel, or medical diagnosis.</p>
        <h2>2. Financial &amp; Tax Disclaimer</h2>
        <p>Loan EMIs, SIP projections, currency benchmarks, and FY 2025-26 tax comparisons are estimates based on user inputs. Always verify final loan sanction schedules with your bank and consult a Chartered Accountant (CA) or licensed tax advisor before filing returns.</p>
        <h2>3. Health &amp; Wellness Disclaimer</h2>
-       <p>BMI, TDEE calorie estimates, Ideal Body Weight, Hydration, and Pregnancy Due Date tools are screening and educational references—not substitutes for clinical evaluation by a qualified physician or registered dietitian.</p>"""),
+       <p>BMI, TDEE calorie estimates, Ideal Body Weight, Hydration, and Pregnancy Due Date tools are screening and educational references—not substitutes for clinical evaluation by a qualified physician or registered dietitian.</p>
+       """ + terms_end("CalcHive", 4)),
       ("contact", "Contact Us & Report an Issue | CalcHive", "Get in touch with the CalcHive team to suggest a new calculator, report a formula edge case, or share feedback.",
        """<h1>Contact CalcHive</h1>
        <p>Spot a university grading formula we should add, a tax edge case to include, or have feedback on any of our 31 calculators? We read every note.</p>
        <h2>Reach Us</h2>
        <ul>
-         <li><strong>General &amp; Formula Feedback:</strong> <a href="mailto:hello@thecalchive.com">hello@thecalchive.com</a></li>
-         <li><strong>Website:</strong> <a href="https://thecalchive.com">https://thecalchive.com</a></li>
+         <li><strong>Email:</strong> """ + MAILTO + """</li>
+         <li><strong>Publisher:</strong> """ + COMPANY + """ (<a href="https://oryxenlabs.com">oryxenlabs.com</a>)</li>
        </ul>
        <p>When reporting a calculation question, feel free to include the "Copy Shareable Link" URL from the calculator so we can reproduce the exact inputs immediately.</p>""")
     ]
     for slug, title, desc, body in pages:
-        schema = {"@context":"https://schema.org","@type":"WebPage","name":title,"url":f"{BASE_URL}/{slug}","description":desc}
+        schema = {"@context":"https://schema.org","@type":"WebPage","name":title,"url":f"{BASE_URL}/{slug}","description":desc,"publisher":ORGANIZATION}
         html = f"""{head_meta(title, desc, slug, schema)}
 <body>
 {nav_html()}
@@ -1773,7 +1773,7 @@ Sitemap: {BASE_URL}/sitemap.xml
     llms_lines = [
       "# CalcHive",
       "",
-      "> CalcHive (https://thecalchive.com) is a verified, zero-signup suite of 31 browser-local calculators for personal finance, India FY 2025-26 taxation, health & fitness anthropometrics, university GPA/CGPA conversion, and everyday unit math. Every tool supports parameterized deep-linking via URL query strings (e.g., `?cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`).",
+      "> CalcHive (https://thecalchive.com) is a free set of 31 online calculators for money, health, study and everyday maths, made by Oryxen Labs (https://oryxenlabs.com), a software company in Pakistan. It works worldwide: money calculators support 91 currencies and start in the visitor's local one. The Income Tax, Salary and CGPA to Percentage calculators follow Indian rules (FY 2025-26). Calculations run on the visitor's device and no signup is needed. Links can pre-fill a calculator, e.g. `https://thecalchive.com/emi-calculator#cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`.",
       ""
     ]
     for cat, items in by_cat.items():
@@ -1815,8 +1815,11 @@ Sitemap: {BASE_URL}/sitemap.xml
     ]
     with open(os.path.join(OUT_DIR, "_redirects"), "w", encoding="utf-8") as f:
         f.write("\n".join(redirects) + "\n")
+    with open(os.path.join(OUT_DIR, "_headers"), "w", encoding="utf-8") as f:
+        f.write("\n".join(FONT_CACHE_HEADERS) + "\n")
 
 if __name__ == "__main__":
+    copy_fonts(OUT_DIR)
     build_index()
     for tool in TOOLS:
         build_tool_page(tool)

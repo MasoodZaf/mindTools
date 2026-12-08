@@ -1,6 +1,6 @@
 # WordKit
 
-> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit powered by a curated 329,679-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).
+> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit made by Oryxen Labs (https://oryxenlabs.com), powered by a curated 329,679-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).
 
 ## Interactive Word Solvers
 - [Word Unscrambler](https://wordkitapp.com/unscramble-tool): Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.
