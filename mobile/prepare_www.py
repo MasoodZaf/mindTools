@@ -24,6 +24,15 @@ SITES = {
     "wordkit": {"src": "WordKit", "origin": "https://wordkitapp.com", "js": "wk-app.js", "css": "wk-style.css", "name": "WordKit"},
     "calchive": {"src": "CalcHive", "origin": "https://thecalchive.com", "js": "app.js", "css": "style.css", "name": "CalcHive"},
 }
+# AdMob banner slots. Keep AD_TESTING on for every tester build: testers tapping real ads counts
+# as invalid traffic and can get the AdMob account suspended. Turn it off only for the public release.
+# Tester builds carry Google's public demo slots, so they can't request a real ad at all.
+AD_TESTING = True
+AD_DEMO_UNITS = {"android": "ca-app-pub-3940256099942544/9214589741", "ios": "ca-app-pub-3940256099942544/2435281174"}
+AD_UNITS = {
+    "calchive": {"android": "ca-app-pub-5150877943376717/1253721851", "ios": "ca-app-pub-5150877943376717/8857266749"},
+    "wordkit": {"android": "ca-app-pub-5150877943376717/4918021735", "ios": "ca-app-pub-5150877943376717/8665695055"},
+}
 APP_DIR = os.path.join(ROOT, "mobile", "shared", "app")
 FONT_DIR = os.path.join(ROOT, "mobile", "shared", "fonts")
 FONT_CSS_URL = ("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700"
@@ -154,6 +163,7 @@ class App:
         theme = ("JSON.parse(localStorage.getItem('ch-theme'))" if key == "calchive" else "localStorage.getItem('wk-theme')")
         self.boot = (f"<script>(function(){{var t;try{{t={theme}}}catch(e){{}}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}})();"
                      f"window.__publicURL=function(){{return '{self.site['origin']}'+location.pathname.replace(/\\/index\\.html$/,'/').replace(/\\.html$/,'')+location.search}};"
+                     f"window.AD_CONFIG={json.dumps(AD_DEMO_UNITS if AD_TESTING else AD_UNITS[key])};"
                      # Slide direction has to be known before the new screen first paints.
                      "addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var a=window.navigation&&navigation.activation;"
                      "e.viewTransition.types.add(a&&a.navigationType==='traverse'?'back':'fwd')});"
@@ -215,7 +225,7 @@ class App:
         links = "".join(self.row(f"/{k}.html", n, ic) for k, (n, ic) in PROSE.items())
         return (f'<h1>Settings</h1><div class="list"><label class="row"><span class="bx">{icon("sun-moon")}</span><span>Appearance</span>'
                 f'<select id="set-theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>{extra}</div>'
-                f'<h2 class="sec">About</h2><div class="list">{links}</div><p class="note">{self.site["name"]} {version}. Made by Oryxen Labs.</p>')
+                f'<h2 class="sec">About</h2><div class="list">{links}<button class="row" id="ad-privacy" hidden><span class="bx">{icon("shield")}</span><span>Ad privacy choices</span>{icon("chevron-right")}</button></div><p class="note">{self.site["name"]} {version}. Made by Oryxen Labs.</p>')
 
     def prose(self):
         for k, (name, _) in PROSE.items():
@@ -254,7 +264,7 @@ def calchive(app):
                    f'<main class="tool{" manual" if cid in MANUAL else ""}" id="calc-widget">{order}{india}<div class="duo"><button id="share">{icon("share-2")}Share</button><button id="info">{icon("info")}How it works</button></div></main>',
                    sheet=f"<p>{desc_html}</p><h4>Formula</h4><code>{formula}</code>{info}",
                    actions=f'<button class="ib" id="fav" aria-label="Favourite">{icon("star")}</button>', info_in_bar=False,
-                   attrs=f' data-calc-id="{cid}"')
+                   attrs=f' data-calc-id="{cid}" data-ads')
         tag_list = re.findall(r"'([^']*)'", tags)
         tools.append({"id": cid, "name": name, "icon": ic, "region": region, "cat": cat, "tags": desc + " " + " ".join(tag_list),
                       "sub": ", ".join(tag_list).capitalize() if tag_list else "", "href": f"/{cid}-calculator.html"})
@@ -305,7 +315,7 @@ def wordkit(app):
         area = area.replace("<main>", "").replace("</main>", "")
         app.screen(f"{tid}-tool.html", name, f'<main class="tool {"hang" if tid == "hangman" else ""}">{area}</main>',
                    sheet=(f"<p>{desc.group(1)}</p>" if desc else "") + side, cls="game" if tid in FULLSCREEN else "",
-                   attrs=f' data-tool-id="{tid}"' + (f' data-dict-src="{src.group(1)}"' if src else ""))
+                   attrs=f' data-tool-id="{tid}"' + (' data-ads' if tid in SOLVE else '') + (f' data-dict-src="{src.group(1)}"' if src else ""))
     for slug, name in WORD_LISTS.items():
         sec = between(app.read(f"{slug}.html"), '<section class="tl-main">', "</section>", slug)
         intro = re.search(r'<p class="tool-desc">(.*?)</p>', sec, re.S).group(1)

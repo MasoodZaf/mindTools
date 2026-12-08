@@ -11,7 +11,7 @@ import os
 import re
 
 from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZATION, ORG_ID,
-                         PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro)
+                         PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro, write_ads_txt)
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT_DIR, "WordKit")
@@ -1580,6 +1580,7 @@ def apply_count_tokens():
 
 if __name__ == "__main__":
     copy_fonts(OUT_DIR)
+    write_ads_txt(OUT_DIR)
     build_index()
     for t in TOOLS:
         build_tool_page(t)
