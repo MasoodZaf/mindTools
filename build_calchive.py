@@ -181,7 +181,7 @@ TOOLS = [
     "meta_desc": "Work out your monthly take-home salary in Pakistan for 2026-27 after FBR income tax and EOBI, and see how much less tax you pay than last year.",
     "sub": "Find your monthly take-home pay in Pakistan after income tax and EOBI, using the slabs in force from 1 July 2026 to 30 June 2027.",
     "widget": f"""<div class="field-group"><label class="field-label" for="pks-gross">Gross Monthly Salary <span>Rs</span></label><input type="number" id="pks-gross" value="200000" min="0" step="any"></div>
-<div class="field-group"><label class="field-label" for="pks-med">Medical Allowance Included in It (tax-free up to 10% of basic) <span>Rs</span></label><input type="number" id="pks-med" value="0" min="0" step="any"></div>
+<div class="field-group"><label class="field-label" for="pks-med">Tax-Free Medical Allowance per Month (0 if unsure) <span>Rs</span></label><input type="number" id="pks-med" value="0" min="0" step="any"></div>
 <div class="field-group"><label class="field-label" for="pks-eobi">EOBI per Month (0 if not deducted) <span>Rs</span></label><input type="number" id="pks-eobi" value="407" min="0" step="any"></div>
 <div class="field-group"><label class="field-label" for="pks-other">Provident Fund and Other Deductions per Month <span>Rs</span></label><input type="number" id="pks-other" value="0" min="0" step="any"></div>
 <button type="button" class="calc-btn" onclick="calcPkSalary()">Calculate Take-Home Pay</button>
@@ -218,7 +218,7 @@ TOOLS = [
     "faqs": [
       ("How much salary is tax-free in Pakistan in 2026-27?", "Taxable salary up to Rs 600,000 a year, or Rs 50,000 a month, is tax-free. Up to Rs 1,200,000 a year, the tax is only 1% of the amount above Rs 600,000."),
       ("How much tax do I pay on a salary of Rs 100,000 a month in Pakistan?", "Rs 500 a month. Rs 100,000 a month is Rs 1,200,000 a year, and the tax is 1% of the Rs 600,000 above the tax-free limit: Rs 6,000 a year."),
-      ("Is medical allowance taxable in Pakistan?", "A medical allowance is tax-free up to 10% of basic salary, as long as your job doesn't also give you free treatment or pay back your medical bills. Anything above that is taxed as salary. This calculator never counts more than one eleventh of gross pay as tax-free, because that is the most the 10% rule can allow."),
+      ("Is medical allowance taxable in Pakistan?", "A medical allowance is tax-free up to 10% of basic salary, as long as your job doesn't also give you free treatment or pay back your medical bills. Anything above that is taxed as salary. For example, with basic pay of Rs 100,000 and a medical allowance of Rs 15,000, only Rs 10,000 is tax-free. Enter just the tax-free part in the calculator, and ask your payroll office if you are not sure."),
       ("Does a provident fund contribution reduce my income tax?", "Your own provident fund contribution comes out of your pay but does not lower your taxable salary, so this calculator takes it off after tax."),
       ("How much is the EOBI deduction from salary?", "The employee's share is 1% of the minimum wage: Rs 407 a month on the Rs 40,700 wage that applies from 1 July 2026. The employer pays 5%. EOBI doesn't rise with your salary, and not every job is covered, so check your payslip."),
       ("Do teachers still get the 25% tax rebate?", "No. The 25% reduction for full-time teachers and researchers ended after tax year 2025, so it is not applied here.")

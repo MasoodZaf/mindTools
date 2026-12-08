@@ -95,8 +95,8 @@ CATS = [("finance", "Finance"), ("health", "Health"), ("student", "Study"), ("ut
 INPUTS_FIRST = {"debt", "sleep", "unit", "love", "wyr"}
 MANUAL = {"love"}
 TOOLS = {
-    "unscramble": ("Unscramble", "shuffle", "Every word in your letters"), "scrabble": ("Scrabble finder", "grid-3x3", "Best plays for your rack"),
-    "wordle": ("Wordle helper", "list-filter", "Narrow down the answer"), "anagram": ("Anagrams", "repeat", "Same letters, new word"),
+    "unscramble": ("Unscramble", "shuffle", "Every word in your letters"), "scrabble": ("Tile word finder", "grid-3x3", "Best plays for your rack"),
+    "wordle": ("Five-letter helper", "list-filter", "Narrow down the answer"), "anagram": ("Anagrams", "repeat", "Same letters, new word"),
     "spellingbee": ("Spelling bee", "hexagon", "All words and pangrams"), "rhyme": ("Rhymes", "music", "Perfect and near rhymes"),
     "random": ("Random words", "dices", "For games and prompts"),
     "wordleplay": ("Daily word", "calendar-days", "Guess it in six tries"), "crossword": ("Mini crossword", "puzzle", "A quick 5×5 grid"),
@@ -318,6 +318,9 @@ def wordkit(app):
             k = area.rindex("</div>")
             area = area[:k] + area[k + 6:]
         area = area.replace("<main>", "").replace("</main>", "")
+        if tid == "wordleplay":                          # round blue and orange tiles, see app.css
+            for old, new in (("--tile-green-bd", "--dw-right-ink"), ("Green Tile", "Blue"), ("--tile-yellow-bd", "--dw-near-ink"), ("Yellow Tile", "Orange"), ("Grey Tile", "Grey")):
+                side = replace_exact(side, old, new, tid)
         app.screen(f"{tid}-tool.html", name, f'<main class="tool {"hang" if tid == "hangman" else ""}">{area}</main>',
                    sheet=(f"<p>{desc.group(1)}</p>" if desc else "") + side, cls="game" if tid in FULLSCREEN else "",
                    attrs=f' data-tool-id="{tid}"' + (' data-ads' if tid in SOLVE else '') + (f' data-dict-src="{src.group(1)}"' if src else ""))
@@ -344,8 +347,26 @@ def wordkit(app):
     js = replace_exact(js, "/unscramble-tool?q=", "/unscramble-tool.html?q=", "wk-app.js")
     js = replace_exact(js, "Type on your keyboard or tap the letters below", "Tap the letters below", "wk-app.js")
     js = replace_exact(js, "tournament-valid plays (ENABLE list + official 2-letter words · blank tiles = 0 pts · 7-tile Bingo = +50)", "tournament-valid plays · tap to copy", "wk-app.js")
+    js = replace_exact(js, "s==='correct'?'🟩':s==='present'?'🟨':'⬛'", "s==='correct'?'🔵':s==='present'?'🟠':'⚪'", "wk-app.js")
     js = js.replace("then click tiles", "then tap tiles")
     return js.replace("(click any word to copy)", "· tap to copy").replace("or click its first", "or tap its first")
+
+
+# Other companies' trademarks stay out of the app (the website and the legal notice in Terms keep them).
+NEUTRAL = [("Scrabble Word Finder", "Tile Word Finder"), ("Wordle Helper", "Five-Letter Helper"), ("scrabble:'Scrabble'", "scrabble:'Tile Words'"),
+           ("Scrabble players, Wordle enthusiasts", "tile-game players, five-letter puzzle fans"), ("North American Scrabble", "North American tournament"),
+           ("Scrabble and Words With Friends player", "tile-game player"), ("High Scrabble Score", "High Tile Score"), ("a Scrabble game", "a tile game"),
+           ("Scrabble rack letters", "Your rack letters"), ("In Scrabble,", "In tile games,"), ("Tournament Scrabble", "Tournament Play")]
+
+
+def neutral(text, name):
+    for old, new in NEUTRAL:
+        text = text.replace(old, new)
+    text = re.sub(r"\b(?:Scrabble|Wordle) ", "", text)
+    left = re.search(r".{0,40}(?:\b(?:Scrabble|Wordle)\b|Words With Friends).{0,40}", text)
+    if left:
+        raise SystemExit(f"{name}: trademark left in the app text: {left.group(0)!r}; add it to NEUTRAL")
+    return text
 
 
 def replace_exact(text, old, new, name):
@@ -373,6 +394,12 @@ def main(key):
     app.prose()
 
     pages = [f for f in os.listdir(app.www) if f.endswith(".html")]
+    if key == "wordkit":
+        for f in pages + ["wk-app.js"]:
+            if f != "terms.html":
+                path = os.path.join(app.www, f)
+                text = neutral(open(path, encoding="utf-8").read(), f)
+                open(path, "w", encoding="utf-8").write(text)
     broken = set()
     for f in pages:
         text = open(os.path.join(app.www, f), encoding="utf-8").read()

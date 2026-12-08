@@ -1264,7 +1264,7 @@ function calcPkSalary(){
   const gross = num('pks-gross'), eobi = num('pks-eobi'), other = num('pks-other');
   if(!gross){ showCalcError('Enter your gross monthly salary.'); return; }
   showCalcError('');
-  /* Exempt up to 10% of basic pay. Basic + allowance can't exceed gross, so never more than gross / 11. */
+  /* The user enters only the exempt part (at most 10% of basic pay). Safety cap: basic + allowance can't exceed gross, so never more than gross / 11. */
   const medical = Math.min(num('pks-med'), gross / 11);
   const taxable = Math.round((gross - medical) * 12);
   const tax = pkTax(taxable, 'salaried').total;

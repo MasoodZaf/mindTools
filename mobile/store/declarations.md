@@ -1,0 +1,47 @@
+# Store declarations (proposed answers, for approval before anything is declared)
+
+The same answers fit both apps unless noted. They describe the public build, where AdMob shows real
+ads. Ad data answers follow Google's own pages:
+https://developers.google.com/admob/android/privacy/play-data-disclosure and
+https://developers.google.com/admob/ios/privacy/data-disclosure
+
+## Google Play
+
+| Question | Answer |
+|---|---|
+| Privacy policy | https://wordkitapp.com/privacy, https://thecalchive.com/privacy |
+| App access | Everything is available without signing in |
+| Ads | Yes, contains ads |
+| Advertising ID | Yes, for advertising, analytics and fraud prevention |
+| Target audience | 13 and over; not designed for children |
+| Government app, news app | No |
+| Financial features (CalcHive) | None: it only calculates, and offers no loans, accounts or payments |
+| Health features (CalcHive) | Yes: BMI, calories, sleep and due date. Not a medical device. WordKit: none |
+| Content rating | No violence, sexual content, drugs, gambling, user chat or location sharing |
+
+Data safety: collected and shared by the ad SDK, encrypted in transit, for advertising, analytics
+and fraud prevention:
+
+- Approximate location (worked out from the IP address)
+- App interactions
+- Crash logs and diagnostics
+- Device or other IDs
+
+Calculator inputs, letters and favourites stay on the device, so they are not declared.
+
+## Apple
+
+App privacy, taken from the privacy manifests of the Google SDKs inside WordKit iOS build 5. Purposes:
+third-party advertising, developer advertising and analytics, except crash data (analytics only). The
+consent SDK adds "app functionality" to location, performance and product interaction.
+
+| Data | Linked to the person | Used for tracking |
+|---|---|---|
+| Coarse location | Yes | No |
+| Device ID | Yes | Yes |
+| Product interaction | Yes | No |
+| Advertising data | Yes | No |
+| Performance, crash and other diagnostic data | No | No |
+
+Age rating: answer "none" to all content questions and "yes" to advertising. CalcHive also has
+health topics, which makes it 9+ (WordKit is 4+). Trader status waits for the company-name change on the Apple account.
