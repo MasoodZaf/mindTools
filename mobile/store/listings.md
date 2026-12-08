@@ -1,7 +1,7 @@
 # Store listings
 
 Saved as drafts in Play Console and App Store Connect on 8 December 2026; nothing sent for review.
-Play contact details are still empty: that form has only a "Save and publish" button.
+Play contact details (support@oryxenlabs.com and each website, no phone) were published on 2026-12-08.
 
 | Category | Apple | Play |
 |---|---|---|
