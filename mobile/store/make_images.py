@@ -5,8 +5,8 @@
 
 Each poster is a small page that shows an app screen in a frame, photographed by headless Chrome.
 iPhone 6.3" (the size Apple requires): 1206x2622. Play phone: 1080x1920. Play feature graphic: 1024x500. Play icon: 512x512.
-No screen here may show another company's trademark or an ad. The daily word is left out because
-its green-tile grid looks like Wordle.
+No screen here may show another company's trademark or an ad. The daily word is left out
+because a grid of guesses still reminds people of Wordle.
 """
 import functools, http.server, json, pathlib, subprocess, sys, tempfile, threading
 from urllib.parse import quote, unquote, urlparse

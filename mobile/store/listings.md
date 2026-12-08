@@ -58,5 +58,6 @@ Full description:
 
 `python3 mobile/store/make_images.py` photographs the real app screens into `mobile/store/images/`:
 five iPhone 6.3-inch and five Play phone screenshots per app, the Play feature graphic and the icon.
-The apps are iPhone-only, so no iPad set. WordKit's home screen and daily word stay out of the
-pictures: the first names Scrabble and Wordle, the second looks like Wordle.
+The apps are iPhone-only, so no iPad set. The daily word stays out of the pictures because a
+grid of guesses still reminds people of Wordle. `prepare_www.py` keeps other companies' trademarks
+out of the app itself, apart from the legal notice in Terms.

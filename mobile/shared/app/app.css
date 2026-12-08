@@ -71,8 +71,7 @@ button.row[hidden] { display: none; }
 .hero-card { display: block; padding: 18px; border-radius: 20px; background: var(--accent); color: var(--app-on-accent); text-decoration: none; }
 .hero-card b { display: block; margin: 2px 0 16px; font: 700 25px/1.15 var(--font-serif); letter-spacing: -.02em; }
 .hero-card div { display: grid; grid-template-columns: repeat(5,1fr); gap: 7px; max-width: 290px; }
-.hero-card i { aspect-ratio: 1; border-radius: 9px; background: #10243A; color: #F7FBFF; display: flex; align-items: center; justify-content: center; font: 700 20px var(--font-serif); }
-.hero-card i.correct { background: #0F6B52; } .hero-card i.present { background: #7A5A0E; }
+.hero-card i { aspect-ratio: 1; border-radius: 50%; background: #10243A; color: #F7FBFF; display: flex; align-items: center; justify-content: center; font: 700 20px var(--font-serif); }
 .card { margin-top: 12px; padding: 16px; border-radius: 16px; background: var(--surface); }
 .card h2 { margin: 0 0 4px; font: 500 14px/1.3 var(--font-sans); letter-spacing: 0; color: var(--ink2); }
 .card strong { display: block; font: 700 22px/1.2 var(--font-serif); letter-spacing: -.02em; } .card p { margin: 4px 0 0; font-size: 15px; color: var(--ink2); }
@@ -161,7 +160,11 @@ body.game .tl, body.game .tl-main { align-items: stretch; flex: 1; min-height: 0
 .gh { display: flex; gap: 8px; margin-bottom: 10px; flex: none; }
 .gh > * { flex: 1; min-width: 0; width: auto !important; min-height: 44px !important; font-size: 14px !important; padding: 0 8px !important; }
 .game #wl-grid { margin: auto 0 !important; } .game #wl-msg { margin: 6px 0 !important; font-family: var(--font-sans) !important; font-size: 15px !important; }
-.game .wl-cell { width: min(15.5vw, 8.2dvh, 62px); height: min(15.5vw, 8.2dvh, 62px); font-family: var(--font-serif); font-size: 26px; border-radius: 10px; }
+.game .wl-cell { width: min(15.5vw, 8.2dvh, 62px); height: min(15.5vw, 8.2dvh, 62px); font-family: var(--font-serif); font-size: 26px; border-radius: 50%; }
+/* Daily word: its own look, round tiles in the brand blue and orange. */
+:root { --dw-right-ink: #72CFFF; --dw-near-ink: #FFAB70; } [data-theme=light] { --dw-right-ink: #0B5F8A; --dw-near-ink: #9A4A10; }
+.game .wl-cell.correct, .app .wl-kb-row .kbd-key.used-right { background: #72CFFF; border-color: #72CFFF; color: #10243A; }
+.game .wl-cell.present, .app .wl-kb-row .kbd-key.used-present { background: #FFAB70; border-color: #FFAB70; color: #10243A; }
 .app .kbd-key { border: 0; border-radius: 7px; background: var(--surface3, var(--surface2)); color: var(--ink); font: 600 17px var(--font-sans); touch-action: manipulation; }
 .app .kbd-key:active { opacity: .6; }
 .app .wl-kb-row { gap: 5px; margin: 0 -10px 8px; } .app .wl-kb-row .kbd-key { height: 52px; max-width: none; } .app .wl-kb-row .kbd-key.wide { max-width: none; font-size: 12px; }
