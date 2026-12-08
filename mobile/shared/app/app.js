@@ -27,6 +27,54 @@
   if($('back')) $('back').onclick = back;
   if(P.App) P.App.addListener('backButton', back);
 
+  /* Ads: one banner at the bottom of calculator and solver screens (data-ads), never on games or the
+     main screen, where taps land near it. The native banner outlives page changes, so each screen
+     shows or hides it. Session storage remembers what is already set up since the app opened. */
+  const Ads = window.Capacitor && Capacitor.isNativePlatform() && P.AdMob, SS = sessionStorage;
+  if(Ads) (async () => {
+    const wanted = 'ads' in body.dataset, android = Capacitor.getPlatform() === 'android';
+    const room = h => { document.documentElement.style.setProperty('--ad', h ? h + 8 + 'px' : '0px'); body.classList.toggle('ad-on', h > 0); };
+    const hide = () => quiet(Ads.hideBanner());
+    let typing = false;
+    Ads.addListener('bannerAdSizeChanged', s => { if(s.height > 0) SS.setItem('ad-h', s.height); if(wanted) room(typing ? 0 : s.height); });
+    Ads.addListener('bannerAdLoaded', () => { SS.setItem('ad-up', '1'); if(!wanted || typing) hide(); });   /* it can finish loading after the user has left */
+    Ads.addListener('bannerAdFailedToLoad', () => { SS.removeItem('ad-up'); SS.removeItem('ad-h'); });
+    if(!wanted){ hide(); return; }
+    if(SS.getItem('ad-up')) room(+SS.getItem('ad-h') || 0);
+    /* Android lifts the banner above the keyboard, where it would cover the form. Focus hides it early;
+       the screen height catches the keyboard closing (or reopening) while the field keeps its focus. */
+    if(android){
+      const field = el => el && el.matches('input:not([type=date]):not([type=range]):not([type=checkbox]), textarea');
+      const type = on => { if(on === typing) return; typing = on; if(on){ room(0); hide(); } else if(SS.getItem('ad-up')) quiet(Ads.resumeBanner()); };
+      const vv = visualViewport; let width = vv.width, full = vv.height, open = false;
+      document.addEventListener('focusin', e => { if(field(e.target)) type(true); });
+      document.addEventListener('focusout', () => setTimeout(() => { if(!field(document.activeElement)) type(false); }, 250));
+      vv.addEventListener('resize', () => {
+        if(vv.width !== width){ width = vv.width; full = 0; }
+        full = Math.max(full, vv.height);
+        const now = vv.height < full - 120;
+        if(now !== open) type(open = now);
+      });
+    }
+    if(!SS.getItem('ad-ready')){
+      let c = await Ads.requestConsentInfo();
+      const europe = c.status !== 'NOT_REQUIRED';
+      if(c.isConsentFormAvailable && c.status === 'REQUIRED') c = await Ads.showConsentForm();
+      localStorage.setItem('ad-privacy', c.privacyOptionsRequirementStatus || '');
+      if(!c.canRequestAds) return;
+      /* Europeans have just answered Google's consent form; don't ask them a second time through iOS. */
+      if(!europe && (await Ads.trackingAuthorizationStatus()).status === 'notDetermined') await Ads.requestTrackingAuthorization();
+      await Ads.initialize();
+      SS.setItem('ad-ready', '1');
+    }
+    const load = () => quiet(Ads.showBanner({adId: AD_CONFIG[android ? 'android' : 'ios'], adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0}));
+    if(SS.getItem('ad-up')) Ads.resumeBanner().catch(load); else load();
+  })().catch(() => {});   /* offline or blocked: the app works the same without ads */
+  if($('ad-privacy')){
+    $('ad-privacy').hidden = !Ads || localStorage.getItem('ad-privacy') !== 'REQUIRED';
+    $('ad-privacy').onclick = () => quiet(Ads.showPrivacyOptionsForm());
+  }
+
   /* Share through the phone's share sheet; fall back to copying. */
   const share = text => {
     if(P.Share) quiet(P.Share.share({text}));

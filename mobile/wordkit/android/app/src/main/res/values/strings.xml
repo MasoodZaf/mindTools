@@ -4,4 +4,5 @@
     <string name="title_activity_main">WordKit</string>
     <string name="package_name">com.oryxenlabs.wordkit</string>
     <string name="custom_url_scheme">com.oryxenlabs.wordkit</string>
+    <string name="admob_app_id">ca-app-pub-5150877943376717~1553491798</string>
 </resources>

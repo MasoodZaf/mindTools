@@ -37,6 +37,16 @@ def copy_fonts(out_dir):
             shutil.copy(os.path.join(FONT_SRC, name), dest)
 
 
+# Tells ad buyers that only this Google account may sell ads on the sites (ads.txt) and in the apps (app-ads.txt).
+ADS_TXT = "google.com, pub-5150877943376717, DIRECT, f08c47fec0942fa0\n"
+
+
+def write_ads_txt(out_dir):
+    for name in ("ads.txt", "app-ads.txt"):
+        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
+            f.write(ADS_TXT)
+
+
 ORG_ID = "https://oryxenlabs.com/#organization"
 ORGANIZATION = {
     "@type": "Organization", "@id": ORG_ID, "name": "Oryxen Labs", "legalName": COMPANY,

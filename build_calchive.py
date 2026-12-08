@@ -10,7 +10,7 @@ import os
 import re
 
 from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZATION, ORG_ID,
-                         PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro)
+                         PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro, write_ads_txt)
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "CalcHive")
 BASE_URL = "https://thecalchive.com"
@@ -1820,6 +1820,7 @@ Sitemap: {BASE_URL}/sitemap.xml
 
 if __name__ == "__main__":
     copy_fonts(OUT_DIR)
+    write_ads_txt(OUT_DIR)
     build_index()
     for tool in TOOLS:
         build_tool_page(tool)
