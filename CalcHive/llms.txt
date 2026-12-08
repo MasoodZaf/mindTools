@@ -1,6 +1,6 @@
 # CalcHive
 
-> CalcHive (https://thecalchive.com) is a verified, zero-signup suite of 31 browser-local calculators for personal finance, India FY 2025-26 taxation, health & fitness anthropometrics, university GPA/CGPA conversion, and everyday unit math. Every tool supports parameterized deep-linking via URL query strings (e.g., `?cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`).
+> CalcHive (https://thecalchive.com) is a free set of 31 online calculators for money, health, study and everyday maths, made by Oryxen Labs (https://oryxenlabs.com), a software company in Pakistan. It works worldwide: money calculators support 91 currencies and start in the visitor's local one. The Income Tax, Salary and CGPA to Percentage calculators follow Indian rules (FY 2025-26). Calculations run on the visitor's device and no signup is needed. Links can pre-fill a calculator, e.g. `https://thecalchive.com/emi-calculator#cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`.
 
 ## Finance Calculators
 - [EMI Calculator](https://thecalchive.com/emi-calculator): Calculate your monthly loan EMI, total interest payable, and principal-to-interest ratio instantly for home, car, or personal loans. Formula: `EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`

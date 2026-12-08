@@ -10,14 +10,13 @@ import json
 import os
 import re
 
+from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZATION, ORG_ID,
+                         PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro)
+
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT_DIR, "WordKit")
 BASE_URL = "https://wordkitapp.com"
-TODAY = "2026-12-03"
-
-FONT_HEAD = """<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">"""
+TODAY = "2026-12-08"
 
 THEME_BOOT = """<script>
 (function(){try{var s=localStorage.getItem('wk-theme');if(s==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
@@ -961,7 +960,7 @@ FOOTER_HTML = """<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean, ad-wall-free word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated %%LEX_COUNT%%-word lexicon.</div>
+      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated %%LEX_COUNT%%-word lexicon.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -999,8 +998,8 @@ FOOTER_HTML = """<footer>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 WORDKIT (WORDKITAPP.COM) — ALL RIGHTS RESERVED</span>
-    <span>FREE FOREVER · ZERO SIGNUP</span>
+    <span>© 2026 ORYXEN LABS. ALL RIGHTS RESERVED</span>
+    <span>FREE · ZERO SIGNUP</span>
   </div>
 </footer>"""
 
@@ -1072,11 +1071,13 @@ def build_index():
     schema = {
       "@context": "https://schema.org",
       "@graph": [
+        ORGANIZATION,
         {
           "@type": "WebSite",
           "@id": f"{BASE_URL}/#website",
           "name": "WordKit",
           "url": f"{BASE_URL}/",
+          "publisher": {"@id": ORG_ID},
           "description": "Suite of 12 free word solvers & browser word games plus tournament Scrabble & Wordle reference lists."
         },
         {
@@ -1209,6 +1210,7 @@ def build_tool_page(t):
           "applicationCategory": "GameApplication" if t["kind"]=="game" else "UtilitiesApplication",
           "operatingSystem": "All",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+          "publisher": PUBLISHER,
           "dateModified": TODAY
         },
         {
@@ -1370,7 +1372,7 @@ def build_legal_pages():
     pages = [
       ("about", "About WordKit & Our %%LEX_COUNT%%-Word Lexicon | WordKit", "Learn how WordKit curates its family-safe %%LEX_COUNT%%-word lexicon, verified 5×5 Mini Crosswords, and phonetic rhyme engine.",
        """<h1>About WordKit &amp; Our Lexicon</h1>
-       <p>WordKit (<strong>wordkitapp.com</strong>) is a fast, distraction-free suite of word solvers, playable daily word games, and tournament cheat sheets built for Scrabble players, Wordle enthusiasts, crossword fans, and songwriters.</p>
+       <p>WordKit (<strong>wordkitapp.com</strong>) is a fast, distraction-free suite of word solvers, playable daily word games, and tournament cheat sheets built for Scrabble players, Wordle enthusiasts, crossword fans, and songwriters. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan.</p>
        <h2>How Our Lexicon Is Curated</h2>
        <p>Unlike generic word sites that dump unfiltered web-scrape text containing typos, HTML tags, brand names, and explicit terms, WordKit runs on a curated <strong>%%LEX_COUNT%%-word English game lexicon</strong>:</p>
        <ul>
@@ -1380,33 +1382,30 @@ def build_legal_pages():
          <li><strong>Family- &amp; Classroom-Safe Filtering:</strong> Proper nouns, trademarks, abbreviations, and offensive terms are systematically stripped.</li>
          <li><strong>100% Checked 5×5 Mini Crosswords:</strong> Every single square in our Mini Crosswords is programmatically verified Across and Down.</li>
        </ul>"""),
-      ("privacy", "Privacy Policy | WordKit", "WordKit Privacy Policy: zero registration, local browser game streaks, and transparent cookie practices.",
-       """<h1>Privacy Policy</h1>
-       <p><em>Effective Date: December 2026</em></p>
-       <p>WordKit (<strong>wordkitapp.com</strong>) requires zero signups, emails, or user accounts.</p>
-       <h2>1. Local Browser Storage</h2>
-       <p>Your Daily Word guesses, Hangman win/loss tally, pinned tools, and Light/Dark theme preference are stored solely inside your own browser's <code>localStorage</code> and are never sent to our servers.</p>
-       <h2>2. Rhyme API Lookup</h2>
-       <p>When online, the Rhyme Finder queries the public Datamuse phonetic endpoint with only the single word you typed; when offline, it runs locally in your browser.</p>
-       <h2>3. Cookies &amp; Advertising</h2>
-       <p>We may use standard aggregate analytics and advertising partners (such as Google AdSense) that utilize cookies to measure traffic and serve relevant ads. You may manage ad personalization anytime via <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ads Settings</a>.</p>"""),
+      ("privacy", "Privacy Policy | WordKit", "How the WordKit website and apps handle your data: games and scores stay on your device, no account is needed, and how advertising will work.",
+       privacy_html("WordKit", "wordkitapp.com",
+         """<p>Your game guesses, streaks, scores, theme, pinned or favourite tools and recent history are saved only on your device. The solvers also run on your device.</p>""",
+         """<li><strong>Rhyme Finder:</strong> when you are online, the word you look up is sent to Datamuse, a public word service, which also sees your IP address as any website does. Offline, it uses the built-in rhymes.</li>
+         <li><strong>Links you share:</strong> a shared solver link contains the letters you typed, as part of the page address.</li>""",
+         "We will never sell or hand over your game history or scores to ad companies.")),
       ("terms", "Terms of Use | WordKit", "Terms of use and trademark notice for WordKit's word solvers, games, and reference word lists.",
        """<h1>Terms of Use</h1>
-       <p><em>Last Updated: December 2026</em></p>
+       """ + terms_intro("WordKit", "wordkitapp.com") + """
        <h2>1. Fair Personal &amp; Educational Use</h2>
        <p>WordKit is provided free of charge for personal entertainment, puzzle solving, songwriting, and educational study.</p>
        <h2>2. Independent Trademark Notice</h2>
-       <p>WordKit is an independent publication. SCRABBLE® is a registered trademark of Hasbro, Inc. in the US/Canada and Mattel, Inc. elsewhere; NYT Wordle® and Spelling Bee are trademarks of The New York Times Company; Words With Friends® is a trademark of Zynga Inc. WordKit is not affiliated with or endorsed by any of these trademark owners.</p>"""),
+       <p>WordKit is an independent publication. SCRABBLE® is a registered trademark of Hasbro, Inc. in the US/Canada and Mattel, Inc. elsewhere; NYT Wordle® and Spelling Bee are trademarks of The New York Times Company; Words With Friends® is a trademark of Zynga Inc. WordKit is not affiliated with or endorsed by any of these trademark owners.</p>
+       """ + terms_end("WordKit", 3)),
       ("contact", "Contact Us | WordKit", "Contact the WordKit team to suggest missing dictionary words, report a clue, or request new word puzzles.",
        """<h1>Contact WordKit</h1>
        <p>Have a dictionary word nomination, crossword clue suggestion, or feature request? Reach out anytime.</p>
        <ul>
-         <li><strong>Email:</strong> <a href="mailto:hello@wordkitapp.com">hello@wordkitapp.com</a></li>
-         <li><strong>Website:</strong> <a href="https://wordkitapp.com">https://wordkitapp.com</a></li>
+         <li><strong>Email:</strong> """ + MAILTO + """</li>
+         <li><strong>Publisher:</strong> """ + COMPANY + """ (<a href="https://oryxenlabs.com">oryxenlabs.com</a>)</li>
        </ul>""")
     ]
     for slug, title, desc, body in pages:
-        schema = {"@context":"https://schema.org","@type":"WebPage","name":title,"url":f"{BASE_URL}/{slug}","description":desc}
+        schema = {"@context":"https://schema.org","@type":"WebPage","name":title,"url":f"{BASE_URL}/{slug}","description":desc,"publisher":ORGANIZATION}
         html = f"""{head_meta(title, desc, slug, schema)}
 <body>
 {nav_html(slug)}
@@ -1500,7 +1499,7 @@ Sitemap: {BASE_URL}/sitemap.xml
     llms = [
       "# WordKit",
       "",
-      "> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit powered by a curated %%LEX_COUNT%%-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).",
+      "> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit made by Oryxen Labs (https://oryxenlabs.com), powered by a curated %%LEX_COUNT%%-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).",
       "",
       "## Interactive Word Solvers",
     ]
@@ -1551,7 +1550,8 @@ Sitemap: {BASE_URL}/sitemap.xml
     # wk-dict.js is always requested with a ?v=<content-hash> URL, so it is safe to
     # cache for a year; a new word list gets a new URL. wk-app.js / wk-style.css are not
     # versioned, so they only get a short cache that revalidates.
-    headers = [
+    headers = FONT_CACHE_HEADERS + [
+      "",
       "/wk-dict.js",
       "  Cache-Control: public, max-age=31536000, immutable",
       "",
@@ -1579,6 +1579,7 @@ def apply_count_tokens():
             open(path, "w", encoding="utf-8").write(new)
 
 if __name__ == "__main__":
+    copy_fonts(OUT_DIR)
     build_index()
     for t in TOOLS:
         build_tool_page(t)
