@@ -3,8 +3,8 @@
 ══════════════════════════════════════════════ */
 const CALCS = [
   {id:'emi',cat:'finance',title:'EMI Calculator',desc:'Monthly loan EMI, total interest paid, and principal-interest split.',tags:['loan','interest'],hot:true},
-  {id:'salary',cat:'finance',title:'Salary Calculator',desc:'Monthly take-home pay after FY 2025-26 income tax and EPF deductions.',tags:['take-home','tax'],hot:true},
-  {id:'tax',cat:'finance',title:'Income Tax Calculator',desc:'Compare Old vs New Tax Regime for FY 2025-26 (up to ₹12L zero-tax rebate).',tags:['income tax','regime'],hot:true},
+  {id:'salary',region:'India',cat:'finance',title:'Salary Calculator',desc:'Monthly take-home pay after FY 2025-26 income tax and EPF deductions.',tags:['take-home','tax'],hot:true},
+  {id:'tax',region:'India',cat:'finance',title:'Income Tax Calculator',desc:'Compare Old vs New Tax Regime for FY 2025-26 (up to ₹12L zero-tax rebate).',tags:['income tax','regime'],hot:true},
   {id:'sip',cat:'finance',title:'SIP Calculator',desc:'Monthly mutual fund SIP corpus with invested vs wealth-gain breakdown.',tags:['mutual fund','returns']},
   {id:'compound',cat:'finance',title:'Compound Interest Calculator',desc:'See how principal grows across monthly, quarterly, or annual compounding.',tags:['savings','growth']},
   {id:'mortgage',cat:'finance',title:'Mortgage / Home Loan Calculator',desc:'Home loan monthly payment with down payment and total interest share.',tags:['home loan','property']},
@@ -20,7 +20,7 @@ const CALCS = [
   {id:'macro',cat:'health',title:'Macro Calculator',desc:'Daily protein, carbohydrate, and fat gram targets for cut, maintain, or bulk.',tags:['protein','nutrition']},
   {id:'pace',cat:'health',title:'Running Pace Calculator',desc:'Min/km, min/mi, speed, and finish times for 5K, 10K, half, and full marathons.',tags:['running','marathon']},
   {id:'gpa',cat:'student',title:'GPA Calculator',desc:'Credit-weighted semester GPA on a 4.0 or 10-point university scale.',tags:['grades','credits'],hot:true},
-  {id:'cgpa',cat:'student',title:'CGPA to Percentage Calculator',desc:'Convert 10-point or 5-point CGPA using CBSE (×9.5) and university scales.',tags:['cgpa','marks']},
+  {id:'cgpa',region:'India',cat:'student',title:'CGPA to Percentage Calculator',desc:'Convert 10-point or 5-point CGPA using CBSE (×9.5) and university scales.',tags:['cgpa','marks']},
   {id:'percent',cat:'student',title:'Percentage Calculator',desc:'Solve X% of Y, what % X is of Y, percentage change, and markup instantly.',tags:['percent','math']},
   {id:'num2words',cat:'student',title:'Number to Words Converter',desc:'Spell out numbers for cheques and legal contracts (International & Lakh/Crore).',tags:['cheque','words']},
   {id:'love',cat:'fun',title:'Love Compatibility Calculator',desc:'Playful name-hash compatibility score and lighthearted match verdict.',tags:['compatibility','names']},
@@ -79,22 +79,142 @@ const LS = {
 };
 
 const CURRENCIES = {
-  USD:{sym:'$',locale:'en-US',emiP:25000,mortP:400000,mortD:80000,ciP:10000,roiC:10000,roiR:14500,debtEx:200,tipB:85,discP:120},
-  INR:{sym:'₹',locale:'en-IN',emiP:500000,mortP:5000000,mortD:1000000,ciP:100000,roiC:100000,roiR:145000,debtEx:3000,tipB:1500,discP:2500},
-  EUR:{sym:'€',locale:'en-IE',emiP:25000,mortP:350000,mortD:70000,ciP:10000,roiC:10000,roiR:14500,debtEx:200,tipB:75,discP:120},
-  GBP:{sym:'£',locale:'en-GB',emiP:20000,mortP:300000,mortD:60000,ciP:10000,roiC:10000,roiR:14500,debtEx:150,tipB:65,discP:100}
+  USD:{sym:'$',locale:'en-US',emiP:25000,mortP:400000,mortD:80000,ciP:10000,roiC:10000,roiR:14500,debtEx:200,tipB:85,discP:120,sipA:250},
+  INR:{sym:'₹',locale:'en-IN',emiP:500000,mortP:5000000,mortD:1000000,ciP:100000,roiC:100000,roiR:145000,debtEx:3000,tipB:1500,discP:2500,sipA:10000,mult:10},
+  EUR:{sym:'€',locale:'en-IE',emiP:25000,mortP:350000,mortD:70000,ciP:10000,roiC:10000,roiR:14500,debtEx:200,tipB:75,discP:120,sipA:200},
+  GBP:{sym:'£',locale:'en-GB',emiP:20000,mortP:300000,mortD:60000,ciP:10000,roiC:10000,roiR:14500,debtEx:150,tipB:65,discP:100,sipA:200},
+  PKR:{sym:'Rs ',locale:'en-PK',emiP:1000000,mortP:15000000,mortD:4500000,ciP:500000,roiC:500000,roiR:725000,debtEx:10000,tipB:5000,discP:8000,sipA:20000,mult:30},
+  AED:{sym:'AED ',locale:'en-AE',emiP:100000,mortP:1500000,mortD:300000,ciP:40000,roiC:40000,roiR:58000,debtEx:750,tipB:250,discP:400,sipA:1000,mult:4},
+  SAR:{sym:'SAR ',locale:'en-SA',emiP:100000,mortP:1200000,mortD:240000,ciP:40000,roiC:40000,roiR:58000,debtEx:750,tipB:250,discP:400,sipA:1000,mult:4}
+};
+/* Every other currency: [symbol, example amounts relative to the USD ones, 'L' lakh grouping | '0' no decimals].
+   The scale only sizes the starting example; it is not an exchange rate. */
+const MORE_CURRENCIES = {
+  AUD:['A$',1.5],CAD:['C$',1.4],NZD:['NZ$',1.7],CHF:['CHF ',1],SEK:['kr ',10],NOK:['kr ',10],DKK:['kr ',7],ISK:['kr ',140,'0'],
+  PLN:['zł ',4],CZK:['Kč ',22],HUF:['Ft ',350,'0'],RON:['lei ',4.5],UAH:['₴',40],RUB:['₽',90],TRY:['₺',40],GEL:['₾',2.7],
+  AMD:['֏',400,'0'],AZN:['₼',1.7],KZT:['₸',500,'0'],UZS:['UZS ',12500,'0'],KGS:['KGS ',90],TJS:['TJS ',10],AFN:['AFN ',70],BDT:['৳',120,'L'],
+  NPR:['NRs ',130,'L'],LKR:['LKR ',300],MVR:['MVR ',15],BTN:['Nu ',85,'L'],QAR:['QAR ',3.6],KWD:['KWD ',0.3],BHD:['BHD ',0.4],OMR:['OMR ',0.4],
+  JOD:['JOD ',0.7],IQD:['IQD ',1300,'0'],ILS:['₪',3.6],EGP:['E£',50],MAD:['MAD ',10],TND:['TND ',3],DZD:['DZD ',130],NGN:['₦',1500],
+  GHS:['GH₵',12],KES:['KSh ',130],UGX:['USh ',3700,'0'],TZS:['TSh ',2600,'0'],RWF:['RF ',1400,'0'],ETB:['Br ',130],ZAR:['R ',18],BWP:['P ',13.5],
+  ZMW:['K ',25],MUR:['MUR ',45],XOF:['CFA ',600,'0'],XAF:['FCFA ',600,'0'],JPY:['¥',150,'0'],CNY:['CN¥',7],HKD:['HK$',7.8],TWD:['NT$',32,'0'],
+  KRW:['₩',1400,'0'],SGD:['S$',1.3],MYR:['RM ',4.4],BND:['B$',1.3],IDR:['Rp ',16000,'0'],THB:['฿',34],VND:['₫',25000,'0'],PHP:['₱',57],
+  KHR:['៛',4000,'0'],LAK:['₭',21000,'0'],MMK:['K ',2100,'0'],MNT:['₮',3500,'0'],FJD:['FJ$',2.2],PGK:['K ',4],MXN:['MX$',20],BRL:['R$',5.5],
+  ARS:['AR$',1400,'0'],CLP:['CL$',950,'0'],COP:['CO$',4000,'0'],PEN:['S/ ',3.7],UYU:['$U ',40],PYG:['₲',7500,'0'],BOB:['Bs ',7],CRC:['₡',500,'0'],
+  GTQ:['Q ',7.7],DOP:['RD$',60],JMD:['J$',160],TTD:['TT$',6.8]
+};
+Object.entries(MORE_CURRENCIES).forEach(([code, [sym, mult, flag]]) => {
+  const c = {...CURRENCIES.USD, sym, mult, locale: flag === 'L' ? 'en-IN' : 'en-US', whole: flag === '0'};
+  ['emiP','mortP','mortD','ciP','roiC','roiR','debtEx','tipB','discP','sipA'].forEach(k => { c[k] = Math.round(c[k] * mult); });
+  CURRENCIES[code] = c;
+});
+/* Where the device is decides the starting currency (IANA time zones by country). Europe falls back to EUR, anywhere else to USD. */
+const CURRENCY_ZONES = {
+  PKR:'Asia/Karachi',
+  INR:'Asia/Kolkata,Calcutta',
+  AED:'Asia/Dubai',
+  SAR:'Asia/Riyadh',
+  GBP:'Europe/London,Belfast,Jersey,Guernsey,Isle_of_Man',
+  EUR:'Asia/Nicosia,Famagusta Africa/Ceuta Atlantic/Canary,Madeira,Azores America/Guadeloupe,Martinique,Cayenne,Miquelon,Marigot,St_Barthelemy Indian/Reunion,Mayotte',
+  AUD:'Antarctica/Macquarie Pacific/Nauru,Tarawa,Kanton,Kiritimati,Funafuti',
+  CAD:'America/St_Johns,Halifax,Glace_Bay,Moncton,Goose_Bay,Blanc-Sablon,Toronto,Iqaluit,Atikokan,Winnipeg,Resolute,Rankin_Inlet,Regina,Swift_Current,Edmonton,Cambridge_Bay,Inuvik,Vancouver,Creston,Dawson_Creek,Fort_Nelson,Whitehorse,Dawson,Coral_Harbour,Montreal',
+  NZD:'Pacific/Auckland,Chatham,Rarotonga,Niue,Fakaofo',
+  CHF:'Europe/Zurich,Vaduz',
+  SEK:'Europe/Stockholm',
+  NOK:'Europe/Oslo Arctic/Longyearbyen',
+  DKK:'Europe/Copenhagen America/Nuuk,Danmarkshavn,Scoresbysund,Thule Atlantic/Faroe',
+  ISK:'Atlantic/Reykjavik',
+  PLN:'Europe/Warsaw',
+  CZK:'Europe/Prague',
+  HUF:'Europe/Budapest',
+  RON:'Europe/Bucharest',
+  UAH:'Europe/Simferopol,Kyiv,Kiev',
+  RUB:'Europe/Kaliningrad,Moscow,Kirov,Volgograd,Astrakhan,Saratov,Ulyanovsk,Samara Asia/Yekaterinburg,Omsk,Novosibirsk,Barnaul,Tomsk,Novokuznetsk,Krasnoyarsk,Irkutsk,Chita,Yakutsk,Khandyga,Vladivostok,Ust-Nera,Magadan,Sakhalin,Srednekolymsk,Kamchatka,Anadyr',
+  TRY:'Europe/Istanbul Asia/Istanbul',
+  GEL:'Asia/Tbilisi',
+  AMD:'Asia/Yerevan',
+  AZN:'Asia/Baku',
+  KZT:'Asia/Almaty,Qyzylorda,Qostanay,Aqtobe,Aqtau,Atyrau,Oral',
+  UZS:'Asia/Samarkand,Tashkent',
+  KGS:'Asia/Bishkek',
+  TJS:'Asia/Dushanbe',
+  AFN:'Asia/Kabul',
+  BDT:'Asia/Dhaka,Dacca',
+  NPR:'Asia/Kathmandu,Katmandu',
+  LKR:'Asia/Colombo',
+  MVR:'Indian/Maldives',
+  BTN:'Asia/Thimphu,Thimbu',
+  QAR:'Asia/Qatar',
+  KWD:'Asia/Kuwait',
+  BHD:'Asia/Bahrain',
+  OMR:'Asia/Muscat',
+  JOD:'Asia/Amman',
+  IQD:'Asia/Baghdad',
+  ILS:'Asia/Jerusalem,Tel_Aviv',
+  EGP:'Africa/Cairo',
+  MAD:'Africa/Casablanca,El_Aaiun',
+  TND:'Africa/Tunis',
+  DZD:'Africa/Algiers',
+  NGN:'Africa/Lagos',
+  GHS:'Africa/Accra',
+  KES:'Africa/Nairobi',
+  UGX:'Africa/Kampala',
+  TZS:'Africa/Dar_es_Salaam',
+  RWF:'Africa/Kigali',
+  ETB:'Africa/Addis_Ababa',
+  ZAR:'Africa/Johannesburg',
+  BWP:'Africa/Gaborone',
+  ZMW:'Africa/Lusaka',
+  MUR:'Indian/Mauritius',
+  XOF:'Africa/Dakar,Abidjan,Bamako,Ouagadougou,Niamey,Lome,Porto-Novo,Bissau',
+  XAF:'Africa/Douala,Libreville,Ndjamena,Brazzaville,Bangui,Malabo',
+  JPY:'Asia/Tokyo',
+  CNY:'Asia/Shanghai,Urumqi,Chongqing,Harbin,Kashgar',
+  HKD:'Asia/Hong_Kong',
+  TWD:'Asia/Taipei',
+  KRW:'Asia/Seoul',
+  SGD:'Asia/Singapore',
+  MYR:'Asia/Kuala_Lumpur,Kuching',
+  BND:'Asia/Brunei',
+  IDR:'Asia/Jakarta,Pontianak,Makassar,Jayapura,Ujung_Pandang',
+  THB:'Asia/Bangkok',
+  VND:'Asia/Ho_Chi_Minh,Saigon',
+  PHP:'Asia/Manila',
+  KHR:'Asia/Phnom_Penh',
+  LAK:'Asia/Vientiane',
+  MMK:'Asia/Yangon,Rangoon',
+  MNT:'Asia/Ulaanbaatar,Hovd',
+  FJD:'Pacific/Fiji',
+  PGK:'Pacific/Port_Moresby,Bougainville',
+  MXN:'America/Mexico_City,Cancun,Merida,Monterrey,Matamoros,Chihuahua,Ciudad_Juarez,Ojinaga,Mazatlan,Bahia_Banderas,Hermosillo,Tijuana,Ensenada,Santa_Isabel',
+  BRL:'America/Noronha,Belem,Fortaleza,Recife,Araguaina,Maceio,Bahia,Sao_Paulo,Campo_Grande,Cuiaba,Santarem,Porto_Velho,Boa_Vista,Manaus,Eirunepe,Rio_Branco',
+  ARS:'America/Argentina/Buenos_Aires,Argentina/Cordoba,Argentina/Salta,Argentina/Jujuy,Argentina/Tucuman,Argentina/Catamarca,Argentina/La_Rioja,Argentina/San_Juan,Argentina/Mendoza,Argentina/San_Luis,Argentina/Rio_Gallegos,Argentina/Ushuaia,Buenos_Aires,Catamarca,Cordoba,Jujuy,Mendoza',
+  CLP:'America/Santiago,Coyhaique,Punta_Arenas Pacific/Easter',
+  COP:'America/Bogota',
+  PEN:'America/Lima',
+  UYU:'America/Montevideo',
+  PYG:'America/Asuncion',
+  BOB:'America/La_Paz',
+  CRC:'America/Costa_Rica',
+  GTQ:'America/Guatemala',
+  DOP:'America/Santo_Domingo',
+  JMD:'America/Jamaica',
+  TTD:'America/Port_of_Spain'
 };
 
 function detectDefaultCurrency(){
+  const shared = new URLSearchParams(location.search).get('cur');   /* a shared link keeps its sender's currency */
+  if(shared && CURRENCIES[shared]) return shared;
   const saved = LS.get('ch-cur', null);
   if(saved && CURRENCIES[saved]) return saved;
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    if(tz.includes('Calcutta') || tz.includes('Kolkata')) return 'INR';
-    if(tz.includes('London')) return 'GBP';
-    if(tz.startsWith('Europe/')) return 'EUR';
+    const cut = tz.indexOf('/'), area = tz.slice(0, cut + 1), city = tz.slice(cut + 1);
+    if(area === 'Australia/') return 'AUD';
+    for(const code in CURRENCY_ZONES)
+      if(CURRENCY_ZONES[code].split(' ').some(g => g.startsWith(area) && g.slice(area.length).split(',').includes(city))) return code;
+    if(area === 'Europe/') return 'EUR';
   } catch(e){}
-  return 'INR';
+  return 'USD';
 }
 let activeCur = detectDefaultCurrency();
 
@@ -102,6 +222,7 @@ function fmtMoney(val, dec=0, forceINR=false){
   const c = forceINR ? CURRENCIES.INR : (CURRENCIES[activeCur] || CURRENCIES.USD);
   const n = Number(val) || 0;
   const sign = n < 0 ? '-' : '';
+  if(c.whole) dec = 0;
   return sign + c.sym + Math.abs(n).toLocaleString(c.locale, {minimumFractionDigits:dec, maximumFractionDigits:dec});
 }
 
@@ -113,7 +234,7 @@ function setGlobalCurrency(code){
   const sel = document.getElementById('global-cur');
   if(sel) sel.value = code;
   const cid = document.body.dataset.calcId;
-  if(cid && ['emi','compound','mortgage','roi','debt','networth','tip','discount'].includes(cid)){
+  if(cid && ['emi','sip','compound','mortgage','roi','debt','networth','tip','discount'].includes(cid)){
     runInitialCalc(cid, false);
   }
 }
@@ -190,7 +311,7 @@ let isCompact = false;
 
 function cardHTML(c){
   const pinned = isPinned(c.id);
-  const badges = (HOT.has(c.id)?'<span class="cc-badge badge-hot">Popular</span>':'') + (c.isNew?'<span class="cc-badge badge-new">New</span>':'');
+  const badges = (HOT.has(c.id)?'<span class="cc-badge badge-hot">Popular</span>':'') + (c.isNew?'<span class="cc-badge badge-new">New</span>':'') + (c.region?`<span class="cc-badge badge-new">${c.region}</span>`:'');
   return `<div class="calc-card-wrap">
     <a class="calc-card cat-${c.cat}" href="/${c.id}-calculator">
       <div class="cc-top"><span class="cc-cat">${c.cat}</span>${badges}</div>
@@ -356,6 +477,7 @@ function applyURLParams(){
     activeCur = params.get('cur');
     const sel = document.getElementById('global-cur');
     if(sel) sel.value = activeCur;
+    document.querySelectorAll('.cur-sym').forEach(el => el.textContent = CURRENCIES[activeCur].sym);
   }
   params.forEach((val, key) => {
     const el = document.getElementById(key);
@@ -637,11 +759,11 @@ function calcSIP(){
   const FV = P * ((Math.pow(1+r, n) - 1) / r) * (1 + r);
   const inv = P * n, ret = FV - inv;
   const invPct = Math.round((inv / FV) * 100);
-  document.getElementById('sip-main').textContent = fmtMoney(Math.round(FV), 0, true);
-  document.getElementById('sip-inv').textContent = fmtMoney(Math.round(inv), 0, true);
+  document.getElementById('sip-main').textContent = fmtMoney(Math.round(FV));
+  document.getElementById('sip-inv').textContent = fmtMoney(Math.round(inv));
   document.getElementById('sip-ratio').textContent = (FV / inv).toFixed(2) + '×';
-  document.getElementById('sip-iv').textContent = fmtMoney(Math.round(inv), 0, true);
-  document.getElementById('sip-rv').textContent = fmtMoney(Math.round(ret), 0, true);
+  document.getElementById('sip-iv').textContent = fmtMoney(Math.round(inv));
+  document.getElementById('sip-rv').textContent = fmtMoney(Math.round(ret));
   document.getElementById('sip-inv-bar').style.width = invPct + '%';
   document.getElementById('sip-ret-bar').style.width = (100 - invPct) + '%';
   document.getElementById('sip-res').classList.add('on');
@@ -817,10 +939,11 @@ const CUR_META = {USD:{s:'$'},EUR:{s:'€'},GBP:{s:'£'},INR:{s:'₹'},JPY:{s:'�
 const FX_RATES = {USD:1,EUR:0.92,GBP:0.79,INR:84.2,JPY:152.4,AUD:1.53,CAD:1.39,CHF:0.88,CNY:7.24,HKD:7.78,SGD:1.34,AED:3.6725,SAR:3.75,MYR:4.45,THB:34.5,KRW:1395,MXN:20.1,BRL:5.75,ZAR:18.1,NOK:11.0,SEK:10.8,NZD:1.69,TRY:34.6,IDR:15850,PKR:278,BDT:119,NPR:134.7,QAR:3.64,OMR:0.385,TWD:32.4};
 function initCur(){
   const codes = Object.keys(CUR_META);
+  const home = activeCur !== 'USD' && CUR_META[activeCur] ? activeCur : 'EUR';
   ['cur-from','cur-to'].forEach((id, idx) => {
     const sel = document.getElementById(id);
     if(!sel || sel.options.length > 0) return;
-    sel.innerHTML = codes.map(c=>`<option value="${c}"${(idx===0?c==='USD':c==='INR')?' selected':''}>${c}</option>`).join('');
+    sel.innerHTML = codes.map(c=>`<option value="${c}"${(idx===0?c==='USD':c===home)?' selected':''}>${c}</option>`).join('');
   });
   liveCur();
 }
@@ -1173,9 +1296,9 @@ function nwRowHTML(type, label, val=''){
 function initNWRows(){
   const al = document.getElementById('nw-a-list'), ll = document.getElementById('nw-l-list');
   if(!al || !ll || al.children.length > 0) return;
-  const mult = activeCur === 'INR' ? 10 : 1;
-  al.innerHTML = nwRowHTML('a','Cash & Savings', 15000*mult) + nwRowHTML('a','Investments / Retirement', 65000*mult) + nwRowHTML('a','Real Estate / Vehicle', 220000*mult);
-  ll.innerHTML = nwRowHTML('l','Mortgage / Home Loan', 140000*mult) + nwRowHTML('l','Auto / Student Loan', 12000*mult) + nwRowHTML('l','Credit Card Balance', 1500*mult);
+  const mult = (CURRENCIES[activeCur]||{}).mult || 1;
+  al.innerHTML = nwRowHTML('a','Cash & Savings', Math.round(15000*mult)) + nwRowHTML('a','Investments / Retirement', Math.round(65000*mult)) + nwRowHTML('a','Real Estate / Vehicle', Math.round(220000*mult));
+  ll.innerHTML = nwRowHTML('l','Mortgage / Home Loan', Math.round(140000*mult)) + nwRowHTML('l','Auto / Student Loan', Math.round(12000*mult)) + nwRowHTML('l','Credit Card Balance', Math.round(1500*mult));
 }
 function addNWRow(t){
   const c = document.getElementById('nw-'+t+'-list');
@@ -1275,8 +1398,8 @@ function debtRowHTML(label, bal, rate, min){
 function initDebtRows(){
   const el = document.getElementById('debt-rows');
   if(!el || el.children.length > 0) return;
-  const m = activeCur === 'INR' ? 10 : 1;
-  el.innerHTML = debtRowHTML('Credit Card', 3500*m, 24, 120*m) + debtRowHTML('Personal Loan', 12000*m, 13.5, 350*m) + debtRowHTML('Auto Loan', 18000*m, 8.5, 420*m);
+  const m = (CURRENCIES[activeCur]||{}).mult || 1;
+  el.innerHTML = debtRowHTML('Credit Card', Math.round(3500*m), 24, Math.round(120*m)) + debtRowHTML('Personal Loan', Math.round(12000*m), 13.5, Math.round(350*m)) + debtRowHTML('Auto Loan', Math.round(18000*m), 8.5, Math.round(420*m));
 }
 function addDebtRow(){
   const el = document.getElementById('debt-rows');
@@ -1342,13 +1465,14 @@ function setSensibleDefaults(id){
   const c = CURRENCIES[activeCur] || CURRENCIES.INR;
   const setIfEmpty = (eid, val) => { const el=document.getElementById(eid); if(el && !el.value) el.value = val; };
   if(id==='emi'){ document.getElementById('emi-p').value = c.emiP; setIfEmpty('emi-r','8.5'); setIfEmpty('emi-n','5'); }
+  else if(id==='sip'){ document.getElementById('sip-a').value = c.sipA; }
   else if(id==='mortgage'){ document.getElementById('mort-price').value = c.mortP; document.getElementById('mort-down').value = c.mortD; setIfEmpty('mort-rate','8.5'); setIfEmpty('mort-yrs','20'); }
   else if(id==='compound'){ document.getElementById('ci-p').value = c.ciP; setIfEmpty('ci-r','10'); setIfEmpty('ci-t','10'); }
   else if(id==='roi'){ document.getElementById('roi-c').value = c.roiC; document.getElementById('roi-r').value = c.roiR; setIfEmpty('roi-t','3'); }
   else if(id==='debt'){ document.getElementById('debt-extra').value = c.debtEx; }
   else if(id==='tip'){ document.getElementById('tip-bill').value = c.tipB; }
   else if(id==='discount'){ document.getElementById('disc-price').value = c.discP; setIfEmpty('disc-pct','20'); }
-  else if(id==='age'){ setIfEmpty('dob','1995-06-15'); setIfEmpty('calcDate', todayISO()); }
+  else if(id==='age'){ setIfEmpty('dob','1995-06-15'); document.getElementById('calcDate').value = todayISO(); }
   else if(id==='date'){
     setIfEmpty('dt-start', todayISO());
     const plus30 = new Date(Date.now() + 30*86400000);
@@ -1383,7 +1507,10 @@ function runInitialCalc(id, allowURLOverride=true){
   initTheme();
   initStreak();
   const curSel = document.getElementById('global-cur');
-  if(curSel) curSel.value = activeCur;
+  if(curSel){
+    Object.keys(MORE_CURRENCIES).sort().forEach(c => curSel.add(new Option(`${CURRENCIES[c].sym.trim() === c ? '' : CURRENCIES[c].sym.trim() + ' '}${c}`, c)));
+    curSel.value = activeCur;
+  }
 
   const pageCalcId = document.body.dataset.calcId;
   if(pageCalcId){
