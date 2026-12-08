@@ -1,6 +1,6 @@
 # WordKit
 
-> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit made by Oryxen Labs (https://oryxenlabs.com), powered by a curated 329,679-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).
+> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit made by Oryxen Labs (https://oryxenlabs.com), powered by a curated 329,598-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).
 
 ## Interactive Word Solvers
 - [Word Unscrambler](https://wordkitapp.com/unscramble-tool): Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.
@@ -24,6 +24,12 @@
 - [5-Letter Wordle Words & High-Frequency Bank](https://wordkitapp.com/5-letter-wordle-words): Browse curated common 5-letter English words ideal for daily Wordle openers, pattern training, and deduction—sorted by vowel/consonant coverage.
 - [High-Scoring Scrabble Words (J, Q, X, Z & K)](https://wordkitapp.com/high-scoring-scrabble-words): Memorize 100 short, high-scoring 3-to-7-letter Scrabble words worth 18+ base points before board multipliers—packed with Z, Q, J, X, and K.
 - [Vowel-Heavy Words (4+ Vowels) for Tile Dumps](https://wordkitapp.com/vowel-heavy-words): Stuck with a rack full of A, E, I, O, U? Use these 4-to-7-letter vowel-heavy words (ADIEU, AUDIO, LOUIE, AUREI, QUEUE, MIAOU) to balance your rack.
+- [3-Letter Scrabble Words](https://wordkitapp.com/3-letter-scrabble-words): 963 three-letter Scrabble words grouped A to Z with points, plus the highest scorers and which two-letter words each one extends.
+- [Short Scrabble Words with J](https://wordkitapp.com/short-j-words): All 291 two- to five-letter words with J in WordKit's tournament list, grouped by length with Scrabble points, plus the short ones to learn first.
+- [Short Scrabble Words with X](https://wordkitapp.com/short-x-words): All 306 two- to five-letter words with X in WordKit's tournament list, grouped by length with Scrabble points, plus the short ones to learn first.
+- [Short Scrabble Words with Z](https://wordkitapp.com/short-z-words): All 310 two- to five-letter words with Z in WordKit's tournament list, grouped by length with Scrabble points, plus the short ones to learn first.
+- [Words Without Vowels](https://wordkitapp.com/words-without-vowels): 119 valid words with no A, E, I, O or U, from HMM and NTH to RHYTHMS, including 20 with no Y either. With Scrabble points and meanings.
+- [The 200 Most Likely 7-Letter Bingo Words](https://wordkitapp.com/7-letter-bingo-words): Which 7-letter words are you most likely to draw in Scrabble? We ranked all 23,067 in our tournament list by tile odds. Learn these 200 bingos first.
 
 ## Full Lexicon Guide & Rules
 - [Complete Word Lists & Rules Compendium](https://wordkitapp.com/llms-full.txt)

@@ -1950,3 +1950,5 @@ dialog.dict-modal::backdrop {
 
 /* First visit: no streak and no recent tools yet, so hide the empty sub-bar */
 .subbar:has(#wk-streak:empty):has(#wk-recent:empty) { display: none; }
+
+.more-lists a { color: var(--accent2); text-underline-offset: 3px; }
