@@ -5,7 +5,7 @@ Two lightweight, zero-dependency, static multi-page web applications optimized f
 ## Applications
 
 1. **[CalcHive](CalcHive/index.html)** (`https://thecalchive.com`)
-   31 verified calculators across Finance (EMI, FY 2025-26 India Income Tax, Salary, SIP, Compound Interest, Mortgage, ROI, Debt Payoff, Net Worth), Health (BMI, TDEE Calories, Macros, Ideal Weight, Hydration, Sleep Cycles, Pregnancy Due Date, Running Pace), Student (GPA, CGPA to Percentage, Percentage, Number to Words), Utility (Age, Date Duration, Currency, Unit Converter, Tip Splitter, Discount), and Fun — plus guides in `CalcHive/blog/`.
+   33 verified calculators across Finance (EMI, FY 2025-26 India Income Tax and Salary, 2026-27 Pakistan Income Tax and Salary, SIP, Compound Interest, Mortgage, ROI, Debt Payoff, Net Worth), Health (BMI, TDEE Calories, Macros, Ideal Weight, Hydration, Sleep Cycles, Pregnancy Due Date, Running Pace), Student (GPA, CGPA to Percentage, Percentage, Number to Words), Utility (Age, Date Duration, Currency, Unit Converter, Tip Splitter, Discount), and Fun — plus guides in `CalcHive/blog/`.
 2. **[WordKit](WordKit/index.html)** (`https://wordkitapp.com`)
    12 word solvers & playable browser games (Word Unscrambler, Anagram Finder, Phonetic Rhyme Finder, Wordle Helper, Scrabble Word Finder, Spelling Bee Solver, Random Word Generator, Daily 5-Letter Word, 5×5 Mini Crossword, Word Search, Hangman, Word Ladder) plus 5 Scrabble & Wordle reference word-list pages. The lexicon has 329,679 family-safe words; Scrabble, Spelling Bee and the Scrabble reference pages use only its 172,726 tournament-valid words (ENABLE + the 107 official two-letter words).
 

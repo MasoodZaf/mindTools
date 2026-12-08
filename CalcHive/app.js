@@ -5,6 +5,8 @@ const CALCS = [
   {id:'emi',cat:'finance',title:'EMI Calculator',desc:'Monthly loan EMI, total interest paid, and principal-interest split.',tags:['loan','interest'],hot:true},
   {id:'salary',region:'India',cat:'finance',title:'Salary Calculator',desc:'Monthly take-home pay after FY 2025-26 income tax and EPF deductions.',tags:['take-home','tax'],hot:true},
   {id:'tax',region:'India',cat:'finance',title:'Income Tax Calculator',desc:'Compare Old vs New Tax Regime for FY 2025-26 (up to ₹12L zero-tax rebate).',tags:['income tax','regime'],hot:true},
+  {id:'pakistan-salary',region:'Pakistan',cat:'finance',title:'Pakistan Salary Calculator',desc:'Monthly take-home pay in Pakistan after 2026-27 income tax and EOBI.',tags:['take-home','salary tax'],isNew:true},
+  {id:'pakistan-income-tax',region:'Pakistan',cat:'finance',title:'Pakistan Income Tax Calculator',desc:'Income tax for 2026-27 on salary or business income, from the FBR slabs.',tags:['tax slabs','business tax'],isNew:true},
   {id:'sip',cat:'finance',title:'SIP Calculator',desc:'Monthly mutual fund SIP corpus with invested vs wealth-gain breakdown.',tags:['mutual fund','returns']},
   {id:'compound',cat:'finance',title:'Compound Interest Calculator',desc:'See how principal grows across monthly, quarterly, or annual compounding.',tags:['savings','growth']},
   {id:'mortgage',cat:'finance',title:'Mortgage / Home Loan Calculator',desc:'Home loan monthly payment with down payment and total interest share.',tags:['home loan','property']},
@@ -41,6 +43,7 @@ const RELATED = {
   age:['date','pregnancy','sleep'], calorie:['bmi','macro','water','ideal'],
   gpa:['cgpa','percent'], sip:['compound','roi','emi'], compound:['sip','roi','emi'],
   salary:['tax','emi','sip'], tax:['salary','sip','roi'],
+  'pakistan-salary':['pakistan-income-tax','emi','percent'], 'pakistan-income-tax':['pakistan-salary','emi','percent'],
   pregnancy:['date','age','water'], mortgage:['emi','compound','salary'],
   macro:['calorie','bmi','water'], networth:['compound','sip','debt'],
   water:['bmi','calorie','sleep'], roi:['compound','sip','networth'],
@@ -224,8 +227,9 @@ function detectDefaultCurrency(){
 }
 let activeCur = detectDefaultCurrency();
 
-function fmtMoney(val, dec=0, forceINR=false){
-  const c = forceINR ? CURRENCIES.INR : (CURRENCIES[activeCur] || CURRENCIES.USD);
+/* force: true = always Indian rupees, or a currency code such as 'PKR' */
+function fmtMoney(val, dec=0, force=false){
+  const c = force ? CURRENCIES[force === true ? 'INR' : force] : (CURRENCIES[activeCur] || CURRENCIES.USD);
   const n = Number(val) || 0;
   const sign = n < 0 ? '-' : '';
   if(c.whole) dec = 0;
@@ -357,7 +361,7 @@ function handleSearch(){
   const list = CALCS.filter(c => c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.tags.some(t=>t.toLowerCase().includes(q)));
   const lbl = document.getElementById('count-label');
   if(lbl) lbl.textContent = list.length + ' matching calculator' + (list.length===1?'':'s');
-  grid.innerHTML = list.length ? list.map(cardHTML).join('') : `<div style="grid-column:1/-1;text-align:center;padding:2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--ink2)">No calculators matched "<strong>${q.replace(/[<>&"]/g,'')}</strong>". <button type="button" onclick="document.getElementById('searchInput').value='';renderGrid('all')" style="margin-left:8px;color:var(--accent);background:none;border:none;font-weight:700;cursor:pointer;text-decoration:underline">Show all 31 calculators</button></div>`;
+  grid.innerHTML = list.length ? list.map(cardHTML).join('') : `<div style="grid-column:1/-1;text-align:center;padding:2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--ink2)">No calculators matched "<strong>${q.replace(/[<>&"]/g,'')}</strong>". <button type="button" onclick="document.getElementById('searchInput').value='';renderGrid('all')" style="margin-left:8px;color:var(--accent);background:none;border:none;font-weight:700;cursor:pointer;text-decoration:underline">Show all 33 calculators</button></div>`;
 }
 
 function switchTab(cat){
@@ -497,7 +501,7 @@ function applyURLParams(){
 }
 
 /* ══════════════════════════════════════════════
-   CALCULATOR FUNCTIONS (ALL 31)
+   CALCULATOR FUNCTIONS (ALL 33)
 ══════════════════════════════════════════════ */
 
 /* 1. AGE */
@@ -1212,6 +1216,69 @@ function calcTax(){
   document.getElementById('itx-res').classList.add('on');
 }
 
+/* PAKISTAN INCOME TAX & SALARY. Tax year 2027 (1 July 2026 to 30 June 2027), Income Tax Ordinance 2001,
+   First Schedule, Part I, Division I. Each row: [income above, rate %]. */
+const PK_SLABS = {
+  salaried: [[600000,1],[1200000,11],[2200000,20],[3200000,25],[4100000,29],[5600000,32],[7000000,35]],
+  business: [[600000,15],[1200000,20],[1600000,30],[3200000,40],[5600000,45]],
+  salaried2026: [[600000,1],[1200000,11],[2200000,23],[3200000,30],[4100000,35]]
+};
+/* Section 4AB surcharge, on the tax, when taxable income is above Rs 10 million. Salaried: 9% last year, none now. */
+const PK_SURCHARGE = {salaried:0, business:10, salaried2026:9};
+
+function pkTax(income, type){
+  const slabs = PK_SLABS[type];
+  let tax = 0, top = 0;
+  slabs.forEach(([from, rate], i) => {
+    if(income <= from) return;
+    const to = i + 1 < slabs.length ? slabs[i + 1][0] : Infinity;
+    tax += (Math.min(income, to) - from) * rate / 100;
+    top = rate;
+  });
+  const surcharge = income > 10000000 ? tax * PK_SURCHARGE[type] / 100 : 0;
+  return {total: Math.round(tax + surcharge), surcharge: Math.round(surcharge), top};
+}
+
+const fmtPKR = v => fmtMoney(Math.round(v), 0, 'PKR');
+const pkChange = diff => diff > 0 ? fmtPKR(diff) + ' less' : diff < 0 ? fmtPKR(-diff) + ' more' : 'No change';
+
+function calcPkTax(){
+  const inc = parseFloat(document.getElementById('pkt-inc').value);
+  const type = document.getElementById('pkt-type').value === 'business' ? 'business' : 'salaried';
+  if(!inc || inc <= 0){ showCalcError('Enter your taxable income for the year.'); return; }
+  showCalcError('');
+  const t = pkTax(inc, type);
+  const last = type === 'salaried' ? pkTax(inc, 'salaried2026').total : t.total;   /* business rates did not change */
+  document.getElementById('pkt-main').textContent = fmtPKR(t.total);
+  document.getElementById('pkt-mon').textContent = fmtPKR(t.total / 12);
+  document.getElementById('pkt-rate').textContent = (t.total / inc * 100).toFixed(1) + '%';
+  document.getElementById('pkt-top').textContent = t.top + '%';
+  document.getElementById('pkt-sur').textContent = fmtPKR(t.surcharge);
+  document.getElementById('pkt-diff').textContent = pkChange(last - t.total);
+  document.getElementById('pkt-left').textContent = fmtPKR(inc - t.total);
+  document.getElementById('pkt-res').classList.add('on');
+}
+
+function calcPkSalary(){
+  const num = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+  const gross = num('pks-gross'), eobi = num('pks-eobi'), other = num('pks-other');
+  if(!gross){ showCalcError('Enter your gross monthly salary.'); return; }
+  showCalcError('');
+  /* Exempt up to 10% of basic pay. Basic + allowance can't exceed gross, so never more than gross / 11. */
+  const medical = Math.min(num('pks-med'), gross / 11);
+  const taxable = Math.round((gross - medical) * 12);
+  const tax = pkTax(taxable, 'salaried').total;
+  const home = gross - tax / 12 - eobi - other;
+  document.getElementById('pks-main').textContent = fmtPKR(home);
+  document.getElementById('pks-tax').textContent = fmtPKR(tax / 12);
+  document.getElementById('pks-year').textContent = fmtPKR(tax);
+  document.getElementById('pks-taxable').textContent = fmtPKR(taxable);
+  document.getElementById('pks-rate').textContent = (tax / (gross * 12) * 100).toFixed(1) + '%';
+  document.getElementById('pks-home').textContent = fmtPKR(home * 12);
+  document.getElementById('pks-diff').textContent = pkChange((pkTax(taxable, 'salaried2026').total - tax) / 12);
+  document.getElementById('pks-res').classList.add('on');
+}
+
 /* 25. PREGNANCY */
 let pregMode = 'lmp';
 function setPregMode(m){
@@ -1465,7 +1532,7 @@ const CALC_RUNNERS = {
   cgpa:calcCGPA, roi:calcROI, currency:liveCur, unit:convertUnits, lucky:calcLucky,
   wyr:calcWYR, zodiac:calcZodiac, salary:calcSalary, tax:calcTax, pregnancy:calcPreg,
   mortgage:calcMortgage, macro:calcMacro, networth:calcNetWorth, num2words:liveN2W,
-  pace:calcPace, debt:calcDebt
+  pace:calcPace, debt:calcDebt, 'pakistan-salary':calcPkSalary, 'pakistan-income-tax':calcPkTax
 };
 
 function setSensibleDefaults(id){

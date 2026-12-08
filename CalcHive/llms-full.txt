@@ -31,6 +31,29 @@ Canonical Base: https://thecalchive.com
   - **Q: Can salaried employees switch between Old and New Regime every year?** — Yes. Salaried individuals without business/professional income can choose the more beneficial regime every assessment year when filing ITR-1 or ITR-2.
   - **Q: Are employer NPS contributions (Section 80CCD(2)) allowed in the New Regime?** — Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.
 
+## Pakistan Salary Calculator 2026-27 (https://thecalchive.com/pakistan-salary-calculator)
+- **Definition:** Monthly take-home salary in Pakistan is your gross monthly salary minus income tax, EOBI and any provident fund or other deductions. Your employer works out the tax on your yearly taxable salary with the FBR slabs and deducts it from each month's pay.
+- **Formula:** `Monthly Take-Home = Gross Salary − (Yearly Income Tax ÷ 12) − EOBI − Other Deductions`
+- **Worked Example:** Worked example: A salary of Rs 200,000 a month is Rs 2,400,000 a year. Tax is Rs 116,000 plus 20% of the Rs 200,000 above Rs 2,200,000, which is Rs 156,000 a year or Rs 13,000 a month. After Rs 407 EOBI, take-home pay is Rs 186,593 a month.
+- **Source:** Income Tax Ordinance 2001, as amended by the Finance Act 2026 (First Schedule, Part I, Division I; section 4AB; Second Schedule, clause 139)
+  - **Q: How much salary is tax-free in Pakistan in 2026-27?** — Taxable salary up to Rs 600,000 a year, or Rs 50,000 a month, is tax-free. Up to Rs 1,200,000 a year, the tax is only 1% of the amount above Rs 600,000.
+  - **Q: How much tax do I pay on a salary of Rs 100,000 a month in Pakistan?** — Rs 500 a month. Rs 100,000 a month is Rs 1,200,000 a year, and the tax is 1% of the Rs 600,000 above the tax-free limit: Rs 6,000 a year.
+  - **Q: Is medical allowance taxable in Pakistan?** — A medical allowance is tax-free up to 10% of basic salary, as long as your job doesn't also give you free treatment or pay back your medical bills. Anything above that is taxed as salary. This calculator never counts more than one eleventh of gross pay as tax-free, because that is the most the 10% rule can allow.
+  - **Q: Does a provident fund contribution reduce my income tax?** — Your own provident fund contribution comes out of your pay but does not lower your taxable salary, so this calculator takes it off after tax.
+  - **Q: How much is the EOBI deduction from salary?** — The employee's share is 1% of the minimum wage: Rs 407 a month on the Rs 40,700 wage that applies from 1 July 2026. The employer pays 5%. EOBI doesn't rise with your salary, and not every job is covered, so check your payslip.
+  - **Q: Do teachers still get the 25% tax rebate?** — No. The 25% reduction for full-time teachers and researchers ended after tax year 2025, so it is not applied here.
+
+## Pakistan Income Tax Calculator 2026-27 (https://thecalchive.com/pakistan-income-tax-calculator)
+- **Definition:** Income tax in Pakistan is charged in slabs, and each rate applies only to the part of your income inside its slab. Salaried people, whose salary is more than 75% of their taxable income, pay 1% to 35% in 2026-27. Business owners and others pay 15% to 45%. The first Rs 600,000 is tax-free for both.
+- **Formula:** `Income Tax = Fixed Tax for Your Slab + Slab Rate × (Taxable Income − Start of Slab)`
+- **Worked Example:** Worked example: On a taxable salary of Rs 3,600,000, tax is Rs 316,000 plus 25% of the Rs 400,000 above Rs 3,200,000, which is Rs 416,000. On the same amount of business income it is Rs 650,000 plus 40% of Rs 400,000, which is Rs 810,000.
+- **Source:** Income Tax Ordinance 2001, as amended by the Finance Act 2026 (First Schedule, Part I, Division I; section 4AB)
+  - **Q: What are the income tax slabs for salaried people in Pakistan for 2026-27?** — No tax up to Rs 600,000, then 1% up to Rs 1,200,000, 11% up to Rs 2,200,000, 20% up to Rs 3,200,000, 25% up to Rs 4,100,000, 29% up to Rs 5,600,000, 32% up to Rs 7,000,000 and 35% above that. Each rate applies only to the income inside its slab.
+  - **Q: Who counts as salaried for income tax in Pakistan?** — You are taxed at the salaried rates when your salary is more than 75% of your taxable income for the year. Otherwise the business rates apply to all of your normal income, including the salary.
+  - **Q: Did income tax rates change for business owners in 2026-27?** — No. The Finance Act 2026 left the slabs for business individuals and partnerships (associations of persons) as they were. They still run from 15% to 45%, with a 10% surcharge on the tax when taxable income is above Rs 10 million.
+  - **Q: Which dates does tax year 2027 cover?** — Tax year 2027 runs from 1 July 2026 to 30 June 2027. It is also written as 2026-27.
+  - **Q: Does this work for freelancers?** — Use the business option for local freelance income. Foreign earnings that arrive through a bank can fall under the separate export tax in section 154A, which this calculator does not cover.
+
 ## SIP Calculator (https://thecalchive.com/sip-calculator)
 - **Definition:** A Systematic Investment Plan (SIP) invests a fixed sum at monthly intervals into a mutual fund or index ETF. Mathematically, SIP maturity value follows the future value of an annuity-due formula where each monthly contribution compounds independently.
 - **Formula:** `FV = P × [((1 + r)^n − 1) / r] × (1 + r)`
