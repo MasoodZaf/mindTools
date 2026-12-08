@@ -1,6 +1,7 @@
 # Store listings
 
-Saved as drafts in Play Console and App Store Connect on 8 December 2026; nothing sent for review.
+Google Play: both apps (1.0.0, versionCode 7, 177 countries and regions plus rest of world) sent for public review on 8 December 2026; store pictures not labelled as AI (owner's decision).
+App Store: saved as drafts, not sent for review.
 Play contact details (support@oryxenlabs.com and each website, no phone) were published on 2026-12-08.
 
 | Category | Apple | Play |
