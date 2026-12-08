@@ -77,6 +77,7 @@ LUCIDE = "1.89.0"
 # id: (name in the app, icon)
 CALCS = {
     "emi": ("Loan EMI", "landmark"), "salary": ("Salary", "wallet"), "tax": ("Income tax", "receipt-text"),
+    "pakistan-salary": ("Salary", "wallet"), "pakistan-income-tax": ("Income tax", "receipt-text"),
     "sip": ("SIP", "trending-up"), "compound": ("Compound interest", "chart-column"), "mortgage": ("Mortgage", "house"),
     "roi": ("ROI", "target"), "debt": ("Debt payoff", "credit-card"), "networth": ("Net worth", "scale"),
     "bmi": ("BMI", "activity"), "calorie": ("Calories", "flame"), "pregnancy": ("Due date", "baby"),
@@ -88,6 +89,7 @@ CALCS = {
     "tip": ("Tip and split", "hand-coins"), "discount": ("Discount", "tag"), "currency": ("Currency", "arrow-left-right"),
     "unit": ("Units", "ruler"),
 }
+REGION_NOTES = {"India": "Uses Indian tax rules and rupees.", "Pakistan": "Uses Pakistani tax rules for 1 July 2026 to 30 June 2027, in Pakistani rupees."}
 CATS = [("finance", "Finance"), ("health", "Health"), ("student", "Study"), ("utility", "Everyday"), ("fun", "Fun")]
 # No single headline number, or a deliberate button press: inputs first, then the result.
 INPUTS_FIRST = {"debt", "sleep", "unit", "love", "wyr"}
@@ -236,7 +238,7 @@ class App:
 
 def calchive(app):
     js = app.read("app.js")
-    meta = {m[0]: m[1:] for m in re.findall(r"\{id:'(\w+)',(?:region:'(\w+)',)?cat:'(\w+)',title:'[^']*',desc:'([^']*)',tags:\[([^\]]*)\]", js)}
+    meta = {m[0]: m[1:] for m in re.findall(r"\{id:'([\w-]+)',(?:region:'(\w+)',)?cat:'(\w+)',title:'[^']*',desc:'([^']*)',tags:\[([^\]]*)\]", js)}
     if set(meta) != set(CALCS):
         raise SystemExit(f"calculator list changed: {set(meta) ^ set(CALCS)}")
     tools = []
@@ -257,13 +259,14 @@ def calchive(app):
         plain = " plain" if 'class="rp-main"' not in result else ""
         ans = f'<div class="ans{plain}" aria-live="polite">{result}</div>'
         fields = f'<div class="fields">{inputs}</div>'
-        india = f'<p class="note">{"Uses Indian university formulas." if cid == "cgpa" else "Uses Indian tax rules and rupees."}</p>' if region else ""
+        rules = "Uses Indian university formulas." if cid == "cgpa" else REGION_NOTES.get(region, "")
+        rules = f'<p class="note">{rules}</p>' if region else ""
         order = f'{fields}<div style="height:12px"></div>{ans}' if cid in INPUTS_FIRST else f'{ans}{fields}<div class="more">{grid}</div>'
         info = between(page, '<div class="cv-info" id="calc-info">', '<div class="related-panel">', cid).strip()
         info = info[:info.rindex("</div>")]
         formula = re.search(r"<code>(.*?)</code>", page[page.index('<div class="formula-callout">'):], re.S).group(1)
-        app.screen(f"{cid}-calculator.html", name + (" (India)" if region else ""),
-                   f'<main class="tool{" manual" if cid in MANUAL else ""}" id="calc-widget">{order}{india}<div class="duo"><button id="share">{icon("share-2")}Share</button><button id="info">{icon("info")}How it works</button></div></main>',
+        app.screen(f"{cid}-calculator.html", name + (f" ({region})" if region else ""),
+                   f'<main class="tool{" manual" if cid in MANUAL else ""}" id="calc-widget">{order}{rules}<div class="duo"><button id="share">{icon("share-2")}Share</button><button id="info">{icon("info")}How it works</button></div></main>',
                    sheet=f"<p>{desc_html}</p><h4>Formula</h4><code>{formula}</code>{info}",
                    actions=f'<button class="ib" id="fav" aria-label="Favourite">{icon("star")}</button>', info_in_bar=False,
                    attrs=f' data-calc-id="{cid}" data-ads')

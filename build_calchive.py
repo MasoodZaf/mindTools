@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Deterministic Static Site + SEO/AEO Generator for CalcHive (thecalchive.com).
-Generates index.html, 31 pre-rendered calculator pages, 4 legal/trust pages,
+Generates index.html, 33 pre-rendered calculator pages, 4 legal/trust pages,
 404.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt, and _redirects.
 """
 import html as html_lib
@@ -31,6 +31,7 @@ RELATED = {
   'age':['date','pregnancy','sleep'], 'calorie':['macro','pace','ideal','bmi'],
   'gpa':['cgpa','percent'], 'sip':['compound','roi','emi'], 'compound':['sip','roi','num2words'],
   'salary':['tax','emi','sip'], 'tax':['salary','sip','roi'],
+  'pakistan-salary':['pakistan-income-tax','emi','percent'], 'pakistan-income-tax':['pakistan-salary','emi','percent'],
   'pregnancy':['date','age','water'], 'mortgage':['emi','debt','compound'],
   'macro':['calorie','ideal','water'], 'networth':['debt','compound','sip'],
   'water':['pace','bmi','sleep'], 'roi':['compound','sip','networth'],
@@ -42,7 +43,7 @@ RELATED = {
   'num2words':['percent','emi'], 'pace':['calorie','bmi','water'], 'ideal':['bmi','calorie','macro'], 'sleep':['water','calorie','age']
 }
 
-# Full definition of all 31 calculators with pre-rendered widget HTML, sidebar info, and rich AEO content
+# Full definition of all 33 calculators with pre-rendered widget HTML, sidebar info, and rich AEO content
 TOOLS = [
   {
     "id": "emi", "cat": "Finance", "slug": "emi-calculator",
@@ -172,6 +173,103 @@ TOOLS = [
       ("Are employer NPS contributions (Section 80CCD(2)) allowed in the New Regime?", "Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.")
     ],
     "source": "Income Tax Department of India — Finance Act 2025 (Section 115BAC & Section 87A)"
+  },
+  {
+    "id": "pakistan-salary", "cat": "Finance", "slug": "pakistan-salary-calculator",
+    "h1": "Pakistan Salary Calculator 2026-27",
+    "title": "Salary Calculator Pakistan 2026-27 — Take-Home | CalcHive",
+    "meta_desc": "Work out your monthly take-home salary in Pakistan for 2026-27 after FBR income tax and EOBI, and see how much less tax you pay than last year.",
+    "sub": "Find your monthly take-home pay in Pakistan after income tax and EOBI, using the slabs in force from 1 July 2026 to 30 June 2027.",
+    "widget": f"""<div class="field-group"><label class="field-label" for="pks-gross">Gross Monthly Salary <span>Rs</span></label><input type="number" id="pks-gross" value="200000" min="0" step="any"></div>
+<div class="field-group"><label class="field-label" for="pks-med">Medical Allowance Included in It (tax-free up to 10% of basic) <span>Rs</span></label><input type="number" id="pks-med" value="0" min="0" step="any"></div>
+<div class="field-group"><label class="field-label" for="pks-eobi">EOBI per Month (0 if not deducted) <span>Rs</span></label><input type="number" id="pks-eobi" value="407" min="0" step="any"></div>
+<div class="field-group"><label class="field-label" for="pks-other">Provident Fund and Other Deductions per Month <span>Rs</span></label><input type="number" id="pks-other" value="0" min="0" step="any"></div>
+<button type="button" class="calc-btn" onclick="calcPkSalary()">Calculate Take-Home Pay</button>
+<div class="result-panel on" id="pks-res"><div class="rp-main" id="pks-main">Rs 186,593</div><div class="rp-sub">Estimated monthly take-home pay</div>
+<div class="rp-grid">
+  <div class="rp-item"><div class="rp-item-l">Income Tax per Month</div><div class="rp-item-v" id="pks-tax">Rs 13,000</div></div>
+  <div class="rp-item"><div class="rp-item-l">Monthly Tax vs Last Year</div><div class="rp-item-v" id="pks-diff">Rs 500 less</div></div>
+  <div class="rp-item"><div class="rp-item-l">Income Tax per Year</div><div class="rp-item-v" id="pks-year">Rs 156,000</div></div>
+  <div class="rp-item"><div class="rp-item-l">Taxable Salary per Year</div><div class="rp-item-v" id="pks-taxable">Rs 2,400,000</div></div>
+  <div class="rp-item"><div class="rp-item-l">Take-Home per Year</div><div class="rp-item-v" id="pks-home">Rs 2,239,116</div></div>
+  <div class="rp-item"><div class="rp-item-l">Tax as Share of Salary</div><div class="rp-item-v" id="pks-rate">6.5%</div></div>
+</div>{share_btns('Monthly Take-Home','pks-main','Pakistan 2026-27')}</div>""",
+    "info": """<div class="cv-info-title">What Changed in 2026-27</div>
+<div class="info-block"><h4>Lower Tax Above Rs 183,333 a Month</h4><p>The Finance Act 2026 cut the rates on yearly salary above Rs 2,200,000. Below that, salary tax is the same as last year.</p></div>
+<div class="info-block"><h4>No Surcharge on Salary</h4><p>The 9% surcharge on salaries above Rs 10 million a year has ended.</p></div>
+<div class="info-block"><h4>EOBI</h4><p>Your share is 1% of the minimum wage, not of your salary: Rs 407 a month on the Rs 40,700 wage. Change it if your payslip shows another figure.</p></div>""",
+    "definition": "Monthly take-home salary in Pakistan is your gross monthly salary minus income tax, EOBI and any provident fund or other deductions. Your employer works out the tax on your yearly taxable salary with the FBR slabs and deducts it from each month's pay.",
+    "formula": "Monthly Take-Home = Gross Salary − (Yearly Income Tax ÷ 12) − EOBI − Other Deductions",
+    "example": "Worked example: A salary of Rs 200,000 a month is Rs 2,400,000 a year. Tax is Rs 116,000 plus 20% of the Rs 200,000 above Rs 2,200,000, which is Rs 156,000 a year or Rs 13,000 a month. After Rs 407 EOBI, take-home pay is Rs 186,593 a month.",
+    "table_title": "Take-Home Salary in Pakistan, 2026-27 (after income tax, before EOBI)",
+    "table_headers": ["Gross Monthly Salary", "Tax per Year", "Tax per Month", "Monthly Pay After Tax", "Monthly Tax Last Year"],
+    "table_rows": [
+      ["Rs 50,000", "Rs 0", "Rs 0", "Rs 50,000", "Rs 0"],
+      ["Rs 75,000", "Rs 3,000", "Rs 250", "Rs 74,750", "Rs 250"],
+      ["Rs 100,000", "Rs 6,000", "Rs 500", "Rs 99,500", "Rs 500"],
+      ["Rs 150,000", "Rs 72,000", "Rs 6,000", "Rs 144,000", "Rs 6,000"],
+      ["Rs 200,000", "Rs 156,000", "Rs 13,000", "Rs 187,000", "Rs 13,500"],
+      ["Rs 250,000", "Rs 276,000", "Rs 23,000", "Rs 227,000", "Rs 25,000"],
+      ["Rs 300,000", "Rs 416,000", "Rs 34,667", "Rs 265,333", "Rs 38,833"],
+      ["Rs 400,000", "Rs 744,000", "Rs 62,000", "Rs 338,000", "Rs 71,750"],
+      ["Rs 500,000", "Rs 1,104,000", "Rs 92,000", "Rs 408,000", "Rs 106,750"],
+      ["Rs 750,000", "Rs 2,124,000", "Rs 177,000", "Rs 573,000", "Rs 194,250"]
+    ],
+    "faqs": [
+      ("How much salary is tax-free in Pakistan in 2026-27?", "Taxable salary up to Rs 600,000 a year, or Rs 50,000 a month, is tax-free. Up to Rs 1,200,000 a year, the tax is only 1% of the amount above Rs 600,000."),
+      ("How much tax do I pay on a salary of Rs 100,000 a month in Pakistan?", "Rs 500 a month. Rs 100,000 a month is Rs 1,200,000 a year, and the tax is 1% of the Rs 600,000 above the tax-free limit: Rs 6,000 a year."),
+      ("Is medical allowance taxable in Pakistan?", "A medical allowance is tax-free up to 10% of basic salary, as long as your job doesn't also give you free treatment or pay back your medical bills. Anything above that is taxed as salary. This calculator never counts more than one eleventh of gross pay as tax-free, because that is the most the 10% rule can allow."),
+      ("Does a provident fund contribution reduce my income tax?", "Your own provident fund contribution comes out of your pay but does not lower your taxable salary, so this calculator takes it off after tax."),
+      ("How much is the EOBI deduction from salary?", "The employee's share is 1% of the minimum wage: Rs 407 a month on the Rs 40,700 wage that applies from 1 July 2026. The employer pays 5%. EOBI doesn't rise with your salary, and not every job is covered, so check your payslip."),
+      ("Do teachers still get the 25% tax rebate?", "No. The 25% reduction for full-time teachers and researchers ended after tax year 2025, so it is not applied here.")
+    ],
+    "source": "Income Tax Ordinance 2001, as amended by the Finance Act 2026 (First Schedule, Part I, Division I; section 4AB; Second Schedule, clause 139)"
+  },
+  {
+    "id": "pakistan-income-tax", "cat": "Finance", "slug": "pakistan-income-tax-calculator",
+    "h1": "Pakistan Income Tax Calculator 2026-27",
+    "title": "Income Tax Calculator Pakistan 2026-27 | CalcHive",
+    "meta_desc": "Calculate income tax in Pakistan for 2026-27 (tax year 2027) on salary or business income, with the FBR tax slabs, surcharge and change from last year.",
+    "sub": "Work out your income tax for tax year 2027 (1 July 2026 to 30 June 2027). Choose Salary if it makes up more than 75% of your taxable income, or Business if not.",
+    "widget": f"""<div class="field-group"><label class="field-label" for="pkt-inc">Taxable Income for the Year <span>Rs</span></label><input type="number" id="pkt-inc" value="2400000" min="0" step="any"></div>
+<div class="field-group"><label class="field-label" for="pkt-type">Type of Income</label><select id="pkt-type" onchange="calcPkTax()"><option value="salaried">Salary</option><option value="business">Business</option></select></div>
+<button type="button" class="calc-btn" onclick="calcPkTax()">Calculate Income Tax</button>
+<div class="result-panel on" id="pkt-res"><div class="rp-main" id="pkt-main">Rs 156,000</div><div class="rp-sub">Income tax for 2026-27</div>
+<div class="rp-grid">
+  <div class="rp-item"><div class="rp-item-l">Tax per Month</div><div class="rp-item-v" id="pkt-mon">Rs 13,000</div></div>
+  <div class="rp-item"><div class="rp-item-l">Compared With Last Year</div><div class="rp-item-v" id="pkt-diff">Rs 6,000 less</div></div>
+  <div class="rp-item"><div class="rp-item-l">Tax as Share of Income</div><div class="rp-item-v" id="pkt-rate">6.5%</div></div>
+  <div class="rp-item"><div class="rp-item-l">Highest Slab Rate</div><div class="rp-item-v" id="pkt-top">20%</div></div>
+  <div class="rp-item"><div class="rp-item-l">Surcharge Included</div><div class="rp-item-v" id="pkt-sur">Rs 0</div></div>
+  <div class="rp-item"><div class="rp-item-l">Income After Tax</div><div class="rp-item-v" id="pkt-left">Rs 2,244,000</div></div>
+</div>{share_btns('Income Tax','pkt-main','Pakistan 2026-27')}</div>""",
+    "info": """<div class="cv-info-title">Business Tax Slabs 2026-27</div>
+<div class="info-block"><h4>Business and Other Income</h4><ul><li>Up to Rs 600,000: no tax</li><li>Rs 600,001 to 1,200,000: 15%</li><li>Rs 1,200,001 to 1,600,000: 20%</li><li>Rs 1,600,001 to 3,200,000: 30%</li><li>Rs 3,200,001 to 5,600,000: 40%</li><li>Above Rs 5,600,000: 45%</li></ul></div>
+<div class="info-block"><h4>Surcharge</h4><p>Business income above Rs 10 million a year pays a surcharge of 10% of the tax. Salary pays none.</p></div>
+<div class="info-block"><h4>Not Included</h4><p>Income under its own rules, such as bank profit, dividends, property gains, pensions and export earnings. Tax credits aren’t applied either.</p></div>""",
+    "definition": "Income tax in Pakistan is charged in slabs, and each rate applies only to the part of your income inside its slab. Salaried people, whose salary is more than 75% of their taxable income, pay 1% to 35% in 2026-27. Business owners and others pay 15% to 45%. The first Rs 600,000 is tax-free for both.",
+    "formula": "Income Tax = Fixed Tax for Your Slab + Slab Rate × (Taxable Income − Start of Slab)",
+    "example": "Worked example: On a taxable salary of Rs 3,600,000, tax is Rs 316,000 plus 25% of the Rs 400,000 above Rs 3,200,000, which is Rs 416,000. On the same amount of business income it is Rs 650,000 plus 40% of Rs 400,000, which is Rs 810,000.",
+    "table_title": "Salary Tax Slabs in Pakistan, 2026-27 Compared With 2025-26",
+    "table_headers": ["Taxable Salary per Year", "Tax in 2026-27", "Tax in 2025-26"],
+    "table_rows": [
+      ["Up to Rs 600,000", "No tax", "No tax"],
+      ["Rs 600,001 – 1,200,000", "1% of the amount above Rs 600,000", "Same"],
+      ["Rs 1,200,001 – 2,200,000", "Rs 6,000 + 11% above Rs 1,200,000", "Same"],
+      ["Rs 2,200,001 – 3,200,000", "Rs 116,000 + 20% above Rs 2,200,000", "Rs 116,000 + 23% above Rs 2,200,000"],
+      ["Rs 3,200,001 – 4,100,000", "Rs 316,000 + 25% above Rs 3,200,000", "Rs 346,000 + 30% above Rs 3,200,000"],
+      ["Rs 4,100,001 – 5,600,000", "Rs 541,000 + 29% above Rs 4,100,000", "Rs 616,000 + 35% above Rs 4,100,000"],
+      ["Rs 5,600,001 – 7,000,000", "Rs 976,000 + 32% above Rs 5,600,000", "Rs 616,000 + 35% above Rs 4,100,000"],
+      ["Above Rs 7,000,000", "Rs 1,424,000 + 35% above Rs 7,000,000", "Rs 616,000 + 35% above Rs 4,100,000, plus 9% surcharge above Rs 10 million"]
+    ],
+    "faqs": [
+      ("What are the income tax slabs for salaried people in Pakistan for 2026-27?", "No tax up to Rs 600,000, then 1% up to Rs 1,200,000, 11% up to Rs 2,200,000, 20% up to Rs 3,200,000, 25% up to Rs 4,100,000, 29% up to Rs 5,600,000, 32% up to Rs 7,000,000 and 35% above that. Each rate applies only to the income inside its slab."),
+      ("Who counts as salaried for income tax in Pakistan?", "You are taxed at the salaried rates when your salary is more than 75% of your taxable income for the year. Otherwise the business rates apply to all of your normal income, including the salary."),
+      ("Did income tax rates change for business owners in 2026-27?", "No. The Finance Act 2026 left the slabs for business individuals and partnerships (associations of persons) as they were. They still run from 15% to 45%, with a 10% surcharge on the tax when taxable income is above Rs 10 million."),
+      ("Which dates does tax year 2027 cover?", "Tax year 2027 runs from 1 July 2026 to 30 June 2027. It is also written as 2026-27."),
+      ("Does this work for freelancers?", "Use the business option for local freelance income. Foreign earnings that arrive through a bank can fall under the separate export tax in section 154A, which this calculator does not cover.")
+    ],
+    "source": "Income Tax Ordinance 2001, as amended by the Finance Act 2026 (First Schedule, Part I, Division I; section 4AB)"
   },
   {
     "id": "sip", "cat": "Finance", "slug": "sip-calculator",
@@ -1270,13 +1368,15 @@ FOOTER_HTML = """<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">CalcHive</div>
-      <div class="footer-desc">31 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. Calculations stay on your device. No signup.</div>
+      <div class="footer-desc">33 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. Calculations stay on your device. No signup.</div>
     </div>
     <div class="footer-col">
       <h4>Popular Tools</h4>
       <a href="/emi-calculator">EMI Calculator</a>
-      <a href="/tax-calculator">Income Tax FY 2025-26</a>
-      <a href="/salary-calculator">Salary Calculator</a>
+      <a href="/tax-calculator">India Income Tax</a>
+      <a href="/salary-calculator">India Salary</a>
+      <a href="/pakistan-income-tax-calculator">Pakistan Income Tax</a>
+      <a href="/pakistan-salary-calculator">Pakistan Salary</a>
       <a href="/sip-calculator">SIP Calculator</a>
       <a href="/bmi-calculator">BMI Calculator</a>
       <a href="/gpa-calculator">GPA Calculator</a>
@@ -1329,12 +1429,12 @@ def head_meta(title, desc, path, schema_obj, noindex=False):
 <meta property="og:image" content="{BASE_URL}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE_URL}/og-image.png">
-<meta name="twitter:image:alt" content="CalcHive — 31 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 {FONT_HEAD}
 <link rel="stylesheet" href="/style.css">
 {THEME_BOOT}
@@ -1352,7 +1452,7 @@ def build_index():
           "name": "CalcHive",
           "url": f"{BASE_URL}/",
           "publisher": {"@id": ORG_ID},
-          "description": "Suite of 31 free, privacy-first online calculators for finance, tax, health, GPA, and everyday math."
+          "description": "Suite of 33 free, privacy-first online calculators for finance, tax, health, GPA, and everyday math."
         },
         {
           "@type": "ItemList",
@@ -1375,7 +1475,7 @@ def build_index():
       </div>"""
       for t in TOOLS
     )
-    html = f"""{head_meta("CalcHive — 31 Free Finance, Health & GPA Calculators", "Fast, accurate, signup-free online calculators for EMI, India FY 2025-26 Income Tax, SIP, BMI, TDEE Calories, GPA, CGPA to Percentage, Age, and Unit Conversion.", "", schema)}
+    html = f"""{head_meta("CalcHive — 33 Free Finance, Health & GPA Calculators", "Fast, accurate, signup-free online calculators for EMI, India FY 2025-26 Income Tax, SIP, BMI, TDEE Calories, GPA, CGPA to Percentage, Age, and Unit Conversion.", "", schema)}
 <body>
 {nav_html('all')}
 <main id="home-view">
@@ -1385,7 +1485,7 @@ def build_index():
       <h1>Every calculator<br>you'll ever <em>need</em></h1>
       <p class="hero-sub">From loan EMI and FY 2025-26 tax comparisons to BMI, TDEE macros, and university GPA — instant, formula-verified answers in one calm workspace.</p>
       <div class="hero-stats">
-        <div><span class="hstat-n" id="hero-count">31</span><span class="hstat-l">Verified Tools</span></div>
+        <div><span class="hstat-n" id="hero-count">33</span><span class="hstat-l">Verified Tools</span></div>
         <div><span class="hstat-n">0</span><span class="hstat-l">Signups or Ads Wall</span></div>
         <div><span class="hstat-n">100%</span><span class="hstat-l">Browser-Local</span></div>
       </div>
@@ -1409,7 +1509,7 @@ def build_index():
   <div class="search-wrap">
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      <input type="search" aria-label="Search calculators" placeholder="Search 31 tools — EMI, FY 2025-26 tax, BMI, TDEE, CGPA, pace, age…" id="searchInput" oninput="handleSearch()">
+      <input type="search" aria-label="Search calculators" placeholder="Search 33 tools — EMI, FY 2025-26 tax, BMI, TDEE, CGPA, pace, age…" id="searchInput" oninput="handleSearch()">
     </div>
   </div>
 
@@ -1430,11 +1530,11 @@ def build_index():
 
   <section class="cats" aria-label="Calculator directory">
     <div class="cats-header">
-      <h2 class="section-title" id="count-label">All calculators (31)</h2>
+      <h2 class="section-title" id="count-label">All calculators (33)</h2>
       <button type="button" class="compact-btn" id="compact-btn" onclick="toggleCompact()">⊞ Compact</button>
     </div>
     <div class="tab-bar" id="tab-bar" role="tablist">
-      <button type="button" class="cat-tab on" data-cat="all">All <span class="ct" id="ct-all">31</span></button>
+      <button type="button" class="cat-tab on" data-cat="all">All <span class="ct" id="ct-all">33</span></button>
       <button type="button" class="cat-tab" data-cat="finance">Finance <span class="ct" id="ct-finance">9</span></button>
       <button type="button" class="cat-tab" data-cat="health">Health <span class="ct" id="ct-health">8</span></button>
       <button type="button" class="cat-tab" data-cat="student">Student <span class="ct" id="ct-student">4</span></button>
@@ -1571,14 +1671,15 @@ def build_tool_page(t):
 
 def build_legal_pages():
     pages = [
-      ("about", "About CalcHive & Calculation Methodology | CalcHive", "Learn how CalcHive builds, verifies, and maintains 31 privacy-first online finance, health, and academic calculators.",
+      ("about", "About CalcHive & Calculation Methodology | CalcHive", "Learn how CalcHive builds, verifies, and maintains 33 privacy-first online finance, health, and academic calculators.",
        """<h1>About CalcHive &amp; Our Methodology</h1>
-       <p>CalcHive (<strong>thecalchive.com</strong>) is a free set of 31 calculators for money, health, study and everyday maths. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan, and needs no account.</p>
-       <p>CalcHive is built for use anywhere. Money calculators work in 91 currencies and start in your local one, based on your device's time zone. Three calculators follow Indian rules: Income Tax, Salary, and CGPA to Percentage.</p>
+       <p>CalcHive (<strong>thecalchive.com</strong>) is a free set of 33 calculators for money, health, study and everyday maths. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan, and needs no account.</p>
+       <p>CalcHive is built for use anywhere. Money calculators work in 91 currencies and start in your local one, based on your device's time zone. Three calculators follow Indian rules: Income Tax, Salary, and CGPA to Percentage. Two follow Pakistani rules: <a href="/pakistan-income-tax-calculator">Pakistan Income Tax</a> and <a href="/pakistan-salary-calculator">Pakistan Salary</a>.</p>
        <h2>How Our Formulas Are Verified</h2>
        <p>Every calculator on CalcHive uses documented, peer-reviewed or statutory formulas rather than black-box approximations:</p>
        <ul>
          <li><strong>Finance &amp; Loans:</strong> Standard actuarial monthly reducing-balance amortization, geometric CAGR, and AMFI annuity-due SIP valuation.</li>
+         <li><strong>Pakistani Tax &amp; Salary:</strong> Uses the Income Tax Ordinance 2001 as amended by the Finance Act 2026, for tax year 2027 (1 July 2026 to 30 June 2027), checked against the FBR's published text.</li>
          <li><strong>Indian Tax &amp; Salary:</strong> Updated to Finance Act 2025 (FY 2025-26 / AY 2026-27) slabs under Section 115BAC, including the ₹75,000 salaried standard deduction, ₹12,00,000 Section 87A rebate threshold, and marginal relief.</li>
          <li><strong>Health &amp; Fitness:</strong> World Health Organization (WHO) adult BMI brackets, Mifflin-St Jeor (1990) resting energy expenditure, ISSN macronutrient partitioning, and ACOG Naegele's Rule obstetric dating.</li>
          <li><strong>Academic Grading:</strong> Official CBSE (×9.5), UGC (×10), VTU/GTU, and University of Mumbai ordinances.</li>
@@ -1602,7 +1703,7 @@ def build_legal_pages():
        """ + terms_end("CalcHive", 4)),
       ("contact", "Contact Us & Report an Issue | CalcHive", "Get in touch with the CalcHive team to suggest a new calculator, report a formula edge case, or share feedback.",
        """<h1>Contact CalcHive</h1>
-       <p>Spot a university grading formula we should add, a tax edge case to include, or have feedback on any of our 31 calculators? We read every note.</p>
+       <p>Spot a university grading formula we should add, a tax edge case to include, or have feedback on any of our 33 calculators? We read every note.</p>
        <h2>Reach Us</h2>
        <ul>
          <li><strong>Email:</strong> """ + MAILTO + """</li>
@@ -1636,7 +1737,7 @@ def build_404():
   <div class="prose-card">
     <div style="font-family:var(--font-serif);font-size:80px;font-weight:700;color:var(--accent);line-height:1">404</div>
     <h1 style="margin-top:.5rem">Page Not Found</h1>
-    <p>That URL doesn't match any of our 31 calculators. Jump straight into one of our most-used tools below:</p>
+    <p>That URL doesn't match any of our 33 calculators. Jump straight into one of our most-used tools below:</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:1.5rem 0">
       <a class="pin-btn" href="/emi-calculator">EMI Calculator</a>
       <a class="pin-btn" href="/tax-calculator">Income Tax FY 25-26</a>
@@ -1644,7 +1745,7 @@ def build_404():
       <a class="pin-btn" href="/sip-calculator">SIP Calculator</a>
       <a class="pin-btn" href="/age-calculator">Age Calculator</a>
     </div>
-    <a href="/" class="calc-btn" style="display:inline-block;width:auto;padding:12px 28px;text-decoration:none">Browse All 31 Calculators</a>
+    <a href="/" class="calc-btn" style="display:inline-block;width:auto;padding:12px 28px;text-decoration:none">Browse All 33 Calculators</a>
   </div>
 </main>
 {FOOTER_HTML}
@@ -1773,7 +1874,7 @@ Sitemap: {BASE_URL}/sitemap.xml
     llms_lines = [
       "# CalcHive",
       "",
-      "> CalcHive (https://thecalchive.com) is a free set of 31 online calculators for money, health, study and everyday maths, made by Oryxen Labs (https://oryxenlabs.com), a software company in Pakistan. It works worldwide: money calculators support 91 currencies and start in the visitor's local one. The Income Tax, Salary and CGPA to Percentage calculators follow Indian rules (FY 2025-26). Calculations run on the visitor's device and no signup is needed. Links can pre-fill a calculator, e.g. `https://thecalchive.com/emi-calculator#cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`.",
+      "> CalcHive (https://thecalchive.com) is a free set of 33 online calculators for money, health, study and everyday maths, made by Oryxen Labs (https://oryxenlabs.com), a software company in Pakistan. It works worldwide: money calculators support 91 currencies and start in the visitor's local one. The Income Tax, Salary and CGPA to Percentage calculators follow Indian rules (FY 2025-26). The Pakistan Income Tax and Pakistan Salary calculators follow Pakistani rules for tax year 2027 (1 July 2026 to 30 June 2027). Calculations run on the visitor's device and no signup is needed. Links can pre-fill a calculator, e.g. `https://thecalchive.com/emi-calculator#cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`.",
       ""
     ]
     for cat, items in by_cat.items():
