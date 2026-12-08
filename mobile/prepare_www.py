@@ -108,7 +108,9 @@ SOLVE = ["unscramble", "scrabble", "wordle", "anagram", "spellingbee", "rhyme", 
 PLAY = ["wordleplay", "crossword", "wordsearch", "hangman", "wordladder"]
 FULLSCREEN = {"wordleplay", "hangman"}
 WORD_LISTS = {"2-letter-scrabble-words": "Two-letter words", "q-without-u-words": "Q without U", "5-letter-wordle-words": "Five-letter words",
-              "high-scoring-scrabble-words": "High-scoring words", "vowel-heavy-words": "Vowel-heavy words"}
+              "high-scoring-scrabble-words": "High-scoring words", "vowel-heavy-words": "Vowel-heavy words",
+              "3-letter-scrabble-words": "Three-letter words", "short-j-words": "Short J words", "short-x-words": "Short X words",
+              "short-z-words": "Short Z words", "words-without-vowels": "Words without vowels", "7-letter-bingo-words": "Likeliest bingos"}
 PROSE = {"about": ("About", "info"), "contact": ("Contact", "mail"), "privacy": ("Privacy policy", "shield"), "terms": ("Terms of use", "file-text")}
 UI_ICONS = ["chevron-left", "chevron-right", "star", "share-2", "info", "x", "search", "house", "layout-grid", "settings", "sun-moon",
             "coins", "arrow-right", "calendar-days", "wand-sparkles", "gamepad-2", "list"]
@@ -319,8 +321,9 @@ def wordkit(app):
     for slug, name in WORD_LISTS.items():
         sec = between(app.read(f"{slug}.html"), '<section class="tl-main">', "</section>", slug)
         intro = re.search(r'<p class="tool-desc">(.*?)</p>', sec, re.S).group(1)
-        chips = sec[sec.index('<div class="word-chips"'):]
-        chips = chips[:chips.index("</div>") + 6]
+        # Each group of words, with its heading when the list has more than one.
+        chips = "".join((f'<h2 class="sec">{h.strip()}</h2>' if h else "") + c for h, c in
+                        re.findall(r'(?:<h2[^>]*>([^<]*)<span[^>]*>\(\d+\)</span></h2>\s*)?(<div class="word-chips".*?</div>)', sec, re.S))
         app.screen(f"{slug}.html", name, f'<main class="tool">{chips}</main>', sheet=f"<p>{intro}</p>")
     rows = lambda ids: '<div class="list">' + "".join(app.row(f"/{t}-tool.html", *TOOLS[t]) for t in ids) + "</div>"
     lists = "".join(app.row(f"/{s}.html", n, "list") for s, n in WORD_LISTS.items())
