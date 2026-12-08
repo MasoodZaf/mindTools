@@ -44,4 +44,4 @@ consent SDK adds "app functionality" to location, performance and product intera
 | Performance, crash and other diagnostic data | No | No |
 
 Age rating: answer "none" to all content questions and "yes" to advertising. CalcHive also has
-health topics. Trader status waits for the company-name change on the Apple account.
+health topics, which makes it 9+ (WordKit is 4+). Trader status waits for the company-name change on the Apple account.
