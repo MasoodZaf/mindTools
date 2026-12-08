@@ -1405,3 +1405,10 @@ footer {
 
 /* First visit: no streak and no recent calculators yet, so hide the empty bar */
 .top-bar:has(#streak-el:empty):has(#recent-row:empty) { display: none; }
+
+/* Debt planner on phones: name on its own line so long amounts fit */
+@media (max-width: 560px) {
+  .debt-row, div:has(+ #debt-rows) { grid-template-columns: 1.5fr .8fr 1.2fr !important; }
+  .debt-row input:first-child { grid-column: 1 / -1; }
+  div:has(+ #debt-rows) > :first-child { display: none; }
+}

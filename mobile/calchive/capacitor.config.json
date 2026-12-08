@@ -4,7 +4,7 @@
   "webDir": "www",
   "backgroundColor": "#10243A",
   "ios": {
-    "contentInset": "always",
+    "contentInset": "never",
     "backgroundColor": "#10243A",
     "scrollEnabled": true
   },
@@ -18,13 +18,9 @@
       "backgroundColor": "#10243A",
       "showSpinner": false
     },
-    "StatusBar": {
-      "style": "DARK",
-      "backgroundColor": "#10243A",
-      "overlaysWebView": false
-    },
     "SystemBars": {
       "style": "DARK"
     }
-  }
+  },
+  "loggingBehavior": "debug"
 }
