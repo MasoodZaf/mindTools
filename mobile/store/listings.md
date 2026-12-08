@@ -1,4 +1,12 @@
-# Store listings (drafts, not entered in the stores yet)
+# Store listings
+
+Saved as drafts in Play Console and App Store Connect on 8 December 2026; nothing sent for review.
+Play contact details are still empty: that form has only a "Save and publish" button.
+
+| Category | Apple | Play |
+|---|---|---|
+| WordKit | Reference, then Games (Word) | Game, Word |
+| CalcHive | Utilities, then Finance | App, Tools |
 
 Apple searches the name, subtitle and keyword field; the description doesn't count. Google Play
 searches the title, short description and full description. Scrabble, Wordle and Words With
@@ -46,7 +54,9 @@ Full description:
 >
 > Your numbers stay on your device. Works offline. No account needed. Results are estimates, not financial or medical advice.
 
-## Screenshots, in order
+## Images
 
-1. WordKit: unscrambler results. Caption: "Find every word". Then daily word, crossword, rhymes.
-2. CalcHive: home with popular calculators. Caption: "33 calculators, one app". Then loan EMI, BMI, currencies.
+`python3 mobile/store/make_images.py` photographs the real app screens into `mobile/store/images/`:
+five iPhone 6.3-inch and five Play phone screenshots per app, the Play feature graphic and the icon.
+The apps are iPhone-only, so no iPad set. WordKit's home screen and daily word stay out of the
+pictures: the first names Scrabble and Wordle, the second looks like Wordle.
