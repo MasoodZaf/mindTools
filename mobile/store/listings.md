@@ -18,7 +18,7 @@ Friends are other companies' trademarks, so they stay out of every field here.
 |---|---|---|
 | Apple name | 30 | WordKit: Word Game Solver |
 | Apple subtitle | 30 | Unscramble, Anagrams & Rhymes |
-| Apple keywords | 100 | unscrambler,finder,letters,jumble,crossword,hangman,puzzle,ladder,cheat,helper,dictionary,tiles,five |
+| Apple keywords | 100 | unscrambler,finder,letters,jumble,crossword,hangman,puzzle,ladder,guess,helper,dictionary,tiles,five |
 | Play title | 30 | WordKit: Word Unscrambler |
 | Play short description | 80 | Unscramble letters, find anagrams and rhymes, and play a new word puzzle daily. |
 
@@ -28,7 +28,7 @@ Full description:
 >
 > SOLVE: word unscrambler with blank tiles, anagram finder, tile-game word finder, five-letter word helper, seven-letter puzzle solver and rhyme finder.
 >
-> PLAY: a daily five-letter word, mini crosswords, word search, hangman and word ladder.
+> PLAY: a daily five-letter word, mini crosswords, word search, guess the word and word ladder.
 >
 > More than 329,000 words, with rude words filtered out. The solvers and games work offline. No account needed.
 

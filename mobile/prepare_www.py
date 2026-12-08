@@ -90,6 +90,8 @@ CALCS = {
     "unit": ("Units", "ruler"),
 }
 REGION_NOTES = {"India": "Uses Indian tax rules and rupees.", "Pakistan": "Uses Pakistani tax rules for 1 July 2026 to 30 June 2027, in Pakistani rupees."}
+HEALTH_NOTE = "An estimate for general information, not medical advice. Ask a doctor about your health."
+CURRENCY_NOTE = "These rates are fixed estimates, not live. Check with your bank before you exchange money."
 CATS = [("finance", "Finance"), ("health", "Health"), ("student", "Study"), ("utility", "Everyday"), ("fun", "Fun")]
 # No single headline number, or a deliberate button press: inputs first, then the result.
 INPUTS_FIRST = {"debt", "sleep", "unit", "love", "wyr"}
@@ -97,10 +99,10 @@ MANUAL = {"love"}
 TOOLS = {
     "unscramble": ("Unscramble", "shuffle", "Every word in your letters"), "scrabble": ("Tile word finder", "grid-3x3", "Best plays for your rack"),
     "wordle": ("Five-letter helper", "list-filter", "Narrow down the answer"), "anagram": ("Anagrams", "repeat", "Same letters, new word"),
-    "spellingbee": ("Spelling bee", "hexagon", "All words and pangrams"), "rhyme": ("Rhymes", "music", "Perfect and near rhymes"),
+    "spellingbee": ("Seven letters", "hexagon", "All words and pangrams"), "rhyme": ("Rhymes", "music", "Perfect and near rhymes"),
     "random": ("Random words", "dices", "For games and prompts"),
     "wordleplay": ("Daily word", "calendar-days", "Guess it in six tries"), "crossword": ("Mini crossword", "puzzle", "A quick 5×5 grid"),
-    "wordsearch": ("Word search", "search", "Find the hidden words"), "hangman": ("Hangman", "pencil", "Six wrong guesses allowed"),
+    "wordsearch": ("Word search", "search", "Find the hidden words"), "hangman": ("Guess the word", "flower-2", "Six wrong guesses allowed"),
     "wordladder": ("Word ladder", "chevrons-up", "Change one letter at a time"),
 }
 # Landing screens, most searched first.
@@ -260,7 +262,8 @@ def calchive(app):
         ans = f'<div class="ans{plain}" aria-live="polite">{result}</div>'
         fields = f'<div class="fields">{inputs}</div>'
         rules = "Uses Indian university formulas." if cid == "cgpa" else REGION_NOTES.get(region, "")
-        rules = f'<p class="note">{rules}</p>' if region else ""
+        rules = rules or (HEALTH_NOTE if cat == "health" else CURRENCY_NOTE if cid == "currency" else "")
+        rules = f'<p class="note">{rules}</p>' if rules else ""
         order = f'{fields}<div style="height:12px"></div>{ans}' if cid in INPUTS_FIRST else f'{ans}{fields}<div class="more">{grid}</div>'
         info = between(page, '<div class="cv-info" id="calc-info">', '<div class="related-panel">', cid).strip()
         info = info[:info.rindex("</div>")]
@@ -321,9 +324,13 @@ def wordkit(app):
         if tid == "wordleplay":                          # round blue and orange tiles, see app.css
             for old, new in (("--tile-green-bd", "--dw-right-ink"), ("Green Tile", "Blue"), ("--tile-yellow-bd", "--dw-near-ink"), ("Yellow Tile", "Orange"), ("Grey Tile", "Grey")):
                 side = replace_exact(side, old, new, tid)
+        if tid == "hangman":
+            area = replace_exact(replace_exact(area, "Hangman category", "Word category", tid), "Hangman drawing", "A flower that loses a petal for each wrong guess", tid)
+            area = replace_exact(area, 'width="140" height="160" id="hm-svg"', 'viewBox="20 6 100 148" id="hm-svg"', tid)
         app.screen(f"{tid}-tool.html", name, f'<main class="tool {"hang" if tid == "hangman" else ""}">{area}</main>',
                    sheet=(f"<p>{desc.group(1)}</p>" if desc else "") + side, cls="game" if tid in FULLSCREEN else "",
-                   attrs=f' data-tool-id="{tid}"' + (' data-ads' if tid in SOLVE else '') + (f' data-dict-src="{src.group(1)}"' if src else ""))
+                   attrs=f' data-tool-id="{tid}"' + (' data-ads' if tid in SOLVE else '') + (f' data-dict-src="{src.group(1)}"' if src else ""),
+                   script='<script src="/wk-rhymes.js"></script>\n' if tid == "rhyme" else "")
     for slug, name in WORD_LISTS.items():
         sec = between(app.read(f"{slug}.html"), '<section class="tl-main">', "</section>", slug)
         intro = re.search(r'<p class="tool-desc">(.*?)</p>', sec, re.S).group(1)
@@ -348,6 +355,18 @@ def wordkit(app):
     js = replace_exact(js, "Type on your keyboard or tap the letters below", "Tap the letters below", "wk-app.js")
     js = replace_exact(js, "tournament-valid plays (ENABLE list + official 2-letter words · blank tiles = 0 pts · 7-tile Bingo = +50)", "tournament-valid plays · tap to copy", "wk-app.js")
     js = replace_exact(js, "s==='correct'?'🟩':s==='present'?'🟨':'⬛'", "s==='correct'?'🔵':s==='present'?'🟠':'⚪'", "wk-app.js")
+    # Rhymes come from the bundled list: the app never sends the word anywhere.
+    online = between(js, "  let result = null;\n  try {", "  if(!result) result = getOfflineRhymes(w);", "wk-app.js")
+    js = replace_exact(js, "let result = null;\n  try {" + online, "let result = wkRhymes(w);\n", "wk-app.js")
+    # A flower that loses its petals instead of the hanged figure.
+    figure = between(js, "const HM_DRAW = [", "\n];", "wk-app.js")
+    js = replace_exact(js, figure, "\n  ...Array(6).fill(s => s.querySelector('ellipse').remove())", "wk-app.js")
+    gallows = between(js, "getElementById('hm-svg').innerHTML = '", "';", "wk-app.js")
+    petals = "".join(f'<ellipse cx="70" cy="30" rx="13" ry="20" transform="rotate({a} 70 58)"/>' for a in range(0, 360, 60))
+    js = replace_exact(js, gallows, f'<path d="M70 70V152M70 128Q48 126 42 106Q64 106 70 128M70 138Q92 136 98 116Q76 116 70 138"/>{petals}<circle cx="70" cy="58" r="11"/>', "wk-app.js")
+    js = replace_exact(js, "hangman:'Hangman'", "hangman:'Guess the Word'", "wk-app.js")
+    if "datamuse" in js:
+        raise SystemExit("wk-app.js: the app must not call Datamuse")
     js = js.replace("then click tiles", "then tap tiles")
     return js.replace("(click any word to copy)", "· tap to copy").replace("or click its first", "or tap its first")
 
@@ -356,14 +375,15 @@ def wordkit(app):
 NEUTRAL = [("Scrabble Word Finder", "Tile Word Finder"), ("Wordle Helper", "Five-Letter Helper"), ("scrabble:'Scrabble'", "scrabble:'Tile Words'"),
            ("Scrabble players, Wordle enthusiasts", "tile-game players, five-letter puzzle fans"), ("North American Scrabble", "North American tournament"),
            ("Scrabble and Words With Friends player", "tile-game player"), ("High Scrabble Score", "High Tile Score"), ("a Scrabble game", "a tile game"),
-           ("Scrabble rack letters", "Your rack letters"), ("In Scrabble,", "In tile games,"), ("Tournament Scrabble", "Tournament Play")]
+           ("Scrabble rack letters", "Your rack letters"), ("In Scrabble,", "In tile games,"), ("Tournament Scrabble", "Tournament Play"),
+           ("Spelling Bee", "Seven-Letter")]
 
 
 def neutral(text, name):
     for old, new in NEUTRAL:
         text = text.replace(old, new)
     text = re.sub(r"\b(?:Scrabble|Wordle) ", "", text)
-    left = re.search(r".{0,40}(?:\b(?:Scrabble|Wordle)\b|Words With Friends).{0,40}", text)
+    left = re.search(r".{0,40}(?:\b(?:Scrabble|Wordle)\b|Words With Friends|Spelling [Bb]ee).{0,40}", text)
     if left:
         raise SystemExit(f"{name}: trademark left in the app text: {left.group(0)!r}; add it to NEUTRAL")
     return text
@@ -386,6 +406,8 @@ def main(key):
         shutil.copy(os.path.join(APP_DIR, f), os.path.join(app.www, "app", f))
     for f in [app.site["css"]] + (["wk-dict.js"] if key == "wordkit" else []):
         shutil.copy(os.path.join(app.src, f), app.www)
+    if key == "wordkit":
+        shutil.copy(os.path.join(ROOT, "mobile", "shared", "wk-rhymes.js"), app.www)
     fonts = os.path.join(app.www, "fonts", "fonts.css")
     css = open(fonts, encoding="utf-8").read().replace("font-display: swap", "font-display: block")
     open(fonts, "w", encoding="utf-8").write(css)

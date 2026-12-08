@@ -35,6 +35,12 @@
     const wanted = 'ads' in body.dataset, android = Capacitor.getPlatform() === 'android';
     const room = h => { document.documentElement.style.setProperty('--ad', h ? h + 8 + 'px' : '0px'); body.classList.toggle('ad-on', h > 0); };
     const hide = () => quiet(Ads.hideBanner());
+    /* The consent form stores its answers as 1s and 0s; personalised ads need purposes 1, 3 and 4. */
+    const saidYes = async () => {
+      await P.Preferences.configure({group: 'NativeStorage'});
+      const {value} = await P.Preferences.get({key: 'IABTCF_PurposeConsents'});
+      return /^1.11/.test(value || '');
+    };
     let typing = false;
     Ads.addListener('bannerAdSizeChanged', s => { if(s.height > 0) SS.setItem('ad-h', s.height); if(wanted) room(typing ? 0 : s.height); });
     Ads.addListener('bannerAdLoaded', () => { SS.setItem('ad-up', '1'); if(!wanted || typing) hide(); });   /* it can finish loading after the user has left */
@@ -62,8 +68,8 @@
       if(c.isConsentFormAvailable && c.status === 'REQUIRED') c = await Ads.showConsentForm();
       localStorage.setItem('ad-privacy', c.privacyOptionsRequirementStatus || '');
       if(!c.canRequestAds) return;
-      /* Europeans have just answered Google's consent form; don't ask them a second time through iOS. */
-      if(!europe && (await Ads.trackingAuthorizationStatus()).status === 'notDetermined') await Ads.requestTrackingAuthorization();
+      /* iOS asks about tracking after Google's consent form, and never asks someone who refused personalised ads there. */
+      if(!android && (!europe || await saidYes()) && (await Ads.trackingAuthorizationStatus()).status === 'notDetermined') await Ads.requestTrackingAuthorization();
       await Ads.initialize();
       SS.setItem('ad-ready', '1');
     }
