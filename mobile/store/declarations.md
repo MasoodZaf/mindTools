@@ -13,11 +13,12 @@ https://developers.google.com/admob/ios/privacy/data-disclosure
 | App access | Everything is available without signing in |
 | Ads | Yes, contains ads |
 | Advertising ID | Yes, for advertising, analytics and fraud prevention |
-| Target audience | 13 and over; not designed for children |
+| Target audience | 16 and over; not designed for children |
 | Government app, news app | No |
 | Financial features (CalcHive) | None: it only calculates, and offers no loans, accounts or payments |
 | Health features (CalcHive) | Yes: BMI, calories, sleep and due date. Not a medical device. WordKit: none |
 | Content rating | No violence, sexual content, drugs, gambling, user chat or location sharing |
+| Content rating: language | WordKit: minor profanities, rarely (the word list has a few mild swear words). CalcHive: none |
 
 Data safety: collected and shared by the ad SDK, encrypted in transit, for advertising, analytics
 and fraud prevention:

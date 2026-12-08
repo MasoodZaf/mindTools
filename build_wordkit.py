@@ -1518,7 +1518,7 @@ def build_legal_pages():
       ("privacy", "Privacy Policy | WordKit", "How the WordKit website and apps handle your data: games and scores stay on your device, no account is needed, and how advertising will work.",
        privacy_html("WordKit", "wordkitapp.com",
          """<p>Your game guesses, streaks, scores, theme, pinned or favourite tools and recent history are saved only on your device. The solvers also run on your device.</p>""",
-         """<li><strong>Rhyme Finder:</strong> when you are online, the word you look up is sent to Datamuse, a public word service, which also sees your IP address as any website does. Offline, it uses the built-in rhymes.</li>
+         """<li><strong>Rhyme Finder:</strong> on the website, the word you look up is sent to Datamuse, a public word service, which also sees your IP address as any website does. The apps look up rhymes on your device and send nothing.</li>
          <li><strong>Links you share:</strong> a shared solver link contains the letters you typed, as part of the page address.</li>""",
          "We will never sell or hand over your game history or scores to ad companies.")),
       ("terms", "Terms of Use | WordKit", "Terms of use and trademark notice for WordKit's word solvers, games, and reference word lists.",

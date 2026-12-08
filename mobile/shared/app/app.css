@@ -172,6 +172,7 @@ body.game .tl, body.game .tl-main { align-items: stretch; flex: 1; min-height: 0
 .app .kbd-key.correct, .app .kbd-key.used-right { background: var(--tile-green-bg); color: var(--tile-green-fg); } .app .kbd-key.present { background: var(--tile-yellow-bg); color: var(--tile-yellow-fg); } .app .kbd-key.absent, .app .kbd-key.used-wrong { background: transparent; color: var(--ink3); }
 .hang .tl-main > div:not(.gh) { display: flex !important; flex: 1; min-height: 0; flex-direction: column; flex-wrap: nowrap !important; align-items: center !important; gap: 12px !important; }
 .hang .tl-main > div:not(.gh) > div { flex: 1 !important; width: 100%; min-width: 0 !important; display: flex; flex-direction: column; align-items: center; }
+.hangman-svg ellipse, .hangman-svg path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; } .hangman-svg ellipse { fill: color-mix(in srgb, var(--accent2) 30%, var(--bg)); stroke: var(--accent2); } .hangman-svg circle { fill: var(--accent); stroke: none; }
 .hang .hangman-svg { width: auto; height: min(27dvh,230px); margin: auto 0 0; } .hang #hm-letters { justify-content: center; flex-wrap: wrap !important; }
 .hang #hm-msg { margin-bottom: auto !important; text-align: center; font-family: var(--font-sans) !important; font-size: 16px !important; }
 .hkb { display: grid; grid-template-columns: repeat(7,1fr); gap: 7px; width: 100%; } .hkb .kbd-row { display: contents; } .hkb .kbd-key { min-width: 0; height: 48px; padding: 0; }
