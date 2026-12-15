@@ -15,10 +15,14 @@ https://developers.google.com/admob/ios/privacy/data-disclosure
 | Advertising ID | Yes, for advertising, analytics and fraud prevention |
 | Target audience | 16 and over; not designed for children |
 | Government app, news app | No |
-| Financial features (CalcHive) | None: it only calculates, and offers no loans, accounts or payments |
+| Financial features (CalcHive) | "Other", with the text below. "None" got the app rejected on 15 December 2026 |
 | Health features (CalcHive) | Yes: BMI, calories, sleep and due date. Not a medical device. WordKit: none |
 | Content rating | No violence, sexual content, drugs, gambling, user chat or location sharing |
 | Content rating: language | WordKit: minor profanities, rarely (the word list has a few mild swear words). CalcHive: none |
+
+Financial features text (CalcHive), approved by the owner on 15 December 2026:
+
+> Calculators only: loan EMI, mortgage, compound interest, investment return, debt payoff, net worth, income tax, salary and currency conversion. Results are estimates worked out on the device. The app does not offer, arrange or advertise its own loans, accounts, payments, investments or financial advice.
 
 Data safety: collected and shared by the ad SDK, encrypted in transit, for advertising, analytics
 and fraud prevention:
