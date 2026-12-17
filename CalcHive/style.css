@@ -1094,6 +1094,12 @@ h1, h2, h3 {
   margin-top: 0;
 }
 
+.aeo-card a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .aeo-card p {
   font-size: 15px;
   color: var(--ink2);

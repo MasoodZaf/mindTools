@@ -10,6 +10,7 @@ import json
 import os
 import re
 
+from calchive_content import CONTENT
 from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZATION, ORG_ID,
                          PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro, write_ads_txt)
 
@@ -103,10 +104,10 @@ TOOLS = [
     "title": "Salary Calculator India FY 2026-27 — In-Hand Pay | CalcHive",
     "meta_desc": "Calculate monthly take-home salary in India for FY 2026-27 after New or Old Regime income tax, ₹75,000 standard deduction, and EPF.",
     "sub": "Estimate monthly in-hand take-home pay from annual gross salary under India's FY 2026-27 tax slabs and EPF rules.",
-    "widget": f"""<div class="field-group"><label class="field-label" for="sal-gross">Annual Gross Salary / CTC <span>₹</span></label><input type="number" id="sal-gross" value="1200000" min="100000" step="10000"></div>
+    "widget": f"""<div class="field-group"><label class="field-label" for="sal-gross">Annual Gross Salary (not CTC) <span>₹</span></label><input type="number" id="sal-gross" value="1200000" min="100000" step="10000"></div>
 <div class="field-group"><div class="field-label">Income Tax Regime (FY 2026-27)</div><div class="toggle-group"><button type="button" class="tg-btn on" id="sal-new" onclick="setSalRegime('new')">New Regime (Default)</button><button type="button" class="tg-btn" id="sal-old" onclick="setSalRegime('old')">Old Regime</button></div></div>
 <div class="field-group" id="sal-ded-wrap" style="display:none"><label class="field-label" for="sal-ded">Old Regime Deductions (80C + HRA + 80D) <span>₹</span></label><input type="number" id="sal-ded" value="150000" min="0" step="5000"></div>
-<div class="field-group"><label class="field-label" for="sal-pf">Employee EPF % of Basic (Basic = 50% Gross) <span>%</span></label><input type="number" id="sal-pf" value="12" min="0" max="24" step="1"></div>
+<div class="field-group"><label class="field-label" for="sal-pf">Employee EPF % of Basic (Basic = 50% Gross) <span>%</span></label><input type="number" id="sal-pf" value="12" min="0" max="24" step="0.5"></div>
 <button type="button" class="calc-btn" onclick="calcSalary()">Calculate In-Hand Salary</button>
 <div class="result-panel on" id="sal-res"><div class="rp-main" id="sal-main">₹94,000</div><div class="rp-sub">Estimated monthly take-home pay</div>
 <div class="rp-grid">
@@ -881,7 +882,7 @@ TOOLS = [
     "meta_desc": "Convert 10-point or 5-point CGPA into exact marks percentage using official CBSE (×9.5), UGC (×10), VTU, and Mumbai University conversion formulas.",
     "sub": "Convert CGPA to percentage marks using official Indian board and university formulas.",
     "widget": f"""<div class="field-group"><label class="field-label" for="cgpa-v">Your Cumulative CGPA</label><input type="number" id="cgpa-v" value="8.4" min="0.1" max="10" step="0.01"></div>
-<div class="field-group"><label class="field-label" for="cgpa-f">Board / University Formula</label><select id="cgpa-f" onchange="calcCGPA()"><option value="9.5" selected>CBSE (CGPA × 9.5)</option><option value="10">UGC / Anna / Delhi Univ (CGPA × 10)</option><option value="vtu">VTU / MAKAUT ((CGPA − 0.75) × 10)</option><option value="gtu">GTU ((CGPA − 0.5) × 10)</option><option value="mumbai">Mumbai University (7.1 × CGPA + 11)</option><option value="20">5-Point Scale (CGPA × 20)</option></select></div>
+<div class="field-group"><label class="field-label" for="cgpa-f">Board / University Formula</label><select id="cgpa-f" onchange="calcCGPA()"><option value="9.5" selected>CBSE (CGPA × 9.5)</option><option value="10">Anna University, or Delhi from 2022 (CGPA × 10)</option><option value="du">Delhi before 2022 (CGPA × 9.5)</option><option value="vtu22">VTU 2021 and 2022 schemes (CGPA × 10)</option><option value="vtu">VTU 2015–2018 schemes, or MAKAUT ((CGPA − 0.75) × 10)</option><option value="gtu">GTU ((CGPA − 0.5) × 10)</option><option value="mumbai">Mumbai before 2026 (7.1 × CGPA + 11)</option><option value="mumbai-eng">Mumbai engineering before 2026</option><option value="20">5-Point Scale (CGPA × 20)</option></select></div>
 <button type="button" class="calc-btn" onclick="calcCGPA()">Convert to Percentage</button>
 <div class="result-panel on" id="cgpa-res"><div class="rp-main" id="cgpa-main">79.80%</div><div class="rp-sub" id="cgpa-grade">Usually First Class with Distinction</div>
 <div class="rp-grid">
@@ -1348,6 +1349,10 @@ TOOLS = [
   }
 ]
 
+# Plain-English page text lives in calchive_content.py; a page without an entry keeps the text above.
+for t in TOOLS:
+    t.update(CONTENT.get(t["id"], {}))
+
 TOOL_BY_ID = {t["id"]: t for t in TOOLS}
 
 def nav_html(active_cat=None):
@@ -1495,13 +1500,13 @@ def build_index():
 <main id="home-view">
   <section class="hero">
     <div>
-      <div class="hero-tag">100% Free · Client-Side Privacy · Zero Signup</div>
-      <h1>Every calculator<br>you'll ever <em>need</em></h1>
-      <p class="hero-sub">From loan EMI and FY 2026-27 tax comparisons to BMI, TDEE macros, and university GPA — instant, formula-verified answers in one calm workspace.</p>
+      <div class="hero-tag">Free · Private · No sign-up</div>
+      <h1>Quick answers for<br>everyday <em>numbers</em></h1>
+      <p class="hero-sub">Free calculators for loans, tax, salary, health, study and everyday maths. They work on your device and need no account.</p>
       <div class="hero-stats">
-        <div><span class="hstat-n" id="hero-count">33</span><span class="hstat-l">Verified Tools</span></div>
-        <div><span class="hstat-n">0</span><span class="hstat-l">Signups or Ads Wall</span></div>
-        <div><span class="hstat-n">100%</span><span class="hstat-l">Browser-Local</span></div>
+        <div><span class="hstat-n" id="hero-count">33</span><span class="hstat-l">Calculators</span></div>
+        <div><span class="hstat-n">0</span><span class="hstat-l">Sign-ups</span></div>
+        <div><span class="hstat-n">100%</span><span class="hstat-l">On Your Device</span></div>
       </div>
     </div>
     <div class="hero-visual" aria-label="Sample live calculations">
@@ -1570,6 +1575,7 @@ def build_index():
 
 def build_tool_page(t):
     rel_ids = RELATED.get(t["id"], [])[:3]
+    sections = "".join(f"\n      <h2>{h}</h2>\n      {body}" for h, body in t.get("sections", []))
     rel_html = "\n".join(
       f"""<a class="related-link" href="/{TOOL_BY_ID[rid]['slug']}">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
@@ -1645,10 +1651,10 @@ def build_tool_page(t):
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>What Is the {t['h1']} &amp; How Does It Work?</h2>
+      <h2>About This Calculator</h2>
       <p>{t['definition']}</p>
       <div class="formula-callout">
-        <div class="formula-callout-label">Verified Formula</div>
+        <div class="formula-callout-label">Formula</div>
         <code>{t['formula']}</code>
         <div class="formula-example">{t['example']}</div>
       </div>
@@ -1662,6 +1668,7 @@ def build_tool_page(t):
           </tbody>
         </table>
       </div>
+{sections}
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
@@ -1669,8 +1676,8 @@ def build_tool_page(t):
       </div>
 
       <div class="methodology-box">
-        <span><strong>Methodology &amp; Source:</strong> {t['source']}</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> {t['source']}</span>
+        <span>Last checked: December 2026</span>
       </div>
     </div>
   </article>
@@ -1689,14 +1696,14 @@ def build_legal_pages():
        """<h1>About CalcHive &amp; Our Methodology</h1>
        <p>CalcHive (<strong>thecalchive.com</strong>) is a free set of 33 calculators for money, health, study and everyday maths. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan, and needs no account.</p>
        <p>CalcHive is built for use anywhere. Money calculators work in 91 currencies and start in your local one, based on your device's time zone. Three calculators follow Indian rules: Income Tax, Salary, and CGPA to Percentage. Two follow Pakistani rules: <a href="/pakistan-income-tax-calculator">Pakistan Income Tax</a> and <a href="/pakistan-salary-calculator">Pakistan Salary</a>.</p>
-       <h2>How Our Formulas Are Verified</h2>
-       <p>Every calculator on CalcHive uses documented, peer-reviewed or statutory formulas rather than black-box approximations:</p>
+       <h2>Where Our Formulas Come From</h2>
+       <p>Each calculator uses a published formula or the rules in force. Its page shows the formula, a worked example and where it comes from:</p>
        <ul>
          <li><strong>Finance &amp; Loans:</strong> Standard actuarial monthly reducing-balance amortization, geometric CAGR, and AMFI annuity-due SIP valuation.</li>
          <li><strong>Pakistani Tax &amp; Salary:</strong> Uses the Income Tax Ordinance 2001 as amended by the Finance Act 2026, for tax year 2027 (1 July 2026 to 30 June 2027), checked against the FBR's published text.</li>
          <li><strong>Indian Tax &amp; Salary:</strong> Uses the rates for FY 2026-27 (1 April 2026 to 31 March 2027) from the Finance Act 2026, including the ₹75,000 standard deduction, the rebate up to ₹12,00,000, surcharge and marginal relief.</li>
          <li><strong>Health &amp; Fitness:</strong> World Health Organization (WHO) adult BMI brackets, Mifflin-St Jeor (1990) resting energy expenditure, ISSN macronutrient partitioning, and ACOG Naegele's Rule obstetric dating.</li>
-         <li><strong>Academic Grading:</strong> Official CBSE (×9.5), UGC (×10), VTU/GTU, and University of Mumbai ordinances.</li>
+         <li><strong>Academic Grading:</strong> The published rules of CBSE and of universities such as Delhi, VTU, GTU and Mumbai. Each page says which ones we read ourselves.</li>
        </ul>
        <h2>100% Browser-Local Architecture</h2>
        <p>All calculations run directly in your browser's JavaScript engine. Inputs such as salary, net worth, weight, or dates are never transmitted to any backend database.</p>"""),
@@ -1754,7 +1761,7 @@ def build_404():
     <p>That URL doesn't match any of our 33 calculators. Jump straight into one of our most-used tools below:</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:1.5rem 0">
       <a class="pin-btn" href="/emi-calculator">EMI Calculator</a>
-      <a class="pin-btn" href="/tax-calculator">Income Tax FY 25-26</a>
+      <a class="pin-btn" href="/tax-calculator">Income Tax India</a>
       <a class="pin-btn" href="/bmi-calculator">BMI Calculator</a>
       <a class="pin-btn" href="/sip-calculator">SIP Calculator</a>
       <a class="pin-btn" href="/age-calculator">Age Calculator</a>
