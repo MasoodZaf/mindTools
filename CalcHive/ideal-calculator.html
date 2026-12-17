@@ -26,7 +26,7 @@
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=c429f6100d">
 <script>
 (function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
 </script>
@@ -53,7 +53,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -160,12 +160,12 @@
         <div class="field-group"><div class="field-label">Biological Sex</div><div class="toggle-group"><button type="button" class="tg-btn on" id="iw-m" onclick="setIWGender('male')">Male</button><button type="button" class="tg-btn" id="iw-f" onclick="setIWGender('female')">Female</button></div></div>
 <div class="field-group"><label class="field-label" for="iw-ht">Height <span>cm</span></label><input type="number" id="iw-ht" value="172" min="120" max="240" step="0.5"></div>
 <button type="button" class="calc-btn" onclick="calcIdeal()">Calculate Ideal Weight</button>
-<div class="result-panel on" id="iw-res"><div class="rp-main" id="iw-main">67.4 kg</div><div class="rp-sub">Mean across 4 clinical equations</div>
+<div class="result-panel on" id="iw-res"><div class="rp-main" id="iw-main">67.6 kg</div><div class="rp-sub">Mean across 4 clinical equations</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Robinson (1983)</div><div class="rp-item-v" id="iw-rob">66.7 kg</div></div>
   <div class="rp-item"><div class="rp-item-l">Miller (1983)</div><div class="rp-item-v" id="iw-mil">67.1 kg</div></div>
-  <div class="rp-item"><div class="rp-item-l">Devine (1974)</div><div class="rp-item-v" id="iw-dev">67.8 kg</div></div>
-  <div class="rp-item"><div class="rp-item-l">Hamwi (1964)</div><div class="rp-item-v" id="iw-ham">68.9 kg</div></div>
+  <div class="rp-item"><div class="rp-item-l">Devine (1974)</div><div class="rp-item-v" id="iw-dev">67.7 kg</div></div>
+  <div class="rp-item"><div class="rp-item-l">Hamwi (1964)</div><div class="rp-item-v" id="iw-ham">68.8 kg</div></div>
 </div><div class="share-actions">
   <button type="button" class="share-btn-sm" onclick="shareResult('Ideal Body Weight','iw-main','4-Formula Average')">Copy Result Summary</button>
   <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
@@ -202,7 +202,7 @@
       <div class="formula-callout">
         <div class="formula-callout-label">Verified Formula</div>
         <code>Devine Male: 50 + 2.3 × (in − 60) kg   |   Devine Female: 45.5 + 2.3 × (in − 60) kg</code>
-        <div class="formula-example">Worked example: At 172 cm (67.72 inches, or 7.72 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.72 = 67.8 kg.</div>
+        <div class="formula-example">Worked example: At 172 cm (67.717 inches, or 7.717 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.717 = 67.7 kg.</div>
       </div>
 
       <h2>Comparison of the Four Standard Clinical IBW Formulas</h2>
@@ -273,6 +273,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js"></script>
+<script src="/app.js?v=e617246111"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 ══════════════════════════════════════════════ */
 const CALCS = [
   {id:'emi',cat:'finance',title:'EMI Calculator',desc:'Monthly loan EMI, total interest paid, and principal-interest split.',tags:['loan','interest'],hot:true},
-  {id:'salary',region:'India',cat:'finance',title:'Salary Calculator',desc:'Monthly take-home pay after FY 2025-26 income tax and EPF deductions.',tags:['take-home','tax'],hot:true},
-  {id:'tax',region:'India',cat:'finance',title:'Income Tax Calculator',desc:'Compare Old vs New Tax Regime for FY 2025-26 (up to ₹12L zero-tax rebate).',tags:['income tax','regime'],hot:true},
+  {id:'salary',region:'India',cat:'finance',title:'Salary Calculator',desc:'Monthly take-home pay after FY 2026-27 income tax and EPF deductions.',tags:['take-home','tax'],hot:true},
+  {id:'tax',region:'India',cat:'finance',title:'Income Tax Calculator',desc:'Compare Old vs New Tax Regime for FY 2026-27 (up to ₹12L zero-tax rebate).',tags:['income tax','regime'],hot:true},
   {id:'pakistan-salary',region:'Pakistan',cat:'finance',title:'Pakistan Salary Calculator',desc:'Monthly take-home pay in Pakistan after 2026-27 income tax and EOBI.',tags:['take-home','salary tax'],isNew:true},
   {id:'pakistan-income-tax',region:'Pakistan',cat:'finance',title:'Pakistan Income Tax Calculator',desc:'Income tax for 2026-27 on salary or business income, from the FBR slabs.',tags:['tax slabs','business tax'],isNew:true},
   {id:'sip',cat:'finance',title:'SIP Calculator',desc:'Monthly mutual fund SIP corpus with invested vs wealth-gain breakdown.',tags:['mutual fund','returns']},
@@ -513,11 +513,18 @@ function calcAge(){
   let y = to.getFullYear() - dob.getFullYear();
   let m = to.getMonth() - dob.getMonth();
   let d = to.getDate() - dob.getDate();
-  if(d < 0){ m--; d += new Date(to.getFullYear(), to.getMonth(), 0).getDate(); }
+  if(d < 0){
+    /* Count the days from the last monthly anniversary. If that month was too short to have one (the 31st, or
+       29 February), it counts from the 1st of the next month. */
+    m--;
+    const lastDay = new Date(to.getFullYear(), to.getMonth(), 0).getDate();
+    const since = dob.getDate() > lastDay ? new Date(to.getFullYear(), to.getMonth(), 1) : new Date(to.getFullYear(), to.getMonth() - 1, dob.getDate());
+    d = Math.round((to - since) / 86400000);
+  }
   if(m < 0){ y--; m += 12; }
   const totalDays = Math.round((to - dob) / 86400000);
-  const nextB = new Date(to.getFullYear(), dob.getMonth(), dob.getDate());
-  if(nextB < to) nextB.setFullYear(nextB.getFullYear() + 1);
+  let nextB = new Date(to.getFullYear(), dob.getMonth(), dob.getDate());
+  if(nextB < to) nextB = new Date(to.getFullYear() + 1, dob.getMonth(), dob.getDate());
   const daysUntil = Math.round((nextB - to) / 86400000);
   document.getElementById('age-main').textContent = `${y} yrs, ${m} mos, ${d} days`;
   document.getElementById('age-sub').textContent = 'Born ' + dob.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
@@ -627,10 +634,13 @@ function calcGPA(){
   if(!cr){ showCalcError('Enter at least one valid grade (0–'+gpaScale+') and credit weight.'); return; }
   showCalcError('');
   const gpa = qp / cr;
-  const ratio = gpa / gpaScale;
-  const letter = ratio>=0.97?'A+':ratio>=0.93?'A':ratio>=0.90?'A-':ratio>=0.87?'B+':ratio>=0.83?'B':ratio>=0.80?'B-':ratio>=0.77?'C+':ratio>=0.70?'C':ratio>=0.60?'D':'F';
+  /* The letter whose grade points are closest to the average */
+  const letters = gpaScale === 4
+    ? [['A',4],['A-',3.7],['B+',3.3],['B',3],['B-',2.7],['C+',2.3],['C',2],['C-',1.7],['D+',1.3],['D',1],['F',0]]
+    : [['O',10],['A+',9],['A',8],['B+',7],['B',6],['C',5],['P',4],['F',0]];
+  const letter = letters.reduce((a, b) => Math.abs(b[1] - gpa) < Math.abs(a[1] - gpa) - 1e-9 ? b : a)[0];
   document.getElementById('gpa-main').textContent = gpa.toFixed(2) + ' / ' + gpaScale.toFixed(1);
-  document.getElementById('gpa-grade').textContent = 'Cumulative standing: ' + letter;
+  document.getElementById('gpa-grade').textContent = 'Closest letter grade: ' + letter;
   document.getElementById('gpa-cr').textContent = cr;
   document.getElementById('gpa-let').textContent = letter;
   document.getElementById('gpa-res').classList.add('on');
@@ -733,8 +743,11 @@ function calcCalorie(){
   const tdee = Math.round(bmr * act);
   document.getElementById('cal-main').textContent = tdee.toLocaleString() + ' kcal/day';
   document.getElementById('cal-bmr').textContent = Math.round(bmr).toLocaleString() + ' kcal';
-  document.getElementById('cal-lose1').textContent = Math.max(1200, tdee - 500).toLocaleString() + ' kcal';
-  document.getElementById('cal-lose2').textContent = Math.max(1200, tdee - 1000).toLocaleString() + ' kcal';
+  /* Never suggest less than the usual safe minimum, or a "deficit" that is no deficit */
+  const floor = calGender==='male' ? 1500 : 1200;
+  const lose = cut => tdee <= floor ? 'Ask a doctor first' : tdee - cut < floor ? floor.toLocaleString() + ' kcal (minimum)' : (tdee - cut).toLocaleString() + ' kcal';
+  document.getElementById('cal-lose1').textContent = lose(500);
+  document.getElementById('cal-lose2').textContent = lose(1000);
   document.getElementById('cal-gain').textContent = (tdee + 350).toLocaleString() + ' kcal';
   document.getElementById('cal-res').classList.add('on');
 }
@@ -916,10 +929,14 @@ function calcCGPA(){
   showCalcError('');
   let pct;
   if(formula === 'vtu') pct = (cgpa - 0.75) * 10;
+  else if(formula === 'gtu') pct = (cgpa - 0.5) * 10;
   else if(formula === 'mumbai') pct = 7.1 * cgpa + 11;
   else pct = cgpa * parseFloat(formula);
   pct = Math.min(100, Math.max(0, pct));
-  const grade = pct>=85?'First Class with Distinction':pct>=60?'First Class':pct>=50?'Second Class':'Pass Class';
+  /* VTU and GTU publish their own class limits; elsewhere these are only the usual ones */
+  const limits = formula === 'vtu' ? [70,60,50] : formula === 'gtu' ? [66,60,50] : [75,60,50];
+  const i = limits.findIndex(x => pct >= x - 1e-9);
+  const grade = (formula === 'vtu' || formula === 'gtu' ? '' : 'Usually ') + (i < 0 ? 'Pass Class' : ['First Class with Distinction','First Class','Second Class'][i]);
   document.getElementById('cgpa-main').textContent = pct.toFixed(2) + '%';
   document.getElementById('cgpa-grade').textContent = grade;
   document.getElementById('cgpa-inp').textContent = cgpa.toFixed(2) + ' / ' + maxScale;
@@ -947,7 +964,9 @@ function calcROI(){
 
 /* 18. CURRENCY */
 const CUR_META = {USD:{s:'$'},EUR:{s:'€'},GBP:{s:'£'},INR:{s:'₹'},JPY:{s:'¥'},AUD:{s:'A$'},CAD:{s:'C$'},CHF:{s:'Fr'},CNY:{s:'¥'},HKD:{s:'HK$'},SGD:{s:'S$'},AED:{s:'AED '},SAR:{s:'SAR '},MYR:{s:'RM'},THB:{s:'฿'},KRW:{s:'₩'},MXN:{s:'MX$'},BRL:{s:'R$'},ZAR:{s:'R'},NOK:{s:'kr '},SEK:{s:'kr '},NZD:{s:'NZ$'},TRY:{s:'₺'},IDR:{s:'Rp '},PKR:{s:'₨ '},BDT:{s:'৳'},NPR:{s:'₨ '},QAR:{s:'QR '},OMR:{s:'OMR '},TWD:{s:'NT$'}};
-const FX_RATES = {USD:1,EUR:0.92,GBP:0.79,INR:84.2,JPY:152.4,AUD:1.53,CAD:1.39,CHF:0.88,CNY:7.24,HKD:7.78,SGD:1.34,AED:3.6725,SAR:3.75,MYR:4.45,THB:34.5,KRW:1395,MXN:20.1,BRL:5.75,ZAR:18.1,NOK:11.0,SEK:10.8,NZD:1.69,TRY:34.6,IDR:15850,PKR:278,BDT:119,NPR:134.7,QAR:3.64,OMR:0.385,TWD:32.4};
+/* Units per US dollar. Refresh with scripts/update_fx.py; the page and the apps show the date. */
+const FX_DATE = '17 December 2026';
+const FX_RATES = {USD:1,EUR:0.93362,GBP:0.78282,INR:92.301,JPY:161.19,AUD:1.5527,CAD:1.4438,CHF:0.86845,CNY:6.7051,HKD:7.8334,SGD:1.3017,AED:3.6725,SAR:3.75,MYR:4.1825,THB:34.035,KRW:1344.6,MXN:19.857,BRL:5.7207,ZAR:17.679,NOK:10.046,SEK:10.583,NZD:1.8739,TRY:51.307,IDR:18448,PKR:276.3,BDT:125,NPR:147.68,QAR:3.64,OMR:0.3845,TWD:33.1};
 function initCur(){
   const codes = Object.keys(CUR_META);
   const home = activeCur !== 'USD' && CUR_META[activeCur] ? activeCur : 'EUR';
@@ -1109,6 +1128,17 @@ function getSunSign(m, d){
   return d <= cutoffs[m] ? SIGNS[m - 1] : SIGNS[m % 12];
 }
 
+/* The Chinese year starts at Lunar New Year (21 January to 20 February), not on 1 January */
+function chineseYear(date){
+  const y = date.getFullYear();
+  try {
+    const noon = new Date(y, date.getMonth(), date.getDate(), 12);
+    const part = new Intl.DateTimeFormat('en-u-ca-chinese', {year:'numeric'}).formatToParts(noon).find(p => p.type === 'relatedYear');
+    if(part && Math.abs(part.value - y) <= 1) return Number(part.value);
+  } catch(e) {}
+  return date.getMonth() === 0 || (date.getMonth() === 1 && date.getDate() < 4) ? y - 1 : y;
+}
+
 function calcZodiac(){
   const dob = parseLocalDate(document.getElementById('zod-dob').value);
   if(!dob){ showCalcError('Enter a valid date of birth.'); return; }
@@ -1121,7 +1151,7 @@ function calcZodiac(){
   const moonLon = ((218.316 + 13.176396 * daysSinceJ2000) % 360 + 360) % 360;
   const moonSignMap = [SIGNS[3],SIGNS[4],SIGNS[5],SIGNS[6],SIGNS[7],SIGNS[8],SIGNS[9],SIGNS[10],SIGNS[11],SIGNS[0],SIGNS[1],SIGNS[2]];
   const moon = moonSignMap[Math.floor(moonLon / 30)];
-  const chinIdx = ((y - 1900) % 12 + 12) % 12;
+  const chinIdx = ((chineseYear(dob) - 1900) % 12 + 12) % 12;
   let lp = String(y).concat(String(m), String(d)).split('').reduce((a,b)=>a+Number(b), 0);
   while(lp > 9 && lp !== 11 && lp !== 22 && lp !== 33){ lp = String(lp).split('').reduce((a,b)=>a+Number(b),0); }
   document.getElementById('zod-main').textContent = `${sun.s} ${sun.n}`;
@@ -1136,7 +1166,7 @@ function calcZodiac(){
   document.getElementById('zod-res').classList.add('on');
 }
 
-/* 23 & 24. INDIA SALARY & INCOME TAX (ACTUAL FY 2025-26 / AY 2026-27 SLABS + MARGINAL RELIEF) */
+/* 23 & 24. INDIA SALARY & INCOME TAX (TAX YEAR 2026-27, 1 April 2026 to 31 March 2027; same rates as FY 2025-26) */
 let salRegime = 'new';
 function setSalRegime(r){
   salRegime = r;
@@ -1147,36 +1177,39 @@ function setSalRegime(r){
   calcSalary();
 }
 
-function calcTaxNewFY26(grossIncome){
-  /* FY 2025-26 (Budget 2025): ₹75k standard deduction, ₹4L slab steps, 87A zero tax up to ₹12L taxable + marginal relief */
-  const taxable = Math.max(0, grossIncome - 75000);
-  if(taxable <= 1200000) return 0;
-  const slabs = [[400000,0],[400000,0.05],[400000,0.10],[400000,0.15],[400000,0.20],[400000,0.25],[Infinity,0.30]];
-  let tax = 0, rem = taxable;
+/* Surcharge on high incomes, with marginal relief: going over a limit never costs more than the extra income. */
+function indiaTax(taxable, baseTax, limits){
+  const withSurcharge = (inc, rate) => baseTax(inc) * (1 + rate / 100);
+  let total = baseTax(taxable);
+  limits.forEach(([limit, rate], i) => {
+    if(taxable <= limit) return;
+    const atLimit = withSurcharge(limit, i ? limits[i - 1][1] : 0);
+    total = Math.min(withSurcharge(taxable, rate), atLimit + taxable - limit);
+  });
+  return Math.round(total * 1.04); /* 4% Health & Education Cess */
+}
+function slabTax(income, slabs){
+  let tax = 0, rem = income;
   for(const [band, rate] of slabs){
     const chunk = Math.min(rem, band);
     tax += chunk * rate;
     rem -= chunk;
     if(rem <= 0) break;
   }
-  /* Section 87A Marginal Relief above ₹12,00,000 */
-  const excessOver12L = taxable - 1200000;
-  if(tax > excessOver12L) tax = excessOver12L;
-  return Math.round(tax * 1.04); /* 4% Health & Education Cess */
+  return tax;
 }
 
-function calcTaxOldFY26(grossIncome, deductions){
-  const taxable = Math.max(0, grossIncome - 50000 - Math.max(0, deductions));
-  if(taxable <= 500000) return 0;
+function calcTaxNew(grossIncome){
+  /* ₹75k standard deduction, ₹4L slab steps, no tax up to ₹12L taxable, with marginal relief just above it */
+  const slabs = [[400000,0],[400000,0.05],[400000,0.10],[400000,0.15],[400000,0.20],[400000,0.25],[Infinity,0.30]];
+  const base = inc => inc <= 1200000 ? 0 : Math.min(slabTax(inc, slabs), inc - 1200000);
+  return indiaTax(Math.max(0, grossIncome - 75000), base, [[5e6,10],[1e7,15],[2e7,25]]);
+}
+
+function calcTaxOld(grossIncome, deductions){
   const slabs = [[250000,0],[250000,0.05],[500000,0.20],[Infinity,0.30]];
-  let tax = 0, rem = taxable;
-  for(const [band, rate] of slabs){
-    const chunk = Math.min(rem, band);
-    tax += chunk * rate;
-    rem -= chunk;
-    if(rem <= 0) break;
-  }
-  return Math.round(tax * 1.04);
+  const base = inc => inc <= 500000 ? 0 : slabTax(inc, slabs);
+  return indiaTax(Math.max(0, grossIncome - 50000 - Math.max(0, deductions)), base, [[5e6,10],[1e7,15],[2e7,25],[5e7,37]]);
 }
 
 function calcSalary(){
@@ -1187,7 +1220,7 @@ function calcSalary(){
   showCalcError('');
   const pfPct = isNaN(pf) ? 12 : pf;
   const pfAmt = Math.round(g * 0.5 * (pfPct / 100)); /* Basic assumed 50% of gross */
-  const tx = salRegime === 'new' ? calcTaxNewFY26(g) : calcTaxOldFY26(g, oldDed);
+  const tx = salRegime === 'new' ? calcTaxNew(g) : calcTaxOld(g, oldDed);
   const annualTH = Math.max(0, g - tx - pfAmt);
   document.getElementById('sal-main').textContent = fmtMoney(Math.round(annualTH / 12), 0, true);
   document.getElementById('sal-ann').textContent = fmtMoney(Math.round(annualTH), 0, true);
@@ -1204,11 +1237,11 @@ function calcTax(){
   const oth = parseFloat(document.getElementById('itx-oth').value) || 0;
   if(!inc || inc <= 0){ showCalcError('Enter your annual gross income.'); return; }
   showCalcError('');
-  const nt = calcTaxNewFY26(inc), ot = calcTaxOldFY26(inc, c80 + hra + oth);
+  const nt = calcTaxNew(inc), ot = calcTaxOld(inc, c80 + hra + oth);
   const better = nt <= ot ? 'New Regime' : 'Old Regime';
   const save = Math.abs(nt - ot);
   document.getElementById('itx-main').textContent = save === 0 ? 'Both Equal ('+fmtMoney(nt,0,true)+')' : `${better} wins`;
-  document.getElementById('itx-winner').textContent = save === 0 ? 'Identical tax liability under both regimes' : `${better} saves you ${fmtMoney(save,0,true)} in FY 2025-26`;
+  document.getElementById('itx-winner').textContent = save === 0 ? 'Identical tax liability under both regimes' : `${better} saves you ${fmtMoney(save,0,true)} in FY 2026-27`;
   document.getElementById('itx-old').textContent = fmtMoney(ot, 0, true);
   document.getElementById('itx-new').textContent = fmtMoney(nt, 0, true);
   document.getElementById('itx-save').textContent = fmtMoney(save, 0, true);
@@ -1342,7 +1375,7 @@ function calcMacro(){
   const base = parseFloat(document.getElementById('mac-cals').value);
   if(!w || w <= 0 || !base || base < 1000){ showCalcError('Enter body weight and maintenance calories (1000+).'); return; }
   showCalcError('');
-  const cals = goal==='cut' ? Math.max(1200, base - 500) : goal==='bulk' ? base + 300 : base;
+  const cals = goal==='cut' ? Math.min(base, Math.max(1200, base - 500)) : goal==='bulk' ? base + 300 : base;
   const pG = goal==='cut' ? w * 2.2 : goal==='bulk' ? w * 1.9 : w * 1.6;
   const fG = (cals * 0.27) / 9;
   const cG = Math.max(30, (cals - pG*4 - fG*9) / 4);
@@ -1408,20 +1441,19 @@ function liveN2W(){
   const ones=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
   const tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
   const h3 = x => x===0 ? '' : x<20 ? ones[x] : x<100 ? tens[Math.floor(x/10)]+(x%10?'-'+ones[x%10]:'') : ones[Math.floor(x/100)]+' hundred'+(x%100?' and '+h3(x%100):'');
-  const ni = Math.floor(n);
-  let w;
-  if(n2wFmt === 'indian'){
-    const cr=Math.floor(ni/1e7), lk=Math.floor((ni%1e7)/1e5), th=Math.floor((ni%1e5)/1e3), rm=ni%1e3;
-    const p=[]; if(cr) p.push(h3(cr)+' crore'); if(lk) p.push(h3(lk)+' lakh'); if(th) p.push(h3(th)+' thousand'); if(rm) p.push(h3(rm));
-    w = p.join(' ') || 'zero';
-  } else {
-    const bi=Math.floor(ni/1e9), mi=Math.floor((ni%1e9)/1e6), th=Math.floor((ni%1e6)/1e3), rm=ni%1e3;
-    const p=[]; if(bi) p.push(h3(bi)+' billion'); if(mi) p.push(h3(mi)+' million'); if(th) p.push(h3(th)+' thousand'); if(rm) p.push(h3(rm));
-    w = p.join(' ') || 'zero';
-  }
+  const places = n2wFmt === 'indian' ? [[1e7,'crore'],[1e5,'lakh'],[1e3,'thousand']] : [[1e9,'billion'],[1e6,'million'],[1e3,'thousand']];
+  const words = x => {
+    const p = [];
+    for(const [size, name] of places) if(x >= size){ p.push(words(Math.floor(x/size)) + ' ' + name); x %= size; }
+    if(x) p.push(h3(x));
+    return p.join(' ');
+  };
+  const hundredths = Math.round(n * 100), ni = Math.floor(hundredths / 100), part = hundredths % 100;
+  const whole = words(ni) || 'zero';
+  const w = whole + (part ? ' point ' + String(part).padStart(2,'0').replace(/0$/,'').split('').map(c => c==='0' ? 'zero' : ones[c]).join(' ') : '');
   const cap = w.charAt(0).toUpperCase() + w.slice(1);
   mEl.textContent = cap;
-  if(cEl) cEl.textContent = `Cheque format: "${cap} ${n2wFmt==='indian'?'Rupees':'Dollars'} Only"`;
+  if(cEl) cEl.textContent = `Cheque format: "${whole.charAt(0).toUpperCase() + whole.slice(1)} ${n2wFmt==='indian'?'Rupees':'Dollars'}${part ? ' and ' + h3(part) + (n2wFmt==='indian'?' Paise':' Cents') : ''} Only"`;
 }
 
 /* 30. RUNNING PACE */
@@ -1449,8 +1481,8 @@ function calcPace(){
   if(!sec || sec <= 0){ showCalcError('Enter a valid finish time or target pace.'); return; }
   showCalcError('');
   const pkm = sec / dist, spd = dist / (sec / 3600), pmi = pkm * 1.609344;
-  const ft = s => { const m=Math.floor(s/60), r=Math.round(s%60); return r===60 ? `${m+1}:00` : `${m}:${String(r).padStart(2,'0')}`; };
-  const ftt = s => `${Math.floor(s/3600)}h ${Math.floor((s%3600)/60)}m ${Math.round(s%60)}s`;
+  const ft = t => { const s = Math.round(t); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+  const ftt = t => { const s = Math.round(t); return `${Math.floor(s/3600)}h ${Math.floor((s%3600)/60)}m ${s%60}s`; };
   document.getElementById('pace-main').textContent = ft(pkm) + ' /km';
   document.getElementById('pace-sub').textContent = `${ftt(sec)} total for ${dist} km`;
   document.getElementById('pace-pkm').textContent = ft(pkm) + ' min/km';
@@ -1481,22 +1513,15 @@ function addDebtRow(){
 }
 function runDebtSim(debts, extra, sortFn){
   let ds = debts.map(d=>({...d})).sort(sortFn);
+  /* The same total goes out every month, so a cleared debt's payment rolls over to the next debt */
+  const budget = extra + ds.reduce((sum, d) => sum + d.min, 0);
   let totInt = 0, mo = 0;
   while(ds.some(d=>d.bal > 0.01) && mo < 600){
     mo++;
-    let pool = extra;
-    ds.forEach(d => { if(d.bal <= 0) return; const int = d.bal * (d.rate/12/100); totInt += int; d.bal += int; });
-    ds.forEach(d => {
-      if(d.bal <= 0) return;
-      if(d.bal < d.min){ pool += (d.min - d.bal); d.bal = 0; }
-      else { d.bal -= d.min; }
-    });
-    for(const d of ds){
-      if(d.bal > 0 && pool > 0){
-        const pay = Math.min(d.bal, pool);
-        d.bal -= pay; pool -= pay;
-      }
-    }
+    let pool = budget;
+    ds.forEach(d => { const int = d.bal * (d.rate/12/100); totInt += int; d.bal += int; });
+    ds.forEach(d => { const pay = Math.min(d.bal, d.min); d.bal -= pay; pool -= pay; });
+    ds.forEach(d => { const pay = Math.min(d.bal, pool); d.bal -= pay; pool -= pay; });
   }
   return {months:mo, totalInt:totInt};
 }
@@ -1506,9 +1531,9 @@ function calcDebt(){
     const bal = parseFloat(r.querySelector('.debt-bal').value)||0;
     const rate = parseFloat(r.querySelector('.debt-rate').value)||0;
     const min = parseFloat(r.querySelector('.debt-min').value)||0;
-    if(bal > 0 && min > 0) debts.push({bal, rate, min});
+    if(bal > 0) debts.push({bal, rate, min});
   });
-  if(!debts.length){ showCalcError('Enter at least one debt with balance and minimum payment.'); return; }
+  if(!debts.length){ showCalcError('Enter at least one debt with a balance.'); return; }
   showCalcError('');
   const extra = parseFloat(document.getElementById('debt-extra').value) || 0;
   const av = runDebtSim(debts, extra, (a,b)=>b.rate - a.rate);

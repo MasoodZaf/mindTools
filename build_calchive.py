@@ -4,6 +4,7 @@ Deterministic Static Site + SEO/AEO Generator for CalcHive (thecalchive.com).
 Generates index.html, 33 pre-rendered calculator pages, 4 legal/trust pages,
 404.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt, and _redirects.
 """
+import hashlib
 import html as html_lib
 import json
 import os
@@ -14,7 +15,16 @@ from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZ
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "CalcHive")
 BASE_URL = "https://thecalchive.com"
-TODAY = "2026-12-08"
+TODAY = "2026-12-17"
+
+def asset_url(name):
+    """Address that changes with the file, so an update isn't hidden by an old cached copy."""
+    with open(os.path.join(OUT_DIR, name), "rb") as f:
+        return f"/{name}?v=" + hashlib.sha256(f.read()).hexdigest()[:10]
+JS_URL, CSS_URL = asset_url("app.js"), asset_url("style.css")
+APP_JS = open(os.path.join(OUT_DIR, "app.js"), encoding="utf-8").read()
+FX_DATE = re.search(r"const FX_DATE = '(.+?)';", APP_JS).group(1)
+FX = {c: float(r) for c, r in re.findall(r"([A-Z]{3}):([\d.]+)", re.search(r"const FX_RATES = \{(.*?)\};", APP_JS).group(1))}
 
 THEME_BOOT = """<script>
 (function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
@@ -60,8 +70,8 @@ TOOLS = [
 <div style="display:flex;gap:1rem;margin-top:5px;font-size:11px"><span style="color:var(--accent3);font-weight:600">■ Principal</span><span style="color:var(--accent);font-weight:600">■ Total Interest</span></div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Loan Principal</div><div class="rp-item-v" id="emi-pr">₹5,00,000</div></div>
-  <div class="rp-item"><div class="rp-item-l">Total Interest</div><div class="rp-item-v" id="emi-int">₹1,15,498</div></div>
-  <div class="rp-item"><div class="rp-item-l">Total Repayment</div><div class="rp-item-v" id="emi-tot">₹6,15,498</div></div>
+  <div class="rp-item"><div class="rp-item-l">Total Interest</div><div class="rp-item-v" id="emi-int">₹1,15,496</div></div>
+  <div class="rp-item"><div class="rp-item-l">Total Repayment</div><div class="rp-item-v" id="emi-tot">₹6,15,496</div></div>
   <div class="rp-item"><div class="rp-item-l">Interest Share</div><div class="rp-item-v" id="emi-pct">18.8%</div></div>
 </div>{share_btns('Monthly EMI','emi-main','Loan EMI')}</div>""",
     "info": """<div class="cv-info-title">EMI Quick Guide</div>
@@ -89,12 +99,12 @@ TOOLS = [
   },
   {
     "id": "salary", "cat": "Finance", "slug": "salary-calculator",
-    "h1": "Salary Calculator (India FY 2025-26)",
-    "title": "Salary Calculator India FY 2025-26 — In-Hand Pay | CalcHive",
-    "meta_desc": "Calculate monthly take-home salary in India for FY 2025-26 (AY 2026-27) after New or Old Regime income tax, ₹75,000 standard deduction, and EPF.",
-    "sub": "Estimate monthly in-hand take-home pay from annual gross salary under India's FY 2025-26 tax slabs and EPF rules.",
+    "h1": "Salary Calculator (India FY 2026-27)",
+    "title": "Salary Calculator India FY 2026-27 — In-Hand Pay | CalcHive",
+    "meta_desc": "Calculate monthly take-home salary in India for FY 2026-27 after New or Old Regime income tax, ₹75,000 standard deduction, and EPF.",
+    "sub": "Estimate monthly in-hand take-home pay from annual gross salary under India's FY 2026-27 tax slabs and EPF rules.",
     "widget": f"""<div class="field-group"><label class="field-label" for="sal-gross">Annual Gross Salary / CTC <span>₹</span></label><input type="number" id="sal-gross" value="1200000" min="100000" step="10000"></div>
-<div class="field-group"><div class="field-label">Income Tax Regime (FY 2025-26)</div><div class="toggle-group"><button type="button" class="tg-btn on" id="sal-new" onclick="setSalRegime('new')">New Regime (Default)</button><button type="button" class="tg-btn" id="sal-old" onclick="setSalRegime('old')">Old Regime</button></div></div>
+<div class="field-group"><div class="field-label">Income Tax Regime (FY 2026-27)</div><div class="toggle-group"><button type="button" class="tg-btn on" id="sal-new" onclick="setSalRegime('new')">New Regime (Default)</button><button type="button" class="tg-btn" id="sal-old" onclick="setSalRegime('old')">Old Regime</button></div></div>
 <div class="field-group" id="sal-ded-wrap" style="display:none"><label class="field-label" for="sal-ded">Old Regime Deductions (80C + HRA + 80D) <span>₹</span></label><input type="number" id="sal-ded" value="150000" min="0" step="5000"></div>
 <div class="field-group"><label class="field-label" for="sal-pf">Employee EPF % of Basic (Basic = 50% Gross) <span>%</span></label><input type="number" id="sal-pf" value="12" min="0" max="24" step="1"></div>
 <button type="button" class="calc-btn" onclick="calcSalary()">Calculate In-Hand Salary</button>
@@ -104,75 +114,79 @@ TOOLS = [
   <div class="rp-item"><div class="rp-item-l">Annual Income Tax + Cess</div><div class="rp-item-v" id="sal-tax">₹0</div></div>
   <div class="rp-item"><div class="rp-item-l">Annual Employee EPF</div><div class="rp-item-v" id="sal-pfd">₹72,000</div></div>
   <div class="rp-item"><div class="rp-item-l">Effective Tax Rate</div><div class="rp-item-v" id="sal-rate">0.0%</div></div>
-</div>{share_btns('Monthly Take-Home','sal-main','India FY25-26')}</div>""",
-    "info": """<div class="cv-info-title">FY 2025-26 Highlights</div>
-<div class="info-block"><h4>Zero Tax up to ₹12.75 Lakh</h4><p>Under Budget 2025 (FY 2025-26), salaried employees get a ₹75,000 standard deduction plus full Section 87A tax rebate up to ₹12,00,000 taxable income.</p></div>
+</div>{share_btns('Monthly Take-Home','sal-main','India FY26-27')}</div>""",
+    "info": """<div class="cv-info-title">FY 2026-27 Highlights</div>
+<div class="info-block"><h4>Zero Tax up to ₹12.75 Lakh</h4><p>In FY 2026-27, salaried employees get a ₹75,000 standard deduction plus a full tax rebate up to ₹12,00,000 taxable income.</p></div>
 <div class="info-block"><h4>EPF Deduction</h4><p>Employee Provident Fund is typically 12% of Basic Salary (modeled here as 50% of Gross).</p></div>""",
     "definition": "Monthly take-home (in-hand) salary in India equals annual gross salary minus annual income tax (including 4% Health & Education Cess) and mandatory employee Provident Fund (EPF) contributions, divided by 12 months.",
     "formula": "Monthly In-Hand = (Annual Gross − Income Tax − Employee EPF) ÷ 12",
-    "example": "Worked example: At ₹12,00,000 gross salary in FY 2025-26 under the New Regime, taxable income after the ₹75,000 standard deduction is ₹11,25,000 (≤ ₹12L), so Income Tax is ₹0. With 12% EPF on ₹6,00,000 basic (₹72,000/yr), monthly in-hand pay is ₹94,000.",
-    "table_title": "FY 2025-26 Monthly In-Hand Salary Benchmarks (New Regime, 12% EPF)",
+    "example": "Worked example: At ₹12,00,000 gross salary in FY 2026-27 under the New Regime, taxable income after the ₹75,000 standard deduction is ₹11,25,000 (≤ ₹12L), so Income Tax is ₹0. With 12% EPF on ₹6,00,000 basic (₹72,000/yr), monthly in-hand pay is ₹94,000.",
+    "table_title": "FY 2026-27 Monthly In-Hand Salary Benchmarks (New Regime, 12% EPF)",
     "table_headers": ["Annual Gross Salary", "Taxable Income", "Annual Tax (incl. Cess)", "Annual EPF", "Monthly In-Hand"],
     "table_rows": [
       ["₹8,00,000", "₹7,25,000", "₹0", "₹48,000", "₹62,667"],
       ["₹12,00,000", "₹11,25,000", "₹0", "₹72,000", "₹94,000"],
       ["₹12,75,000", "₹12,00,000", "₹0", "₹76,500", "₹99,875"],
       ["₹16,00,000", "₹15,25,000", "₹1,13,100", "₹96,000", "₹1,15,908"],
-      ["₹24,00,000", "₹23,25,000", "₹2,92,500", "₹1,44,000", "₹1,63,625"]
+      ["₹24,00,000", "₹23,25,000", "₹2,92,500", "₹1,44,000", "₹1,63,625"],
+      ["₹60,00,000", "₹59,25,000", "₹15,52,980", "₹3,60,000", "₹3,40,585"]
     ],
     "faqs": [
-      ("Why is income tax zero up to ₹12.75 lakh for salaried employees in FY 2025-26?", "The ₹75,000 standard deduction lowers ₹12,75,000 gross salary to ₹12,00,000 net taxable income, which qualifies for the enhanced ₹60,000 Section 87A rebate under Union Budget 2025."),
-      ("Does this calculator apply marginal relief just above ₹12,75,000?", "Yes. If taxable income slightly exceeds ₹12,00,000, Section 87A marginal relief caps base tax at the income excess above ₹12,00,000 before 4% cess."),
+      ("Why is income tax zero up to ₹12.75 lakh for salaried employees in FY 2026-27?", "The ₹75,000 standard deduction lowers ₹12,75,000 gross salary to ₹12,00,000 net taxable income, which qualifies for the tax rebate of up to ₹60,000."),
+      ("Does this calculator apply marginal relief just above ₹12,75,000?", "Yes. If taxable income slightly exceeds ₹12,00,000, marginal relief caps the tax at the income excess above ₹12,00,000 before 4% cess."),
       ("Is Employer PF part of CTC?", "Many companies include both Employer PF (12% of basic) and gratuity inside headline CTC. Enter your Gross Salary (CTC minus employer PF/gratuity) for exact payslip matching."),
       ("Is Professional Tax included?", "State-level Professional Tax (typically ₹200/month or ₹2,400–₹2,500/year in states like Maharashtra, Karnataka, and West Bengal) is deducted separately on payslips.")
     ],
-    "source": "Finance Act 2025 (India Union Budget FY 2025-26 / AY 2026-27) & EPFO Rules"
+    "source": "Income-tax Act 2025 and Finance Act 2026 (India), and EPFO rules"
   },
   {
     "id": "tax", "cat": "Finance", "slug": "tax-calculator",
-    "h1": "Income Tax Calculator (FY 2025-26)",
-    "title": "Income Tax Calculator FY 2025-26 — Old vs New | CalcHive",
-    "meta_desc": "Compare India Old vs New Income Tax Regime for FY 2025-26 with updated ₹4L slab intervals, ₹12L Section 87A rebate, marginal relief, and 80C/HRA deductions.",
-    "sub": "Side-by-side tax comparison between India's New Tax Regime (Budget 2025) and Old Tax Regime.",
+    "h1": "Income Tax Calculator (FY 2026-27)",
+    "title": "Income Tax Calculator FY 2026-27 — Old vs New | CalcHive",
+    "meta_desc": "Compare India Old vs New Income Tax Regime for FY 2026-27 with the ₹12 lakh rebate, surcharge, marginal relief, and 80C and HRA deductions.",
+    "sub": "Side-by-side tax comparison between India's New Tax Regime and Old Tax Regime.",
     "widget": f"""<div class="field-group"><label class="field-label" for="itx-inc">Annual Gross Salary / Income <span>₹</span></label><input type="number" id="itx-inc" value="1500000" min="100000" step="10000"></div>
 <div class="field-group"><label class="field-label" for="itx-80c">Section 80C Investments (Old Regime, max ₹1.5L) <span>₹</span></label><input type="number" id="itx-80c" value="150000" min="0" max="150000" step="5000"></div>
 <div class="field-group"><label class="field-label" for="itx-hra">HRA / Home Loan 24(b) Exemption (Old Regime) <span>₹</span></label><input type="number" id="itx-hra" value="200000" min="0" step="10000"></div>
 <div class="field-group"><label class="field-label" for="itx-oth">80D Health Insurance & NPS 80CCD(1B) <span>₹</span></label><input type="number" id="itx-oth" value="50000" min="0" step="5000"></div>
 <button type="button" class="calc-btn" onclick="calcTax()">Compare Tax Regimes</button>
-<div class="result-panel on" id="itx-res"><div class="rp-main" id="itx-main">New Regime wins</div><div class="rp-sub" id="itx-winner">New Regime saves you ₹49,400 in FY 2025-26</div>
+<div class="result-panel on" id="itx-res"><div class="rp-main" id="itx-main">New Regime wins</div><div class="rp-sub" id="itx-winner">New Regime saves you ₹35,100 in FY 2026-27</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">New Regime Tax</div><div class="rp-item-v" id="itx-new">₹97,500</div></div>
-  <div class="rp-item"><div class="rp-item-l">Old Regime Tax</div><div class="rp-item-v" id="itx-old">₹1,46,900</div></div>
-  <div class="rp-item"><div class="rp-item-l">Annual Tax Saved</div><div class="rp-item-v" id="itx-save">₹49,400</div></div>
+  <div class="rp-item"><div class="rp-item-l">Old Regime Tax</div><div class="rp-item-v" id="itx-old">₹1,32,600</div></div>
+  <div class="rp-item"><div class="rp-item-l">Annual Tax Saved</div><div class="rp-item-v" id="itx-save">₹35,100</div></div>
   <div class="rp-item"><div class="rp-item-l">Recommended</div><div class="rp-item-v" id="itx-best">New Regime</div></div>
-</div>{share_btns('Tax Regime Verdict','itx-winner','FY 2025-26')}</div>""",
-    "info": """<div class="cv-info-title">FY 2025-26 Slab Structure</div>
+</div>{share_btns('Tax Regime Verdict','itx-winner','FY 2026-27')}</div>""",
+    "info": """<div class="cv-info-title">FY 2026-27 Slab Structure</div>
 <div class="info-block"><h4>New Regime Slabs</h4><ul><li>₹0 – ₹4L: Nil</li><li>₹4L – ₹8L: 5%</li><li>₹8L – ₹12L: 10%</li><li>₹12L – ₹16L: 15%</li><li>₹16L – ₹20L: 20%</li><li>₹20L – ₹24L: 25%</li><li>Above ₹24L: 30%</li></ul></div>
-<div class="info-block"><h4>Standard Deduction</h4><p>₹75,000 in New Regime vs ₹50,000 in Old Regime, plus 4% cess on final tax.</p></div>""",
+<div class="info-block"><h4>Standard Deduction</h4><p>₹75,000 in New Regime vs ₹50,000 in Old Regime, plus 4% cess on final tax.</p></div>
+<div class="info-block"><h4>Who It Covers</h4><p>Residents under 60 with salary income. In the Old Regime, people aged 60 and over have a higher tax-free limit, which is not included here.</p></div>""",
     "definition": "India's personal income tax system offers taxpayers a choice between the default New Tax Regime (lower slab rates in ₹4,00,000 increments with ₹75,000 standard deduction and zero tax up to ₹12,00,000 taxable income) and the Old Tax Regime (higher rates but allowing Chapter VI-A deductions like 80C, 80D, and HRA).",
-    "formula": "Total Tax Payable = (Slab Tax − Section 87A Rebate / Marginal Relief) × 1.04",
+    "formula": "Total Tax Payable = (Slab Tax − Rebate + Surcharge) × 1.04",
     "example": "Worked example: On ₹16,00,000 salaried income in the New Regime, taxable income is ₹15,25,000. Slab tax = ₹0 (0–4L) + ₹20,000 (4–8L) + ₹40,000 (8–12L) + ₹48,750 (15% on ₹3.25L) = ₹1,08,750; adding 4% cess gives ₹1,13,100.",
-    "table_title": "New Regime vs Old Regime Slab Comparison (FY 2025-26 / AY 2026-27)",
-    "table_headers": ["Taxable Income Band", "New Regime Rate (FY 25-26)", "Old Regime Rate (<60 yrs)"],
+    "table_title": "New Regime vs Old Regime Slab Comparison (FY 2026-27)",
+    "table_headers": ["Taxable Income Band", "New Regime Rate (FY 26-27)", "Old Regime Rate (<60 yrs)"],
     "table_rows": [
       ["Up to ₹2,50,000", "Nil", "Nil"],
       ["₹2,50,001 – ₹4,00,000", "Nil", "5%"],
-      ["₹4,00,001 – ₹5,00,000", "5% (Nil after 87A up to ₹12L)", "5% (Nil after 87A up to ₹5L)"],
-      ["₹5,00,001 – ₹8,00,000", "5% (Nil after 87A up to ₹12L)", "20%"],
-      ["₹8,00,001 – ₹10,00,000", "10% (Nil after 87A up to ₹12L)", "20%"],
-      ["₹10,00,001 – ₹12,00,000", "10% (Nil after 87A up to ₹12L)", "30%"],
+      ["₹4,00,001 – ₹5,00,000", "5% (nil after rebate up to ₹12L)", "5% (nil after rebate up to ₹5L)"],
+      ["₹5,00,001 – ₹8,00,000", "5% (nil after rebate up to ₹12L)", "20%"],
+      ["₹8,00,001 – ₹10,00,000", "10% (nil after rebate up to ₹12L)", "20%"],
+      ["₹10,00,001 – ₹12,00,000", "10% (nil after rebate up to ₹12L)", "30%"],
       ["₹12,00,001 – ₹16,00,000", "15%", "30%"],
       ["₹16,00,001 – ₹20,00,000", "20%", "30%"],
       ["₹20,00,001 – ₹24,00,000", "25%", "30%"],
-      ["Above ₹24,00,000", "30%", "30%"]
+      ["Above ₹24,00,000", "30%, plus surcharge above ₹50 lakh", "30%, plus surcharge above ₹50 lakh"]
     ],
     "faqs": [
-      ("How much deduction do I need for the Old Regime to beat the New Regime in FY 2025-26?", "For gross incomes above ₹24.75 lakh, you generally need more than ₹8,00,000 in combined exemptions (HRA + 80C + 80D + Home Loan interest) for the Old Regime to beat the New Regime."),
-      ("Does Section 87A rebate apply to capital gains?", "No. Under the Finance Act, Section 87A rebate applies to normal slab income and does not offset special-rate taxes such as Section 111A (STCG) or Section 112A (LTCG) on equity."),
-      ("Can salaried employees switch between Old and New Regime every year?", "Yes. Salaried individuals without business/professional income can choose the more beneficial regime every assessment year when filing ITR-1 or ITR-2."),
-      ("Are employer NPS contributions (Section 80CCD(2)) allowed in the New Regime?", "Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.")
+      ("How much deduction do I need for the Old Regime to beat the New Regime in FY 2026-27?", "For gross incomes above ₹24.75 lakh, you generally need more than ₹8,00,000 in combined exemptions (HRA + 80C + 80D + Home Loan interest) for the Old Regime to beat the New Regime."),
+      ("Does the rebate cover capital gains?", "Not in the New Regime. The rebate only cancels tax worked out with the normal slabs. Tax at special rates, such as on gains from shares, still has to be paid."),
+      ("What is the surcharge on income above ₹50 lakh?", "An extra charge on the tax itself: 10% when taxable income is above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore. In the Old Regime it rises to 37% above ₹5 crore. This calculator includes it, with marginal relief, so going slightly over a limit never costs more than the extra income."),
+      ("Did the tax rates change for FY 2026-27?", "No. The slabs, rebate and surcharge are the same as in FY 2025-26, so you can use this calculator for either year. What changed is the law itself: the Income-tax Act 2025 replaced the 1961 Act on 1 April 2026, so many section numbers are new. We still say 80C and 80D because most people know those names."),
+      ("Can salaried employees switch between Old and New Regime every year?", "Yes. Salaried individuals without business/professional income can choose the more beneficial regime every year when filing their return."),
+      ("Are employer NPS contributions allowed in the New Regime?", "Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.")
     ],
-    "source": "Income Tax Department of India — Finance Act 2025 (Section 115BAC & Section 87A)"
+    "source": "Income-tax Act 2025 and Finance Act 2026, Income Tax Department of India"
   },
   {
     "id": "pakistan-salary", "cat": "Finance", "slug": "pakistan-salary-calculator",
@@ -442,10 +456,10 @@ TOOLS = [
 <button type="button" class="calc-btn" onclick="calcDebt()">Compare Payoff Strategies</button>
 <div class="result-panel on" id="debt-res">
 <div class="rp-grid" style="margin-top:0">
-  <div class="rp-item"><div class="rp-item-l">Avalanche Time</div><div class="rp-item-v" id="debt-av-m">33 mos</div></div>
-  <div class="rp-item"><div class="rp-item-l">Avalanche Interest</div><div class="rp-item-v" id="debt-av-i">₹58,420</div></div>
-  <div class="rp-item"><div class="rp-item-l">Snowball Time</div><div class="rp-item-v" id="debt-sb-m">33 mos</div></div>
-  <div class="rp-item"><div class="rp-item-l">Snowball Interest</div><div class="rp-item-v" id="debt-sb-i">₹58,420</div></div>
+  <div class="rp-item"><div class="rp-item-l">Avalanche Time</div><div class="rp-item-v" id="debt-av-m">33 mos (2.8 yrs)</div></div>
+  <div class="rp-item"><div class="rp-item-l">Avalanche Interest</div><div class="rp-item-v" id="debt-av-i">₹51,650</div></div>
+  <div class="rp-item"><div class="rp-item-l">Snowball Time</div><div class="rp-item-v" id="debt-sb-m">33 mos (2.8 yrs)</div></div>
+  <div class="rp-item"><div class="rp-item-l">Snowball Interest</div><div class="rp-item-v" id="debt-sb-i">₹51,650</div></div>
 </div>
 <div id="debt-winner" style="margin-top:1rem;padding:.85rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface)"></div>
 {share_btns('Debt Payoff','debt-av-m','Avalanche vs Snowball')}</div>""",
@@ -675,18 +689,18 @@ TOOLS = [
     "widget": f"""<div class="field-group"><div class="field-label">Biological Sex</div><div class="toggle-group"><button type="button" class="tg-btn on" id="iw-m" onclick="setIWGender('male')">Male</button><button type="button" class="tg-btn" id="iw-f" onclick="setIWGender('female')">Female</button></div></div>
 <div class="field-group"><label class="field-label" for="iw-ht">Height <span>cm</span></label><input type="number" id="iw-ht" value="172" min="120" max="240" step="0.5"></div>
 <button type="button" class="calc-btn" onclick="calcIdeal()">Calculate Ideal Weight</button>
-<div class="result-panel on" id="iw-res"><div class="rp-main" id="iw-main">67.4 kg</div><div class="rp-sub">Mean across 4 clinical equations</div>
+<div class="result-panel on" id="iw-res"><div class="rp-main" id="iw-main">67.6 kg</div><div class="rp-sub">Mean across 4 clinical equations</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Robinson (1983)</div><div class="rp-item-v" id="iw-rob">66.7 kg</div></div>
   <div class="rp-item"><div class="rp-item-l">Miller (1983)</div><div class="rp-item-v" id="iw-mil">67.1 kg</div></div>
-  <div class="rp-item"><div class="rp-item-l">Devine (1974)</div><div class="rp-item-v" id="iw-dev">67.8 kg</div></div>
-  <div class="rp-item"><div class="rp-item-l">Hamwi (1964)</div><div class="rp-item-v" id="iw-ham">68.9 kg</div></div>
+  <div class="rp-item"><div class="rp-item-l">Devine (1974)</div><div class="rp-item-v" id="iw-dev">67.7 kg</div></div>
+  <div class="rp-item"><div class="rp-item-l">Hamwi (1964)</div><div class="rp-item-v" id="iw-ham">68.8 kg</div></div>
 </div>{share_btns('Ideal Body Weight','iw-main','4-Formula Average')}</div>""",
     "info": """<div class="cv-info-title">About IBW Equations</div>
 <div class="info-block"><h4>Clinical Origin</h4><p>Devine (1974) is the medical standard for weight-based medication dosing and ventilator tidal volume; Miller and Robinson refined it using actuarial longevity tables.</p></div>""",
     "definition": "Ideal Body Weight (IBW) equations estimate a reference adult weight from height above 5 feet (60 inches / 152.4 cm), originally created for clinical pharmacology and mortality-risk research.",
     "formula": "Devine Male: 50 + 2.3 × (in − 60) kg   |   Devine Female: 45.5 + 2.3 × (in − 60) kg",
-    "example": "Worked example: At 172 cm (67.72 inches, or 7.72 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.72 = 67.8 kg.",
+    "example": "Worked example: At 172 cm (67.717 inches, or 7.717 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.717 = 67.7 kg.",
     "table_title": "Comparison of the Four Standard Clinical IBW Formulas",
     "table_headers": ["Formula", "Male Baseline (at 5'0\")", "Male per inch > 5'", "Female Baseline (at 5'0\")", "Female per inch > 5'"],
     "table_rows": [
@@ -832,10 +846,10 @@ TOOLS = [
 <div id="gpa-rows"></div>
 <button type="button" onclick="addGPARow()" style="font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:4px 0;margin-bottom:8px;font-family:var(--font-sans)">+ Add another course</button>
 <button type="button" class="calc-btn" onclick="calcGPA()">Calculate Weighted GPA</button>
-<div class="result-panel on" id="gpa-res"><div class="rp-main" id="gpa-main">3.77 / 4.0</div><div class="rp-sub" id="gpa-grade">Cumulative standing: A-</div>
+<div class="result-panel on" id="gpa-res"><div class="rp-main" id="gpa-main">3.77 / 4.0</div><div class="rp-sub" id="gpa-grade">Closest letter grade: A-</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Total Credits</div><div class="rp-item-v" id="gpa-cr">14</div></div>
-  <div class="rp-item"><div class="rp-item-l">Equivalent Letter</div><div class="rp-item-v" id="gpa-let">A-</div></div>
+  <div class="rp-item"><div class="rp-item-l">Closest Letter</div><div class="rp-item-v" id="gpa-let">A-</div></div>
 </div>{share_btns('Weighted GPA','gpa-main','GPA Calculator')}</div>""",
     "info": """<div class="cv-info-title">Standard 4.0 Points</div>
 <div class="info-block"><ul><li>A / A+ = 4.0 · A− = 3.7</li><li>B+ = 3.3 · B = 3.0 · B− = 2.7</li><li>C+ = 2.3 · C = 2.0 · D = 1.0 · F = 0.0</li></ul></div>""",
@@ -867,9 +881,9 @@ TOOLS = [
     "meta_desc": "Convert 10-point or 5-point CGPA into exact marks percentage using official CBSE (×9.5), UGC (×10), VTU, and Mumbai University conversion formulas.",
     "sub": "Convert CGPA to percentage marks using official Indian board and university formulas.",
     "widget": f"""<div class="field-group"><label class="field-label" for="cgpa-v">Your Cumulative CGPA</label><input type="number" id="cgpa-v" value="8.4" min="0.1" max="10" step="0.01"></div>
-<div class="field-group"><label class="field-label" for="cgpa-f">Board / University Formula</label><select id="cgpa-f" onchange="calcCGPA()"><option value="9.5" selected>CBSE / Default AICTE (CGPA × 9.5)</option><option value="10">UGC / Anna / Delhi Univ (CGPA × 10)</option><option value="vtu">VTU / GTU / MAKAUT ((CGPA − 0.75) × 10)</option><option value="mumbai">Mumbai University (7.1 × CGPA + 11)</option><option value="20">5-Point Scale (CGPA × 20)</option></select></div>
+<div class="field-group"><label class="field-label" for="cgpa-f">Board / University Formula</label><select id="cgpa-f" onchange="calcCGPA()"><option value="9.5" selected>CBSE (CGPA × 9.5)</option><option value="10">UGC / Anna / Delhi Univ (CGPA × 10)</option><option value="vtu">VTU / MAKAUT ((CGPA − 0.75) × 10)</option><option value="gtu">GTU ((CGPA − 0.5) × 10)</option><option value="mumbai">Mumbai University (7.1 × CGPA + 11)</option><option value="20">5-Point Scale (CGPA × 20)</option></select></div>
 <button type="button" class="calc-btn" onclick="calcCGPA()">Convert to Percentage</button>
-<div class="result-panel on" id="cgpa-res"><div class="rp-main" id="cgpa-main">79.80%</div><div class="rp-sub" id="cgpa-grade">First Class</div>
+<div class="result-panel on" id="cgpa-res"><div class="rp-main" id="cgpa-main">79.80%</div><div class="rp-sub" id="cgpa-grade">Usually First Class with Distinction</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Input CGPA</div><div class="rp-item-v" id="cgpa-inp">8.40 / 10</div></div>
   <div class="rp-item"><div class="rp-item-l">Equivalent Marks</div><div class="rp-item-v" id="cgpa-pct">79.80%</div></div>
@@ -877,23 +891,23 @@ TOOLS = [
     "info": """<div class="cv-info-title">Why × 9.5 in CBSE?</div>
 <div class="info-block"><p>CBSE analyzed 5 years of board results and found that students scoring in the top A1 grade (91–100 marks, 10 grade points) had an empirical mean of 95 marks—establishing 95 ÷ 10 = 9.5 as the official multiplier.</p></div>""",
     "definition": "CGPA-to-percentage conversion translates a 10-point Cumulative Grade Point Average into equivalent percentage marks using the specific linear formula mandated by your examining board or university.",
-    "formula": "CBSE: % = CGPA × 9.5   |   VTU/GTU: % = (CGPA − 0.75) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11",
-    "example": "Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), and 70.64% under Mumbai University.",
+    "formula": "CBSE: % = CGPA × 9.5   |   VTU: % = (CGPA − 0.75) × 10   |   GTU: % = (CGPA − 0.5) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11",
+    "example": "Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), 79.00% under GTU ((8.4 − 0.5) × 10), and 70.64% under Mumbai University.",
     "table_title": "Official University CGPA-to-Percentage Conversion Reference Table",
-    "table_headers": ["CGPA (10-pt)", "CBSE (× 9.5)", "UGC / DU (× 10)", "VTU / GTU ((C−0.75)×10)", "Mumbai Univ (7.1C+11)"],
+    "table_headers": ["CGPA (10-pt)", "CBSE (× 9.5)", "UGC / DU (× 10)", "VTU ((C−0.75)×10)", "GTU ((C−0.5)×10)", "Mumbai Univ (7.1C+11)"],
     "table_rows": [
-      ["6.5", "61.75%", "65.00%", "57.50%", "57.15%"],
-      ["7.0", "66.50%", "70.00%", "62.50%", "60.70%"],
-      ["7.5", "71.25%", "75.00%", "67.50%", "64.25%"],
-      ["8.0", "76.00%", "80.00%", "72.50%", "67.80%"],
-      ["8.5", "80.75%", "85.00%", "77.50%", "71.35%"],
-      ["9.0", "85.50%", "90.00%", "82.50%", "74.90%"],
-      ["9.5", "90.25%", "95.00%", "87.50%", "78.45%"]
+      ["6.5", "61.75%", "65.00%", "57.50%", "60.00%", "57.15%"],
+      ["7.0", "66.50%", "70.00%", "62.50%", "65.00%", "60.70%"],
+      ["7.5", "71.25%", "75.00%", "67.50%", "70.00%", "64.25%"],
+      ["8.0", "76.00%", "80.00%", "72.50%", "75.00%", "67.80%"],
+      ["8.5", "80.75%", "85.00%", "77.50%", "80.00%", "71.35%"],
+      ["9.0", "85.50%", "90.00%", "82.50%", "85.00%", "74.90%"],
+      ["9.5", "90.25%", "95.00%", "87.50%", "90.00%", "78.45%"]
     ],
     "faqs": [
-      ("Which formula should I use for CAT, GATE, or PSU job forms?", "Always use the formula printed on the back of your university transcript. Only if your university specifies no conversion formula do AICTE/CAT guidelines default to direct × 10 (or CBSE × 9.5 for Class 10 certificates)."),
+      ("Which formula should I use for CAT, GATE, or PSU job forms?", "Use the formula your own university gives, usually on the back of the transcript or in a circular. If it doesn't give one, follow the instructions on the form, or ask your university for a conversion certificate."),
       ("Why can CBSE × 9.5 never reach 100%?", "Because a perfect 10.0 CGPA represents the 91–100 marks band whose midpoint is 95%, capping converted percentage at 95.0%."),
-      ("What is First Class with Distinction in CGPA?", "At most AICTE/UGC universities, 6.5+ CGPA (60%+) is First Class and 7.5+ or 8.0+ CGPA without backlogs qualifies for First Class with Distinction."),
+      ("What is First Class with Distinction in CGPA?", "It depends on the university. At GTU it starts at a CGPA of 7.1, with First Class from 6.5 and Second Class from 5.5. At VTU it starts at 70%, with First Class from 60%. Many others use 75% for distinction."),
       ("How do I convert percentage back to 10-point CGPA?", "Divide your percentage by 9.5 (for CBSE) or by 10 (for UGC 10-point scales).")
     ],
     "source": "CBSE Circular, UGC CBCS Guidelines, VTU, GTU & University of Mumbai Ordinances"
@@ -935,7 +949,7 @@ TOOLS = [
     "title": "Number to Words Converter — Lakh, Crore & Million | CalcHive",
     "meta_desc": "Convert any number into English words instantly in both Indian (Lakh / Crore) and International (Million / Billion) cheque-writing formats.",
     "sub": "Spell out numbers accurately for bank cheques, invoices, and legal agreements.",
-    "widget": f"""<div class="field-group"><label class="field-label" for="n2w-num">Enter Number</label><input type="number" id="n2w-num" value="125400" min="0" max="999999999999" step="1" oninput="liveN2W()"></div>
+    "widget": f"""<div class="field-group"><label class="field-label" for="n2w-num">Enter Number</label><input type="number" id="n2w-num" value="125400" min="0" max="999999999999" step="any" oninput="liveN2W()"></div>
 <div class="field-group"><div class="field-label">Numbering System</div><div class="toggle-group"><button type="button" class="tg-btn on" id="n2w-ind" onclick="setN2WFmt('indian')">Indian (Lakh / Crore)</button><button type="button" class="tg-btn" id="n2w-int" onclick="setN2WFmt('intl')">International (Million / Billion)</button></div></div>
 <div class="result-panel on" id="n2w-res" style="display:block;margin-top:1rem">
   <div id="n2w-main" style="font-family:var(--font-serif);font-size:20px;font-weight:700;color:var(--ink);line-height:1.45">One lakh twenty-five thousand four hundred</div>
@@ -973,9 +987,9 @@ TOOLS = [
     "widget": f"""<div class="field-group"><label class="field-label" for="love-n1">First Name</label><input type="text" id="love-n1" value="Maya" placeholder="Enter first name"></div>
 <div class="field-group"><label class="field-label" for="love-n2">Second Name</label><input type="text" id="love-n2" value="Liam" placeholder="Enter second name"></div>
 <button type="button" class="calc-btn" onclick="calcLove()">Calculate Compatibility</button>
-<div class="result-panel on" id="love-res"><div class="rp-main" id="love-main" style="color:var(--accent)">84%</div><div class="rp-sub" id="love-msg">Strong harmony & shared wavelength.</div>
-<div style="margin-top:1rem;height:12px;border-radius:6px;background:var(--border);overflow:hidden"><div id="love-bar" style="height:100%;background:var(--accent);border-radius:6px;width:84%"></div></div>
-<div class="rp-grid"><div class="rp-item"><div class="rp-item-l">Match Score</div><div class="rp-item-v" id="love-score">84%</div></div><div class="rp-item"><div class="rp-item-l">Playful Verdict</div><div class="rp-item-v" id="love-verdict">Great Match</div></div></div>
+<div class="result-panel on" id="love-res"><div class="rp-main" id="love-main" style="color:var(--accent)">62%</div><div class="rp-sub" id="love-msg">Playful opposites — keeps life interesting!</div>
+<div style="margin-top:1rem;height:12px;border-radius:6px;background:var(--border);overflow:hidden"><div id="love-bar" style="height:100%;background:var(--accent);border-radius:6px;width:62%"></div></div>
+<div class="rp-grid"><div class="rp-item"><div class="rp-item-l">Match Score</div><div class="rp-item-v" id="love-score">62%</div></div><div class="rp-item"><div class="rp-item-l">Playful Verdict</div><div class="rp-item-v" id="love-verdict">Spark Potential</div></div></div>
 {share_btns('Love Compatibility','love-main','Just for Fun')}</div>""",
     "info": """<div class="cv-info-title">Entertainment Note</div>
 <div class="info-block"><p>Names are sorted alphabetically before hashing so "Maya + Liam" and "Liam + Maya" always produce the exact same score. Real relationship health rests on trust, empathy, and communication!</p></div>""",
@@ -1010,9 +1024,9 @@ TOOLS = [
 <div class="result-panel on" id="lk-res"><div class="rp-main" id="lk-main" style="color:var(--accent)">Life Path 7</div><div class="rp-sub" id="lk-desc">Analytical Seeker</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Life Path Number</div><div class="rp-item-v" id="lk-life">7</div></div>
-  <div class="rp-item"><div class="rp-item-l">Expression / Name #</div><div class="rp-item-v" id="lk-namenum">6</div></div>
-  <div class="rp-item"><div class="rp-item-l">Combined Lucky #</div><div class="rp-item-v" id="lk-lucky">4</div></div>
-  <div class="rp-item"><div class="rp-item-l">Color Motif</div><div class="rp-item-v" id="lk-colour">Emerald Green</div></div>
+  <div class="rp-item"><div class="rp-item-l">Expression / Name #</div><div class="rp-item-v" id="lk-namenum">7</div></div>
+  <div class="rp-item"><div class="rp-item-l">Combined Lucky #</div><div class="rp-item-v" id="lk-lucky">5</div></div>
+  <div class="rp-item"><div class="rp-item-l">Color Motif</div><div class="rp-item-v" id="lk-colour">Sky Blue</div></div>
 </div>{share_btns('Life Path','lk-main','Numerology')}</div>""",
     "info": """<div class="cv-info-title">Pythagorean Cipher</div>
 <div class="info-block"><p>Letters map cyclically 1–9 (A=1, B=2 … I=9, J=1 … Z=8), and birth-date digits undergo digital-root reduction while preserving Master Numbers 11, 22, and 33.</p></div>""",
@@ -1140,7 +1154,7 @@ TOOLS = [
     "faqs": [
       ("Why can't you just divide total days by 365.25?", "Dividing days by 365.25 gives a decimal approximation, whereas legal and exam cut-offs count exact calendar anniversaries (completed years, months, and days)."),
       ("How does this calculator avoid timezone off-by-one bugs?", "Dates are parsed directly in local calendar year-month-day components rather than UTC midnight timestamps, preventing Western Hemisphere date shifts."),
-      ("When do Feb 29 'leapling' birthdays celebrate in non-leap years?", "Most jurisdictions recognize March 1 (or Feb 28 in the UK/Hong Kong for certain statutory purposes) when a common year lacks Feb 29."),
+      ("When do Feb 29 'leapling' birthdays celebrate in non-leap years?", "It depends on the country. In the UK and Hong Kong, the law counts a leapling as a year older on March 1. Some other countries use Feb 28. This calculator uses March 1."),
       ("Can I check my exact age on a past or future exam cut-off date?", "Yes—change the 'Calculate Age As Of' field to any past or future eligibility date.")
     ],
     "source": "Gregorian Calendar Chronological Age Algorithm (ISO 8601)"
@@ -1265,8 +1279,8 @@ TOOLS = [
   {
     "id": "currency", "cat": "Utility", "slug": "currency-calculator",
     "h1": "Currency Converter (30 World Currencies)",
-    "title": "Currency Converter — 30+ Exchange Rates | CalcHive",
-    "meta_desc": "Convert between USD, EUR, GBP, INR, JPY, AED, CAD, AUD, SGD, and 20+ other world currencies instantly with cross-rate benchmarks.",
+    "title": "Currency Converter — 30 World Currencies | CalcHive",
+    "meta_desc": "Convert between USD, EUR, GBP, INR, JPY, AED, CAD, AUD, SGD, and 21 other currencies. Rates are updated by hand, and the page shows their date.",
     "sub": "Instant cross-currency conversions across 30 major global currencies.",
     "widget": f"""<div class="field-group"><label class="field-label" for="cur-amt">Amount to Convert</label><input type="number" id="cur-amt" value="1000" min="0" step="any" oninput="liveCur()"></div>
 <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:1rem">
@@ -1275,16 +1289,16 @@ TOOLS = [
   <div><label class="field-label" for="cur-to">To Currency</label><select id="cur-to" onchange="liveCur()"></select></div>
 </div>
 <div class="result-panel on" id="cur-res" style="display:block">
-  <div class="rp-main" id="cur-main">₹84,200.00</div><div class="rp-sub" id="cur-sub"></div>
+  <div class="rp-main" id="cur-main">₹{1000 * FX['INR']:,.2f}</div><div class="rp-sub" id="cur-sub"></div>
   <div class="rp-grid" id="cur-grid"></div>
-  <div style="font-size:11px;color:var(--ink3);margin-top:.75rem;font-family:var(--font-mono)">Reference mid-market benchmarks for planning; retail FX cards/banks add a 0.5%–3.5% spread.</div>
+  <div style="font-size:11px;color:var(--ink3);margin-top:.75rem;font-family:var(--font-mono)">Rates from {FX_DATE}, not live. Banks and card companies usually charge a little more.</div>
   {share_btns('FX Conversion','cur-main','Currency Converter')}
 </div>""",
     "info": """<div class="cv-info-title">Smart Travel FX</div>
 <div class="info-block"><p>When paying by card abroad, always choose to be charged in the <strong>local currency</strong> (decline Dynamic Currency Conversion) so Visa/Mastercard sets the FX rate rather than the merchant's terminal.</p></div>""",
     "definition": "Foreign exchange (FX) cross-conversion translates a value from Currency A to Currency B via USD-normalized reference mid-market rates—the midpoint between wholesale institutional buy and sell quotes.",
     "formula": "Cross Rate (A → B) = (USD → B) ÷ (USD → A)   |   Converted = Amount × Cross Rate",
-    "example": "Worked example: If 1 USD = 0.92 EUR and 1 USD = 84.20 INR, then 1 EUR = 84.20 ÷ 0.92 = 91.52 INR.",
+    "example": f"Worked example: With 1 USD = {FX['EUR']:.4f} EUR and 1 USD = {FX['INR']:.2f} INR, 1 EUR = {FX['INR']:.2f} ÷ {FX['EUR']:.4f} = {round(FX['INR'], 2) / round(FX['EUR'], 4):.2f} INR.",
     "table_title": "ISO 4217 Currency Codes & Major Pegged/Floating Regimes",
     "table_headers": ["ISO Code", "Currency", "Regime Note"],
     "table_rows": [
@@ -1297,9 +1311,9 @@ TOOLS = [
       ("Why do airport exchange booths give less than mid-market calculators?", "Retail exchange desks earn revenue via a bid-ask spread (often 5%–12% at airports vs 0%–2% on zero-forex travel cards)."),
       ("Which currencies have fixed pegs to the US Dollar?", "The UAE Dirham (3.6725), Saudi Riyal (3.75), Qatari Riyal (3.64), Omani Rial (0.385), and Hong Kong Dollar (7.75–7.85 band) maintain official USD pegs."),
       ("What is Dynamic Currency Conversion (DCC) on card machines?", "DCC offers to bill your card in your home currency at a steep 3%–7% markup; declining DCC and paying in local currency is almost always cheaper."),
-      ("Are these live tick-by-tick trading quotes?", "No—this offline-capable tool uses curated mid-market reference benchmarks for travel budgeting and quick comparisons, not forex trading.")
+      ("Are these live rates?", f"No. They are from {FX_DATE}, mostly the European Central Bank's daily reference rates, and stay the same until we update them. Use them for rough planning, and check with your bank before you exchange money.")
     ],
-    "source": "ISO 4217 Currency Standards & Reference Mid-Market Cross-Rate Math"
+    "source": f"European Central Bank reference rates, {FX_DATE}. Rates for PKR, BDT and TWD are rounded market rates"
   },
   {
     "id": "unit", "cat": "Utility", "slug": "unit-calculator",
@@ -1436,7 +1450,7 @@ def head_meta(title, desc, path, schema_obj, noindex=False):
 <meta name="twitter:image" content="{BASE_URL}/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 {FONT_HEAD}
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="{CSS_URL}">
 {THEME_BOOT}
 {schema_tag}
 </head>"""
@@ -1475,7 +1489,7 @@ def build_index():
       </div>"""
       for t in TOOLS
     )
-    html = f"""{head_meta("CalcHive — 33 Free Finance, Health & GPA Calculators", "Fast, accurate, signup-free online calculators for EMI, India FY 2025-26 Income Tax, SIP, BMI, TDEE Calories, GPA, CGPA to Percentage, Age, and Unit Conversion.", "", schema)}
+    html = f"""{head_meta("CalcHive — 33 Free Finance, Health & GPA Calculators", "Fast, accurate, signup-free online calculators for EMI, India FY 2026-27 Income Tax, SIP, BMI, TDEE Calories, GPA, CGPA to Percentage, Age, and Unit Conversion.", "", schema)}
 <body>
 {nav_html('all')}
 <main id="home-view">
@@ -1483,7 +1497,7 @@ def build_index():
     <div>
       <div class="hero-tag">100% Free · Client-Side Privacy · Zero Signup</div>
       <h1>Every calculator<br>you'll ever <em>need</em></h1>
-      <p class="hero-sub">From loan EMI and FY 2025-26 tax comparisons to BMI, TDEE macros, and university GPA — instant, formula-verified answers in one calm workspace.</p>
+      <p class="hero-sub">From loan EMI and FY 2026-27 tax comparisons to BMI, TDEE macros, and university GPA — instant, formula-verified answers in one calm workspace.</p>
       <div class="hero-stats">
         <div><span class="hstat-n" id="hero-count">33</span><span class="hstat-l">Verified Tools</span></div>
         <div><span class="hstat-n">0</span><span class="hstat-l">Signups or Ads Wall</span></div>
@@ -1509,7 +1523,7 @@ def build_index():
   <div class="search-wrap">
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-      <input type="search" aria-label="Search calculators" placeholder="Search 33 tools — EMI, FY 2025-26 tax, BMI, TDEE, CGPA, pace, age…" id="searchInput" oninput="handleSearch()">
+      <input type="search" aria-label="Search calculators" placeholder="Search 33 tools — EMI, FY 2026-27 tax, BMI, TDEE, CGPA, pace, age…" id="searchInput" oninput="handleSearch()">
     </div>
   </div>
 
@@ -1547,7 +1561,7 @@ def build_index():
   </section>
 </main>
 {FOOTER_HTML}
-<script src="/app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1662,7 +1676,7 @@ def build_tool_page(t):
   </article>
 </main>
 {FOOTER_HTML}
-<script src="/app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1680,7 +1694,7 @@ def build_legal_pages():
        <ul>
          <li><strong>Finance &amp; Loans:</strong> Standard actuarial monthly reducing-balance amortization, geometric CAGR, and AMFI annuity-due SIP valuation.</li>
          <li><strong>Pakistani Tax &amp; Salary:</strong> Uses the Income Tax Ordinance 2001 as amended by the Finance Act 2026, for tax year 2027 (1 July 2026 to 30 June 2027), checked against the FBR's published text.</li>
-         <li><strong>Indian Tax &amp; Salary:</strong> Updated to Finance Act 2025 (FY 2025-26 / AY 2026-27) slabs under Section 115BAC, including the ₹75,000 salaried standard deduction, ₹12,00,000 Section 87A rebate threshold, and marginal relief.</li>
+         <li><strong>Indian Tax &amp; Salary:</strong> Uses the rates for FY 2026-27 (1 April 2026 to 31 March 2027) from the Finance Act 2026, including the ₹75,000 standard deduction, the rebate up to ₹12,00,000, surcharge and marginal relief.</li>
          <li><strong>Health &amp; Fitness:</strong> World Health Organization (WHO) adult BMI brackets, Mifflin-St Jeor (1990) resting energy expenditure, ISSN macronutrient partitioning, and ACOG Naegele's Rule obstetric dating.</li>
          <li><strong>Academic Grading:</strong> Official CBSE (×9.5), UGC (×10), VTU/GTU, and University of Mumbai ordinances.</li>
        </ul>
@@ -1697,7 +1711,7 @@ def build_legal_pages():
        <h2>1. Informational &amp; Educational Purpose Only</h2>
        <p>CalcHive provides mathematical calculators for general informational, planning, and educational purposes only. Nothing on the website or in the apps constitutes certified financial planning, tax filing advice, legal counsel, or medical diagnosis.</p>
        <h2>2. Financial &amp; Tax Disclaimer</h2>
-       <p>Loan EMIs, SIP projections, currency benchmarks, and FY 2025-26 tax comparisons are estimates based on user inputs. Always verify final loan sanction schedules with your bank and consult a Chartered Accountant (CA) or licensed tax advisor before filing returns.</p>
+       <p>Loan EMIs, SIP projections, currency benchmarks, and FY 2026-27 tax comparisons are estimates based on user inputs. Always verify final loan sanction schedules with your bank and consult a Chartered Accountant (CA) or licensed tax advisor before filing returns.</p>
        <h2>3. Health &amp; Wellness Disclaimer</h2>
        <p>BMI, TDEE calorie estimates, Ideal Body Weight, Hydration, and Pregnancy Due Date tools are screening and educational references—not substitutes for clinical evaluation by a qualified physician or registered dietitian.</p>
        """ + terms_end("CalcHive", 4)),
@@ -1722,7 +1736,7 @@ def build_legal_pages():
   </div>
 </main>
 {FOOTER_HTML}
-<script src="/app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1749,7 +1763,7 @@ def build_404():
   </div>
 </main>
 {FOOTER_HTML}
-<script src="/app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1813,7 +1827,7 @@ def build_blog_posts(posts):
 {post["article"]}
 </main>
 {FOOTER_HTML}
-<script src="/app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1874,7 +1888,7 @@ Sitemap: {BASE_URL}/sitemap.xml
     llms_lines = [
       "# CalcHive",
       "",
-      "> CalcHive (https://thecalchive.com) is a free set of 33 online calculators for money, health, study and everyday maths, made by Oryxen Labs (https://oryxenlabs.com), a software company in Pakistan. It works worldwide: money calculators support 91 currencies and start in the visitor's local one. The Income Tax, Salary and CGPA to Percentage calculators follow Indian rules (FY 2025-26). The Pakistan Income Tax and Pakistan Salary calculators follow Pakistani rules for tax year 2027 (1 July 2026 to 30 June 2027). Calculations run on the visitor's device and no signup is needed. Links can pre-fill a calculator, e.g. `https://thecalchive.com/emi-calculator#cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`.",
+      "> CalcHive (https://thecalchive.com) is a free set of 33 online calculators for money, health, study and everyday maths, made by Oryxen Labs (https://oryxenlabs.com), a software company in Pakistan. It works worldwide: money calculators support 91 currencies and start in the visitor's local one. The Income Tax, Salary and CGPA to Percentage calculators follow Indian rules (FY 2026-27). The Pakistan Income Tax and Pakistan Salary calculators follow Pakistani rules for tax year 2027 (1 July 2026 to 30 June 2027). Calculations run on the visitor's device and no signup is needed. Links can pre-fill a calculator, e.g. `https://thecalchive.com/emi-calculator#cur=USD&emi-p=25000&emi-r=6.5&emi-n=5`.",
       ""
     ]
     for cat, items in by_cat.items():

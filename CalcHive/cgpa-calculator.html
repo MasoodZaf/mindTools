@@ -26,7 +26,7 @@
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=c429f6100d">
 <script>
 (function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
 </script>
@@ -53,7 +53,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -86,7 +86,7 @@
           "name": "Which formula should I use for CAT, GATE, or PSU job forms?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Always use the formula printed on the back of your university transcript. Only if your university specifies no conversion formula do AICTE/CAT guidelines default to direct × 10 (or CBSE × 9.5 for Class 10 certificates)."
+            "text": "Use the formula your own university gives, usually on the back of the transcript or in a circular. If it doesn't give one, follow the instructions on the form, or ask your university for a conversion certificate."
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "What is First Class with Distinction in CGPA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At most AICTE/UGC universities, 6.5+ CGPA (60%+) is First Class and 7.5+ or 8.0+ CGPA without backlogs qualifies for First Class with Distinction."
+            "text": "It depends on the university. At GTU it starts at a CGPA of 7.1, with First Class from 6.5 and Second Class from 5.5. At VTU it starts at 70%, with First Class from 60%. Many others use 75% for distinction."
           }
         },
         {
@@ -158,9 +158,9 @@
         <h1 class="cv-title" id="page-h1">CGPA to Percentage Calculator</h1>
         <p class="cv-desc">Convert CGPA to percentage marks using official Indian board and university formulas.</p>
         <div class="field-group"><label class="field-label" for="cgpa-v">Your Cumulative CGPA</label><input type="number" id="cgpa-v" value="8.4" min="0.1" max="10" step="0.01"></div>
-<div class="field-group"><label class="field-label" for="cgpa-f">Board / University Formula</label><select id="cgpa-f" onchange="calcCGPA()"><option value="9.5" selected>CBSE / Default AICTE (CGPA × 9.5)</option><option value="10">UGC / Anna / Delhi Univ (CGPA × 10)</option><option value="vtu">VTU / GTU / MAKAUT ((CGPA − 0.75) × 10)</option><option value="mumbai">Mumbai University (7.1 × CGPA + 11)</option><option value="20">5-Point Scale (CGPA × 20)</option></select></div>
+<div class="field-group"><label class="field-label" for="cgpa-f">Board / University Formula</label><select id="cgpa-f" onchange="calcCGPA()"><option value="9.5" selected>CBSE (CGPA × 9.5)</option><option value="10">UGC / Anna / Delhi Univ (CGPA × 10)</option><option value="vtu">VTU / MAKAUT ((CGPA − 0.75) × 10)</option><option value="gtu">GTU ((CGPA − 0.5) × 10)</option><option value="mumbai">Mumbai University (7.1 × CGPA + 11)</option><option value="20">5-Point Scale (CGPA × 20)</option></select></div>
 <button type="button" class="calc-btn" onclick="calcCGPA()">Convert to Percentage</button>
-<div class="result-panel on" id="cgpa-res"><div class="rp-main" id="cgpa-main">79.80%</div><div class="rp-sub" id="cgpa-grade">First Class</div>
+<div class="result-panel on" id="cgpa-res"><div class="rp-main" id="cgpa-main">79.80%</div><div class="rp-sub" id="cgpa-grade">Usually First Class with Distinction</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Input CGPA</div><div class="rp-item-v" id="cgpa-inp">8.40 / 10</div></div>
   <div class="rp-item"><div class="rp-item-l">Equivalent Marks</div><div class="rp-item-v" id="cgpa-pct">79.80%</div></div>
@@ -195,31 +195,31 @@
       <p>CGPA-to-percentage conversion translates a 10-point Cumulative Grade Point Average into equivalent percentage marks using the specific linear formula mandated by your examining board or university.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Verified Formula</div>
-        <code>CBSE: % = CGPA × 9.5   |   VTU/GTU: % = (CGPA − 0.75) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11</code>
-        <div class="formula-example">Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), and 70.64% under Mumbai University.</div>
+        <code>CBSE: % = CGPA × 9.5   |   VTU: % = (CGPA − 0.75) × 10   |   GTU: % = (CGPA − 0.5) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11</code>
+        <div class="formula-example">Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), 79.00% under GTU ((8.4 − 0.5) × 10), and 70.64% under Mumbai University.</div>
       </div>
 
       <h2>Official University CGPA-to-Percentage Conversion Reference Table</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>CGPA (10-pt)</th><th>CBSE (× 9.5)</th><th>UGC / DU (× 10)</th><th>VTU / GTU ((C−0.75)×10)</th><th>Mumbai Univ (7.1C+11)</th></tr></thead>
+          <thead><tr><th>CGPA (10-pt)</th><th>CBSE (× 9.5)</th><th>UGC / DU (× 10)</th><th>VTU ((C−0.75)×10)</th><th>GTU ((C−0.5)×10)</th><th>Mumbai Univ (7.1C+11)</th></tr></thead>
           <tbody>
-            <tr><td>6.5</td><td>61.75%</td><td>65.00%</td><td>57.50%</td><td>57.15%</td></tr>
-<tr><td>7.0</td><td>66.50%</td><td>70.00%</td><td>62.50%</td><td>60.70%</td></tr>
-<tr><td>7.5</td><td>71.25%</td><td>75.00%</td><td>67.50%</td><td>64.25%</td></tr>
-<tr><td>8.0</td><td>76.00%</td><td>80.00%</td><td>72.50%</td><td>67.80%</td></tr>
-<tr><td>8.5</td><td>80.75%</td><td>85.00%</td><td>77.50%</td><td>71.35%</td></tr>
-<tr><td>9.0</td><td>85.50%</td><td>90.00%</td><td>82.50%</td><td>74.90%</td></tr>
-<tr><td>9.5</td><td>90.25%</td><td>95.00%</td><td>87.50%</td><td>78.45%</td></tr>
+            <tr><td>6.5</td><td>61.75%</td><td>65.00%</td><td>57.50%</td><td>60.00%</td><td>57.15%</td></tr>
+<tr><td>7.0</td><td>66.50%</td><td>70.00%</td><td>62.50%</td><td>65.00%</td><td>60.70%</td></tr>
+<tr><td>7.5</td><td>71.25%</td><td>75.00%</td><td>67.50%</td><td>70.00%</td><td>64.25%</td></tr>
+<tr><td>8.0</td><td>76.00%</td><td>80.00%</td><td>72.50%</td><td>75.00%</td><td>67.80%</td></tr>
+<tr><td>8.5</td><td>80.75%</td><td>85.00%</td><td>77.50%</td><td>80.00%</td><td>71.35%</td></tr>
+<tr><td>9.0</td><td>85.50%</td><td>90.00%</td><td>82.50%</td><td>85.00%</td><td>74.90%</td></tr>
+<tr><td>9.5</td><td>90.25%</td><td>95.00%</td><td>87.50%</td><td>90.00%</td><td>78.45%</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Which formula should I use for CAT, GATE, or PSU job forms?</summary><p>Always use the formula printed on the back of your university transcript. Only if your university specifies no conversion formula do AICTE/CAT guidelines default to direct × 10 (or CBSE × 9.5 for Class 10 certificates).</p></details>
+        <details class="faq-details" open><summary>Which formula should I use for CAT, GATE, or PSU job forms?</summary><p>Use the formula your own university gives, usually on the back of the transcript or in a circular. If it doesn't give one, follow the instructions on the form, or ask your university for a conversion certificate.</p></details>
 <details class="faq-details"><summary>Why can CBSE × 9.5 never reach 100%?</summary><p>Because a perfect 10.0 CGPA represents the 91–100 marks band whose midpoint is 95%, capping converted percentage at 95.0%.</p></details>
-<details class="faq-details"><summary>What is First Class with Distinction in CGPA?</summary><p>At most AICTE/UGC universities, 6.5+ CGPA (60%+) is First Class and 7.5+ or 8.0+ CGPA without backlogs qualifies for First Class with Distinction.</p></details>
+<details class="faq-details"><summary>What is First Class with Distinction in CGPA?</summary><p>It depends on the university. At GTU it starts at a CGPA of 7.1, with First Class from 6.5 and Second Class from 5.5. At VTU it starts at 70%, with First Class from 60%. Many others use 75% for distinction.</p></details>
 <details class="faq-details"><summary>How do I convert percentage back to 10-point CGPA?</summary><p>Divide your percentage by 9.5 (for CBSE) or by 10 (for UGC 10-point scales).</p></details>
       </div>
 
@@ -270,6 +270,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js"></script>
+<script src="/app.js?v=e617246111"></script>
 </body>
 </html>

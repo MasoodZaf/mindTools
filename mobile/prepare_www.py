@@ -90,9 +90,9 @@ CALCS = {
     "tip": ("Tip and split", "hand-coins"), "discount": ("Discount", "tag"), "currency": ("Currency", "arrow-left-right"),
     "unit": ("Units", "ruler"),
 }
-REGION_NOTES = {"India": "Uses Indian tax rules and rupees.", "Pakistan": "Uses Pakistani tax rules for 1 July 2026 to 30 June 2027, in Pakistani rupees."}
+REGION_NOTES = {"India": "Uses Indian tax rules for 1 April 2026 to 31 March 2027, in Indian rupees.", "Pakistan": "Uses Pakistani tax rules for 1 July 2026 to 30 June 2027, in Pakistani rupees."}
 HEALTH_NOTE = "An estimate for general information, not medical advice. Ask a doctor about your health."
-CURRENCY_NOTE = "These rates are fixed estimates, not live. Check with your bank before you exchange money."
+CURRENCY_NOTE = "Check with your bank before you exchange money."
 CATS = [("finance", "Finance"), ("health", "Health"), ("student", "Study"), ("utility", "Everyday"), ("fun", "Fun")]
 # No single headline number, or a deliberate button press: inputs first, then the result.
 INPUTS_FIRST = {"debt", "sleep", "unit", "love", "wyr"}
