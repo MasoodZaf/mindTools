@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Random Word Generator — Custom Length & Prefix | WordKit</title>
-<meta name="description" content="Generate random English words by count, letter length, starting prefix, or Scrabble value—for Pictionary, writing prompts, and passphrases.">
+<meta name="description" content="Draw random English words by number, length or first letter. For drawing games, spelling practice and writing prompts, with ideas to try.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/random-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Random Word Generator — Custom Length & Prefix | WordKit">
-<meta property="og:description" content="Generate random English words by count, letter length, starting prefix, or Scrabble value—for Pictionary, writing prompts, and passphrases.">
+<meta property="og:description" content="Draw random English words by number, length or first letter. For drawing games, spelling practice and writing prompts, with ideas to try.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/random-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Random Word Generator — Custom Length & Prefix | WordKit">
-<meta name="twitter:description" content="Generate random English words by count, letter length, starting prefix, or Scrabble value—for Pictionary, writing prompts, and passphrases.">
+<meta name="twitter:description" content="Draw random English words by number, length or first letter. For drawing games, spelling practice and writing prompts, with ideas to try.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@id": "https://wordkitapp.com/random-tool#app",
       "name": "Random Word Generator",
       "url": "https://wordkitapp.com/random-tool",
-      "description": "Generate random English words by count, letter length, starting prefix, or Scrabble value—for Pictionary, writing prompts, and passphrases.",
+      "description": "Draw random English words by number, length or first letter. For drawing games, spelling practice and writing prompts, with ideas to try.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -54,7 +54,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -78,34 +78,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why use Fisher-Yates instead of Array.sort(() => Math.random() - 0.5)?",
+          "name": "Is it safe for a classroom?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sorting with a random comparator introduces severe positional bias in JavaScript engines; Fisher-Yates guarantees every word in the filtered pool has an identical probability of selection."
+            "text": "Look at the words before you show them. We removed slurs and the strongest swear words, but some mild swear words and adult terms are still in the dictionary."
           }
         },
         {
           "@type": "Question",
-          "name": "Is this word pool family- and classroom-safe?",
+          "name": "Is every word equally likely?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—proper names, slurs, adult terms, and web-scrape junk have been stripped from the underlying dictionary."
+            "text": "Yes. Every word that fits your settings has the same chance, and a draw never repeats a word."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I copy individual words or the entire list?",
+          "name": "Can I use the words as a password?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Click any individual word chip to copy just that word, or click 'Copy All Words' for a comma-separated list."
+            "text": "Not for anything important. Your browser's ordinary random numbers aren't meant for security, so use a password manager for that."
           }
         },
         {
           "@type": "Question",
-          "name": "Should I use Math.random() for cryptographic master keys?",
+          "name": "Why do I get words I've never seen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For casual prompts it is ideal; for high-security cryptographic passphrases, pair random word lists with physical dice (Diceware) or window.crypto.getRandomValues()."
+            "text": "Most words in a full dictionary are rare. Shorter lengths bring up more familiar ones."
           }
         }
       ]
@@ -116,7 +116,7 @@
 </head>
 <body data-tool-id="random" data-dict-src="/wk-dict.js?v=47a93558a4">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -126,6 +126,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -148,6 +149,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +168,7 @@
     <div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Random Word Generator</h1>
-        <p class="tool-desc">Generates uniform Fisher-Yates random samples from our filtered 329,598-word dictionary—offensive terms removed, ideal for classrooms, game nights, and creative prompts.</p>
+        <p class="tool-desc">Draws random words from our 329,598-word list. Choose how many, how long and what they start with.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem;margin-bottom:1rem">
           <div><label class="field-label" for="rw-count">Word Count</label><input type="number" class="wk-input" id="rw-count" value="12" min="1" max="50" style="text-transform:none"></div>
           <div><label class="field-label" for="rw-min">Min Letters</label><input type="number" class="wk-input" id="rw-min" value="4" min="2" max="12" style="text-transform:none"></div>
@@ -184,11 +186,11 @@
       </div>
       <aside class="tl-side">
         <div class="side-card">
-          <div class="side-title">Instant Presets</div>
+          <div class="side-title">Quick Picks</div>
           <div style="display:flex;flex-direction:column;gap:6px">
             <button type="button" class="wk-btn-outline" onclick="setRWPreset(6,5,5,'','any')">Six 5-Letter Wordle Starters</button>
             <button type="button" class="wk-btn-outline" onclick="setRWPreset(10,5,8,'','any')">10 Pictionary / Catchphrase Words</button>
-            <button type="button" class="wk-btn-outline" onclick="setRWPreset(4,5,9,'','any')">4-Word Diceware Passphrase</button>
+            <button type="button" class="wk-btn-outline" onclick="setRWPreset(3,5,9,'','any')">3 Words for a Story</button>
             <button type="button" class="wk-btn-outline" onclick="setRWPreset(8,4,10,'','highscore')">8 High-Value Scrabble Words</button>
           </div>
         </div>
@@ -198,39 +200,31 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Random Word Generator Works</h2>
-      <p>A random word generator draws uniform, unbiased samples without replacement from a filtered dictionary subset using the Fisher-Yates shuffle—used for creative lateral thinking, party games, and memorable multi-word passphrases.</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>Entropy per Word = log₂(|Filtered Pool|) bits   |   4 words from 32,768 pool ≈ 60 bits entropy</code>
-        <div class="formula-example">Worked example: Drawing 4 random words without replacement from a 45,000-word pool produces 45,000^4 ≈ 4.1 × 10^18 combinations (~61.8 bits of entropy).</div>
+      <h2>About this tool</h2>
+      <p>Choose how many words you want, how long they should be and, if you like, the first letter. The generator picks them at random from our 329,598-word list. Use it for drawing games, writing prompts, spelling practice or naming things.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>For a writing warm-up, draw three words and give yourself five minutes to write a paragraph that uses all of them. The stranger the mix, the better it works.</p>
       </div>
-
-      <h2>Best Filter Settings by Activity</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Use Case</th><th>Recommended Count</th><th>Length Filter</th><th>Why It Works</th></tr></thead>
-          <tbody>
-            <tr><td>Pictionary / Charades</td><td>10 words</td><td>4 – 7 letters</td><td>Concrete everyday vocabulary players can sketch</td></tr>
-<tr><td>Creative Story Prompt</td><td>3 words</td><td>5 – 10 letters</td><td>Forces surprising narrative bridges between 3 concepts</td></tr>
-<tr><td>Wordle / Lingo Practice</td><td>5 words</td><td>5 – 5 letters</td><td>Builds 5-letter pattern recognition</td></tr>
-<tr><td>Scrabble Flashcards</td><td>8 words</td><td>High Score (16+ pts)</td><td>Drills J, Q, X, Z, K vocabulary</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to use it</h2>
+      <ol><li>Set the number of words and the shortest and longest length.</li><li>Add a starting letter, or pick one of the ready-made filters.</li><li>Press Generate Words. Click one word to copy it, or use Copy All Words.</li></ol>
+      <h2>Ideas for games and lessons</h2>
+      <ul><li><strong>Drawing or acting games:</strong> deal each player three words and let them choose one. The full dictionary includes rare words, so a choice keeps the game moving.</li><li><strong>Story chain:</strong> draw one word per player. Each person adds a sentence that uses theirs.</li><li><strong>Spelling practice:</strong> set the length to match the learner, such as 4 to 5 letters, and read the words aloud.</li><li><strong>Bluffing game:</strong> draw long words until you find one nobody knows. Everyone writes a fake meaning, and the group votes for the real one.</li></ul>
+      <h2>Settings to try</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Use</th><th>Words</th><th>Length</th><th>Why</th></tr></thead><tbody><tr><td>Drawing and acting games</td><td>10</td><td>4 to 7</td><td>Short words are more often things you can draw</td></tr><tr><td>Story prompts</td><td>3</td><td>5 to 10</td><td>Three unrelated words are enough to spark an idea</td></tr><tr><td>Five-letter puzzle practice</td><td>5</td><td>5 to 5</td><td>Gets you used to spotting letter patterns</td></tr><tr><td>Learning high-scoring words</td><td>8</td><td>High Scrabble Score filter</td><td>Brings up words with J, Q, X, Z and K</td></tr></tbody></table></div>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why use Fisher-Yates instead of Array.sort(() => Math.random() - 0.5)?</summary><p>Sorting with a random comparator introduces severe positional bias in JavaScript engines; Fisher-Yates guarantees every word in the filtered pool has an identical probability of selection.</p></details>
-<details class="faq-details"><summary>Is this word pool family- and classroom-safe?</summary><p>Yes—proper names, slurs, adult terms, and web-scrape junk have been stripped from the underlying dictionary.</p></details>
-<details class="faq-details"><summary>Can I copy individual words or the entire list?</summary><p>Click any individual word chip to copy just that word, or click 'Copy All Words' for a comma-separated list.</p></details>
-<details class="faq-details"><summary>Should I use Math.random() for cryptographic master keys?</summary><p>For casual prompts it is ideal; for high-security cryptographic passphrases, pair random word lists with physical dice (Diceware) or window.crypto.getRandomValues().</p></details>
+        <details class="faq-details" open><summary>Is it safe for a classroom?</summary><p>Look at the words before you show them. We removed slurs and the strongest swear words, but some mild swear words and adult terms are still in the dictionary.</p></details>
+<details class="faq-details"><summary>Is every word equally likely?</summary><p>Yes. Every word that fits your settings has the same chance, and a draw never repeats a word.</p></details>
+<details class="faq-details"><summary>Can I use the words as a password?</summary><p>Not for anything important. Your browser's ordinary random numbers aren't meant for security, so use a password manager for that.</p></details>
+<details class="faq-details"><summary>Why do I get words I've never seen?</summary><p>Most words in a full dictionary are rare. Shorter lengths bring up more familiar ones.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> Fisher-Yates Partial Reservoir Sampling Over Curated Lexicon</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> Random draw without repeats from our full 329,598-word list.</span>
       </div>
+      <p class="more-lists">Try next: <a href="/unscramble-tool">Word Unscrambler</a> · <a href="/anagram-tool">Anagram Finder</a> · <a href="/rhyme-tool">Rhyme Finder & Songwriting Dictionary</a></p>
     </div>
   </article>
 </main>
@@ -238,7 +232,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -259,16 +253,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

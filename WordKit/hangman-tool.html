@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Play Hangman Online — Classic Word-Guessing Game | WordKit</title>
-<meta name="description" content="Play classic Hangman online for free across Animals, Countries, Technology, Food, and Sports with physical or on-screen keyboard controls.">
+<meta name="description" content="Play hangman online with 125 words across five topics. Includes which letters to guess first for short, medium and long words.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/hangman-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Play Hangman Online — Classic Word-Guessing Game | WordKit">
-<meta property="og:description" content="Play classic Hangman online for free across Animals, Countries, Technology, Food, and Sports with physical or on-screen keyboard controls.">
+<meta property="og:description" content="Play hangman online with 125 words across five topics. Includes which letters to guess first for short, medium and long words.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/hangman-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Play Hangman Online — Classic Word-Guessing Game | WordKit">
-<meta name="twitter:description" content="Play classic Hangman online for free across Animals, Countries, Technology, Food, and Sports with physical or on-screen keyboard controls.">
+<meta name="twitter:description" content="Play hangman online with 125 words across five topics. Includes which letters to guess first for short, medium and long words.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://wordkitapp.com/hangman-tool#app",
       "name": "Play Hangman Online",
       "url": "https://wordkitapp.com/hangman-tool",
-      "description": "Play classic Hangman online for free across Animals, Countries, Technology, Food, and Sports with physical or on-screen keyboard controls.",
+      "description": "Play hangman online with 125 words across five topics. Includes which letters to guess first for short, medium and long words.",
       "applicationCategory": "GameApplication",
       "operatingSystem": "All",
       "offers": {
@@ -53,7 +53,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -77,34 +77,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why are long words actually easier to win in Hangman than 3-letter words?",
+          "name": "How many wrong guesses do I get?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Long words (8–11 letters) contain almost guaranteed high-frequency vowels and common suffixes (-ING, -TION), whereas 3-letter words like JAZ/BOX/GYM hide rare consonants with minimal vowel clues!"
+            "text": "Six. The game ends on the sixth one."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I type directly on my laptop keyboard?",
+          "name": "Can I use my keyboard?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—press A–Z on your physical keyboard or tap the on-screen buttons."
+            "text": "Yes. Just press the letters."
           }
         },
         {
           "@type": "Question",
-          "name": "How many misses end the game?",
+          "name": "Are my wins saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Six incorrect letters (head, torso, left arm, right arm, left leg, right leg)."
+            "text": "Yes, on this device only."
           }
         },
         {
           "@type": "Question",
-          "name": "Are wins saved across sessions?",
+          "name": "Does a repeated letter count once?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—your Wins and Losses tally persists locally in your browser."
+            "text": "Yes. One correct guess fills in every copy of that letter."
           }
         }
       ]
@@ -115,7 +115,7 @@
 </head>
 <body data-tool-id="hangman">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -125,6 +125,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -147,6 +148,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -167,7 +169,7 @@
         <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
           <div>
             <h1 class="tool-title" style="margin-bottom:.25rem">Hangman</h1>
-            <p class="tool-desc" style="margin-bottom:0">Pick a category and type or click letters—6 wrong guesses allowed.</p>
+            <p class="tool-desc" style="margin-bottom:0">Pick a topic, then guess one letter at a time. The sixth wrong guess ends the game.</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
             <select id="hm-cat" class="wk-select" style="width:auto" aria-label="Hangman category" onchange="newHangman()">
@@ -200,8 +202,8 @@
           </div>
         </div>
         <div class="side-card">
-          <div class="side-title">Optimal Letter Order</div>
-          <div class="info-a">English letter frequency ranks <strong>E, T, A, O, I, N, S, H, R</strong> highest. Reveal vowels (E, A, I, O) first to expose syllable skeletons!</div>
+          <div class="side-title">Good First Guesses</div>
+          <div class="info-a">Start with the vowels <strong>E, A, I and O</strong>, then try <strong>R, N, T and L</strong>. They appear in the most words.</div>
         </div>
       </aside>
     </div>
@@ -209,38 +211,31 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Play Hangman Online Works</h2>
-      <p>Hangman is a classic letter-deduction game of imperfect information where optimal strategy follows conditional letter-frequency probabilities given word length and revealed vowel positions.</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>Optimal Next Guess = argmax_c P(c ∈ CandidateWords | Revealed Pattern & Misses)</code>
-        <div class="formula-example">Strategy example: On a 9-letter word, guessing E, A, I, O, R, S, T, N uncovers an average of 65%+ of all letter slots while costing fewer than 2 misses.</div>
+      <h2>About this game</h2>
+      <p>Guess the hidden word one letter at a time. You can make five mistakes and still win; the sixth ends the game. Choose from five topics with 25 words each: animals, countries, technology, food and sports.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>Begin with vowels. Once you can see where A, E, I and O fall, you can often guess the rest from the shape of the word.</p>
       </div>
-
-      <h2>Optimal Hangman Vowel & Consonant Priority by Word Length</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Word Length</th><th>Best First 3 Vowels</th><th>Best First 4 Consonants</th></tr></thead>
-          <tbody>
-            <tr><td>Short (4–5 letters)</td><td>E, A, O</td><td>S, T, R, L</td></tr>
-<tr><td>Medium (6–8 letters)</td><td>E, A, I</td><td>R, T, N, S</td></tr>
-<tr><td>Long (9+ letters)</td><td>E, I, A, O</td><td>T, N, R, S, C (for -TION / -ING)</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to play</h2>
+      <ol><li>Pick a topic and press New Word.</li><li>Click a letter, or type it on your keyboard.</li><li>Fill in the whole word before the drawing is finished.</li></ol>
+      <h2>Which letters to guess first</h2>
+      <p>The best order depends on how long the word is. We counted how many words on our full list contain each letter:</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Word length</th><th>Letters found in the most words</th></tr></thead><tbody><tr><td>4 to 5 letters</td><td>A (42%), E (40%), S (36%), O (29%), R (28%), I (27%), L (23%)</td></tr><tr><td>6 to 8 letters</td><td>E (64%), A (49%), S (48%), I (48%), R (45%), N (39%), O (38%)</td></tr><tr><td>9 to 12 letters</td><td>E (75%), I (68%), A (60%), R (59%), S (59%), T (57%), N (56%)</td></tr></tbody></table></div><p>S scores well because the list includes plurals. Our game doesn't use plurals for most topics, so guess R, N and T before S here.</p>
+      <h2>Choosing a hard word for someone else</h2>
+      <p>Short words are harder than long ones. A long word almost always contains some common letters, and each one you find gives away more of the pattern. A three-letter word such as GYM or FEZ can use up all your guesses before you find a single letter. Words with no A, E, I, O or U work well too; we have a <a href="/words-without-vowels">list of them</a>.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why are long words actually easier to win in Hangman than 3-letter words?</summary><p>Long words (8–11 letters) contain almost guaranteed high-frequency vowels and common suffixes (-ING, -TION), whereas 3-letter words like JAZ/BOX/GYM hide rare consonants with minimal vowel clues!</p></details>
-<details class="faq-details"><summary>Can I type directly on my laptop keyboard?</summary><p>Yes—press A–Z on your physical keyboard or tap the on-screen buttons.</p></details>
-<details class="faq-details"><summary>How many misses end the game?</summary><p>Six incorrect letters (head, torso, left arm, right arm, left leg, right leg).</p></details>
-<details class="faq-details"><summary>Are wins saved across sessions?</summary><p>Yes—your Wins and Losses tally persists locally in your browser.</p></details>
+        <details class="faq-details" open><summary>How many wrong guesses do I get?</summary><p>Six. The game ends on the sixth one.</p></details>
+<details class="faq-details"><summary>Can I use my keyboard?</summary><p>Yes. Just press the letters.</p></details>
+<details class="faq-details"><summary>Are my wins saved?</summary><p>Yes, on this device only.</p></details>
+<details class="faq-details"><summary>Does a repeated letter count once?</summary><p>Yes. One correct guess fills in every copy of that letter.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> English Conditional Letter-Frequency Strategy</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> 125 words across five topics. Letter counts use our full 329,598-word list.</span>
       </div>
+      <p class="more-lists">Try next: <a href="/wordleplay-tool">Daily 5-Letter Word Game</a> · <a href="/crossword-tool">Free Mini Crossword Puzzle</a> · <a href="/wordsearch-tool">Online Word Search Generator</a></p>
     </div>
   </article>
 </main>
@@ -248,7 +243,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -269,16 +264,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

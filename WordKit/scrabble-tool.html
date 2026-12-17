@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Scrabble Word Finder — Best-Scoring Rack Plays | WordKit</title>
-<meta name="description" content="Find the highest-scoring legal Scrabble words from your rack tiles (including '?' blank tiles and +50 7-letter Bingo bonuses).">
+<meta name="description" content="See every tournament word your rack can make, highest score first, with blanks and the 50-point bonus counted. Plus tile values and tips.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/scrabble-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Scrabble Word Finder — Best-Scoring Rack Plays | WordKit">
-<meta property="og:description" content="Find the highest-scoring legal Scrabble words from your rack tiles (including '?' blank tiles and +50 7-letter Bingo bonuses).">
+<meta property="og:description" content="See every tournament word your rack can make, highest score first, with blanks and the 50-point bonus counted. Plus tile values and tips.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/scrabble-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scrabble Word Finder — Best-Scoring Rack Plays | WordKit">
-<meta name="twitter:description" content="Find the highest-scoring legal Scrabble words from your rack tiles (including '?' blank tiles and +50 7-letter Bingo bonuses).">
+<meta name="twitter:description" content="See every tournament word your rack can make, highest score first, with blanks and the 50-point bonus counted. Plus tile values and tips.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@id": "https://wordkitapp.com/scrabble-tool#app",
       "name": "Scrabble Word Finder & Rack Calculator",
       "url": "https://wordkitapp.com/scrabble-tool",
-      "description": "Find the highest-scoring legal Scrabble words from your rack tiles (including '?' blank tiles and +50 7-letter Bingo bonuses).",
+      "description": "See every tournament word your rack can make, highest score first, with blanks and the 50-point bonus counted. Plus tile values and tips.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -54,7 +54,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -78,34 +78,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How many total tiles are in an official Scrabble bag?",
+          "name": "Which word list does it use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Exactly 100 tiles: 98 lettered tiles (42 vowels, 56 consonants) plus 2 zero-point blank tiles."
+            "text": "ENABLE, a public list of tournament words, plus the 107 official two-letter words. The official North American and Collins lists differ slightly, so check close calls against the list you play with."
           }
         },
         {
           "@type": "Question",
-          "name": "Why are 2-letter words like QI, ZA, XI, and XU so important?",
+          "name": "Why are QI, ZA and XI so useful?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "They let you play a 8- or 10-point power tile parallel to an existing word, scoring the power tile TWICE (both Across and Down) in a single turn—often netting 30–62 points from just two tiles!"
+            "text": "Played beside another word, they can score their big tile twice in one turn. A Q on a triple-letter square that counts in two words is worth 62 points with just QI."
           }
         },
         {
           "@type": "Question",
-          "name": "When should I spend a blank tile?",
+          "name": "When should I use a blank?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tournament players hold a blank unless using it gains at least 25–30 extra points over the next-best play (most commonly to complete a +50 Bingo)."
+            "text": "Usually only when it gains you 25 to 30 points more than your next-best play. That often means holding it for a seven-tile word."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Scrabble allow proper nouns, hyphens, or apostrophes?",
+          "name": "Can I swap tiles I don't want?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No—words requiring capitalization, hyphens, apostrophes, or diacritics are illegal in tournament Scrabble."
+            "text": "Yes, but you lose your turn, and there must be at least seven tiles left in the bag."
           }
         }
       ]
@@ -116,7 +116,7 @@
 </head>
 <body data-tool-id="scrabble" data-dict-src="/wk-dict.js?v=47a93558a4">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -126,6 +126,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -148,6 +149,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +168,7 @@
     <div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Scrabble Word Finder</h1>
-        <p class="tool-desc">Enter your 7 rack tiles (plus board hook letters or <code>?</code> blanks) to rank every valid play with exact blank-adjusted scoring.</p>
+        <p class="tool-desc">Type your tiles, with <code>?</code> for a blank, to see every word you can play and what it scores.</p>
         <div class="input-row">
           <input class="wk-input" id="scr-rack" aria-label="Scrabble rack letters" placeholder="Your rack e.g. QUARTZ?" maxlength="12">
           <button type="button" class="wk-btn" onclick="doScrabble()">Find Best Plays</button>
@@ -193,40 +195,31 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Scrabble Word Finder & Rack Calculator Works</h2>
-      <p>A Scrabble rack solver identifies every legal dictionary word constructible from your tiles, summing face tile values (excluding 0-point '?' blanks) and adding the 50-point bonus whenever 7 rack tiles are played in one turn.</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>Play Score = Σ FaceValue(non-blank tiles) + (50 if 7 rack tiles used else 0)</code>
-        <div class="formula-example">Worked example: With rack Q-U-A-R-T-Z-? playing QUARTZY uses the '?' blank as Y (0 pts instead of 4 pts), scoring 10+1+1+1+1+10+0 = 24 base points + 50 Bingo bonus = 74 points before board multipliers!</div>
+      <h2>About this tool</h2>
+      <p>Type the tiles on your rack and the finder lists every word you can play, with the highest score first. It uses a list of 172,646 tournament words instead of our full dictionary, so you won't be shown a word that gets challenged off the board.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>With R, E, T, I, N, A and a blank, use the blank as S and play RETAINS. The six letters are worth 6 points, the blank adds nothing, and using all seven tiles earns 50 more: 56 points before any bonus squares.</p>
       </div>
-
-      <h2>Official 100-Tile English Scrabble Distribution & Point Values</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Points</th><th>Letters (Tile Count in Bag)</th><th>Strategic Role</th></tr></thead>
-          <tbody>
-            <tr><td>0 pts</td><td>Blank '?' (×2)</td><td>Save for +50 7-letter Bingos (~25–30 pt expected value)</td></tr>
-<tr><td>1 pt</td><td>E(12), A(9), I(9), O(8), N(6), R(6), T(6), L(4), S(4), U(4)</td><td>Core Bingo & hook glue tiles</td></tr>
-<tr><td>2–3 pts</td><td>D(4), G(3) = 2pt · B(2), C(2), M(2), P(2) = 3pt</td><td>Mid-weight consonants</td></tr>
-<tr><td>4–5 pts</td><td>F(2), H(2), V(2), W(2), Y(2) = 4pt · K(1) = 5pt</td><td>Target Double/Triple Letter squares</td></tr>
-<tr><td>8–10 pts</td><td>J(1), X(1) = 8pt · Q(1), Z(1) = 10pt</td><td>Two-way parallel hooks (ZA, QI, XI, JO, XU)</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to use it</h2>
+      <ol><li>Type your tiles, with a question mark for each blank.</li><li>To build on a letter that's already on the board, add it to your rack.</li><li>Choose whether to sort by score or by length, or show only two-letter words.</li></ol>
+      <h2>The highest score isn't always the best play</h2>
+      <p>The list ranks words by points alone. Before you take the top one, ask three questions:</p><ul><li><strong>What's left on my rack?</strong> Keeping a mix such as E, R, S is worth more than a few extra points now.</li><li><strong>What am I opening up?</strong> A vowel next to a triple-word square is a gift to the other player.</li><li><strong>Am I wasting an S or a blank?</strong> About 53% of the seven-letter words on our list contain an S, so it's your best helper for a 50-point bonus.</li></ul>
+      <h2>The 100 tiles in an English set</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Points</th><th>Letters, with how many of each</th><th>Worth knowing</th></tr></thead><tbody><tr><td>0</td><td>Blank ×2</td><td>Save it for a seven-tile play or a very high score</td></tr><tr><td>1</td><td>E ×12, A ×9, I ×9, O ×8, N ×6, R ×6, T ×6, L ×4, S ×4, U ×4</td><td>These make up most seven-letter words</td></tr><tr><td>2</td><td>D ×4, G ×3</td><td>Part of the useful endings ED and ING</td></tr><tr><td>3</td><td>B ×2, C ×2, M ×2, P ×2</td><td>C has no two-letter words, so it's awkward late on</td></tr><tr><td>4 and 5</td><td>F ×2, H ×2, V ×2, W ×2, Y ×2 (4 points), K ×1 (5 points)</td><td>V has no two-letter words either. H and Y have plenty</td></tr><tr><td>8</td><td>J ×1, X ×1</td><td>X fits into AX, EX, OX, XI and XU</td></tr><tr><td>10</td><td>Q ×1, Z ×1</td><td>QI and ZA let you play them without a long word</td></tr></tbody></table></div>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>How many total tiles are in an official Scrabble bag?</summary><p>Exactly 100 tiles: 98 lettered tiles (42 vowels, 56 consonants) plus 2 zero-point blank tiles.</p></details>
-<details class="faq-details"><summary>Why are 2-letter words like QI, ZA, XI, and XU so important?</summary><p>They let you play a 8- or 10-point power tile parallel to an existing word, scoring the power tile TWICE (both Across and Down) in a single turn—often netting 30–62 points from just two tiles!</p></details>
-<details class="faq-details"><summary>When should I spend a blank tile?</summary><p>Tournament players hold a blank unless using it gains at least 25–30 extra points over the next-best play (most commonly to complete a +50 Bingo).</p></details>
-<details class="faq-details"><summary>Does Scrabble allow proper nouns, hyphens, or apostrophes?</summary><p>No—words requiring capitalization, hyphens, apostrophes, or diacritics are illegal in tournament Scrabble.</p></details>
+        <details class="faq-details" open><summary>Which word list does it use?</summary><p>ENABLE, a public list of tournament words, plus the 107 official two-letter words. The official North American and Collins lists differ slightly, so check close calls against the list you play with.</p></details>
+<details class="faq-details"><summary>Why are QI, ZA and XI so useful?</summary><p>Played beside another word, they can score their big tile twice in one turn. A Q on a triple-letter square that counts in two words is worth 62 points with just QI.</p></details>
+<details class="faq-details"><summary>When should I use a blank?</summary><p>Usually only when it gains you 25 to 30 points more than your next-best play. That often means holding it for a seven-tile word.</p></details>
+<details class="faq-details"><summary>Can I swap tiles I don't want?</summary><p>Yes, but you lose your turn, and there must be at least seven tiles left in the bag.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> ENABLE tournament word list (172,646 words) + the 107 official NWL two-letter words; standard tile values & Bingo rule</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> ENABLE tournament list (172,646 words) with the 107 official two-letter words and standard tile values.</span>
       </div>
+      <p class="more-lists">Read next: <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a> · <a href="/unscramble-tool">Word Unscrambler</a> · <a href="/anagram-tool">Anagram Finder</a> · <a href="/rhyme-tool">Rhyme Finder & Songwriting Dictionary</a></p>
     </div>
   </article>
 </main>
@@ -234,7 +227,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -255,16 +248,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

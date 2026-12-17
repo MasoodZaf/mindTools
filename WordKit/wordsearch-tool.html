@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Free Word Search Game — Themed 12×12 Puzzles | WordKit</title>
-<meta name="description" content="Play unlimited randomized 12×12 Word Search puzzles across Animals, Countries, Sports, Fruits, and Colors with mouse drag or two-tap touch controls.">
+<meta name="description" content="Find ten hidden words in a 12×12 grid. Choose animals, countries, sports, fruits or colors, with a new grid every time and tips for searching faster.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/wordsearch-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Free Word Search Game — Themed 12×12 Puzzles | WordKit">
-<meta property="og:description" content="Play unlimited randomized 12×12 Word Search puzzles across Animals, Countries, Sports, Fruits, and Colors with mouse drag or two-tap touch controls.">
+<meta property="og:description" content="Find ten hidden words in a 12×12 grid. Choose animals, countries, sports, fruits or colors, with a new grid every time and tips for searching faster.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/wordsearch-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Word Search Game — Themed 12×12 Puzzles | WordKit">
-<meta name="twitter:description" content="Play unlimited randomized 12×12 Word Search puzzles across Animals, Countries, Sports, Fruits, and Colors with mouse drag or two-tap touch controls.">
+<meta name="twitter:description" content="Find ten hidden words in a 12×12 grid. Choose animals, countries, sports, fruits or colors, with a new grid every time and tips for searching faster.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://wordkitapp.com/wordsearch-tool#app",
       "name": "Online Word Search Generator",
       "url": "https://wordkitapp.com/wordsearch-tool",
-      "description": "Play unlimited randomized 12×12 Word Search puzzles across Animals, Countries, Sports, Fruits, and Colors with mouse drag or two-tap touch controls.",
+      "description": "Find ten hidden words in a 12×12 grid. Choose animals, countries, sports, fruits or colors, with a new grid every time and tips for searching faster.",
       "applicationCategory": "GameApplication",
       "operatingSystem": "All",
       "offers": {
@@ -53,7 +53,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -77,34 +77,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is every 'New Grid' freshly generated?",
+          "name": "Can words overlap?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—words are randomly re-positioned and rotated across all 8 directions every time you click 'New Grid ↻'."
+            "text": "Yes. Two words can cross and share a letter."
           }
         },
         {
           "@type": "Question",
-          "name": "Can words overlap and share a letter?",
+          "name": "Do words run backward?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! Just like newspaper word searches, two crossing words may share a common intersecting letter."
+            "text": "Yes, in all eight directions."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I either drag OR click two endpoints?",
+          "name": "Can I print it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Both work seamlessly—drag straight from start to end, or tap the first letter and then tap the last letter."
+            "text": "You can use your browser's print option, though the page is designed for playing on screen."
           }
         },
         {
           "@type": "Question",
-          "name": "Are backward and diagonal words included?",
+          "name": "Is there a time limit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—words can run forward, backward, vertically, or diagonally."
+            "text": "No. Take as long as you like."
           }
         }
       ]
@@ -115,7 +115,7 @@
 </head>
 <body data-tool-id="wordsearch">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -125,6 +125,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -147,6 +148,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +168,7 @@
       <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
         <div>
           <h1 class="tool-title" style="margin-bottom:.25rem">Word Search Puzzle</h1>
-          <p class="tool-desc" style="margin-bottom:0">Words hide horizontally, vertically, diagonally, and in reverse. Drag across letters or tap start + end.</p>
+          <p class="tool-desc" style="margin-bottom:0">Words run across, down and diagonally, forward and backward. Drag along a word, or tap its first and last letters.</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <select id="ws-theme" class="wk-select" style="width:auto" aria-label="Word search theme" onchange="newWordSearch()">
@@ -199,38 +201,31 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Online Word Search Generator Works</h2>
-      <p>A word search puzzle embeds a themed word list along eight compass vectors (E, W, N, S, NE, NW, SE, SW) inside a 12×12 character matrix before filling remaining cells with uniform random letters.</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>8 Search Vectors = {(0,±1), (±1,0), (±1,±1)} across 144 Grid Cells</code>
-        <div class="formula-example">Scanning tip: Instead of hunting for common vowels, scan row-by-row for a word's rarest consonant (like K in KOALA or Z in BRAZIL) and check its 8 surrounding neighbors!</div>
+      <h2>About this game</h2>
+      <p>Pick a theme and find ten hidden words in a 12×12 grid of letters. They can run across, down or diagonally, forward or backward. Each theme has 30 words and every grid uses ten of them, placed at random, so you get a different puzzle each time.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>Look for a word's rarest letter, not its first. In KOALA, search for the K. In BRAZIL, search for the Z. There'll be only a few of them in the grid.</p>
       </div>
-
-      <h2>Fastest Visual Scanning Techniques for Word Searches</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Technique</th><th>How It Works</th><th>Speed Boost</th></tr></thead>
-          <tbody>
-            <tr><td>Rare-Letter Anchor</td><td>Scan only for Q, Z, X, J, K, V, or W first</td><td>Skips 90%+ of decoy grid squares</td></tr>
-<tr><td>Double-Letter Spotter</td><td>Look for adjacent twin letters (LL, EE, PP, RR)</td><td>Pops out pre-attentively to human vision</td></tr>
-<tr><td>8-Neighbor Star Check</td><td>Once first letter is found, check ring of 8 neighbors for letter #2</td><td>Finds diagonal & backward words effortlessly</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to play</h2>
+      <ol><li>Choose animals, countries, sports, fruits or colors.</li><li>Drag from the first letter to the last. On a phone you can also tap the two ends.</li><li>Found words are crossed off the list. Press New Grid to start again.</li></ol>
+      <h2>Ways to search faster</h2>
+      <ul><li><strong>Read line by line.</strong> Go along each row looking for one letter, instead of letting your eyes wander.</li><li><strong>Then check all eight directions.</strong> Once you've found the first letter, look around it for the second.</li><li><strong>Look for doubles.</strong> The PP in APPLE or the RR in CHERRY stands out.</li><li><strong>Leave short words until last.</strong> Long words are easier to see, and finding them leaves less to search.</li></ul>
+      <h2>Where word searches come from</h2>
+      <p>The first one is usually credited to Norman E. Gibat, who printed it in his free newspaper in Norman, Oklahoma, in 1968. Local teachers asked for copies to use in class, and the idea spread from there. They're still popular in schools, because looking closely at a word helps you remember how it's spelled.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Is every 'New Grid' freshly generated?</summary><p>Yes—words are randomly re-positioned and rotated across all 8 directions every time you click 'New Grid ↻'.</p></details>
-<details class="faq-details"><summary>Can words overlap and share a letter?</summary><p>Yes! Just like newspaper word searches, two crossing words may share a common intersecting letter.</p></details>
-<details class="faq-details"><summary>Can I either drag OR click two endpoints?</summary><p>Both work seamlessly—drag straight from start to end, or tap the first letter and then tap the last letter.</p></details>
-<details class="faq-details"><summary>Are backward and diagonal words included?</summary><p>Yes—words can run forward, backward, vertically, or diagonally.</p></details>
+        <details class="faq-details" open><summary>Can words overlap?</summary><p>Yes. Two words can cross and share a letter.</p></details>
+<details class="faq-details"><summary>Do words run backward?</summary><p>Yes, in all eight directions.</p></details>
+<details class="faq-details"><summary>Can I print it?</summary><p>You can use your browser's print option, though the page is designed for playing on screen.</p></details>
+<details class="faq-details"><summary>Is there a time limit?</summary><p>No. Take as long as you like.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> 8-Directional Matrix Placement & Collision-Checked Grid Generator</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> Grids are made on your device each time, from 150 theme words.</span>
       </div>
+      <p class="more-lists">Try next: <a href="/wordleplay-tool">Daily 5-Letter Word Game</a> · <a href="/crossword-tool">Free Mini Crossword Puzzle</a> · <a href="/hangman-tool">Play Hangman Online</a></p>
     </div>
   </article>
 </main>
@@ -238,7 +233,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -259,16 +254,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

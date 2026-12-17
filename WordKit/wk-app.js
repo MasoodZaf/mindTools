@@ -528,7 +528,7 @@ function solveWordle(){
 }
 
 /* ═══════════════════════════════════════════
-   5. MINI CROSSWORD (5 VERIFIED 5×5 GRIDS + MOBILE KEYBOARD)
+   5. MINI CROSSWORD (30 CHECKED 5×5 GRIDS, A NEW ONE EACH DAY + MOBILE KEYBOARD)
 ═══════════════════════════════════════════ */
 const CW_PUZZLES = [
   {
@@ -613,7 +613,45 @@ const CW_PUZZLES = [
   }
 ];
 
-let cwIdx = 0, cwPuzzle = null, cwActiveCell = null, cwActiveDir = 'across', cwTab = 'across';
+/* Each extra puzzle is [rows, across clues top to bottom, down clues left to right]; the answers come from the grid. */
+CW_PUZZLES.push(...[
+  [["##HAM", "DRAMA", "ROBIN", "ASIDE", "GET##"], ["Cured pork in a deli sandwich", "Play staged in a theater", "Red-breasted garden bird", "Out of the way; off to one ___", "Obtain or receive"], ["Pull along the ground", "Thorny Valentine's Day flower", "Routine that is hard to break", "In the middle of", "Long hair on a lion's neck"]],
+  [["##GEM", "ARRAY", "ROOST", "CLOTH", "HEM##"], ["Ruby or emerald, for example", "Impressive display or range", "Place where birds settle to sleep", "Woven material for making clothes", "Bottom edge of a skirt"], ["Curved top of a doorway", "Part played by an actor", "Person getting married, with the bride", "Where the sun rises", "Story about gods and heroes"]],
+  [["##PUP", "SPARE", "LARGE", "OTTER", "WHY##"], ["Young dog", "Extra tire in the trunk", "Big; one size up from medium", "River animal that floats on its back", "Question that asks for a reason"], ["The opposite of fast", "Walking trail through a park", "Celebration with cake and balloons", "Strong desire to do something", "Look closely; an equal"]],
+  [["##ASH", "SLICE", "TIDAL", "AMEND", "RED##"], ["What a wood fire leaves behind", "Single piece of pizza", "___ wave", "Change a law or document", "Color of a stop sign"], ["Twinkling light in the night sky", "Green citrus fruit", "Helped", "Check quickly, as a page or barcode", "Kept in one's hand"]],
+  [["##SIT", "SCARY", "TULIP", "ERASE", "WED##"], ["Command for a dog", "Like a good Halloween costume", "Spring flower linked with the Netherlands", "Rub out pencil marks", "Get married"], ["Thick dish of meat and vegetables", "Remedy for an illness", "Bowl of mixed greens", "Colored part of the eye", "Use a keyboard"]],
+  [["##NOR", "STOVE", "WOVEN", "AGENT", "PAL##"], ["Neither this ___ that", "Kitchen appliance for boiling a kettle", "Made on a loom", "Spy, or an actor's representative", "Good friend"], ["Trade one thing for another", "Garment worn in ancient Rome", "Long work of fiction", "Where bread is baked", "Monthly payment to a landlord"]],
+  [["##FED", "CHILI", "HORSE", "ASSET", "PET##"], ["Gave food to", "Spicy bean and beef dish", "Animal with a saddle and reins", "Something valuable that you own", "Cat, dog or goldfish, perhaps"], ["Fellow, informally", "Garden watering tube", "Ahead of everyone else", "Or ___ (otherwise)", "The food a person usually eats"]],
+  [["##AND", "IGLOO", "TALON", "CLONE", "HAY##"], ["Salt ___ pepper", "Dome-shaped house of snow", "Sharp claw of an eagle", "Exact genetic copy", "Dried grass fed to horses"], ["Feeling that makes you scratch", "Grand festive occasion", "Mixture of metals, such as brass", "Midday", "Finished; cooked enough"]],
+  [["##AID", "WORSE", "ANGLE", "GLUED", "EYE##"], ["First ___ kit", "Less good than before", "Corner measured in degrees", "Stuck together with paste", "Organ used for seeing"], ["Pay for hourly work", "One and ___", "Disagree out loud", "Small island", "Brave act; house ownership paper"]],
+  [["##SOB", "HIPPO", "IDEAL", "DEALT", "EAR##"], ["Cry noisily", "Large African river animal, for short", "Perfect in every way", "Handed out playing cards", "Body part that hears"], ["Conceal from view", "What a light bulb stands for in cartoons", "Long pointed weapon", "Milky gem that flashes with color", "Flash of lightning"]],
+  [["##SOW", "GRAPE", "RULER", "ALONE", "MEN##"], ["Plant seeds", "Small fruit used to make wine", "Twelve-inch measuring stick", "With nobody else", "Adult males"], ["Small metric unit of weight", "Something you must follow in a game", "Place to get a haircut", "Not shut", "\"We ___ here first\""]],
+  [["##ROW", "STORE", "ORGAN", "FAULT", "APE##"], ["Line of theater seats", "Shop", "Heart, liver or lung", "Crack in the earth that causes quakes", "Gorilla or chimpanzee"], ["Couch", "Device for catching mice", "Dishonest but likable person", "Spoken rather than written", "Left; departed"]],
+  [["##HER", "GLIDE", "RANGE", "ANGEL", "BEE##"], ["Belonging to that woman", "Move smoothly, like a skater", "Row of mountains", "Winged figure on top of a Christmas tree", "Insect that makes honey"], ["Take hold of suddenly", "Narrow country road", "Metal part that lets a door swing", "Border or rim", "Spool for a fishing line"]],
+  [["##HAT", "SCORE", "OUTER", "DREAM", "ALL##"], ["Baseball cap or beret", "Final points in a game", "On the outside; ___ space", "Story your mind tells while you sleep", "Every one of them"], ["Fizzy soft drink", "Twist of hair", "Place to stay on vacation", "Length times width", "School period, such as fall or spring"]],
+  [["##NET", "BRAVE", "RISEN", "APART", "GEL##"], ["What a tennis ball must clear", "Showing courage", "Up, as the sun after dawn", "Separated by distance", "Hair-styling product"], ["Boast", "Ready to eat, as a banana", "Relating to the nose", "At any time", "Canvas shelter for campers"]],
+  [["##ROD", "SHAVE", "HAVEN", "EVERY", "DEN##"], ["Pole for catching fish", "Remove a beard", "Safe place", "Each and ___", "Home of a fox"], ["Garden building for tools", "Own or possess", "Large black bird", "Finished; above", "Say that something isn't true"]],
+  [["#MUST", "DANCE", "INDEX", "AGENT", "LORE#"], ["Have to", "Waltz or tango", "Alphabetical list at the back of a book", "Secret ___ (James Bond, for one)", "Traditional stories and knowledge"], ["Round face of a clock", "Sweet tropical fruit with a large stone", "Beneath", "Part of a play or movie", "Message sent by phone"]],
+  [["##RIM", "STONE", "TRUCE", "EIGHT", "WOE##"], ["Edge of a basketball hoop", "Small rock", "Agreement to stop fighting", "Number of legs on a spider", "Great sadness"], ["Worry quietly; slow-cooked meal", "Group of three", "Makeup for the cheeks", "Twelfth part of a foot", "Get together with"]],
+  [["##WEB", "PROVE", "EAVES", "SCENT", "TEN##"], ["What a spider spins", "Show that something is true", "Roof edges that hang past the walls", "Pleasant smell", "Number of fingers on two hands"], ["Annoying insect or person", "Running event", "Made by crossing threads", "Flat and level; not odd", "Better than all the others"]],
+  [["##WHO", "STRIP", "AWOKE", "LINEN", "EGG##"], ["Question word for a person", "Long, narrow piece", "Stopped sleeping", "Cloth made from flax", "Breakfast food that comes in a shell"], ["Event with lower prices", "Small thin branch", "Not right", "Long walk in the hills", "Ready for customers"]],
+  [["##ACT", "HUMOR", "OPERA", "MONEY", "END##"], ["Perform on stage", "What makes a joke funny", "Play in which the words are sung", "Cash in your wallet", "Finish"], ["Where the heart is, they say", "Once ___ a time", "Make changes to a text", "Middle of an apple", "Flat board for carrying drinks"]],
+  [["##SAW", "STAGE", "HATER", "OXIDE", "TIN##"], ["Tool for cutting wood", "Platform for a band", "Person who criticizes everything", "Rust is an iron ___", "Metal used to coat cans"], ["Photo, or an injection", "Yellow car for hire", "Smooth, shiny fabric", "Matured, like cheese or wine", "They ___ late yesterday"]],
+  [["##HOW", "CRANE", "LANCE", "AIDED", "PLY##"], ["In what way?", "Tall machine on a building site; long-legged bird", "Weapon carried by a knight on horseback", "Gave assistance to", "Layer of plywood or toilet paper"], ["Show appreciation after a concert", "Track for a train", "Useful and close by", "___ upon a time", "Unwanted garden plant"]],
+  [["##ADD", "COLOR", "ABOVE", "RENEW", "DYE##"], ["Find the sum", "Red, blue or green", "Higher than", "Extend a library loan", "Change the shade of fabric or hair"], ["Birthday greeting in an envelope", "Do as you are told", "By yourself", "Bird that stands for peace", "Made a picture with a pencil"]],
+  [["##APT", "IGLOO", "DRILL", "LEVEL", "EWE##"], ["Suitable", "Arctic shelter built from snow blocks", "Tool for making holes", "Perfectly flat", "Female sheep"], ["Doing nothing", "Became larger", "Living", "Tall support for a tent or flag", "Charge for using a road or bridge"]]
+].map(([rows, across, down], i) => {
+  const entry = (line, clue, dir, n) => {
+    const at = line.search(/[^#]/);
+    return {word: line.replace(/#/g, ''), row: dir === 'across' ? n : at, col: dir === 'across' ? at : n, dir, clue};
+  };
+  return {title: `Mini #${i + 6}`, size: 5, rows, words: [
+    ...rows.map((line, r) => entry(line, across[r], 'across', r)),
+    ...rows.map((_, c) => entry(rows.map(line => line[c]).join(''), down[c], 'down', c))
+  ]};
+}));
+
+let cwIdx = Math.floor(Date.now() / 86400000) % CW_PUZZLES.length, cwPuzzle = null, cwActiveCell = null, cwActiveDir = 'across', cwTab = 'across';
 
 function newCrossword(next=true){
   if(next && cwPuzzle) cwIdx = (cwIdx + 1) % CW_PUZZLES.length;
@@ -861,11 +899,11 @@ function revealCrossword(){
    6. WORD SEARCH (DRAG + TWO-CLICK + CLEAN STATE RESET)
 ═══════════════════════════════════════════ */
 const WS_THEMES = {
-  animals:{words:['LION','TIGER','ELEPHANT','PANDA','KOALA','EAGLE','SHARK','WHALE','COBRA','CRANE']},
-  fruits:{words:['APPLE','MANGO','GRAPE','PEACH','MELON','LEMON','BERRY','PLUM','KIWI','GUAVA']},
-  countries:{words:['INDIA','JAPAN','ITALY','SPAIN','EGYPT','CANADA','BRAZIL','KENYA','CHILE','PERU']},
-  sports:{words:['TENNIS','CRICKET','SOCCER','BOXING','RUGBY','HOCKEY','ROWING','YOGA','CHESS','GOLF']},
-  colors:{words:['CRIMSON','INDIGO','EMERALD','AMBER','VIOLET','CORAL','IVORY','LILAC','SILVER','TEAL']}
+  animals:{words:['LION','TIGER','ELEPHANT','PANDA','KOALA','EAGLE','SHARK','WHALE','COBRA','CRANE','ZEBRA','GIRAFFE','CAMEL','OTTER','RABBIT','MONKEY','DOLPHIN','PENGUIN','LEOPARD','BEAVER','HAMSTER','PARROT','TURTLE','LIZARD','BADGER','WALRUS','FALCON','DONKEY','SQUIRREL','OSTRICH']},
+  fruits:{words:['APPLE','MANGO','GRAPE','PEACH','MELON','LEMON','BERRY','PLUM','KIWI','GUAVA','BANANA','ORANGE','CHERRY','PAPAYA','APRICOT','LYCHEE','QUINCE','COCONUT','AVOCADO','RAISIN','CURRANT','NECTARINE','PINEAPPLE','MANDARIN','TANGERINE','POMELO','PEAR','DATE','LIME','FIG']},
+  countries:{words:['INDIA','JAPAN','ITALY','SPAIN','EGYPT','CANADA','BRAZIL','KENYA','CHILE','PERU','PAKISTAN','FRANCE','GERMANY','TURKEY','MEXICO','NORWAY','SWEDEN','FINLAND','GREECE','PORTUGAL','MOROCCO','NIGERIA','GHANA','VIETNAM','THAILAND','MALAYSIA','NEPAL','QATAR','CUBA','ICELAND']},
+  sports:{words:['TENNIS','CRICKET','SOCCER','BOXING','RUGBY','HOCKEY','ROWING','YOGA','CHESS','GOLF','SQUASH','FENCING','KARATE','SAILING','SURFING','SKIING','CYCLING','ARCHERY','BOWLING','BASEBALL','NETBALL','HANDBALL','SWIMMING','DIVING','RUNNING','WRESTLING','LACROSSE','SNOOKER','CURLING','POLO']},
+  colors:{words:['CRIMSON','INDIGO','EMERALD','AMBER','VIOLET','CORAL','IVORY','LILAC','SILVER','TEAL','SCARLET','MAROON','OLIVE','BEIGE','PURPLE','YELLOW','ORANGE','TURQUOISE','MAGENTA','CYAN','KHAKI','BRONZE','COPPER','LAVENDER','SAPPHIRE','CHARCOAL','BURGUNDY','GOLD','NAVY','PINK']}
 };
 
 let wsGrid=[], wsWords=[], wsFound=[], wsFirstClick=null, wsDragging=false, wsSize=12;
@@ -873,7 +911,10 @@ let wsGrid=[], wsWords=[], wsFound=[], wsFirstClick=null, wsDragging=false, wsSi
 function newWordSearch(){
   const thEl = document.getElementById('ws-theme');
   if(!thEl) return;
-  wsWords = [...(WS_THEMES[thEl.value] || WS_THEMES.animals).words];
+  /* Ten words from the theme's thirty; the longest go in first, while the grid is emptiest. */
+  const pool = [...(WS_THEMES[thEl.value] || WS_THEMES.animals).words];
+  for(let i=pool.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  wsWords = pool.slice(0, 10).sort((a,b) => b.length - a.length);
   wsFound = [];
   wsFirstClick = null;
   wsDragging = false;
@@ -1010,11 +1051,11 @@ function checkWSSelection(r1, c1, r2, c2){
    7. HANGMAN
 ═══════════════════════════════════════════ */
 const HM_WORDS = {
-  animals:['ELEPHANT','PENGUIN','DOLPHIN','GIRAFFE','KANGAROO','CHEETAH','ALLIGATOR','OCTOPUS','BUTTERFLY','CHAMELEON'],
-  countries:['ARGENTINA','PORTUGAL','SINGAPORE','AUSTRALIA','INDONESIA','MONGOLIA','SWITZERLAND','COLOMBIA','MOROCCO','ICELAND'],
-  tech:['ALGORITHM','JAVASCRIPT','DATABASE','ENCRYPTION','BANDWIDTH','FRAMEWORK','COMPILER','INTERFACE','PROTOCOL','TELEMETRY'],
-  food:['CROISSANT','ASPARAGUS','GUACAMOLE','PISTACHIO','QUESADILLA','PINEAPPLE','BLUEBERRY','ARTICHOKE','CHOCOLATE','CINNAMON'],
-  sports:['BADMINTON','WRESTLING','VOLLEYBALL','BASKETBALL','DECATHLON','GYMNASTICS','ARCHERY','MARATHON','FENCING','TRIATHLON']
+  animals:['ELEPHANT','PENGUIN','DOLPHIN','GIRAFFE','KANGAROO','CHEETAH','ALLIGATOR','OCTOPUS','BUTTERFLY','CHAMELEON','CROCODILE','HEDGEHOG','LEOPARD','FLAMINGO','TORTOISE','SQUIRREL','RACCOON','PORCUPINE','WOODPECKER','JELLYFISH','SEAHORSE','OSTRICH','MONGOOSE','CATERPILLAR','GRASSHOPPER'],
+  countries:['ARGENTINA','PORTUGAL','SINGAPORE','AUSTRALIA','INDONESIA','MONGOLIA','SWITZERLAND','COLOMBIA','MOROCCO','ICELAND','PAKISTAN','BANGLADESH','ETHIOPIA','PHILIPPINES','THAILAND','VENEZUELA','JAMAICA','DENMARK','MADAGASCAR','CAMBODIA','KAZAKHSTAN','ZIMBABWE','BELGIUM','LITHUANIA','ECUADOR'],
+  tech:['ALGORITHM','JAVASCRIPT','DATABASE','ENCRYPTION','BANDWIDTH','FRAMEWORK','COMPILER','INTERFACE','PROTOCOL','TELEMETRY','KEYBOARD','SATELLITE','BROWSER','PASSWORD','SMARTPHONE','PROCESSOR','BLUETOOTH','DOWNLOAD','FIREWALL','HEADPHONES','MICROCHIP','NAVIGATION','PROJECTOR','SOFTWARE','WEBSITE'],
+  food:['CROISSANT','ASPARAGUS','GUACAMOLE','PISTACHIO','QUESADILLA','PINEAPPLE','BLUEBERRY','ARTICHOKE','CHOCOLATE','CINNAMON','SPAGHETTI','PANCAKE','CHEESECAKE','CAULIFLOWER','MUSHROOM','POMEGRANATE','SANDWICH','TURMERIC','AVOCADO','LASAGNE','BISCUIT','CARDAMOM','COCONUT','DUMPLING','OMELETTE'],
+  sports:['BADMINTON','WRESTLING','VOLLEYBALL','BASKETBALL','DECATHLON','GYMNASTICS','ARCHERY','MARATHON','FENCING','TRIATHLON','SWIMMING','SNOWBOARD','SKATING','CYCLING','BASEBALL','LACROSSE','WATERPOLO','HANDBALL','CANOEING','JAVELIN','SURFING','CRICKET','SOFTBALL','BOBSLEIGH','PENTATHLON']
 };
 
 let hmWord='', hmGuessed=[], hmWrong=0, hmActive=false;
@@ -1082,8 +1123,7 @@ function hmGuess(c){
 let wlGuesses = [], wlCurrentGuess = '', wlAnswer = '', wlGameOver = false, wlPractice = false;
 
 function todayKey(){
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  return new Date().toISOString().slice(0, 10); /* UTC, like the daily answer, so the two change together */
 }
 
 function initWordlePlay(practiceMode=false){
@@ -1399,7 +1439,7 @@ function solveWordLadder(){
     container.innerHTML = `<div class="empty-state"><span class="empty-icon">∅</span>No valid single-letter dictionary bridge found between <strong>${s}</strong> and <strong>${t}</strong>.</div>`;
     return;
   }
-  let html = `<div class="results-header"><div class="results-label">Optimal shortest path: ${path.length - 1} steps</div><div class="results-count">${path.length} words</div></div>`;
+  let html = `<div class="results-header"><div class="results-label">Shortest path: ${path.length - 1} steps</div><div class="results-count">${path.length} words</div></div>`;
   html += `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:.85rem 0 1.1rem">` +
     path.map((w, i) => {
       const prev = i > 0 ? path[i-1] : w;

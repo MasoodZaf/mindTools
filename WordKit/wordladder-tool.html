@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Word Ladder Solver & Game — Shortest Path | WordKit</title>
-<meta name="description" content="Find the shortest Word Ladder bridge between any two equal-length words (like COLD → WARM or LOVE → HATE) using Breadth-First Search, or play it yourself.">
+<meta name="description" content="Turn one word into another by changing one letter at a time. Find the shortest route or build your own, with classic ladders to try.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/wordladder-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Word Ladder Solver & Game — Shortest Path | WordKit">
-<meta property="og:description" content="Find the shortest Word Ladder bridge between any two equal-length words (like COLD → WARM or LOVE → HATE) using Breadth-First Search, or play it yourself.">
+<meta property="og:description" content="Turn one word into another by changing one letter at a time. Find the shortest route or build your own, with classic ladders to try.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/wordladder-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Word Ladder Solver & Game — Shortest Path | WordKit">
-<meta name="twitter:description" content="Find the shortest Word Ladder bridge between any two equal-length words (like COLD → WARM or LOVE → HATE) using Breadth-First Search, or play it yourself.">
+<meta name="twitter:description" content="Turn one word into another by changing one letter at a time. Find the shortest route or build your own, with classic ladders to try.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@id": "https://wordkitapp.com/wordladder-tool#app",
       "name": "Word Ladder Solver & Game",
       "url": "https://wordkitapp.com/wordladder-tool",
-      "description": "Find the shortest Word Ladder bridge between any two equal-length words (like COLD → WARM or LOVE → HATE) using Breadth-First Search, or play it yourself.",
+      "description": "Turn one word into another by changing one letter at a time. Find the shortest route or build your own, with classic ladders to try.",
       "applicationCategory": "GameApplication",
       "operatingSystem": "All",
       "offers": {
@@ -54,7 +54,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -78,34 +78,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Who invented Word Ladders?",
+          "name": "Can I add, remove or swap letters?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Author and mathematician Charles Lutwidge Dodgson (Lewis Carroll) invented the game on Christmas Day 1877 under the name 'Doublets' for Vanity Fair magazine."
+            "text": "No. You change one letter per step, and the others stay where they are."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Breadth-First Search guarantee the minimum number of steps?",
+          "name": "Is the answer always the shortest?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—because every single-letter substitution has equal cost 1, BFS explores 1-step, 2-step, and k-step neighbors in strict order, guaranteeing a shortest path."
+            "text": "Yes, using the words on our list. A different dictionary could have a shorter route."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you add, remove, or rearrange letters in a standard Word Ladder?",
+          "name": "Why does it use words I don't know?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No—standard rules keep word length fixed and substitute exactly one character position per turn without rearranging letters."
+            "text": "The solver counts every word equally, including rare ones. Often there's a slightly longer route with familiar words, like the HEAD to TAIL solution above."
           }
         },
         {
           "@type": "Question",
-          "name": "Are there English words with zero neighbors ('aloof' words)?",
+          "name": "Do both words need the same length?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! Donald Knuth studied 5-letter words like 'ALOOF' and 'KHAKI' that have zero single-letter Hamming neighbors in small dictionaries."
+            "text": "Yes. The length never changes."
           }
         }
       ]
@@ -116,7 +116,7 @@
 </head>
 <body data-tool-id="wordladder" data-dict-src="/wk-dict.js?v=47a93558a4">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -126,6 +126,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -148,6 +149,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +168,7 @@
     <div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Word Ladder Solver &amp; Game</h1>
-        <p class="tool-desc">Transform the Start Word into the Target Word changing <strong>one letter per step</strong>, with every intermediate rung a valid dictionary word.</p>
+        <p class="tool-desc">Change <strong>one letter at a time</strong> to get from the first word to the second. Every step must be a real word.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
           <div><label class="field-label" for="wl-start">Start Word</label><input class="wk-input" id="wl-start" placeholder="COLD" maxlength="6"></div>
           <div><label class="field-label" for="wl-target">Target Word</label><input class="wk-input" id="wl-target" placeholder="WARM" maxlength="6"></div>
@@ -203,40 +205,35 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Word Ladder Solver & Game Works</h2>
-      <p>Invented by Lewis Carroll ('Doublets', 1877), a Word Ladder models equal-length English words as vertices in an unweighted graph connected whenever their Hamming distance equals 1, solved optimally via Breadth-First Search (BFS).</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>Edge(u, v) ⟺ HammingDistance(u, v) = 1   |   Shortest Path = Unweighted BFS(Start, Target)</code>
-        <div class="formula-example">Worked example: Transforming COLD → WARM takes 4 optimal steps: COLD → CORD → CARD → WARD → WARM.</div>
+      <h2>About this game</h2>
+      <p>A word ladder turns one word into another by changing one letter at a time, and every step has to be a real word. Enter two words of the same length and the solver finds the shortest way between them. You can also try to build your own route.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>COLD becomes WARM in four steps: COLD → CORD → CARD → WARD → WARM. All four letters are different, so four steps is the fewest possible.</p>
       </div>
-
-      <h2>Famous Lewis Carroll Word Ladders & Shortest Solutions</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Puzzle Pair</th><th>Min Steps</th><th>Optimal Dictionary Chain</th></tr></thead>
-          <tbody>
-            <tr><td>CAT → DOG</td><td>3 steps</td><td>CAT → COT → COG → DOG</td></tr>
-<tr><td>LOVE → HATE</td><td>3 steps</td><td>LOVE → LAVE → LATE → HATE</td></tr>
-<tr><td>LEAD → GOLD</td><td>3 steps</td><td>LEAD → LOAD → GOAD → GOLD</td></tr>
-<tr><td>COLD → WARM</td><td>4 steps</td><td>COLD → CORD → CARD → WARD → WARM</td></tr>
-<tr><td>HEAD → TAIL</td><td>4 steps</td><td>HEAD → TEAD → TEAL → TEIL → TAIL (5 with everyday words: HEAL, TEAL, TELL, TALL)</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to use it</h2>
+      <ol><li>Type a start word and a target word of the same length.</li><li>Press Find Shortest Path to see one of the shortest solutions.</li><li>To build your own route, add one word at a time in the box below the solution.</li></ol>
+      <h2>How to solve one yourself</h2>
+      <ul><li><strong>Count the different letters.</strong> That's the fewest steps it can take.</li><li><strong>Work from both ends.</strong> List words one step from the start and one step from the target, and look for a meeting point.</li><li><strong>Move the vowel early.</strong> Words such as CARE or BATS have many neighbors. A word with an unusual vowel has few.</li><li><strong>Accept a detour.</strong> Sometimes you have to change a letter that was already right, then change it back.</li></ul>
+      <h2>Some words can't be reached</h2>
+      <p>Not every pair has a solution. On our list, 61 of the 5,530 four-letter words have no neighbor at all: change any letter and you don't get a word. With five letters it's 840 of 12,374. That's why three- and four-letter ladders are the most fun to play.</p>
+      <h2>Lewis Carroll's invention</h2>
+      <p>Lewis Carroll, who wrote <em>Alice's Adventures in Wonderland</em>, came up with the game at Christmas in 1877 and called it Doublets. The magazine <em>Vanity Fair</em> began printing the puzzles in 1879. One of his first challenges was to turn HEAD into TAIL.</p>
+      <h2>Classic ladders</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>From and to</th><th>Steps</th><th>One solution</th></tr></thead><tbody><tr><td>CAT → DOG</td><td>3</td><td>CAT → COT → COG → DOG</td></tr><tr><td>LEAD → GOLD</td><td>3</td><td>LEAD → LOAD → GOAD → GOLD</td></tr><tr><td>LOVE → HATE</td><td>3</td><td>LOVE → LAVE → LATE → HATE</td></tr><tr><td>DOOR → LOCK</td><td>4</td><td>DOOR → BOOR → BOOK → LOOK → LOCK</td></tr><tr><td>HEAD → TAIL</td><td>5</td><td>HEAD → HEAL → TEAL → TELL → TALL → TAIL</td></tr><tr><td>POOR → RICH</td><td>6</td><td>POOR → BOOR → BOOK → ROOK → ROCK → RICK → RICH</td></tr><tr><td>FLOUR → BREAD</td><td>6</td><td>FLOUR → FLOOR → FLOOD → BLOOD → BROOD → BROAD → BREAD</td></tr></tbody></table></div>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Who invented Word Ladders?</summary><p>Author and mathematician Charles Lutwidge Dodgson (Lewis Carroll) invented the game on Christmas Day 1877 under the name 'Doublets' for Vanity Fair magazine.</p></details>
-<details class="faq-details"><summary>Does Breadth-First Search guarantee the minimum number of steps?</summary><p>Yes—because every single-letter substitution has equal cost 1, BFS explores 1-step, 2-step, and k-step neighbors in strict order, guaranteeing a shortest path.</p></details>
-<details class="faq-details"><summary>Can you add, remove, or rearrange letters in a standard Word Ladder?</summary><p>No—standard rules keep word length fixed and substitute exactly one character position per turn without rearranging letters.</p></details>
-<details class="faq-details"><summary>Are there English words with zero neighbors ('aloof' words)?</summary><p>Yes! Donald Knuth studied 5-letter words like 'ALOOF' and 'KHAKI' that have zero single-letter Hamming neighbors in small dictionaries.</p></details>
+        <details class="faq-details" open><summary>Can I add, remove or swap letters?</summary><p>No. You change one letter per step, and the others stay where they are.</p></details>
+<details class="faq-details"><summary>Is the answer always the shortest?</summary><p>Yes, using the words on our list. A different dictionary could have a shorter route.</p></details>
+<details class="faq-details"><summary>Why does it use words I don't know?</summary><p>The solver counts every word equally, including rare ones. Often there's a slightly longer route with familiar words, like the HEAD to TAIL solution above.</p></details>
+<details class="faq-details"><summary>Do both words need the same length?</summary><p>Yes. The length never changes.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> Hamming-Distance-1 Word Graph & Breadth-First Search (Knuth SGB)</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> Searches every word of the same length on our full list, one step at a time, until it reaches the target.</span>
       </div>
+      <p class="more-lists">Try next: <a href="/wordleplay-tool">Daily 5-Letter Word Game</a> · <a href="/crossword-tool">Free Mini Crossword Puzzle</a> · <a href="/wordsearch-tool">Online Word Search Generator</a></p>
     </div>
   </article>
 </main>
@@ -244,7 +241,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -265,16 +262,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

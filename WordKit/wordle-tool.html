@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Wordle Helper & Solver — Filter by Tile Colors | WordKit</title>
-<meta name="description" content="Narrow down today's Wordle answer in seconds. Enter your guesses, toggle Grey/Yellow/Green tiles (with exact duplicate-letter logic), and rank likely words.">
+<meta name="description" content="Enter your guesses and tile colors to see every word that still fits, everyday words first. Includes popular first words compared.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/wordle-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Wordle Helper & Solver — Filter by Tile Colors | WordKit">
-<meta property="og:description" content="Narrow down today's Wordle answer in seconds. Enter your guesses, toggle Grey/Yellow/Green tiles (with exact duplicate-letter logic), and rank likely words.">
+<meta property="og:description" content="Enter your guesses and tile colors to see every word that still fits, everyday words first. Includes popular first words compared.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/wordle-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wordle Helper & Solver — Filter by Tile Colors | WordKit">
-<meta name="twitter:description" content="Narrow down today's Wordle answer in seconds. Enter your guesses, toggle Grey/Yellow/Green tiles (with exact duplicate-letter logic), and rank likely words.">
+<meta name="twitter:description" content="Enter your guesses and tile colors to see every word that still fits, everyday words first. Includes popular first words compared.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@id": "https://wordkitapp.com/wordle-tool#app",
       "name": "Wordle Helper & Solver",
       "url": "https://wordkitapp.com/wordle-tool",
-      "description": "Narrow down today's Wordle answer in seconds. Enter your guesses, toggle Grey/Yellow/Green tiles (with exact duplicate-letter logic), and rank likely words.",
+      "description": "Enter your guesses and tile colors to see every word that still fits, everyday words first. Includes popular first words compared.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -54,7 +54,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -78,34 +78,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does Wordle score duplicate letters in a guess?",
+          "name": "How are repeated letters colored?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Green matches lock first, then Yellow matches claim remaining unmatched copies left-to-right; any surplus copy of that letter in your guess turns Grey."
+            "text": "Greens are set first. Yellows are then given out from left to right, until every copy in the answer is used up. Any extra copy in your guess turns grey."
           }
         },
         {
           "@type": "Question",
-          "name": "Why are some result chips highlighted in gold?",
+          "name": "Why are some words highlighted?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Highlighted chips belong to our curated everyday 5-letter vocabulary list (excluding obscure plurals ending in -S), making them far more likely to be official daily answers."
+            "text": "They're on our list of everyday words, so they're more likely to be the answer than rare ones."
           }
         },
         {
           "@type": "Question",
-          "name": "Does NYT Wordle ever use 4-letter plurals ending in S (like CATS + S)?",
+          "name": "Do you know today's answer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Standard curated Wordle answer lists avoid regular plural nouns ending in -S or -ES (though words naturally ending in -SS like GLASS or BRASS are valid solutions!)."
+            "text": "No. The helper only works from the colors you enter. It has no link to the official game."
           }
         },
         {
           "@type": "Question",
-          "name": "What should I do in the '_IGHT' or '_ATCH' rhyme trap?",
+          "name": "What if several words differ by one letter?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Instead of testing one consonant per turn (MIGHT, SIGHT, TIGHT), play an 'eliminator' word like WOMBS or CHUMP that tests 4–5 candidate starting consonants at once!"
+            "text": "Don't try them one at a time. If you're stuck between FIGHT, LIGHT, SIGHT and MIGHT, play a word such as SHELF that tests S, L and F together."
           }
         }
       ]
@@ -116,7 +116,7 @@
 </head>
 <body data-tool-id="wordle" data-dict-src="/wk-dict.js?v=47a93558a4">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -126,6 +126,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -148,6 +149,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +168,7 @@
     <div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Wordle Helper</h1>
-        <p class="tool-desc">Type each 5-letter guess you played, then click its tiles to cycle <strong>Grey → Yellow → Green</strong>. Handles repeated letters (like E in SPEED) accurately.</p>
+        <p class="tool-desc">Add each word you've guessed, then click its tiles to match the colors you saw: <strong>grey, yellow or green</strong>.</p>
         <div style="margin-bottom:1.25rem">
           <div class="field-label">1. Your Guesses (click tiles to change color)</div>
           <div id="wordle-guesses" style="display:flex;flex-direction:column;gap:8px;margin-bottom:1rem"></div>
@@ -205,39 +207,31 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Wordle Helper & Solver Works</h2>
-      <p>A Wordle constraint solver filters 5-letter dictionary candidates against positional inclusion (Green), non-positional inclusion (Yellow), positional exclusion, and exact per-guess duplicate-letter cardinality bounds (Grey).</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>If Guess has k Green/Yellow copies of c and ≥1 Grey copy of c ⟹ Answer contains EXACTLY k copies of c</code>
-        <div class="formula-example">Worked example: If you guess SPEED and the first E is Green while the second E is Grey, naive solvers wrongly ban 'E' completely; WordKit enforces w[2] = 'e', w[3] ≠ 'e', and count(w, 'e') = 1—preserving STEAL/STEEP's single-E cousins like SPEAR or SPEND.</div>
+      <h2>About this tool</h2>
+      <p>Enter the words you've guessed, set each tile to the color the game showed you, and the helper lists every five-letter word that still fits. Everyday words come first, because they're the likeliest answers.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>A letter can be green or yellow and grey in the same guess. If you play SPEED and the first E is green but the second is grey, the answer has exactly one E. The helper knows this rule, so set the tiles just as you see them.</p>
       </div>
-
-      <h2>Information-Theory Top Wordle Starting Words</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Starter Word</th><th>Letters Tested</th><th>Strategic Strength</th></tr></thead>
-          <tbody>
-            <tr><td>SLATE</td><td>S, L, A, T, E</td><td>Highest positional hit rate in NYT solutions</td></tr>
-<tr><td>CRANE</td><td>C, R, A, N, E</td><td>WordleBot's classic minimum-expected-steps opener</td></tr>
-<tr><td>TRACE / CRATE</td><td>T, R, A, C, E</td><td>Tests the top 3 consonants (R, T, C) + top 2 vowels (E, A)</td></tr>
-<tr><td>ADIEU / AUDIO</td><td>4 vowels + 1 consonant</td><td>Identifies vowel structure on Turn 1, though leaves consonant traps</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to use it</h2>
+      <ol><li>Type a five-letter guess and press Add Guess.</li><li>Click each tile to change it from grey to yellow to green.</li><li>Add your other guesses the same way. The list gets shorter each time.</li><li>Highlighted words are on our list of everyday words. Look at those first.</li></ol>
+      <h2>Which first word is best?</h2>
+      <p>We tested popular first words against the 829 everyday five-letter words we use for our own daily game. The table shows how many of them are still possible, on average, after that one guess. Lower is better.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>First word</th><th>Words left on average</th></tr></thead><tbody><tr><td>RAISE</td><td>21</td></tr><tr><td>CRATE</td><td>21</td></tr><tr><td>TRACE</td><td>21</td></tr><tr><td>CRANE</td><td>23</td></tr><tr><td>STARE</td><td>23</td></tr><tr><td>SLATE</td><td>25</td></tr><tr><td>ADIEU</td><td>47</td></tr><tr><td>AUDIO</td><td>69</td></tr></tbody></table></div><p>AUDIO and ADIEU test four vowels, but they leave far more words in play than CRATE or RAISE. Common consonants such as R, T and L tell you more than a fourth vowel does.</p>
+      <h2>The letters that turn up most</h2>
+      <p>In the same 829 words, E appears in 49%, A in 43% and R in 40%. Next come T, O, L, I, S. About 30% of the words repeat a letter, so don't rule out a double too early.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>How does Wordle score duplicate letters in a guess?</summary><p>Green matches lock first, then Yellow matches claim remaining unmatched copies left-to-right; any surplus copy of that letter in your guess turns Grey.</p></details>
-<details class="faq-details"><summary>Why are some result chips highlighted in gold?</summary><p>Highlighted chips belong to our curated everyday 5-letter vocabulary list (excluding obscure plurals ending in -S), making them far more likely to be official daily answers.</p></details>
-<details class="faq-details"><summary>Does NYT Wordle ever use 4-letter plurals ending in S (like CATS + S)?</summary><p>Standard curated Wordle answer lists avoid regular plural nouns ending in -S or -ES (though words naturally ending in -SS like GLASS or BRASS are valid solutions!).</p></details>
-<details class="faq-details"><summary>What should I do in the '_IGHT' or '_ATCH' rhyme trap?</summary><p>Instead of testing one consonant per turn (MIGHT, SIGHT, TIGHT), play an 'eliminator' word like WOMBS or CHUMP that tests 4–5 candidate starting consonants at once!</p></details>
+        <details class="faq-details" open><summary>How are repeated letters colored?</summary><p>Greens are set first. Yellows are then given out from left to right, until every copy in the answer is used up. Any extra copy in your guess turns grey.</p></details>
+<details class="faq-details"><summary>Why are some words highlighted?</summary><p>They're on our list of everyday words, so they're more likely to be the answer than rare ones.</p></details>
+<details class="faq-details"><summary>Do you know today's answer?</summary><p>No. The helper only works from the colors you enter. It has no link to the official game.</p></details>
+<details class="faq-details"><summary>What if several words differ by one letter?</summary><p>Don't try them one at a time. If you're stuck between FIGHT, LIGHT, SIGHT and MIGHT, play a word such as SHELF that tests S, L and F together.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> Exact Positional & Cardinality Constraint Satisfaction</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> Filters our five-letter words by position, color and number of copies.</span>
       </div>
+      <p class="more-lists">Read next: <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a> · <a href="/unscramble-tool">Word Unscrambler</a> · <a href="/anagram-tool">Anagram Finder</a> · <a href="/rhyme-tool">Rhyme Finder & Songwriting Dictionary</a></p>
     </div>
   </article>
 </main>
@@ -245,7 +239,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -266,16 +260,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

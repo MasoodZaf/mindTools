@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Word Unscrambler — Unscramble Letters Instantly | WordKit</title>
-<meta name="description" content="Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.">
+<meta name="description" content="Turn up to 15 jumbled letters into every word they can make. Works with blank tiles and shows Scrabble points, with tips for unscrambling by eye.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/unscramble-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Word Unscrambler — Unscramble Letters Instantly | WordKit">
-<meta property="og:description" content="Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.">
+<meta property="og:description" content="Turn up to 15 jumbled letters into every word they can make. Works with blank tiles and shows Scrabble points, with tips for unscrambling by eye.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/unscramble-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Word Unscrambler — Unscramble Letters Instantly | WordKit">
-<meta name="twitter:description" content="Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.">
+<meta name="twitter:description" content="Turn up to 15 jumbled letters into every word they can make. Works with blank tiles and shows Scrabble points, with tips for unscrambling by eye.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@id": "https://wordkitapp.com/unscramble-tool#app",
       "name": "Word Unscrambler",
       "url": "https://wordkitapp.com/unscramble-tool",
-      "description": "Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.",
+      "description": "Turn up to 15 jumbled letters into every word they can make. Works with blank tiles and shows Scrabble points, with tips for unscrambling by eye.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -54,7 +54,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -78,34 +78,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do blank tiles (?) affect the score shown?",
+          "name": "How do blank tiles work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "WordKit subtracts the letter value of any character supplied by a '?' blank tile (since blank tiles score 0 points in Scrabble) and adds +50 points whenever all 7 rack tiles are played."
+            "text": "Type a question mark for each blank. The tool tries every letter in that spot, and the blank adds nothing to the score, as in Scrabble. Using seven or more tiles adds the 50-point bonus."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between Word Unscrambler and Anagram Finder?",
+          "name": "What's the difference between this and the Anagram Finder?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Word Unscrambler finds words of ALL lengths (2 letters up to your full rack), whereas Anagram Finder strictly finds words that rearrange 100% of the input letters."
+            "text": "The unscrambler shows words of every length. The Anagram Finder only shows words that use all your letters."
           }
         },
         {
           "@type": "Question",
-          "name": "Are offensive words, brand names, and abbreviations filtered out?",
+          "name": "Why is a word here that my game won't accept?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—WordKit's 329,598-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms."
+            "text": "This tool uses our full list, which has American and British spellings and some rare words. For tile games, use the Scrabble Word Finder, which sticks to tournament words."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I link directly to an unscrambled rack?",
+          "name": "Do you leave out offensive words?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! Append ?q=YOURLETTERS (e.g., /unscramble-tool?q=planet) to share a pre-solved rack."
+            "text": "We removed slurs and the strongest swear words. Some milder ones are still there, because tournament word lists accept them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share a result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Add ?q= and your letters to the address, for example /unscramble-tool?q=planet."
           }
         }
       ]
@@ -116,7 +124,7 @@
 </head>
 <body data-tool-id="unscramble" data-dict-src="/wk-dict.js?v=47a93558a4">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn on">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -126,6 +134,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -148,6 +157,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +176,7 @@
     <div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Word Unscrambler</h1>
-        <p class="tool-desc">Enter scrambled letters to reveal every valid word sorted by length and point value. Use <code>?</code> for blank wildcard tiles.</p>
+        <p class="tool-desc">Type your letters to see every word they can make, longest first. Use <code>?</code> for a blank.</p>
         <div class="input-row">
           <input class="wk-input" id="unscramble-input" aria-label="Scrambled letters" placeholder="Enter letters e.g. AELRST?" maxlength="15">
           <button type="button" class="wk-btn" onclick="doUnscramble()">Unscramble</button>
@@ -199,39 +209,32 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Word Unscrambler Works</h2>
-      <p>A word unscrambler tests every multiset subset of your input rack against our 329,598-word lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>Valid Play ⟺ ∀ char c: count(word, c) − count(rack, c) ≤ blanks_available</code>
-        <div class="formula-example">Worked example: Unscrambling the 6-letter stem A-E-L-R-S-T yields 6-letter Bingos/stems (ALERTS, ALTERS, ARTELS, RATELS, SLATER, STAREL, TALERS) plus dozens of 5-, 4-, 3-, and 2-letter plays.</div>
+      <h2>About this tool</h2>
+      <p>Type the letters you have and the unscrambler checks them against our list of 329,598 words. It shows every word you can build, from the longest down to two letters. You don't have to use all your letters, and each one can only be used as many times as you typed it.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>The letters A, E, L, R, S and T make 172 words: 15 with six letters, 37 with five, 61 with four, 44 with three and 15 with two. The six-letter ones include ALERTS, ALTERS, SLATER, STALER and TALERS.</p>
       </div>
-
-      <h2>Top 6-Letter Scrabble 'Bingo Stems' Worth Memorizing</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>6-Letter Stem</th><th>Sample 6-Letter Words</th><th>Why Pro Players Study It</th></tr></thead>
-          <tbody>
-            <tr><td>SATINE</td><td>DETAINS (w/ D), RETAINS (w/ R)</td><td>Combines with 20+ letters for 7-letter Bingos</td></tr>
-<tr><td>RETINA</td><td>RETAIN, RATINE</td><td>Combines with almost every consonant for +50 pts</td></tr>
-<tr><td>ARSENI</td><td>ARISEN</td><td>High-probability vowel-consonant balance</td></tr>
-<tr><td>SALINE</td><td>ALIENS, ALINES</td><td>Unloads surplus vowels cleanly</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to use it</h2>
+      <ol><li>Type up to 15 letters, in any order. Capitals and spaces don't matter.</li><li>Add a question mark for a blank tile, such as <strong>QUARTZ?</strong>. It can stand for any letter.</li><li>Press Unscramble, then use the length buttons to show only the size you need.</li><li>Click a word to copy it. The small number is its Scrabble score, with blanks counted as zero.</li></ol>
+      <h2>How to unscramble letters in your head</h2>
+      <p>It helps to have a method, because even a short word hides a lot. PLANET alone contains 117 words on our list.</p><ol><li><strong>Pull out common endings.</strong> Put ED, ER, ING, LY or S to one side and see what the other letters make.</li><li><strong>Pair up consonants that go together.</strong> Try CH, SH, TH, ST, TR and PL before testing letters one by one.</li><li><strong>Write the letters in a circle.</strong> In a row, your eye keeps reading the same wrong word. A circle breaks that habit.</li><li><strong>Start from the awkward letter.</strong> A J, V or K fits in far fewer places than an E, so place it first.</li></ol>
+      <h2>Six letters worth remembering</h2>
+      <p>Some sets of six letters turn into a seven-letter word with almost anything you add. The best is <strong>SATINE</strong>: 23 different letters complete it, making 67 words on our tournament list. Only J, Q, Y don't work.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Your six letters</th><th>Add</th><th>To make</th></tr></thead><tbody><tr><td>SATINE</td><td>R</td><td>ANESTRI, ANTSIER, NASTIER, RATINES, RETAINS, RETINAS, RETSINA, STAINER, STEARIN</td></tr><tr><td>SATINE</td><td>G</td><td>EASTING, EATINGS, INGATES, INGESTA, SEATING, TEASING</td></tr><tr><td>RETINA</td><td>C</td><td>CERATIN, CERTAIN, CREATIN</td></tr><tr><td>RETINA</td><td>L</td><td>LATRINE, RATLINE, RELIANT, RETINAL, TRENAIL</td></tr><tr><td>SALINE</td><td>D</td><td>DENIALS, SNAILED</td></tr></tbody></table></div>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>How do blank tiles (?) affect the score shown?</summary><p>WordKit subtracts the letter value of any character supplied by a '?' blank tile (since blank tiles score 0 points in Scrabble) and adds +50 points whenever all 7 rack tiles are played.</p></details>
-<details class="faq-details"><summary>What is the difference between Word Unscrambler and Anagram Finder?</summary><p>Word Unscrambler finds words of ALL lengths (2 letters up to your full rack), whereas Anagram Finder strictly finds words that rearrange 100% of the input letters.</p></details>
-<details class="faq-details"><summary>Are offensive words, brand names, and abbreviations filtered out?</summary><p>Yes—WordKit's 329,598-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms.</p></details>
-<details class="faq-details"><summary>Can I link directly to an unscrambled rack?</summary><p>Yes! Append ?q=YOURLETTERS (e.g., /unscramble-tool?q=planet) to share a pre-solved rack.</p></details>
+        <details class="faq-details" open><summary>How do blank tiles work?</summary><p>Type a question mark for each blank. The tool tries every letter in that spot, and the blank adds nothing to the score, as in Scrabble. Using seven or more tiles adds the 50-point bonus.</p></details>
+<details class="faq-details"><summary>What's the difference between this and the Anagram Finder?</summary><p>The unscrambler shows words of every length. The Anagram Finder only shows words that use all your letters.</p></details>
+<details class="faq-details"><summary>Why is a word here that my game won't accept?</summary><p>This tool uses our full list, which has American and British spellings and some rare words. For tile games, use the Scrabble Word Finder, which sticks to tournament words.</p></details>
+<details class="faq-details"><summary>Do you leave out offensive words?</summary><p>We removed slurs and the strongest swear words. Some milder ones are still there, because tournament word lists accept them.</p></details>
+<details class="faq-details"><summary>Can I share a result?</summary><p>Yes. Add ?q= and your letters to the address, for example /unscramble-tool?q=planet.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> Multiset Subset Frequency Matching & Official Tile Valuation</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> Searches our full 329,598-word list on your own device. Your letters aren't sent to us.</span>
       </div>
+      <p class="more-lists">Read next: <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a> · <a href="/anagram-tool">Anagram Finder</a> · <a href="/rhyme-tool">Rhyme Finder & Songwriting Dictionary</a> · <a href="/wordle-tool">Wordle Helper & Solver</a></p>
     </div>
   </article>
 </main>
@@ -239,7 +242,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -260,16 +263,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>
