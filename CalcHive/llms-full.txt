@@ -11,25 +11,27 @@ Canonical Base: https://thecalchive.com
   - **Q: What is the difference between flat-rate interest and reducing-balance EMI?** — A flat rate charges interest on the original principal for the entire tenure (making a 10% flat rate roughly equivalent to a 17.9%–18.5% reducing-balance APR). Our EMI calculator uses true monthly reducing-balance math.
   - **Q: What happens if the interest rate is 0% (no-cost EMI)?** — At 0% interest, EMI is simply Principal divided by Total Months (P / n), though lenders may still charge a one-time processing fee.
 
-## Salary Calculator (India FY 2025-26) (https://thecalchive.com/salary-calculator)
+## Salary Calculator (India FY 2026-27) (https://thecalchive.com/salary-calculator)
 - **Definition:** Monthly take-home (in-hand) salary in India equals annual gross salary minus annual income tax (including 4% Health & Education Cess) and mandatory employee Provident Fund (EPF) contributions, divided by 12 months.
 - **Formula:** `Monthly In-Hand = (Annual Gross − Income Tax − Employee EPF) ÷ 12`
-- **Worked Example:** Worked example: At ₹12,00,000 gross salary in FY 2025-26 under the New Regime, taxable income after the ₹75,000 standard deduction is ₹11,25,000 (≤ ₹12L), so Income Tax is ₹0. With 12% EPF on ₹6,00,000 basic (₹72,000/yr), monthly in-hand pay is ₹94,000.
-- **Source:** Finance Act 2025 (India Union Budget FY 2025-26 / AY 2026-27) & EPFO Rules
-  - **Q: Why is income tax zero up to ₹12.75 lakh for salaried employees in FY 2025-26?** — The ₹75,000 standard deduction lowers ₹12,75,000 gross salary to ₹12,00,000 net taxable income, which qualifies for the enhanced ₹60,000 Section 87A rebate under Union Budget 2025.
-  - **Q: Does this calculator apply marginal relief just above ₹12,75,000?** — Yes. If taxable income slightly exceeds ₹12,00,000, Section 87A marginal relief caps base tax at the income excess above ₹12,00,000 before 4% cess.
+- **Worked Example:** Worked example: At ₹12,00,000 gross salary in FY 2026-27 under the New Regime, taxable income after the ₹75,000 standard deduction is ₹11,25,000 (≤ ₹12L), so Income Tax is ₹0. With 12% EPF on ₹6,00,000 basic (₹72,000/yr), monthly in-hand pay is ₹94,000.
+- **Source:** Income-tax Act 2025 and Finance Act 2026 (India), and EPFO rules
+  - **Q: Why is income tax zero up to ₹12.75 lakh for salaried employees in FY 2026-27?** — The ₹75,000 standard deduction lowers ₹12,75,000 gross salary to ₹12,00,000 net taxable income, which qualifies for the tax rebate of up to ₹60,000.
+  - **Q: Does this calculator apply marginal relief just above ₹12,75,000?** — Yes. If taxable income slightly exceeds ₹12,00,000, marginal relief caps the tax at the income excess above ₹12,00,000 before 4% cess.
   - **Q: Is Employer PF part of CTC?** — Many companies include both Employer PF (12% of basic) and gratuity inside headline CTC. Enter your Gross Salary (CTC minus employer PF/gratuity) for exact payslip matching.
   - **Q: Is Professional Tax included?** — State-level Professional Tax (typically ₹200/month or ₹2,400–₹2,500/year in states like Maharashtra, Karnataka, and West Bengal) is deducted separately on payslips.
 
-## Income Tax Calculator (FY 2025-26) (https://thecalchive.com/tax-calculator)
+## Income Tax Calculator (FY 2026-27) (https://thecalchive.com/tax-calculator)
 - **Definition:** India's personal income tax system offers taxpayers a choice between the default New Tax Regime (lower slab rates in ₹4,00,000 increments with ₹75,000 standard deduction and zero tax up to ₹12,00,000 taxable income) and the Old Tax Regime (higher rates but allowing Chapter VI-A deductions like 80C, 80D, and HRA).
-- **Formula:** `Total Tax Payable = (Slab Tax − Section 87A Rebate / Marginal Relief) × 1.04`
+- **Formula:** `Total Tax Payable = (Slab Tax − Rebate + Surcharge) × 1.04`
 - **Worked Example:** Worked example: On ₹16,00,000 salaried income in the New Regime, taxable income is ₹15,25,000. Slab tax = ₹0 (0–4L) + ₹20,000 (4–8L) + ₹40,000 (8–12L) + ₹48,750 (15% on ₹3.25L) = ₹1,08,750; adding 4% cess gives ₹1,13,100.
-- **Source:** Income Tax Department of India — Finance Act 2025 (Section 115BAC & Section 87A)
-  - **Q: How much deduction do I need for the Old Regime to beat the New Regime in FY 2025-26?** — For gross incomes above ₹24.75 lakh, you generally need more than ₹8,00,000 in combined exemptions (HRA + 80C + 80D + Home Loan interest) for the Old Regime to beat the New Regime.
-  - **Q: Does Section 87A rebate apply to capital gains?** — No. Under the Finance Act, Section 87A rebate applies to normal slab income and does not offset special-rate taxes such as Section 111A (STCG) or Section 112A (LTCG) on equity.
-  - **Q: Can salaried employees switch between Old and New Regime every year?** — Yes. Salaried individuals without business/professional income can choose the more beneficial regime every assessment year when filing ITR-1 or ITR-2.
-  - **Q: Are employer NPS contributions (Section 80CCD(2)) allowed in the New Regime?** — Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.
+- **Source:** Income-tax Act 2025 and Finance Act 2026, Income Tax Department of India
+  - **Q: How much deduction do I need for the Old Regime to beat the New Regime in FY 2026-27?** — For gross incomes above ₹24.75 lakh, you generally need more than ₹8,00,000 in combined exemptions (HRA + 80C + 80D + Home Loan interest) for the Old Regime to beat the New Regime.
+  - **Q: Does the rebate cover capital gains?** — Not in the New Regime. The rebate only cancels tax worked out with the normal slabs. Tax at special rates, such as on gains from shares, still has to be paid.
+  - **Q: What is the surcharge on income above ₹50 lakh?** — An extra charge on the tax itself: 10% when taxable income is above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore. In the Old Regime it rises to 37% above ₹5 crore. This calculator includes it, with marginal relief, so going slightly over a limit never costs more than the extra income.
+  - **Q: Did the tax rates change for FY 2026-27?** — No. The slabs, rebate and surcharge are the same as in FY 2025-26, so you can use this calculator for either year. What changed is the law itself: the Income-tax Act 2025 replaced the 1961 Act on 1 April 2026, so many section numbers are new. We still say 80C and 80D because most people know those names.
+  - **Q: Can salaried employees switch between Old and New Regime every year?** — Yes. Salaried individuals without business/professional income can choose the more beneficial regime every year when filing their return.
+  - **Q: Are employer NPS contributions allowed in the New Regime?** — Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.
 
 ## Pakistan Salary Calculator 2026-27 (https://thecalchive.com/pakistan-salary-calculator)
 - **Definition:** Monthly take-home salary in Pakistan is your gross monthly salary minus income tax, EOBI and any provident fund or other deductions. Your employer works out the tax on your yearly taxable salary with the FBR slabs and deducts it from each month's pay.
@@ -157,7 +159,7 @@ Canonical Base: https://thecalchive.com
 ## Ideal Weight Calculator (https://thecalchive.com/ideal-calculator)
 - **Definition:** Ideal Body Weight (IBW) equations estimate a reference adult weight from height above 5 feet (60 inches / 152.4 cm), originally created for clinical pharmacology and mortality-risk research.
 - **Formula:** `Devine Male: 50 + 2.3 × (in − 60) kg   |   Devine Female: 45.5 + 2.3 × (in − 60) kg`
-- **Worked Example:** Worked example: At 172 cm (67.72 inches, or 7.72 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.72 = 67.8 kg.
+- **Worked Example:** Worked example: At 172 cm (67.717 inches, or 7.717 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.717 = 67.7 kg.
 - **Source:** Devine BJ (1974), Robinson JD (1983), Miller DR (1983), Hamwi GJ (1964)
   - **Q: Why do the four formulas give slightly different weights?** — Devine and Hamwi have steeper slopes per inch (favoring taller frames), whereas Miller and Robinson align closer to BMI ~21–22 medians.
   - **Q: Does body frame size affect Ideal Body Weight?** — Clinicians traditionally allow ±10% around the Hamwi/Devine estimate for small vs large skeletal frame sizes.
@@ -206,12 +208,12 @@ Canonical Base: https://thecalchive.com
 
 ## CGPA to Percentage Calculator (https://thecalchive.com/cgpa-calculator)
 - **Definition:** CGPA-to-percentage conversion translates a 10-point Cumulative Grade Point Average into equivalent percentage marks using the specific linear formula mandated by your examining board or university.
-- **Formula:** `CBSE: % = CGPA × 9.5   |   VTU/GTU: % = (CGPA − 0.75) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11`
-- **Worked Example:** Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), and 70.64% under Mumbai University.
+- **Formula:** `CBSE: % = CGPA × 9.5   |   VTU: % = (CGPA − 0.75) × 10   |   GTU: % = (CGPA − 0.5) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11`
+- **Worked Example:** Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), 79.00% under GTU ((8.4 − 0.5) × 10), and 70.64% under Mumbai University.
 - **Source:** CBSE Circular, UGC CBCS Guidelines, VTU, GTU & University of Mumbai Ordinances
-  - **Q: Which formula should I use for CAT, GATE, or PSU job forms?** — Always use the formula printed on the back of your university transcript. Only if your university specifies no conversion formula do AICTE/CAT guidelines default to direct × 10 (or CBSE × 9.5 for Class 10 certificates).
+  - **Q: Which formula should I use for CAT, GATE, or PSU job forms?** — Use the formula your own university gives, usually on the back of the transcript or in a circular. If it doesn't give one, follow the instructions on the form, or ask your university for a conversion certificate.
   - **Q: Why can CBSE × 9.5 never reach 100%?** — Because a perfect 10.0 CGPA represents the 91–100 marks band whose midpoint is 95%, capping converted percentage at 95.0%.
-  - **Q: What is First Class with Distinction in CGPA?** — At most AICTE/UGC universities, 6.5+ CGPA (60%+) is First Class and 7.5+ or 8.0+ CGPA without backlogs qualifies for First Class with Distinction.
+  - **Q: What is First Class with Distinction in CGPA?** — It depends on the university. At GTU it starts at a CGPA of 7.1, with First Class from 6.5 and Second Class from 5.5. At VTU it starts at 70%, with First Class from 60%. Many others use 75% for distinction.
   - **Q: How do I convert percentage back to 10-point CGPA?** — Divide your percentage by 9.5 (for CBSE) or by 10 (for UGC 10-point scales).
 
 ## Percentage Calculator (https://thecalchive.com/percent-calculator)
@@ -281,7 +283,7 @@ Canonical Base: https://thecalchive.com
 - **Source:** Gregorian Calendar Chronological Age Algorithm (ISO 8601)
   - **Q: Why can't you just divide total days by 365.25?** — Dividing days by 365.25 gives a decimal approximation, whereas legal and exam cut-offs count exact calendar anniversaries (completed years, months, and days).
   - **Q: How does this calculator avoid timezone off-by-one bugs?** — Dates are parsed directly in local calendar year-month-day components rather than UTC midnight timestamps, preventing Western Hemisphere date shifts.
-  - **Q: When do Feb 29 'leapling' birthdays celebrate in non-leap years?** — Most jurisdictions recognize March 1 (or Feb 28 in the UK/Hong Kong for certain statutory purposes) when a common year lacks Feb 29.
+  - **Q: When do Feb 29 'leapling' birthdays celebrate in non-leap years?** — It depends on the country. In the UK and Hong Kong, the law counts a leapling as a year older on March 1. Some other countries use Feb 28. This calculator uses March 1.
   - **Q: Can I check my exact age on a past or future exam cut-off date?** — Yes—change the 'Calculate Age As Of' field to any past or future eligibility date.
 
 ## Date Duration & Business Days Calculator (https://thecalchive.com/date-calculator)
@@ -317,12 +319,12 @@ Canonical Base: https://thecalchive.com
 ## Currency Converter (30 World Currencies) (https://thecalchive.com/currency-calculator)
 - **Definition:** Foreign exchange (FX) cross-conversion translates a value from Currency A to Currency B via USD-normalized reference mid-market rates—the midpoint between wholesale institutional buy and sell quotes.
 - **Formula:** `Cross Rate (A → B) = (USD → B) ÷ (USD → A)   |   Converted = Amount × Cross Rate`
-- **Worked Example:** Worked example: If 1 USD = 0.92 EUR and 1 USD = 84.20 INR, then 1 EUR = 84.20 ÷ 0.92 = 91.52 INR.
-- **Source:** ISO 4217 Currency Standards & Reference Mid-Market Cross-Rate Math
+- **Worked Example:** Worked example: With 1 USD = 0.9336 EUR and 1 USD = 92.30 INR, 1 EUR = 92.30 ÷ 0.9336 = 98.86 INR.
+- **Source:** European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates
   - **Q: Why do airport exchange booths give less than mid-market calculators?** — Retail exchange desks earn revenue via a bid-ask spread (often 5%–12% at airports vs 0%–2% on zero-forex travel cards).
   - **Q: Which currencies have fixed pegs to the US Dollar?** — The UAE Dirham (3.6725), Saudi Riyal (3.75), Qatari Riyal (3.64), Omani Rial (0.385), and Hong Kong Dollar (7.75–7.85 band) maintain official USD pegs.
   - **Q: What is Dynamic Currency Conversion (DCC) on card machines?** — DCC offers to bill your card in your home currency at a steep 3%–7% markup; declining DCC and paying in local currency is almost always cheaper.
-  - **Q: Are these live tick-by-tick trading quotes?** — No—this offline-capable tool uses curated mid-market reference benchmarks for travel budgeting and quick comparisons, not forex trading.
+  - **Q: Are these live rates?** — No. They are from 17 December 2026, mostly the European Central Bank's daily reference rates, and stay the same until we update them. Use them for rough planning, and check with your bank before you exchange money.
 
 ## All-in-One Unit Converter (https://thecalchive.com/unit-calculator)
 - **Definition:** Unit conversion translates physical quantities between the International System of Units (SI / Metric) and Imperial / US Customary systems using exact NIST-defined conversion constants.
