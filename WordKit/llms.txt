@@ -19,11 +19,11 @@
 - [Word Ladder Solver & Game](https://wordkitapp.com/wordladder-tool): Turn one word into another by changing one letter at a time. Find the shortest route or build your own, with classic ladders to try.
 
 ## Static Reference Word-List Tables
-- [All 107 Official 2-Letter Scrabble Words](https://wordkitapp.com/2-letter-scrabble-words): Complete reference table of all 107 valid 2-letter Scrabble words (AA to ZA, including QI, XI, XU, JO, OK, EW) with exact point values and definitions.
-- [Q Without U Scrabble Words](https://wordkitapp.com/q-without-u-words): Stuck with the 10-point Q and no U? Browse Q-without-U Scrabble words (QI, QAT, QOPH, QANAT, TRANQ, FAQIR, SUQ) with lengths, scores, and meanings.
-- [5-Letter Wordle Words & High-Frequency Bank](https://wordkitapp.com/5-letter-wordle-words): Browse curated common 5-letter English words ideal for daily Wordle openers, pattern training, and deduction—sorted by vowel/consonant coverage.
-- [High-Scoring Scrabble Words (J, Q, X, Z & K)](https://wordkitapp.com/high-scoring-scrabble-words): Memorize 100 short, high-scoring 3-to-7-letter Scrabble words worth 18+ base points before board multipliers—packed with Z, Q, J, X, and K.
-- [Vowel-Heavy Words (4+ Vowels) for Tile Dumps](https://wordkitapp.com/vowel-heavy-words): Stuck with a rack full of A, E, I, O, U? Use these 4-to-7-letter vowel-heavy words (ADIEU, AUDIO, LOUIE, AUREI, QUEUE, MIAOU) to balance your rack.
+- [2-Letter Scrabble Words](https://wordkitapp.com/2-letter-scrabble-words): All 107 two-letter Scrabble words for North American play, with points, plain meanings and the letters you can add to the front or back of each.
+- [Q Without U Words](https://wordkitapp.com/q-without-u-words): 22 words with a Q and no U, from QI and QAT to QWERTY, with Scrabble points and meanings. Plus newer words that some lists accept.
+- [5-Letter Words for Wordle](https://wordkitapp.com/5-letter-wordle-words): 829 everyday five-letter words, A to Z, with the 30 best first guesses, words with three vowels and the most common beginnings and endings.
+- [High-Scoring Scrabble Words](https://wordkitapp.com/high-scoring-scrabble-words): The highest-scoring Scrabble words of three to seven letters, with points and meanings. Every one can be played without using a blank tile.
+- [Vowel-Heavy Words](https://wordkitapp.com/vowel-heavy-words): Too many vowels? These short words use up three, four or five at once, from EAU and LUAU to ADIEU and SEQUOIA, with points and meanings.
 - [3-Letter Scrabble Words](https://wordkitapp.com/3-letter-scrabble-words): 963 three-letter Scrabble words grouped A to Z with points, plus the highest scorers and which two-letter words each one extends.
 - [Short Scrabble Words with J](https://wordkitapp.com/short-j-words): All 291 two- to five-letter words with J in WordKit's tournament list, grouped by length with Scrabble points, plus the short ones to learn first.
 - [Short Scrabble Words with X](https://wordkitapp.com/short-x-words): All 306 two- to five-letter words with X in WordKit's tournament list, grouped by length with Scrabble points, plus the short ones to learn first.

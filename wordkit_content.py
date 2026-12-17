@@ -490,8 +490,7 @@ def guides(f, twos):
         + "<h2>2. Learn what goes in front and behind</h2>" + p(
           "Adding one letter to a word on the board is called a hook. It lets you play a new word across the end of an old one and score both. These two-letter words take the most letters:") + table(
           ["Word", "Letters that fit in front", "Letters that fit behind"],
-          [[w, show(fronts[w]), show(backs[w])] for w in sorted(twos, key=lambda w: -len(fronts[w]) - len(backs[w]))[:8]]) + p(
-          "It also helps to know which words are safe. On our list, MY takes no letter at either end, so nobody can build on it.")
+          [[w, show(fronts[w]), show(backs[w])] for w in sorted(twos, key=lambda w: -len(fronts[w]) - len(backs[w]))[:8]])
         + "<h2>3. Look after the tiles you keep</h2>" + p(
           "Every turn has two parts: the word you play and the tiles you leave yourself. A 20-point play that leaves you with E, R and S is usually better than a 24-point play that leaves U, U and V.") + ul(
           "Aim for a balance, with about as many vowels as consonants.",
@@ -670,5 +669,182 @@ def guides(f, twos):
         + "<h2>Words that never rhyme</h2>" + p(
           "ORANGE, SILVER, PURPLE and MONTH have no common perfect rhyme. You have three ways out. Use a near rhyme, split the sound over two words (“orange” and “door hinge”), or move the word to the middle of the line, where it doesn't need one. The last is usually best.")
         + p("To build your own list, try the <a href=\"/rhyme-tool\">rhyme finder</a>. It keeps perfect, near and slant rhymes apart, so you can choose the effect you want."),
+      },
+    ]
+
+
+TWO_LETTER = dict(x.split(":") for x in """AA:rough volcanic rock|AB:a stomach muscle|AD:an advertisement|AE:one (Scots)|AG:farming, for short|AH:a sound of delight or relief|AI:a three-toed sloth|AL:an East Indian tree|AM:form of “to be”|AN:a word used before a vowel sound|AR:the letter R|AS:to the same degree|AT:in a place|AW:a sound of sympathy or protest|AX:a chopping tool|AY:a vote for yes
+BA:the soul, in ancient Egyptian belief|BE:to exist|BI:bisexual, for short|BO:a friend|BY:next to|DA:dad|DE:of or from, in names|DO:to carry out; a note of the scale|ED:education, for short|EF:the letter F|EH:used to ask “what?”|EL:an elevated railway|EM:a unit of width in printing|EN:half an em|ER:a sound of hesitation|ES:the letter S|ET:ate (dialect)|EW:a sound of disgust|EX:a former partner
+FA:a note of the scale|FE:a Hebrew letter|GI:a martial arts uniform|GO:to leave; a board game|HA:a sound of surprise|HE:that man or boy|HI:hello|HM:a sound of thinking|HO:a shout to get attention|ID:part of the mind, in psychology|IF:on condition that|IN:inside|IS:form of “to be”|IT:that thing|JO:a sweetheart (Scots)|KA:the spirit, in ancient Egyptian belief|KI:life energy; another spelling of qi
+LA:a note of the scale|LI:a Chinese unit of distance|LO:look!|MA:mother|ME:the person speaking|MI:a note of the scale|MM:a sound of enjoyment|MO:a moment|MU:a Greek letter|MY:belonging to me|NA:no|NE:born with the name of|NO:the opposite of yes|NU:a Greek letter|OD:a force once thought to run through nature|OE:a whirlwind near the Faeroe Islands|OF:belonging to|OH:a sound of surprise|OI:a shout to get attention|OK:approval|OM:a sound repeated in meditation|ON:on top of|OP:a style of abstract art|OR:a word for a choice|OS:a bone|OW:a cry of pain|OX:a working animal|OY:a sound of dismay
+PA:father|PE:a Hebrew letter|PI:a Greek letter; about 3.14|PO:a chamber pot|QI:life energy, in Chinese thought|RE:a note of the scale|SH:be quiet|SI:a note of the scale|SO:therefore; a note of the scale|TA:thanks|TE:a note of the scale|TI:a note of the scale|TO:toward|UH:a sound of hesitation|UM:a sound of hesitation|UN:one (dialect)|UP:to a higher place|US:you and me|UT:an old name for the note do|WE:you and I|WO:another spelling of woe|XI:a Greek letter|XU:a Vietnamese coin|YA:you, informally|YE:you, in old English|YO:a greeting|ZA:pizza, for short""".replace("\n", "|").split("|"))
+
+Q_WORDS = {
+  "QI": "Life energy, in Chinese thought", "QAT": "A shrub whose leaves are chewed", "QAID": "A leader in North Africa", "QOPH": "A Hebrew letter",
+  "FAQIR": "A Muslim or Hindu holy man who lives on gifts", "QANAT": "An underground channel that carries water", "TRANQ": "A drug that calms",
+  "QINDAR": "A small unit of Albanian money", "QINTAR": "Another spelling of qindar", "QINDARKA": "A plural of qindar", "QWERTY": "The usual keyboard layout",
+  "SHEQEL": "Money used in Israel; also spelled shekel", "SHEQALIM": "The plural of sheqel",
+  "SUQ": "A Middle Eastern market; also spelled souk", "UMIAQ": "A large open Inuit boat", "BUQSHA": "Money once used in Yemen", "QIVIUT": "The soft underwool of a musk ox",
+}
+Q_NEWER = {"QIS": "The plural of qi", "QADI": "An Islamic judge", "QADIS": "The plural of qadi", "NIQAB": "A veil that leaves the eyes uncovered",
+           "QIGONG": "Chinese breathing and movement exercises", "TALAQ": "A form of divorce in Islamic law", "WAQF": "A gift to charity under Islamic law",
+           "FIQH": "The study of Islamic law", "CINQ": "The number five, on dice or cards", "COQ": "Feathers used to trim a hat"}
+
+BIG_WORDS = {
+  "ZAX": "A tool for cutting roof slates", "PYX": "A container for Communion bread", "FEZ": "A brimless felt hat", "COZ": "A cousin, informally",
+  "QUIZ": "A short test", "FOZY": "Spongy or soft (Scots)", "WHIZ": "To move fast; an expert", "JEUX": "Games (from French)", "PHIZ": "A face", "ZYME": "An enzyme",
+  "JIFFY": "A very short time", "QUAKY": "Shaking", "ZINKY": "Like zinc", "HAFIZ": "A Muslim who knows the Quran by heart", "WOOZY": "Dizzy", "KUDZU": "A fast-growing climbing plant",
+  "MUZJIK": "A Russian peasant", "QUEAZY": "Another spelling of queasy", "EXEQUY": "A funeral ceremony", "QUEZAL": "A bright green tropical bird", "BIJOUX": "Jewels", "KLUTZY": "Clumsy",
+  "JUKEBOX": "A machine that plays chosen songs", "BEZIQUE": "A card game", "MEZQUIT": "A desert tree; also spelled mesquite", "ZYMURGY": "The science of brewing",
+}
+
+VOWEL_WORDS = {
+  "EAU": "Water (from French)", "ETUI": "A small case for needles", "ILIA": "Bones of the pelvis", "JIAO": "A tenth of a Chinese yuan", "LUAU": "A Hawaiian feast", "OHIA": "A Hawaiian tree",
+  "OLIO": "A mixture", "ROUE": "A man of loose morals", "TOEA": "Money used in Papua New Guinea", "UNAU": "A two-toed sloth", "UVEA": "Part of the eye",
+  "AALII": "A tropical tree", "ADIEU": "Goodbye", "AERIE": "An eagle's nest", "AIOLI": "Garlic mayonnaise", "AUREI": "Gold coins of ancient Rome", "COOEE": "A call to get attention",
+  "LOUIE": "A lieutenant, informally", "MIAOU": "The sound a cat makes", "OURIE": "Shabby (Scots)", "URAEI": "Snake emblems on ancient Egyptian crowns", "ZOEAE": "Young crabs",
+  "AUREOLE": "A ring of light; a halo", "EVACUEE": "Someone moved away from danger", "ROULEAU": "A roll of coins in paper", "SEQUOIA": "A giant tree", "COUTEAU": "A knife",
+}
+
+
+def word_lists(f, score):
+    """The five original word-list pages. score() counts only tiles that are in the set."""
+    S = f.legal
+    twos = sorted(TWO_LETTER)
+    check(len(twos) == 107 and {w.upper() for w in S if len(w) == 2} == set(twos), "the 107 two-letter words")
+    fronts = {w: " ".join(c.upper() for c in "abcdefghijklmnopqrstuvwxyz" if c + w.lower() in f.threes) or "–" for w in twos}
+    backs = {w: " ".join(c.upper() for c in "abcdefghijklmnopqrstuvwxyz" if w.lower() + c in f.threes) or "–" for w in twos}
+    vowel_twos = [w for w in twos if set(w.lower()) <= set(VOWELS)]
+    flat_twos = [w for w in twos if not set(w.lower()) & set(VOWELS)]
+
+    q_all = {w.upper() for w in S if any(c == "q" and w[i + 1:i + 2] != "u" for i, c in enumerate(w))}
+    q_pure = sorted((w for w in q_all if "U" not in w), key=lambda w: (len(w), w))
+    q_with_u = sorted(q_all - set(q_pure), key=lambda w: (len(w), w))
+    check(set(Q_WORDS) <= q_all and not {w.lower() for w in Q_NEWER} & S and all(w in Q_WORDS or (w[-1] == "S" and w[:-1] in Q_WORDS) for w in q_all), "every Q word has a meaning")
+
+    # No blank needed: each letter at most as often as the set has it, which score() shows by not dropping points.
+    skip = {"nazify"}
+    plain = [w for w in f.tournament if 3 <= len(w) <= 7 and w not in skip and score(w) == score(w, every=True)]
+    big = {n: sorted((w.upper() for w in plain if len(w) == n and score(w) >= least), key=lambda w: (-score(w), w)) for n, least in ((3, 13), (4, 16), (5, 18), (6, 21), (7, 24))}
+    best = {n: f"{ws[0]} ({score(ws[0])})" for n, ws in big.items()}
+    check({w for w in BIG_WORDS} <= {w for ws in big.values() for w in ws}, "BIG_WORDS are in the groups")
+
+    vowels = lambda w: sum(c in VOWELS for c in w.lower())
+    v3 = sorted(w.upper() for w in S if len(w) == 3 and vowels(w) == 3)
+    v4 = sorted(w.upper() for w in S if len(w) == 4 and vowels(w) == 3)
+    v5 = sorted(w.upper() for w in S if len(w) == 5 and vowels(w) == 4)
+    v6 = sorted(w.upper() for w in S if len(w) == 6 and vowels(w) == 4 and "i" in w and "u" in w)
+    v7 = sorted(w.upper() for w in S if len(w) == 7 and vowels(w) == 5)
+    check(set(VOWEL_WORDS) <= set(v3 + v4 + v5 + v7), "VOWEL_WORDS are in the groups")
+
+    pool = sorted(f.common)
+    openers = sorted(pool, key=f.left_after)[:30]
+    many = [w for w in pool if len(set(w) & set(VOWELS)) >= 3]
+    top = lambda test, n: ", ".join(f"{k.upper()} ({v})" for k, v in Counter(map(test, pool)).most_common(n))
+
+    return [
+      {
+        "slug": "2-letter-scrabble-words", "h1": "2-Letter Scrabble Words", "badge": "All 107 words",
+        "card": "All 107 two-letter words with points, meanings and the letters that fit at each end.",
+        "title": "All 107 Two-Letter Scrabble Words with Meanings | WordKit",
+        "meta_desc": "All 107 two-letter Scrabble words for North American play, with points, plain meanings and the letters you can add to the front or back of each.",
+        "intro": "These are the <strong>107 two-letter words</strong> allowed in North American tournaments. They're the most useful words to learn, because they let you place a whole word alongside another and score in both directions.",
+        "words": twos,
+        "tips": "<h2>Where to start</h2>" + ul(
+            "<strong>Big tiles:</strong> JO, AX, EX, OX, XI, XU, QI and ZA. Each lets you play a J, X, Q or Z without a long word.",
+            f"<strong>Too many vowels:</strong> {', '.join(vowel_twos)} use two at once.",
+            f"<strong>No vowels:</strong> {', '.join(flat_twos)}."),
+        "table_title": "Every word, with meanings and extra letters",
+        "headers": ["Word", "Points", "Meaning", "Fits in front", "Fits behind"],
+        "rows": [[w, score(w), TWO_LETTER[w][0].upper() + TWO_LETTER[w][1:], fronts[w], backs[w]] for w in twos],
+        "faqs": [
+          ("Which two-letter words score the most?", "QI and ZA, with 11 points each. AX, EX, JO, OX, XI and XU score 9."),
+          ("Are there two-letter words with C or V?", "Not in North American play. The Collins list, used in most other countries, allows CH."),
+          ("Which words were added last?", "EW and OK, both in 2018. Older lists and some older games don't accept them."),
+          ("What do “fits in front” and “fits behind” mean?", "They show which single letters turn the word into a three-letter word. For example, B and F fit in front of OX, to make BOX and FOX. We use our tournament list, so a few newer words may be missing."),
+        ],
+      },
+      {
+        "slug": "q-without-u-words", "h1": "Q Without U Words", "badge": "For when you draw the Q",
+        "card": "Words that let you play the Q without a U after it, with meanings and points.",
+        "title": "Q Without U Words: List, Points and Meanings | WordKit",
+        "meta_desc": f"{len(q_pure)} words with a Q and no U, from QI and QAT to QWERTY, with Scrabble points and meanings. Plus newer words that some lists accept.",
+        "intro": f"The Q is worth 10 points, but it can sit on your rack for half the game waiting for a U. These <strong>{len(q_pure)} tournament words have no U at all</strong>. Below them are a few that have a U somewhere else, and some newer words that not every list accepts.",
+        "groups": [("No U needed", q_pure), ("With a U, but not after the Q", q_with_u), ("Newer or British words: check your list first", list(Q_NEWER))],
+        "tips": "<h2>What to do with a Q</h2>" + ol(
+            "<strong>Look for QI first.</strong> All it needs is an I, and it can be played beside another word.",
+            "<strong>Then QAT.</strong> A and T are easy to come by, and it takes an S.",
+            "<strong>Don't hold it for long.</strong> If nothing fits after two or three turns, play or swap it. Being caught with the Q at the end costs you its 10 points.",
+            "<strong>Near the end, know who has it.</strong> There's only one Q, so if you haven't seen it, the other player may be stuck with it."),
+        "table_title": "What they mean", "headers": ["Word", "Points", "Meaning", "On our list"],
+        "rows": [[w, score(w), m, "Yes"] for w, m in Q_WORDS.items()] + [[w, score(w), m, "No"] for w, m in Q_NEWER.items()],
+        "faqs": [
+          ("What is the most useful word with a Q and no U?", "QI. It needs only one common letter. With the Q on a triple-letter square that counts in two words, it scores 62 points."),
+          ("Which of these words end in Q?", f"{', '.join(w for w in q_pure + q_with_u if w[-1] == 'Q')} on our list. Some other lists also allow CINQ, COQ and TALAQ."),
+          ("Is QIS allowed?", "Yes in official play, as the plural of QI. Our own list is older and doesn't include it, so our word finder won't suggest it."),
+          ("Can I play QWERTY?", f"Yes. It's worth {score('qwerty')} points, and QWERTYS is also valid."),
+        ],
+      },
+      {
+        "slug": "5-letter-wordle-words", "h1": "5-Letter Words for Wordle", "badge": f"{len(pool)} everyday words",
+        "card": f"{len(pool)} everyday five-letter words, with the 30 best first guesses.",
+        "title": "5-Letter Words for Wordle: Best First Guesses | WordKit",
+        "meta_desc": f"{len(pool)} everyday five-letter words, A to Z, with the 30 best first guesses, words with three vowels and the most common beginnings and endings.",
+        "intro": f"These are <strong>{len(pool)} everyday five-letter words</strong>, the kind that word puzzles use as answers. The first group holds the 30 best first guesses. We tested every word in the list against all the others to find them.",
+        "words": [w.upper() for w in pool],
+        "groups": [("The 30 best first guesses", [w.upper() for w in openers]), ("Three or more different vowels", [w.upper() for w in many])]
+                  + [(f"Starting with {c.upper()}", [w.upper() for w in pool if w[0] == c]) for c in "abcdefghijklmnopqrstuvwxyz" if any(w[0] == c for w in pool)],
+        "tips": "<h2>Common beginnings and endings</h2>" + p(
+            f"The most common first two letters in this list are {top(lambda w: w[:2], 6)}. The most common last two are {top(lambda w: w[-2:], 6)}. The number shows how many words have them.",
+            "Keep these in mind when you know one end of a word. If you have a green H in second place, for example, try S, C and T in front of it first."),
+        "table_title": "How good are the best first guesses?", "headers": ["First guess", "Words left on average", "Vowels"],
+        "rows": [[w.upper(), f"{f.left_after(w):.1f}", " ".join(sorted({c.upper() for c in w if c in VOWELS}))] for w in openers[:20]],
+        "faqs": [
+          ("What does “words left on average” mean?", f"After you play the word and see the colors, it's how many of the {len(pool)} words could still be the answer, on average. Lower is better."),
+          ("Is this the official Wordle answer list?", "No. It's our own list of everyday words. The official answers are chosen by The New York Times."),
+          ("Why are there so few words ending in S?", "Puzzles of this kind usually leave out simple plurals such as CAKES and BIKES, so we have too."),
+          ("Can I filter by the colors I've got?", "Yes, with our Wordle Helper. Enter your guesses and set the tile colors to see what still fits."),
+        ],
+      },
+      {
+        "slug": "high-scoring-scrabble-words", "h1": "High-Scoring Scrabble Words", "badge": "J, K, Q, X and Z",
+        "card": "The best-scoring words of three to seven letters that you can play without a blank.",
+        "title": "High-Scoring Scrabble Words, 3 to 7 Letters | WordKit",
+        "meta_desc": "The highest-scoring Scrabble words of three to seven letters, with points and meanings. Every one can be played without using a blank tile.",
+        "intro": "These words score the most for their length <strong>before any bonus squares</strong>. We've left out words such as PIZAZZ that need a blank, because a blank is worth nothing and the real score is much lower than it looks.",
+        "groups": [(f"{n} letters, {min(score(w) for w in ws)} points or more", ws) for n, ws in big.items()],
+        "tips": "<h2>Getting the most from a big tile</h2>" + ul(
+            "<strong>Short often beats long.</strong> You'll get to play a word such as FEZ or QUIZ far more often than a seven-letter one.",
+            "<strong>Put the big tile on a letter bonus.</strong> A Z on a triple-letter square is worth 30 points by itself.",
+            f"<strong>Then look for a word bonus.</strong> QUIZ scores {score('quiz')}, so it's worth {score('quiz') * 2} on a double-word square and {score('quiz') * 3} on a triple.",
+            "<strong>Don't wait for the perfect square.</strong> Holding a big tile for several turns usually costs more than it earns."),
+        "table_title": "Some to remember", "headers": ["Word", "Points", "Meaning"],
+        "rows": [[w, score(w), m] for w, m in BIG_WORDS.items()],
+        "faqs": [
+          ("What's the highest-scoring word of each length?", f"Without a blank: {best[3]}, {best[4]}, {best[5]}, {best[6]} and {best[7]}. Some lengths have several words with the same score."),
+          ("Why isn't JAZZ higher?", f"The set has only one Z. The second has to be a blank, so JAZZ scores {score('jazz')}, not 29."),
+          ("Can you play PIZZAZZ?", "No. It needs four Zs. The set has one Z and two blanks, so you can only ever make three."),
+          ("Which bonus is counted first?", "Letter bonuses, then word bonuses. If the Z is on a double-letter square and the word is on a double-word square, the Z counts for 40."),
+        ],
+      },
+      {
+        "slug": "vowel-heavy-words", "h1": "Vowel-Heavy Words", "badge": "For racks full of vowels",
+        "card": "Short words that use up three, four or five vowels at once.",
+        "title": "Vowel-Heavy Words for Scrabble, 3 to 7 Letters | WordKit",
+        "meta_desc": "Too many vowels? These short words use up three, four or five at once, from EAU and LUAU to ADIEU and SEQUOIA, with points and meanings.",
+        "intro": "A rack like A, E, I, I, O, U, R feels hopeless, but there's usually a way out. <strong>These words use up several vowels at once</strong>, so you score something now and draw better tiles for the next turn.",
+        "groups": [("3 letters, all vowels", v3), ("4 letters, 3 vowels", v4), ("5 letters, 4 vowels", v5), ("6 letters, with both I and U", v6), ("7 letters, 5 vowels", v7)],
+        "tips": "<h2>How to use them</h2>" + ul(
+            "<strong>Get rid of U and I first.</strong> They're harder to use than A and E, and two of either is worse.",
+            "<strong>Learn the four-letter words.</strong> They come up far more often than the long ones and fit in more places.",
+            "<strong>Look at what's left.</strong> Try to end up with about as many vowels as consonants.",
+            "<strong>Swap if you must.</strong> If your best play scores under about 10 points and still leaves three or four vowels, exchanging tiles can be the better move."),
+        "table_title": "Some to remember", "headers": ["Word", "Points", "Vowels", "Meaning"],
+        "rows": [[w, score(w), vowels(w), m] for w, m in VOWEL_WORDS.items()],
+        "faqs": [
+          ("Which five-letter words have four vowels?", f"There are {len(v5)} on our list: {', '.join(v5)}."),
+          ("Is there a word made only of vowels?", f"Yes: {', '.join(v3)} is the only three-letter one on our list, and {', '.join(vowel_twos)} have two letters. Newer lists may have others."),
+          ("How many vowels are in the bag?", "42 of the 100 tiles: twelve Es, nine As, nine Is, eight Os and four Us. Two more are blanks."),
+        ],
       },
     ]

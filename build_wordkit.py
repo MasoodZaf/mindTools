@@ -26,8 +26,17 @@ THEME_BOOT = """<script>
 </script>"""
 
 SCRABBLE_VALS = {'a':1,'e':1,'i':1,'o':1,'u':1,'l':1,'n':1,'s':1,'t':1,'r':1,'d':2,'g':2,'b':3,'c':3,'m':3,'p':3,'f':4,'h':4,'v':4,'w':4,'y':4,'k':5,'j':8,'x':8,'q':10,'z':10}
-def scr_score(w):
-    return sum(SCRABBLE_VALS.get(c.lower(), 0) for c in w)
+TILE_BAG = dict(zip("abcdefghijklmnopqrstuvwxyz", (9,2,2,4,12,2,3,2,9,1,1,4,2,6,8,2,1,6,4,6,4,2,2,1,2,1)))
+def scr_score(w, every=False):
+    """Points with the tiles in the set: a second Z can only be a blank, worth 0 (every=True counts it anyway)."""
+    w = w.lower()
+    return sum(SCRABBLE_VALS[c] * (w.count(c) if every else min(w.count(c), TILE_BAG[c])) for c in set(w))
+
+def asset_url(name):
+    """Address that changes with the file, so an update isn't hidden by an old cached copy."""
+    with open(os.path.join(OUT_DIR, name), "rb") as f:
+        return f"/{name}?v=" + hashlib.sha256(f.read()).hexdigest()[:10]
+JS_URL, CSS_URL = asset_url("wk-app.js"), asset_url("wk-style.css")
 
 # Load our verified dictionary from wk-dict.js for static word-list page generation
 with open(os.path.join(OUT_DIR, "wk-dict.js"), "r", encoding="utf-8") as f:
@@ -58,7 +67,7 @@ COUNT_TOKENS = {
 }
 COMMON_5_WORDS = re.search(r'window\.WK_COMMON_5 = "([^"]+)"', dict_src).group(1).split(" ")
 
-# Only pages whose JS actually reads the lexicon load wk-dict.js (~1.2 MB raw / ~0.5 MB gzip).
+# Only pages whose JS actually reads the dictionary load wk-dict.js (~1.2 MB raw / ~0.5 MB gzip).
 DICT_TOOL_IDS = {"unscramble", "anagram", "rhyme", "wordle", "scrabble", "spellingbee",
                  "random", "wordleplay", "wordladder"}
 
@@ -562,135 +571,9 @@ TOOLS = [
 ]
 
 # Standalone Reference Word-List Pages (Massive AEO / AI Citation Magnet!)
-TWL_2_NOTES = {
-  'AA':'Rough basaltic volcanic lava','AB':'Abdominal muscle','AD':'Advertisement','AE':'One (Scots)','AG':'Agriculture','AH':'Exclamation','AI':'Three-toed sloth','AL':'East Indian tree','AM':'Present of be','AN':'Indefinite article','AR':'Letter R','AS':'To the same degree','AT':'In the position of','AW':'Expression of protest','AX':'Cutting tool','AY':'Affirmative vote',
-  'BA':'Eternal soul in Egyptian myth','BE':'To exist','BI':'Bisexual; two','BO':'Pal, friend','BY':'Near; side issue','DA':'Dad','DE':'Of, from (names)','DO':'Musical first tone','ED':'Education','EF':'Letter F','EH':'Interjection','EL':'Elevated railway','EM':'Typographic quad','EN':'Half an em','ER':'Hesitation sound','ES':'Letter S','ET':'Past tense of eat','EW':'Expression of disgust','EX':'Former partner; letter X',
-  'FA':'Fourth musical tone','FE':'Hebrew letter','GI':'Martial arts uniform','GO':'Classic board game; depart','HA':'Sound of surprise','HE':'Male person','HI':'Greeting','HM':'Thoughtful sound','HO':'Attention call','ID':'Freudian instinctual psyche','IF':'Condition','IN':'Inside','IS':'Present of be','IT':'Neuter pronoun','JO':'Sweetheart (Scots)','KA':'Egyptian spiritual double','KI':'Vital life force (qi)','LA':'Sixth musical tone','LI':'Chinese distance unit','LO':'Look, behold',
-  'MA':'Mother','ME':'Objective pronoun','MI':'Third musical tone','MM':'Assent murmur','MO':'Moment','MU':'12th Greek letter','MY':'Possessive','NA':'No, not','NE':'Born with the name of','NO':'Negative vote','NU':'13th Greek letter','OD':'Hypothetical natural force','OE':'Faroe whirlwind','OF':'Belonging to','OH':'Surprise cry','OI':'Hey!','OK':'Approval','OM':'Meditative mantra','ON':'Atop; active','OP':'Abstract art style','OR':'Heraldic gold; conjunction','OS':'Bone, or glacial ridge','OW':'Cry of pain','OX':'Draft bovine','OY':'Dismay cry',
-  'PA':'Father','PE':'17th Hebrew letter','PI':'Ratio C/d (π)','PO':'Chamber pot','QI':'Circulating life energy (11 pts!)','RE':'Second musical tone','SH':'Quiet!','SI':'Seventh musical tone','SO':'Fifth musical tone','TA':'Thanks','TE':'Musical tone ti','TI':'Seventh musical tone','TO':'Toward','UH':'Hesitation','UM':'Doubt sound','UN':'One','UP':'Raise','US':'Objective we','UT':'Musical tone do','WE':'First-person plural','WO':'Woe','XI':'14th Greek letter (9 pts!)','XU':'Vietnamese monetary unit (9 pts!)','YA':'You','YE':'Plural you','YO':'Greeting','ZA':'Slang for pizza (11 pts!)'
-}
-
-Q_NO_U_NOTES = [
-  ("QI","2","11 pts","Vital life force in Chinese philosophy — #1 most-played Scrabble word"),
-  ("QIS","3","12 pts","Plural of qi"),
-  ("QAT","3","12 pts","Evergreen shrub chewed as a stimulant (also kat)"),
-  ("QATS","4","13 pts","Plural of qat"),
-  ("QADI","4","14 pts","Islamic civil judge"),
-  ("QADIS","5","15 pts","Plural of qadi"),
-  ("QAID","4","14 pts","Tribal chieftain or fortress commander"),
-  ("QAIDS","5","15 pts","Plural of qaid"),
-  ("QOPH","4","18 pts","19th letter of the Hebrew alphabet"),
-  ("QOPHS","5","19 pts","Plural of qoph"),
-  ("QANAT","5","14 pts","Ancient gently sloping underground aqueduct"),
-  ("QANATS","6","15 pts","Plural of qanat"),
-  ("TRANQ","5","14 pts","Short for tranquilizer"),
-  ("TRANQS","6","15 pts","Plural of tranq"),
-  ("UMIAQ","5","16 pts","Open Inuit skin boat"),
-  ("UMIAQS","6","17 pts","Plural of umiaq"),
-  ("CINQ","4","15 pts","The number five on dice or cards"),
-  ("COQ","3","14 pts","Trimming of cock feathers"),
-  ("FAQIR","5","17 pts","Ascetic mendicant monk (also fakir)"),
-  ("FIQH","4","19 pts","Traditional Islamic jurisprudence"),
-  ("NIQAB","5","16 pts","Face veil leaving the eyes uncovered"),
-  ("SUQ","3","12 pts","Open-air Middle Eastern marketplace (souk)"),
-  ("TALAQ","5","14 pts","Traditional unilateral divorce"),
-  ("WAQF","4","19 pts","Charitable endowment under Islamic law"),
-  ("QIGONG","6","17 pts","Chinese system of breathing and meditative movement"),
-  ("QINTAR","6","15 pts","Monetary subunit of Albania (1/100 lek)")
-]
-
-HIGH_SCORE_WORDS = sorted(
-  [w.upper() for w in TOURNAMENT_WORDS if 3 <= len(w) <= 7 and scr_score(w) >= 18],
-  key=lambda x: (-scr_score(x), len(x), x)
-)[:100]
-
-VOWEL_HEAVY_WORDS = sorted(
-  [w.upper() for w in TOURNAMENT_WORDS if 4 <= len(w) <= 7 and sum(1 for c in w if c in 'aeiou') >= 4],
-  key=lambda x: (-sum(1 for c in x.lower() if c in 'aeiou'), len(x), x)
-)[:100]
-
-WORD_LIST_PAGES = [
-  {
-    "slug": "2-letter-scrabble-words",
-    "h1": "All 107 Official 2-Letter Scrabble Words",
-    "badge": "Tournament NWL / TWL",
-    "title": "All 107 2-Letter Scrabble Words — List & Points | WordKit",
-    "meta_desc": "Complete reference table of all 107 valid 2-letter Scrabble words (AA to ZA, including QI, XI, XU, JO, OK, EW) with exact point values and definitions.",
-    "intro": "Mastering the <strong>107 official two-letter Scrabble words</strong> (North American NWL / TWL) is the fastest way to add 40–70 points per game. Two-letter hooks let you play parallel to existing board words and cash in high-value J, Q, X, and Z tiles twice on a single turn.",
-    "words": sorted(TWL_2_NOTES.keys()),
-    "headers": ["Word", "Scrabble Points", "Starting Hook", "Brief Definition"],
-    "rows": [[w, f"{scr_score(w)} pts", f"Starts with {w[0]}", TWL_2_NOTES[w]] for w in sorted(TWL_2_NOTES.keys())],
-    "faqs": [
-      ("How many 2-letter words are legal in North American Scrabble?", "There are 107 official 2-letter words in the NASPA Word List (NWL), including EW and OK, both added in 2018."),
-      ("What are the highest-scoring 2-letter Scrabble words?", "QI (11 pts) and ZA (11 pts) tie for highest base score, followed by JO (9 pts), XI (9 pts), XU (9 pts), EX (9 pts), AX (9 pts), and OX (9 pts)."),
-      ("Are 2-letter words with C or V legal in North American Scrabble?", "No—there are zero valid 2-letter words containing C or V in North American NWL (though CH is valid in international Collins CSW).")
-    ]
-  },
-  {
-    "slug": "q-without-u-words",
-    "h1": "Q Without U Scrabble Words",
-    "badge": "Power Tile Rescue",
-    "title": "Q Without U Words — Full Scrabble List & Points | WordKit",
-    "meta_desc": "Stuck with the 10-point Q and no U? Browse Q-without-U Scrabble words (QI, QAT, QOPH, QANAT, TRANQ, FAQIR, SUQ) with lengths, scores, and meanings.",
-    "intro": "Drawing the <strong>10-point Q tile</strong> without a U doesn't have to freeze your rack. Below are the essential <strong>Q-without-U words</strong> sorted from shortest emergency hooks (QI, SUQ, QAT) to 5- and 6-letter scorers. The last column shows which are in WordKit's tournament list (ENABLE + the 107 official two-letter words); the rest are newer official NWL or Collins-only words, so check them against your tournament's list.",
-    "words": [r[0] for r in Q_NO_U_NOTES],
-    "headers": ["Word", "Length", "Base Points", "Definition", "In WordKit Tournament List"],
-    "rows": [list(r) + ["Yes" if r[0].lower() in TOURNAMENT_SET else "No — newer NWL or Collins; check your list"] for r in Q_NO_U_NOTES],
-    "faqs": [
-      ("What is the single most useful Q-without-U word?", "QI (11 base points) is the most frequently played word in competitive Scrabble—dropping Q on a Triple Letter square parallel to an I scores 62 points in two letters!"),
-      ("Which Q-without-U words end in Q?", "SUQ, COQ, CINQ, FIQH (ends in H), TRANQ, TALAQ, and UMIAQ let you dump Q at the end of a word."),
-      ("Can Q-without-U words take an S plural?", "Yes—QIS, QATS, QADIS, QAIDS, QOPHS, QANATS, TRANQS, UMIAQS, SUQS, and WAQFS all take a legal trailing S.")
-    ]
-  },
-  {
-    "slug": "5-letter-wordle-words",
-    "h1": "5-Letter Wordle Words & High-Frequency Bank",
-    "badge": "Everyday Words",
-    "title": "5-Letter Words for Wordle — Common Words & Openers | WordKit",
-    "meta_desc": "Browse curated common 5-letter English words ideal for daily Wordle openers, pattern training, and deduction—sorted by vowel/consonant coverage.",
-    "intro": "Official daily 5-letter word games choose solutions from ~2,300 familiar singular words rather than obscure plurals. Below are top high-information 5-letter words ranked by unique common-letter coverage, followed by our curated everyday 5-letter bank.",
-    "words": [w.upper() for w in COMMON_5_WORDS[:160]],
-    "headers": ["Word", "Unique Letters", "Vowels", "Scrabble Score"],
-    "rows": [[w.upper(), str(len(set(w))), ", ".join(sorted({c.upper() for c in w if c in 'aeiou'})), f"{scr_score(w)} pts"] for w in COMMON_5_WORDS[:80]],
-    "faqs": [
-      ("What makes a great 5-letter Wordle starting word?", "Five unique letters drawn from the 10 most frequent letters in 5-letter solutions: E, A, R, O, T, L, I, S, N, C (such as SLATE, CRANE, TRACE, STARE, or LEAST)."),
-      ("Why are plural 4-letter nouns ending in -S excluded here?", "Daily Wordle answer lists omit trivial regular plurals like BIKES or CAKES, so practicing on non-plural 5-letter root words matches real gameplay."),
-      ("Need to filter by Green and Yellow clues right now?", "Open WordKit's interactive Wordle Helper (/wordle-tool) to filter by exact tile colors.")
-    ]
-  },
-  {
-    "slug": "high-scoring-scrabble-words",
-    "h1": "High-Scoring Scrabble Words (J, Q, X, Z & K)",
-    "badge": "18+ Base Points",
-    "title": "High-Scoring Scrabble Words with J, Q, X & Z | WordKit",
-    "meta_desc": "Memorize 100 short, high-scoring 3-to-7-letter Scrabble words worth 18+ base points before board multipliers—packed with Z, Q, J, X, and K.",
-    "intro": "Short words packed with <strong>Q (10), Z (10), J (8), X (8), and K (5)</strong> regularly outscore long words when placed across Double-Letter and Triple-Word bonus squares. Every word below scores <strong>18+ raw points</strong> before board multipliers.",
-    "words": HIGH_SCORE_WORDS,
-    "headers": ["Word", "Length", "Base Tile Score", "Power Tiles Used"],
-    "rows": [[w, f"{len(w)} letters", f"{scr_score(w)} pts", ", ".join(sorted({c for c in w if c in 'JQXZK'})) or "High-density"] for w in HIGH_SCORE_WORDS[:75]],
-    "faqs": [
-      ("What is the highest-scoring 4-letter word in Scrabble?", "QUIZ, worth 22 points (Q10 + U1 + I1 + Z10). JAZZ looks bigger, but the set has only one Z, so the second must be a blank and it scores 19."),
-      ("How many Z and J tiles are in a standard Scrabble bag?", "Only 1 Z, 1 Q, 1 J, 1 X, and 1 K—so a word with two Zs, like BUZZ, needs a blank for the second. PIZZAZZ has four Zs, so it can't be played at all: there are only two blanks."),
-      ("How do Triple Word Scores multiply with Triple Letter Scores?", "Letter multipliers apply FIRST to the individual tile, and Word multipliers multiply the entire word sum afterward.")
-    ]
-  },
-  {
-    "slug": "vowel-heavy-words",
-    "h1": "Vowel-Heavy Words (4+ Vowels) for Tile Dumps",
-    "badge": "4–5 Vowels",
-    "title": "Vowel-Heavy Words to Unload Scrabble Racks | WordKit",
-    "meta_desc": "Stuck with a rack full of A, E, I, O, U? Use these 4-to-7-letter vowel-heavy words (ADIEU, AUDIO, LOUIE, AUREI, QUEUE, MIAOU) to balance your rack.",
-    "intro": "Every Scrabble and Words With Friends player hits the dreaded 5- or 6-vowel rack. Instead of wasting a turn exchanging tiles (0 points), play one of these <strong>4-to-7-letter vowel-dump words</strong> to score points while restoring crisp consonant-vowel balance.",
-    "words": VOWEL_HEAVY_WORDS,
-    "headers": ["Word", "Total Length", "Vowel Count", "Vowels Unloaded"],
-    "rows": [[w, f"{len(w)} letters", f"{sum(1 for c in w.lower() if c in 'aeiou')} vowels", "".join(c for c in w if c in 'AEIOU')] for w in VOWEL_HEAVY_WORDS[:75]],
-    "faqs": [
-      ("What are the shortest words with 4 vowels?", "5-letter words with 4 vowels—such as ADIEU, AUDIO, AUREI, LOUIE, MIAOU, OUIJA, and QUEUE—clear four vowels using only one consonant!"),
-      ("What is the ideal vowel-to-consonant balance to leave on your rack?", "After your play, aim to leave an even split (1–2 vowels out of 3–4 kept tiles) and avoid keeping duplicate I's or U's."),
-      ("Which 5-letter word has the highest vowel ratio?", "AUREI, ADIEU, AUDIO, and MIAOU are 80% vowels (4 vowels + 1 consonant).")
-    ]
-  }
-]
+TWL_2_NOTES = wordkit_content.TWO_LETTER
+FACTS = wordkit_content.Facts(DICT_WORDS, TOURNAMENT_WORDS, COMMON_5_WORDS)
+WORD_LIST_PAGES = wordkit_content.word_lists(FACTS, scr_score)
 
 # --- Grouped lists: "groups" is [(heading, words)]; the table explains the words worth learning first. ---
 def _with(letter, n):
@@ -719,7 +602,6 @@ NO_VOWEL_WORDS = [w.upper() for w in TOURNAMENT_WORDS if not set(w) & set("aeiou
 NO_VOWEL_NO_Y = [w for w in NO_VOWEL_WORDS if "Y" not in w]
 THREE_LETTER = [w.upper() for w in TOURNAMENT_WORDS if len(w) == 3]
 TOP_THREE = sorted(THREE_LETTER, key=lambda w: (-scr_score(w), w))
-TILE_BAG = dict(zip("abcdefghijklmnopqrstuvwxyz", (9,2,2,4,12,2,3,2,9,1,1,4,2,6,8,2,1,6,4,6,4,2,2,1,2,1)))
 def draw_ways(w):
     """Ways to draw exactly these letters (no blanks) from a full 100-tile bag."""
     return math.prod(math.comb(TILE_BAG[c], w.count(c)) for c in set(w))
@@ -818,7 +700,6 @@ CROSSWORDS = 30  # wk-app.js; checked below
 with open(os.path.join(OUT_DIR, "wk-app.js"), encoding="utf-8") as f:
     _js = f.read()
 assert len(re.findall(r"""title"?: ?["']Mini #\d""", _js)) + len(re.findall(r'^  \[\["', _js, re.M)) == CROSSWORDS
-FACTS = wordkit_content.Facts(DICT_WORDS, TOURNAMENT_WORDS, COMMON_5_WORDS)
 _copy = wordkit_content.tool_copy(FACTS, CROSSWORDS)
 for t in TOOLS:
     t.update(_copy[t["id"]])
@@ -946,7 +827,7 @@ def head_meta(title, desc, path, schema_obj, noindex=False, extra_head=""):
 <meta name="twitter:image" content="{BASE_URL}/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 {FONT_HEAD}
-<link rel="stylesheet" href="/wk-style.css">
+<link rel="stylesheet" href="{CSS_URL}">
 {THEME_BOOT}
 {extra_head}{schema_tag}
 </head>"""
@@ -981,7 +862,7 @@ def build_index():
       f"""<a class="wk-card" href="/{lp['slug']}">
         <div class="wk-card-eyebrow" style="color:var(--accent)">{lp['badge']}</div>
         <div class="wk-card-title">{lp['h1']}</div>
-        <div class="wk-card-desc">{lp['meta_desc']}</div>
+        <div class="wk-card-desc">{lp['card']}</div>
         <div class="wk-card-cta" style="color:var(--accent)">Browse table →</div>
       </a>"""
       for lp in WORD_LIST_PAGES
@@ -1108,7 +989,7 @@ def build_index():
   </div>
 </main>
 {FOOTER_HTML}
-<script src="/wk-app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1199,7 +1080,7 @@ def build_tool_page(t):
   </article>
 </main>
 {FOOTER_HTML}
-<script src="/wk-app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1269,11 +1150,11 @@ def build_word_list_page(lp):
       <h1 class="tool-title">{lp["h1"]}</h1>
       <p class="tool-desc">{lp["intro"]}</p>
       <div class="results-header">
-        <div class="results-label">{len(lp["words"])} Quick-Copy Words (number = base Scrabble points)</div>
-        <div class="results-count">Click any word chip to copy</div>
+        <div class="results-label">{len(lp["words"])} words. The small number is the Scrabble score</div>
+        <div class="results-count">Click a word to copy it</div>
       </div>
       {chips}
-
+{lp.get("tips", "")}
       <h2 style="font-family:var(--font-serif);font-size:21px;margin-bottom:.75rem">{table_title}</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
@@ -1295,7 +1176,7 @@ def build_word_list_page(lp):
   </div>
 </main>
 {FOOTER_HTML}
-<script src="/wk-app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1314,7 +1195,7 @@ def build_guides():
 {body}
 </main>
 {FOOTER_HTML}
-<script src="/wk-app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1427,7 +1308,7 @@ def build_legal_pages():
   </div>
 </main>
 {FOOTER_HTML}
-<script src="/wk-app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1454,7 +1335,7 @@ def build_404():
   </div>
 </main>
 {FOOTER_HTML}
-<script src="/wk-app.js"></script>
+<script src="{JS_URL}"></script>
 </body>
 </html>
 """
@@ -1536,11 +1417,11 @@ Sitemap: {BASE_URL}/sitemap.xml
       "# WordKit — Reference Word Lists, Solver Rules & FAQs",
       f"Canonical Base: {BASE_URL}",
       "",
-      "## Official 107 Two-Letter Scrabble Words (NWL/TWL)",
+      "## The 107 Two-Letter Scrabble Words (North America)",
       ", ".join(f"{w} ({scr_score(w)}pt: {TWL_2_NOTES[w]})" for w in sorted(TWL_2_NOTES.keys())),
       "",
-      "## Official Q-Without-U Words",
-      ", ".join(f"{r[0]} ({r[2]}: {r[3]})" for r in Q_NO_U_NOTES),
+      "## Q Not Followed by U (tournament list)",
+      ", ".join(f"{w} ({scr_score(w)}pt: {m})" for w, m in wordkit_content.Q_WORDS.items()),
       ""
     ]
     for t in TOOLS:
@@ -1564,8 +1445,8 @@ Sitemap: {BASE_URL}/sitemap.xml
         f.write("\n".join(redirects) + "\n")
 
     # wk-dict.js is always requested with a ?v=<content-hash> URL, so it is safe to
-    # cache for a year; a new word list gets a new URL. wk-app.js / wk-style.css are not
-    # versioned, so they only get a short cache that revalidates.
+    # cache for a year; a new word list gets a new URL. Pages ask for
+    # wk-app.js and wk-style.css by a versioned URL too, so updates show at once.
     headers = FONT_CACHE_HEADERS + [
       "",
       "/wk-dict.js",

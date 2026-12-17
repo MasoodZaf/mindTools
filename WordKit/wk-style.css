@@ -1966,3 +1966,6 @@ dialog.dict-modal::backdrop {
 .home-guides { margin-top: 2.5rem; }
 .home-guides h1, .home-guides h2 { font-family: var(--font-serif); color: var(--ink); margin-bottom: 0.5rem; }
 .home-guides > p { color: var(--ink2); line-height: 1.7; margin-bottom: 1.25rem; max-width: 70ch; }
+.tl-main > h2 { font-family: var(--font-serif); font-size: 21px; margin: 1.75rem 0 0.75rem; }
+.tl-main > ul, .tl-main > ol { padding-left: 1.35rem; margin-bottom: 1.25rem; }
+.tl-main > ul li, .tl-main > ol li, .tl-main > h2 + p, .tl-main > p + p:not(.more-lists) { font-size: 15px; color: var(--ink2); line-height: 1.7; margin-bottom: 0.5rem; }
