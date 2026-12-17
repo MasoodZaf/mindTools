@@ -1,22 +1,22 @@
 # WordKit
 
-> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit made by Oryxen Labs (https://oryxenlabs.com), powered by a curated 329,598-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).
+> WordKit (https://wordkitapp.com) is a free set of word tools, games, word lists and guides made by Oryxen Labs (https://oryxenlabs.com). It uses a 329,598-word English list and a 172,646-word tournament list. No sign-up. The unscrambler, anagram, rhyme and Scrabble tools accept letters in the address (`?q=aelrst`).
 
 ## Interactive Word Solvers
-- [Word Unscrambler](https://wordkitapp.com/unscramble-tool): Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.
-- [Anagram Finder](https://wordkitapp.com/anagram-tool): Find all exact anagrams that use every letter of your input word once. Ideal for cryptic crosswords, Scrabble 7-letter Bingos, and word puzzles.
-- [Rhyme Finder & Songwriting Dictionary](https://wordkitapp.com/rhyme-tool): Find phonetic perfect rhymes, near family rhymes, and slant rhymes for songwriting, poetry, and rap—matching sound, not just spelling.
-- [Wordle Helper & Solver](https://wordkitapp.com/wordle-tool): Narrow down today's Wordle answer in seconds. Enter your guesses, toggle Grey/Yellow/Green tiles (with exact duplicate-letter logic), and rank likely words.
-- [Scrabble Word Finder & Rack Calculator](https://wordkitapp.com/scrabble-tool): Find the highest-scoring legal Scrabble words from your rack tiles (including '?' blank tiles and +50 7-letter Bingo bonuses).
-- [Spelling Bee Solver & Pangram Finder](https://wordkitapp.com/spellingbee-tool): Enter the 7 Spelling Bee letters and mandatory center letter to find all valid 4+ letter words, +7 bonus Pangrams, and the 70% Genius point target.
-- [Random Word Generator](https://wordkitapp.com/random-tool): Generate random English words by count, letter length, starting prefix, or Scrabble value—for Pictionary, writing prompts, and passphrases.
+- [Word Unscrambler](https://wordkitapp.com/unscramble-tool): Turn up to 15 jumbled letters into every word they can make. Works with blank tiles and shows Scrabble points, with tips for unscrambling by eye.
+- [Anagram Finder](https://wordkitapp.com/anagram-tool): Find every word made from exactly the same letters as yours. Handy for cryptic crosswords, with the biggest anagram families and how common anagrams are.
+- [Rhyme Finder & Songwriting Dictionary](https://wordkitapp.com/rhyme-tool): Find perfect, near and slant rhymes by sound, not spelling. For songs, poems and rap, with a plain guide to each kind of rhyme.
+- [Wordle Helper & Solver](https://wordkitapp.com/wordle-tool): Enter your guesses and tile colors to see every word that still fits, everyday words first. Includes popular first words compared.
+- [Scrabble Word Finder & Rack Calculator](https://wordkitapp.com/scrabble-tool): See every tournament word your rack can make, highest score first, with blanks and the 50-point bonus counted. Plus tile values and tips.
+- [Spelling Bee Solver & Pangram Finder](https://wordkitapp.com/spellingbee-tool): Enter seven letters and the middle one to find every word and pangram, with points and ranks explained and tips for finding more yourself.
+- [Random Word Generator](https://wordkitapp.com/random-tool): Draw random English words by number, length or first letter. For drawing games, spelling practice and writing prompts, with ideas to try.
 
 ## Playable Browser Word Games
-- [Daily 5-Letter Word Game](https://wordkitapp.com/wordleplay-tool): Play today's 5-letter Daily Word puzzle in 6 tries with keyboard & touch controls, streak tracking, emoji sharing, and unlimited Practice Mode.
-- [Free Mini Crossword Puzzle](https://wordkitapp.com/crossword-tool): Play fast, fully interlocked 5×5 Mini Crossword puzzles online for free with keyboard navigation, mobile touch typing, Check, and Reveal.
-- [Online Word Search Generator](https://wordkitapp.com/wordsearch-tool): Play unlimited randomized 12×12 Word Search puzzles across Animals, Countries, Sports, Fruits, and Colors with mouse drag or two-tap touch controls.
-- [Play Hangman Online](https://wordkitapp.com/hangman-tool): Play classic Hangman online for free across Animals, Countries, Technology, Food, and Sports with physical or on-screen keyboard controls.
-- [Word Ladder Solver & Game](https://wordkitapp.com/wordladder-tool): Find the shortest Word Ladder bridge between any two equal-length words (like COLD → WARM or LOVE → HATE) using Breadth-First Search, or play it yourself.
+- [Daily 5-Letter Word Game](https://wordkitapp.com/wordleplay-tool): Guess the hidden five-letter word in six tries. A new everyday word each day, unlimited practice rounds and good pairs of opening words.
+- [Free Mini Crossword Puzzle](https://wordkitapp.com/crossword-tool): Play free 5×5 mini crosswords on your phone or computer. 30 original puzzles with everyday words, a different one first each day.
+- [Online Word Search Generator](https://wordkitapp.com/wordsearch-tool): Find ten hidden words in a 12×12 grid. Choose animals, countries, sports, fruits or colors, with a new grid every time and tips for searching faster.
+- [Play Hangman Online](https://wordkitapp.com/hangman-tool): Play hangman online with 125 words across five topics. Includes which letters to guess first for short, medium and long words.
+- [Word Ladder Solver & Game](https://wordkitapp.com/wordladder-tool): Turn one word into another by changing one letter at a time. Find the shortest route or build your own, with classic ladders to try.
 
 ## Static Reference Word-List Tables
 - [All 107 Official 2-Letter Scrabble Words](https://wordkitapp.com/2-letter-scrabble-words): Complete reference table of all 107 valid 2-letter Scrabble words (AA to ZA, including QI, XI, XU, JO, OK, EW) with exact point values and definitions.
@@ -31,5 +31,13 @@
 - [Words Without Vowels](https://wordkitapp.com/words-without-vowels): 119 valid words with no A, E, I, O or U, from HMM and NTH to RHYTHMS, including 20 with no Y either. With Scrabble points and meanings.
 - [The 200 Most Likely 7-Letter Bingo Words](https://wordkitapp.com/7-letter-bingo-words): Which 7-letter words are you most likely to draw in Scrabble? We ranked all 23,067 in our tournament list by tile odds. Learn these 200 bingos first.
 
-## Full Lexicon Guide & Rules
-- [Complete Word Lists & Rules Compendium](https://wordkitapp.com/llms-full.txt)
+## Guides
+- [How to Get Better at Scrabble](https://wordkitapp.com/how-to-get-better-at-scrabble): Seven habits that raise your Scrabble score, in the order worth learning them, with the hooks and letter sets that come up most.
+- [Wordle Strategy: What the Numbers Say](https://wordkitapp.com/wordle-strategy-guide): We tested popular first words on 829 everyday words. See which ones work, which letters go where, and how to escape the _IGHT trap.
+- [Spelling Bee Tips: How to Find More Words](https://wordkitapp.com/spelling-bee-tips): How to find more words in a seven-letter honeycomb puzzle: the endings behind most pangrams, words that use a letter twice, and a method to follow.
+- [How to Solve Anagram Clues in Cryptic Crosswords](https://wordkitapp.com/how-to-solve-cryptic-anagrams): A beginner's guide to anagram clues in cryptic crosswords: how to spot them, where the letters hide, and six clues solved step by step.
+- [How to Solve Mini Crosswords Faster](https://wordkitapp.com/mini-crossword-tips): Practical tips for 5×5 mini crosswords: which clues to answer first, how clues give away tense and number, and how to get faster.
+- [How to Find Better Rhymes for Songs and Poems](https://wordkitapp.com/how-to-find-better-rhymes): Why perfect rhymes can sound flat, how near rhymes work, which consonants belong together, and a way to write lines that don't feel forced.
+
+## More detail
+- [Word lists and tool notes in one file](https://wordkitapp.com/llms-full.txt)

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Spelling Bee Solver — Pangrams & Genius Rank | WordKit</title>
-<meta name="description" content="Enter the 7 Spelling Bee letters and mandatory center letter to find all valid 4+ letter words, +7 bonus Pangrams, and the 70% Genius point target.">
+<meta name="description" content="Enter seven letters and the middle one to find every word and pangram, with points and ranks explained and tips for finding more yourself.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/spellingbee-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Spelling Bee Solver — Pangrams & Genius Rank | WordKit">
-<meta property="og:description" content="Enter the 7 Spelling Bee letters and mandatory center letter to find all valid 4+ letter words, +7 bonus Pangrams, and the 70% Genius point target.">
+<meta property="og:description" content="Enter seven letters and the middle one to find every word and pangram, with points and ranks explained and tips for finding more yourself.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/spellingbee-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Spelling Bee Solver — Pangrams & Genius Rank | WordKit">
-<meta name="twitter:description" content="Enter the 7 Spelling Bee letters and mandatory center letter to find all valid 4+ letter words, +7 bonus Pangrams, and the 70% Genius point target.">
+<meta name="twitter:description" content="Enter seven letters and the middle one to find every word and pangram, with points and ranks explained and tips for finding more yourself.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@id": "https://wordkitapp.com/spellingbee-tool#app",
       "name": "Spelling Bee Solver & Pangram Finder",
       "url": "https://wordkitapp.com/spellingbee-tool",
-      "description": "Enter the 7 Spelling Bee letters and mandatory center letter to find all valid 4+ letter words, +7 bonus Pangrams, and the 70% Genius point target.",
+      "description": "Enter seven letters and the middle one to find every word and pangram, with points and ranks explained and tips for finding more yourself.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -54,7 +54,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -78,34 +78,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why doesn't the letter 'S' ever appear in NYT Spelling Bee?",
+          "name": "How is it scored?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Puzzle editors exclude the letter S so players cannot trivially pluralize dozens of nouns or conjugate third-person verbs."
+            "text": "A four-letter word is worth 1 point. Longer words score 1 point per letter, and a pangram earns 7 extra."
           }
         },
         {
           "@type": "Question",
-          "name": "Can a puzzle have more than one Pangram?",
+          "name": "Can I use a letter twice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! Many 7-letter honeycombs contain 2 to 5 distinct pangrams (including 8- or 9-letter pangrams that repeat vowels)."
+            "text": "Yes, as often as you like. That's the main difference from Scrabble."
           }
         },
         {
           "@type": "Question",
-          "name": "Can letters be used more than once in the same word?",
+          "name": "Why is there never an S?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—unlike Scrabble or Anagrams, a single honeycomb letter like 'E' or 'N' can appear two or three times in a word (e.g., NINETEEN)."
+            "text": "It would be too easy: almost every noun and verb could be found twice, with and without the S."
           }
         },
         {
           "@type": "Question",
-          "name": "Which prefixes and suffixes unlock the fastest points?",
+          "name": "Can there be more than one pangram?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Look for UN-, RE-, IN-, NON-, OUT- prefixes and -ING, -ED, -ER, -TION, -ABLE, -LESS, -NESS suffixes whenever those letters are in the hive."
+            "text": "Yes. Plenty of puzzles have two or three."
           }
         }
       ]
@@ -116,7 +116,7 @@
 </head>
 <body data-tool-id="spellingbee" data-dict-src="/wk-dict.js?v=47a93558a4">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -126,6 +126,7 @@
     <a href="/spellingbee-tool" class="nav-btn on">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -148,6 +149,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +168,7 @@
     <div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Spelling Bee Solver</h1>
-        <p class="tool-desc">Finds every 4+ letter word built strictly from your 7 letters that includes the mandatory center letter—highlighting <strong>Pangrams</strong> first.</p>
+        <p class="tool-desc">Finds every word of four or more letters that uses only your seven letters and includes the middle one.</p>
         <div style="display:grid;grid-template-columns:1.4fr .8fr;gap:1rem;margin-bottom:1rem">
           <div>
             <label class="field-label" for="bee-all">All 7 Honeycomb Letters</label>
@@ -195,38 +197,33 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Spelling Bee Solver & Pangram Finder Works</h2>
-      <p>In a 7-letter honeycomb Spelling Bee puzzle, letters may be reused an unlimited number of times per word (unlike Scrabble), provided every word has at least 4 letters, contains the center letter, and uses no outside letters.</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>Score(w) = (1 if |w|=4 else |w|) + (7 if unique_chars(w) = 7 else 0)   |   Genius ≈ 0.70 × MaxScore</code>
-        <div class="formula-example">Worked example: With letters A-E-I-L-N-R-T and center R, RETRAIN uses 6 unique letters (7 pts), while LATRINE / TRILINEAR use all 7 unique letters for a +7 Pangram bonus!</div>
+      <h2>About this tool</h2>
+      <p>Enter the seven letters of the puzzle and the one in the middle. The solver finds every word of four or more letters that uses only those letters and includes the middle one. Letters can be used more than once.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>With A, E, I, L, N, R, T and R in the middle, LATRINE uses all seven letters, so it's a pangram. RETRAIN also has seven letters, but it uses R twice and has no L, so it isn't.</p>
       </div>
-
-      <h2>Spelling Bee Rank Thresholds (% of Total Available Points)</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Rank Title</th><th>% of Total Points</th><th>Rank Title</th><th>% of Total Points</th></tr></thead>
-          <tbody>
-            <tr><td>Beginner / Good Start</td><td>0% / 2%</td><td>Solid / Nice</td><td>15% / 25%</td></tr>
-<tr><td>Moving Up / Good</td><td>5% / 8%</td><td>Great / Amazing</td><td>40% / 50%</td></tr>
-<tr><td>Genius</td><td>70% of max points</td><td>Queen Bee (100%)</td><td>100% (every valid word)</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to use it</h2>
+      <ol><li>Type all seven letters, then the middle letter.</li><li>Press Solve Honeycomb. Pangrams are shown first, then the other words by length.</li><li>If you only want a nudge, look at how many words there are of each length and stop there.</li></ol>
+      <h2>Why our list is longer than the puzzle's</h2>
+      <p>Newspaper puzzles leave out words their editor finds too rare. We show every tournament word that fits, so expect extra words here that the puzzle won't accept. For the same reason, our estimate for the Genius rank will usually be higher than the real one.</p>
+      <h2>Where pangrams come from</h2>
+      <p>Without an S, 7,980 different sets of seven letters have at least one pangram on our list, and 36% have more than one. The richest set is A, E, G, I, N, R, T, with 50. The endings to look for are clear: 15% of these pangrams end in ED and 14% end in ING.</p>
+      <h2>Ranks by share of the points</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Rank</th><th>Share of all points</th><th>Rank</th><th>Share of all points</th></tr></thead><tbody><tr><td>Good Start</td><td>2%</td><td>Nice</td><td>25%</td></tr><tr><td>Moving Up</td><td>5%</td><td>Great</td><td>40%</td></tr><tr><td>Good</td><td>8%</td><td>Amazing</td><td>50%</td></tr><tr><td>Solid</td><td>15%</td><td>Genius</td><td>70%</td></tr></tbody></table></div>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why doesn't the letter 'S' ever appear in NYT Spelling Bee?</summary><p>Puzzle editors exclude the letter S so players cannot trivially pluralize dozens of nouns or conjugate third-person verbs.</p></details>
-<details class="faq-details"><summary>Can a puzzle have more than one Pangram?</summary><p>Yes! Many 7-letter honeycombs contain 2 to 5 distinct pangrams (including 8- or 9-letter pangrams that repeat vowels).</p></details>
-<details class="faq-details"><summary>Can letters be used more than once in the same word?</summary><p>Yes—unlike Scrabble or Anagrams, a single honeycomb letter like 'E' or 'N' can appear two or three times in a word (e.g., NINETEEN).</p></details>
-<details class="faq-details"><summary>Which prefixes and suffixes unlock the fastest points?</summary><p>Look for UN-, RE-, IN-, NON-, OUT- prefixes and -ING, -ED, -ER, -TION, -ABLE, -LESS, -NESS suffixes whenever those letters are in the hive.</p></details>
+        <details class="faq-details" open><summary>How is it scored?</summary><p>A four-letter word is worth 1 point. Longer words score 1 point per letter, and a pangram earns 7 extra.</p></details>
+<details class="faq-details"><summary>Can I use a letter twice?</summary><p>Yes, as often as you like. That's the main difference from Scrabble.</p></details>
+<details class="faq-details"><summary>Why is there never an S?</summary><p>It would be too easy: almost every noun and verb could be found twice, with and without the S.</p></details>
+<details class="faq-details"><summary>Can there be more than one pangram?</summary><p>Yes. Plenty of puzzles have two or three.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> ENABLE tournament word list (172,646 words); honeycomb set-membership & pangram scoring</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> ENABLE tournament list (172,646 words). Not connected to any newspaper's puzzle.</span>
       </div>
+      <p class="more-lists">Read next: <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a> · <a href="/unscramble-tool">Word Unscrambler</a> · <a href="/anagram-tool">Anagram Finder</a> · <a href="/rhyme-tool">Rhyme Finder & Songwriting Dictionary</a></p>
     </div>
   </article>
 </main>
@@ -234,7 +231,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -255,16 +252,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

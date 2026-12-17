@@ -1,6 +1,7 @@
 # Store listings
 
 Google Play: both apps (1.0.0, versionCode 7, 177 countries and regions plus rest of world) sent for public review on 8 December 2026; store pictures not labelled as AI (owner's decision).
+WordKit was published on 15 December 2026. CalcHive was rejected that day over its Financial features answer (see declarations.md) and sent again the same day, with no new build.
 App Store: saved as drafts, not sent for review.
 Play contact details (support@oryxenlabs.com and each website, no phone) were published on 2026-12-08.
 

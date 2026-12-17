@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Anagram Finder — Exact Full-Length Anagram Solver | WordKit</title>
-<meta name="description" content="Find all exact anagrams that use every letter of your input word once. Ideal for cryptic crosswords, Scrabble 7-letter Bingos, and word puzzles.">
+<meta name="description" content="Find every word made from exactly the same letters as yours. Handy for cryptic crosswords, with the biggest anagram families and how common anagrams are.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/anagram-tool">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="Anagram Finder — Exact Full-Length Anagram Solver | WordKit">
-<meta property="og:description" content="Find all exact anagrams that use every letter of your input word once. Ideal for cryptic crosswords, Scrabble 7-letter Bingos, and word puzzles.">
+<meta property="og:description" content="Find every word made from exactly the same letters as yours. Handy for cryptic crosswords, with the biggest anagram families and how common anagrams are.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/anagram-tool">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Anagram Finder — Exact Full-Length Anagram Solver | WordKit">
-<meta name="twitter:description" content="Find all exact anagrams that use every letter of your input word once. Ideal for cryptic crosswords, Scrabble 7-letter Bingos, and word puzzles.">
+<meta name="twitter:description" content="Find every word made from exactly the same letters as yours. Handy for cryptic crosswords, with the biggest anagram families and how common anagrams are.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,7 +40,7 @@
       "@id": "https://wordkitapp.com/anagram-tool#app",
       "name": "Anagram Finder",
       "url": "https://wordkitapp.com/anagram-tool",
-      "description": "Find all exact anagrams that use every letter of your input word once. Ideal for cryptic crosswords, Scrabble 7-letter Bingos, and word puzzles.",
+      "description": "Find every word made from exactly the same letters as yours. Handy for cryptic crosswords, with the biggest anagram families and how common anagrams are.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -54,7 +54,7 @@
         "name": "Oryxen Labs",
         "url": "https://oryxenlabs.com"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-17"
     },
     {
       "@type": "BreadcrumbList",
@@ -78,34 +78,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is an 'alphagram'?",
+          "name": "Does an anagram have to be a real word?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An alphagram is a word's letters arranged in alphabetical order (e.g., LISTEN → EILNST). Competitive word players study alphagrams so they can spot all anagrams from a single mental key."
+            "text": "For games and crosswords, yes. This tool only shows words that are on our list."
           }
         },
         {
           "@type": "Question",
-          "name": "How do cryptic crosswords clue anagrams?",
+          "name": "Can it find anagrams of a phrase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cryptic clues pair the fodder letters with an 'anagram indicator' verb or adjective such as 'broken', 'confused', 'wild', 'rearranged', or 'dancing'."
+            "text": "It finds single words only. You can type a phrase without spaces, up to 12 letters, and it looks for one word that uses them all."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Anagram Finder support a '?' blank tile?",
+          "name": "Why did my word return nothing?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes! Entering 6 letters plus '?' (e.g., LISTEN?) finds all 7-letter words you can form using those 6 letters plus any wildcard letter."
+            "text": "Many words simply have no partner. Try the Word Unscrambler to see shorter words made from the same letters."
           }
         },
         {
           "@type": "Question",
-          "name": "Why did my word return zero anagrams?",
+          "name": "What is an alphagram?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Many English words have unique letter combinations with no same-length permutation; use Word Unscrambler to find shorter sub-words instead."
+            "text": "It's a word's letters in alphabetical order. The alphagram of TRACE is ACERT. Two words are anagrams when their alphagrams match."
           }
         }
       ]
@@ -116,7 +116,7 @@
 </head>
 <body data-tool-id="anagram" data-dict-src="/wk-dict.js?v=47a93558a4">
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn on">Anagram</a>
@@ -126,6 +126,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -148,6 +149,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -166,7 +168,7 @@
     <div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Anagram Finder</h1>
-        <p class="tool-desc">Finds strict anagrams—words of the exact same length using every letter (and optional <code>?</code> wildcard) once.</p>
+        <p class="tool-desc">Finds words of the same length that use every one of your letters once. Use <code>?</code> for an unknown letter.</p>
         <div class="input-row">
           <input class="wk-input" id="anagram-input" aria-label="Word to anagram" placeholder="Enter a word e.g. LISTEN" maxlength="12">
           <button type="button" class="wk-btn" onclick="doAnagram()">Find Anagrams</button>
@@ -190,39 +192,33 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the Anagram Finder Works</h2>
-      <p>An anagram is a strict letter permutation where every character of the source word is reused exactly once to form a distinct valid word of identical length—a staple of British cryptic crosswords and 7-tile Scrabble Bingos.</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>Anagram(A, B) ⟺ length(A) = length(B) ∧ sort(A) = sort(B) ∧ A ≠ B</code>
-        <div class="formula-example">Worked example: Sorting the letters of LISTEN gives canonical alphagram EILNST, which maps to ENLIST, INLETS, SILENT, and TINSEL.</div>
+      <h2>About this tool</h2>
+      <p>An anagram uses every letter of one word to make another. LISTEN and SILENT are anagrams; LISTEN and LENT aren't, because letters are left over. Type a word here to see every word on our list with exactly the same letters.</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">Good to know</div>
+        <p>LISTEN rearranges into ELINTS, ENLIST, INLETS, SILENT, TINSEL. Put the letters of each in alphabetical order and you get the same thing every time: EILNST. That's how you can check an anagram by hand.</p>
       </div>
-
-      <h2>Famous Multi-Word Alphagram Families in English</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr><th>Alphagram (Sorted)</th><th>Length</th><th>Valid English Anagrams</th></tr></thead>
-          <tbody>
-            <tr><td>AEPRS</td><td>5 letters</td><td>APERS, ASPER, PARES, PEARS, RAEPS, REAPS, SPARE, SPEAR</td></tr>
-<tr><td>ACERT</td><td>5 letters</td><td>CARET, CARTE, CATER, CRATE, REACT, TRACE</td></tr>
-<tr><td>EILNST</td><td>6 letters</td><td>ENLIST, INLETS, LISTEN, SILENT, TINSEL</td></tr>
-<tr><td>AEINRST</td><td>7 letters</td><td>ANTSIER, NASTIER, RATINES, RETAINS, RETSINA, STAINER, STEARIN</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>How to use it</h2>
+      <ol><li>Type a word or a set of letters, up to 12.</li><li>Press Find Anagrams. Only words of the same length appear.</li><li>Add a question mark for an unknown letter. <strong>LISTEN?</strong> finds seven-letter words that contain all of LISTEN plus one more letter.</li></ol>
+      <h2>How common are anagrams?</h2>
+      <p>More common than most people expect, at least for short words. We counted how many words on our tournament list have at least one anagram partner:</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Word length</th><th>Share with an anagram</th></tr></thead><tbody><tr><td>5 letters</td><td>44%</td></tr><tr><td>6 letters</td><td>36%</td></tr><tr><td>7 letters</td><td>28%</td></tr><tr><td>8 letters</td><td>19%</td></tr></tbody></table></div><p>The longer the word, the less likely it has a partner. So if your eight-letter word finds nothing, that's normal.</p>
+      <h2>Some of the biggest anagram families</h2>
+      <p>These sets of letters each make at least seven words on our tournament list.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Letters</th><th>Words they make</th></tr></thead><tbody><tr><td>AELST</td><td>LEAST, SETAL, SLATE, STALE, STEAL, STELA, TAELS, TALES, TEALS, TESLA</td></tr><tr><td>AELRST</td><td>ALERTS, ALTERS, ARTELS, ESTRAL, LASTER, RATELS, SALTER, SLATER, STALER, STELAR, TALERS</td></tr><tr><td>AEINRST</td><td>ANESTRI, ANTSIER, NASTIER, RATINES, RETAINS, RETINAS, RETSINA, STAINER, STEARIN</td></tr><tr><td>AEGINRST</td><td>ANGRIEST, ASTRINGE, GANISTER, GANTRIES, GRANITES, INGRATES, RANGIEST</td></tr></tbody></table></div>
+      <h2>Anagrams in cryptic crosswords</h2>
+      <p>A cryptic clue often hides an anagram behind a word that suggests mixing or damage, such as <em>broken</em>, <em>wild</em>, <em>cooked</em> or <em>confused</em>. In “Wild cat or film performer (5)”, <em>wild</em> tells you to rearrange CAT OR, and <em>film performer</em> is the meaning: ACTOR. Our <a href="/how-to-solve-cryptic-anagrams">guide to cryptic anagrams</a> goes through more examples.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>What is an 'alphagram'?</summary><p>An alphagram is a word's letters arranged in alphabetical order (e.g., LISTEN → EILNST). Competitive word players study alphagrams so they can spot all anagrams from a single mental key.</p></details>
-<details class="faq-details"><summary>How do cryptic crosswords clue anagrams?</summary><p>Cryptic clues pair the fodder letters with an 'anagram indicator' verb or adjective such as 'broken', 'confused', 'wild', 'rearranged', or 'dancing'.</p></details>
-<details class="faq-details"><summary>Does Anagram Finder support a '?' blank tile?</summary><p>Yes! Entering 6 letters plus '?' (e.g., LISTEN?) finds all 7-letter words you can form using those 6 letters plus any wildcard letter.</p></details>
-<details class="faq-details"><summary>Why did my word return zero anagrams?</summary><p>Many English words have unique letter combinations with no same-length permutation; use Word Unscrambler to find shorter sub-words instead.</p></details>
+        <details class="faq-details" open><summary>Does an anagram have to be a real word?</summary><p>For games and crosswords, yes. This tool only shows words that are on our list.</p></details>
+<details class="faq-details"><summary>Can it find anagrams of a phrase?</summary><p>It finds single words only. You can type a phrase without spaces, up to 12 letters, and it looks for one word that uses them all.</p></details>
+<details class="faq-details"><summary>Why did my word return nothing?</summary><p>Many words simply have no partner. Try the Word Unscrambler to see shorter words made from the same letters.</p></details>
+<details class="faq-details"><summary>What is an alphagram?</summary><p>It's a word's letters in alphabetical order. The alphagram of TRACE is ACERT. Two words are anagrams when their alphagrams match.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> Canonical Alphagram Indexing & Lexicon Permutation Lookup</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> Compares your letters with our full 329,598-word list. The counts above use the 172,646-word tournament list.</span>
       </div>
+      <p class="more-lists">Read next: <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a> · <a href="/unscramble-tool">Word Unscrambler</a> · <a href="/rhyme-tool">Rhyme Finder & Songwriting Dictionary</a> · <a href="/wordle-tool">Wordle Helper & Solver</a></p>
     </div>
   </article>
 </main>
@@ -230,7 +226,7 @@
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -251,16 +247,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

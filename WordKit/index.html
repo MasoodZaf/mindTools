@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>WordKit — Word Unscrambler, Wordle Helper & Word Games</title>
-<meta name="description" content="Free, fast word game toolkit: Word Unscrambler, Anagram Finder, Rhyme Dictionary, Wordle Helper, Scrabble Solver, 5×5 Mini Crossword, and Daily Word.">
+<meta name="description" content="Free word tools and games: unscramble letters, find anagrams and rhymes, get help with Wordle and Scrabble, and play a daily word and mini crosswords.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://wordkitapp.com/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="WordKit">
 <meta property="og:title" content="WordKit — Word Unscrambler, Wordle Helper & Word Games">
-<meta property="og:description" content="Free, fast word game toolkit: Word Unscrambler, Anagram Finder, Rhyme Dictionary, Wordle Helper, Scrabble Solver, 5×5 Mini Crossword, and Daily Word.">
+<meta property="og:description" content="Free word tools and games: unscramble letters, find anagrams and rhymes, get help with Wordle and Scrabble, and play a daily word and mini crosswords.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordkitapp.com/">
 <meta property="og:image" content="https://wordkitapp.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WordKit — Word Unscrambler, Wordle Helper & Word Games">
-<meta name="twitter:description" content="Free, fast word game toolkit: Word Unscrambler, Anagram Finder, Rhyme Dictionary, Wordle Helper, Scrabble Solver, 5×5 Mini Crossword, and Daily Word.">
+<meta name="twitter:description" content="Free word tools and games: unscramble letters, find anagrams and rhymes, get help with Wordle and Scrabble, and play a daily word and mini crosswords.">
 <meta name="twitter:image" content="https://wordkitapp.com/og-image.png">
 <meta name="twitter:image:alt" content="WordKit — free word game toolkit: unscrambler, anagram finder, Wordle helper, Scrabble finder and daily word game">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,7 +50,7 @@
       "publisher": {
         "@id": "https://oryxenlabs.com/#organization"
       },
-      "description": "Suite of 12 free word solvers & browser word games plus tournament Scrabble & Wordle reference lists."
+      "description": "Free word tools, games, word lists and guides."
     },
     {
       "@type": "ItemList",
@@ -203,7 +203,7 @@
 </head>
 <body>
 <nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">330K Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">330K words</span></a>
   <div class="nav-links">
     <a href="/unscramble-tool" class="nav-btn">Unscramble</a>
     <a href="/anagram-tool" class="nav-btn">Anagram</a>
@@ -213,6 +213,7 @@
     <a href="/spellingbee-tool" class="nav-btn">Spelling Bee</a>
     <a href="/crossword-tool" class="nav-btn">Crossword</a>
     <a href="/wordleplay-tool" class="nav-btn">Daily Word</a>
+    <a href="/guides" class="nav-btn">Guides</a>
   </div>
   <div class="nav-actions">
     <button type="button" id="wk-theme-btn" class="theme-toggle" onclick="toggleWKTheme()">☀ Light</button>
@@ -235,6 +236,7 @@
     <a href="/wordladder-tool">Word Ladder Solver & Game</a>
     <a href="/2-letter-scrabble-words">2-Letter Words</a>
     <a href="/q-without-u-words">Q Without U</a>
+    <a href="/guides">Guides</a>
   </div>
 </div>
 <div class="subbar">
@@ -245,9 +247,9 @@
 </div>
 <main id="home-view">
   <section class="hero">
-    <div class="hero-eyebrow">329,598-Word Clean Lexicon · Zero Signup · Instant Solvers</div>
+    <div class="hero-eyebrow">329,598 words · Free · No sign-up</div>
     <h1>The word<br>toolkit for<br><em>every game</em></h1>
-    <p class="hero-sub">Unscramble blank-tile racks, solve tricky duplicate-letter Wordles, find phonetic rhymes, and play crisp 5×5 Mini Crosswords—all in one fast workspace.</p>
+    <p class="hero-sub">Unscramble letters, find rhymes and anagrams, get unstuck on today's puzzle, or play a quick game of your own.</p>
     <div class="tool-pills">
       <a href="/unscramble-tool" class="tool-pill">Word Unscrambler</a>
       <a href="/anagram-tool" class="tool-pill">Anagram Finder</a>
@@ -269,7 +271,7 @@
         <div id="wotd-ex" style="font-size:13px;color:var(--ink3);font-style:italic;line-height:1.55">"The desert wildflowers are ephemeral, blooming for just a few days after rain."</div>
       </div>
       <div>
-        <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Daily Lexicon Trivia</div>
+        <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Daily Word Trivia</div>
         <div id="wk-daily-q" style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:.75rem;line-height:1.5"></div>
         <div id="wk-daily-opts" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
@@ -296,63 +298,63 @@
     <div class="wk-cards-grid" id="wk-ht-tools">
       <div class="wk-card-wrap">
         <a class="wk-card" href="/unscramble-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent)">Unscrambler · Wildcards</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent)">Unscramble · Blanks</div>
           <div class="wk-card-title">Word Unscrambler</div>
-          <div class="wk-card-desc">Enter up to 15 jumbled rack letters (plus ? blank tiles) to reveal every legal word ranked by length and Scrabble points.</div>
+          <div class="wk-card-desc">Type up to 15 jumbled letters, with ? for a blank, and see every word they make.</div>
           <div class="wk-card-cta" style="color:var(--accent)">Try: AELRST →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="unscramble" aria-label="Pin Word Unscrambler" onclick="wkTogglePin('unscramble',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/anagram-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent2)">Exact Permutation</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent2)">Uses every letter</div>
           <div class="wk-card-title">Anagram Finder</div>
-          <div class="wk-card-desc">Find every exact full-length anagram that rearranges all letters of your word—LISTEN → SILENT, ENLIST, TINSEL.</div>
+          <div class="wk-card-desc">Find words that use every letter of yours: LISTEN gives SILENT, ENLIST and TINSEL.</div>
           <div class="wk-card-cta" style="color:var(--accent2)">Try: LISTEN →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="anagram" aria-label="Pin Anagram Finder" onclick="wkTogglePin('anagram',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/rhyme-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent3)">Phonetic · Slant Rhymes</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent3)">Perfect · Near · Slant</div>
           <div class="wk-card-title">Rhyme Finder & Songwriting Dictionary</div>
-          <div class="wk-card-desc">Find phonetic perfect rhymes, near vowel-family rhymes, and slant consonance rhymes for poetry, lyrics, and hip-hop.</div>
+          <div class="wk-card-desc">Find perfect, near and slant rhymes for songs, poems and rap.</div>
           <div class="wk-card-cta" style="color:var(--accent3)">Try: NIGHT →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="rhyme" aria-label="Pin Rhyme Finder & Songwriting Dictionary" onclick="wkTogglePin('rhyme',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/wordle-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent)">Tile Constraint Solver</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent)">Match the colors</div>
           <div class="wk-card-title">Wordle Helper & Solver</div>
-          <div class="wk-card-desc">Enter your 5-letter guesses and click tiles to match Green, Yellow, and Grey clues—handles tricky duplicate letters accurately.</div>
+          <div class="wk-card-desc">Enter your guesses, set the tile colors and see which words still fit.</div>
           <div class="wk-card-cta" style="color:var(--accent)">Solve today →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="wordle" aria-label="Pin Wordle Helper & Solver" onclick="wkTogglePin('wordle',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/scrabble-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent2)">Blank-Aware · +50 Bingo</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent2)">Scores · Blanks · +50</div>
           <div class="wk-card-title">Scrabble Word Finder & Rack Calculator</div>
-          <div class="wk-card-desc">Rank your highest-scoring Scrabble plays with accurate 0-pt blank tile math and automatic +50 Bingo detection.</div>
+          <div class="wk-card-desc">See every word your rack can make, highest score first.</div>
           <div class="wk-card-cta" style="color:var(--accent2)">Try: QUARTZ? →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="scrabble" aria-label="Pin Scrabble Word Finder & Rack Calculator" onclick="wkTogglePin('scrabble',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/spellingbee-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent3)">7-Letter Honeycomb</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent3)">Seven letters</div>
           <div class="wk-card-title">Spelling Bee Solver & Pangram Finder</div>
-          <div class="wk-card-desc">Enter your 7 honeycomb letters and center letter to find every 4+ letter word, Pangram (+7 bonus), and Genius score threshold.</div>
+          <div class="wk-card-desc">Find every word and pangram in a seven-letter honeycomb.</div>
           <div class="wk-card-cta" style="color:var(--accent3)">Find Pangrams →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="spellingbee" aria-label="Pin Spelling Bee Solver & Pangram Finder" onclick="wkTogglePin('spellingbee',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/random-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent)">Prompts · Charades</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent)">Games · Prompts</div>
           <div class="wk-card-title">Random Word Generator</div>
-          <div class="wk-card-desc">Generate unbiased Fisher-Yates random word sets filtered by length, starting letters, or high Scrabble value.</div>
+          <div class="wk-card-desc">Draw random words by length or first letter for games, lessons and writing.</div>
           <div class="wk-card-cta" style="color:var(--accent)">Generate Words →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="random" aria-label="Pin Random Word Generator" onclick="wkTogglePin('random',event)">★</button>
@@ -362,45 +364,45 @@
     <div class="wk-cards-grid" style="display:none" id="wk-ht-games">
       <div class="wk-card-wrap">
         <a class="wk-card" href="/wordleplay-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent)">Game · Daily + Unlimited</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent)">Game · New each day</div>
           <div class="wk-card-title">Daily 5-Letter Word Game</div>
-          <div class="wk-card-desc">Guess today's shared 5-letter secret word in 6 tries—then switch to Practice Mode for unlimited rounds.</div>
+          <div class="wk-card-desc">Guess the hidden five-letter word in six tries. New word each day.</div>
           <div class="wk-card-cta" style="color:var(--accent)">Play today →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="wordleplay" aria-label="Pin Daily 5-Letter Word Game" onclick="wkTogglePin('wordleplay',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/crossword-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent2)">Game · 5×5 NYT-Mini Style</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent2)">Game · 5×5</div>
           <div class="wk-card-title">Free Mini Crossword Puzzle</div>
-          <div class="wk-card-desc">Solve crisp 5×5 mini crosswords where every single Across and Down square interlocks cleanly—works on desktop & mobile.</div>
+          <div class="wk-card-desc">Ten quick clues on a 5×5 grid, with a different puzzle first each day.</div>
           <div class="wk-card-cta" style="color:var(--accent2)">Play Mini →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="crossword" aria-label="Pin Free Mini Crossword Puzzle" onclick="wkTogglePin('crossword',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/wordsearch-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent3)">Game · 5 Themes · Drag/Tap</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent3)">Game · 5 themes</div>
           <div class="wk-card-title">Online Word Search Generator</div>
-          <div class="wk-card-desc">Drag or tap across a fresh 12×12 letter grid to find 10 hidden words horizontally, vertically, diagonally, and backward.</div>
+          <div class="wk-card-desc">Find ten hidden words in a 12×12 grid. A new grid every time.</div>
           <div class="wk-card-cta" style="color:var(--accent3)">Start searching →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="wordsearch" aria-label="Pin Online Word Search Generator" onclick="wkTogglePin('wordsearch',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/hangman-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent)">Game · 5 Categories</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent)">Game · 5 topics</div>
           <div class="wk-card-title">Play Hangman Online</div>
-          <div class="wk-card-desc">Deduce the secret themed word one letter at a time before 6 wrong guesses complete the drawing.</div>
+          <div class="wk-card-desc">Guess the word one letter at a time before the drawing is finished.</div>
           <div class="wk-card-cta" style="color:var(--accent)">Play Hangman →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="hangman" aria-label="Pin Play Hangman Online" onclick="wkTogglePin('hangman',event)">★</button>
       </div>
 <div class="wk-card-wrap">
         <a class="wk-card" href="/wordladder-tool">
-          <div class="wk-card-eyebrow" style="color:var(--accent2)">Game + BFS Solver</div>
+          <div class="wk-card-eyebrow" style="color:var(--accent2)">Game and solver</div>
           <div class="wk-card-title">Word Ladder Solver & Game</div>
-          <div class="wk-card-desc">Morph one word into another changing 1 letter at a time—find the shortest mathematical path or play step-by-step.</div>
+          <div class="wk-card-desc">Turn one word into another, one letter at a time.</div>
           <div class="wk-card-cta" style="color:var(--accent2)">COLD → WARM →</div>
         </a>
         <button type="button" class="wk-home-card-pin" data-pin-id="wordladder" aria-label="Pin Word Ladder Solver & Game" onclick="wkTogglePin('wordladder',event)">★</button>
@@ -486,7 +488,7 @@
       <a class="wk-card" href="/wordleplay-tool">
         <div class="wk-card-eyebrow" style="color:var(--accent2)">Daily 5-Letter Puzzle</div>
         <div class="wk-card-title">Play Today's Daily Word</div>
-        <div class="wk-card-desc">Six tries to deduce today's shared 5-letter word—plus unlimited Practice Mode rounds.</div>
+        <div class="wk-card-desc">Six tries to find today's word, then as many practice rounds as you like.</div>
         <div class="wk-card-cta" style="color:var(--accent2)">Play now →</div>
       </a>
       <div class="wk-card" style="cursor:default">
@@ -495,13 +497,50 @@
         <div id="ht-wk-daily-opts" style="display:flex;flex-direction:column;gap:5px"></div>
       </div>
     </div>
+
+    <section class="home-guides" aria-labelledby="home-guides-title">
+      <h2 id="home-guides-title">Get better at word games</h2>
+      <p>Our guides explain the methods behind the tools. The figures in them are counted from our own word lists.</p>
+      <div class="wk-cards-grid">
+      <a class="wk-card" href="/how-to-get-better-at-scrabble">
+        <div class="wk-card-title">How to Get Better at Scrabble</div>
+        <div class="wk-card-desc">Seven habits that raise your Scrabble score, in the order worth learning them, with the hooks and letter sets that come up most.</div>
+        <div class="wk-card-cta" style="color:var(--accent)">Read the guide →</div>
+      </a>
+<a class="wk-card" href="/wordle-strategy-guide">
+        <div class="wk-card-title">Wordle Strategy: What the Numbers Say</div>
+        <div class="wk-card-desc">We tested popular first words on 829 everyday words. See which ones work, which letters go where, and how to escape the _IGHT trap.</div>
+        <div class="wk-card-cta" style="color:var(--accent)">Read the guide →</div>
+      </a>
+<a class="wk-card" href="/spelling-bee-tips">
+        <div class="wk-card-title">Spelling Bee Tips: How to Find More Words</div>
+        <div class="wk-card-desc">How to find more words in a seven-letter honeycomb puzzle: the endings behind most pangrams, words that use a letter twice, and a method to follow.</div>
+        <div class="wk-card-cta" style="color:var(--accent)">Read the guide →</div>
+      </a>
+<a class="wk-card" href="/how-to-solve-cryptic-anagrams">
+        <div class="wk-card-title">How to Solve Anagram Clues in Cryptic Crosswords</div>
+        <div class="wk-card-desc">A beginner's guide to anagram clues in cryptic crosswords: how to spot them, where the letters hide, and six clues solved step by step.</div>
+        <div class="wk-card-cta" style="color:var(--accent)">Read the guide →</div>
+      </a>
+<a class="wk-card" href="/mini-crossword-tips">
+        <div class="wk-card-title">How to Solve Mini Crosswords Faster</div>
+        <div class="wk-card-desc">Practical tips for 5×5 mini crosswords: which clues to answer first, how clues give away tense and number, and how to get faster.</div>
+        <div class="wk-card-cta" style="color:var(--accent)">Read the guide →</div>
+      </a>
+<a class="wk-card" href="/how-to-find-better-rhymes">
+        <div class="wk-card-title">How to Find Better Rhymes for Songs and Poems</div>
+        <div class="wk-card-desc">Why perfect rhymes can sound flat, how near rhymes work, which consonants belong together, and a way to write lines that don't feel forced.</div>
+        <div class="wk-card-cta" style="color:var(--accent)">Read the guide →</div>
+      </a>
+      </div>
+    </section>
   </div>
 </main>
 <footer>
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated 329,598-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -522,16 +561,31 @@
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+      <a href="/2-letter-scrabble-words">All 107 Official 2-Letter Scrabble Words</a>
+      <a href="/q-without-u-words">Q Without U Scrabble Words</a>
+      <a href="/5-letter-wordle-words">5-Letter Wordle Words & High-Frequency Bank</a>
+      <a href="/high-scoring-scrabble-words">High-Scoring Scrabble Words (J, Q, X, Z & K)</a>
+      <a href="/vowel-heavy-words">Vowel-Heavy Words (4+ Vowels) for Tile Dumps</a>
+      <a href="/3-letter-scrabble-words">3-Letter Scrabble Words</a>
+      <a href="/short-j-words">Short Scrabble Words with J</a>
+      <a href="/short-x-words">Short Scrabble Words with X</a>
+      <a href="/short-z-words">Short Scrabble Words with Z</a>
+      <a href="/words-without-vowels">Words Without Vowels</a>
+      <a href="/7-letter-bingo-words">The 200 Most Likely 7-Letter Bingo Words</a>
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+      <a href="/how-to-get-better-at-scrabble">How to Get Better at Scrabble</a>
+      <a href="/wordle-strategy-guide">Wordle Strategy: What the Numbers Say</a>
+      <a href="/spelling-bee-tips">Spelling Bee Tips: How to Find More Words</a>
+      <a href="/how-to-solve-cryptic-anagrams">How to Solve Anagram Clues in Cryptic Crosswords</a>
+      <a href="/mini-crossword-tips">How to Solve Mini Crosswords Faster</a>
+      <a href="/how-to-find-better-rhymes">How to Find Better Rhymes for Songs and Poems</a>
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>

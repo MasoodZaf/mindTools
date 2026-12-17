@@ -1952,3 +1952,17 @@ dialog.dict-modal::backdrop {
 .subbar:has(#wk-streak:empty):has(#wk-recent:empty) { display: none; }
 
 .more-lists a { color: var(--accent2); text-underline-offset: 3px; }
+
+/* Guides */
+.aeo-card h1 { font-family: var(--font-serif); font-size: clamp(26px, 4vw, 34px); line-height: 1.2; color: var(--ink); margin-bottom: 1rem; }
+.aeo-card ul, .aeo-card ol { padding-left: 1.35rem; margin: 0 0 1.25rem; }
+.aeo-card li { font-size: 15px; color: var(--ink2); line-height: 1.7; margin-bottom: 0.5rem; }
+.aeo-card li strong { color: var(--ink); }
+.aeo-card p a, .aeo-card li a, .prose-card a { color: var(--accent2); text-underline-offset: 3px; }
+.guide-top { padding-bottom: 0; }
+.guide-page { max-width: 860px; }
+.guide-note { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; }
+.aeo-card .guide-note { font-size: 13.5px; }
+.home-guides { margin-top: 2.5rem; }
+.home-guides h1, .home-guides h2 { font-family: var(--font-serif); color: var(--ink); margin-bottom: 0.5rem; }
+.home-guides > p { color: var(--ink2); line-height: 1.7; margin-bottom: 1.25rem; max-width: 70ch; }

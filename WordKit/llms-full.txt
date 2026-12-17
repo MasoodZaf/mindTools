@@ -8,98 +8,99 @@ AA (2pt: Rough basaltic volcanic lava), AB (4pt: Abdominal muscle), AD (3pt: Adv
 QI (11 pts: Vital life force in Chinese philosophy — #1 most-played Scrabble word), QIS (12 pts: Plural of qi), QAT (12 pts: Evergreen shrub chewed as a stimulant (also kat)), QATS (13 pts: Plural of qat), QADI (14 pts: Islamic civil judge), QADIS (15 pts: Plural of qadi), QAID (14 pts: Tribal chieftain or fortress commander), QAIDS (15 pts: Plural of qaid), QOPH (18 pts: 19th letter of the Hebrew alphabet), QOPHS (19 pts: Plural of qoph), QANAT (14 pts: Ancient gently sloping underground aqueduct), QANATS (15 pts: Plural of qanat), TRANQ (14 pts: Short for tranquilizer), TRANQS (15 pts: Plural of tranq), UMIAQ (16 pts: Open Inuit skin boat), UMIAQS (17 pts: Plural of umiaq), CINQ (15 pts: The number five on dice or cards), COQ (14 pts: Trimming of cock feathers), FAQIR (17 pts: Ascetic mendicant monk (also fakir)), FIQH (19 pts: Traditional Islamic jurisprudence), NIQAB (16 pts: Face veil leaving the eyes uncovered), SUQ (12 pts: Open-air Middle Eastern marketplace (souk)), TALAQ (14 pts: Traditional unilateral divorce), WAQF (19 pts: Charitable endowment under Islamic law), QIGONG (17 pts: Chinese system of breathing and meditative movement), QINTAR (15 pts: Monetary subunit of Albania (1/100 lek))
 
 ## Word Unscrambler (https://wordkitapp.com/unscramble-tool)
-- **Summary:** A word unscrambler tests every multiset subset of your input rack against our 329,598-word lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.
-- **Logic:** `Valid Play ⟺ ∀ char c: count(word, c) − count(rack, c) ≤ blanks_available`
-  - **Q: How do blank tiles (?) affect the score shown?** — WordKit subtracts the letter value of any character supplied by a '?' blank tile (since blank tiles score 0 points in Scrabble) and adds +50 points whenever all 7 rack tiles are played.
-  - **Q: What is the difference between Word Unscrambler and Anagram Finder?** — Word Unscrambler finds words of ALL lengths (2 letters up to your full rack), whereas Anagram Finder strictly finds words that rearrange 100% of the input letters.
-  - **Q: Are offensive words, brand names, and abbreviations filtered out?** — Yes—WordKit's 329,598-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms.
-  - **Q: Can I link directly to an unscrambled rack?** — Yes! Append ?q=YOURLETTERS (e.g., /unscramble-tool?q=planet) to share a pre-solved rack.
+- **Summary:** Type the letters you have and the unscrambler checks them against our list of 329,598 words. It shows every word you can build, from the longest down to two letters. You don't have to use all your letters, and each one can only be used as many times as you typed it.
+- **Good to know:** The letters A, E, L, R, S and T make 172 words: 15 with six letters, 37 with five, 61 with four, 44 with three and 15 with two. The six-letter ones include ALERTS, ALTERS, SLATER, STALER and TALERS.
+  - **Q: How do blank tiles work?** Type a question mark for each blank. The tool tries every letter in that spot, and the blank adds nothing to the score, as in Scrabble. Using seven or more tiles adds the 50-point bonus.
+  - **Q: What's the difference between this and the Anagram Finder?** The unscrambler shows words of every length. The Anagram Finder only shows words that use all your letters.
+  - **Q: Why is a word here that my game won't accept?** This tool uses our full list, which has American and British spellings and some rare words. For tile games, use the Scrabble Word Finder, which sticks to tournament words.
+  - **Q: Do you leave out offensive words?** We removed slurs and the strongest swear words. Some milder ones are still there, because tournament word lists accept them.
+  - **Q: Can I share a result?** Yes. Add ?q= and your letters to the address, for example /unscramble-tool?q=planet.
 
 ## Anagram Finder (https://wordkitapp.com/anagram-tool)
-- **Summary:** An anagram is a strict letter permutation where every character of the source word is reused exactly once to form a distinct valid word of identical length—a staple of British cryptic crosswords and 7-tile Scrabble Bingos.
-- **Logic:** `Anagram(A, B) ⟺ length(A) = length(B) ∧ sort(A) = sort(B) ∧ A ≠ B`
-  - **Q: What is an 'alphagram'?** — An alphagram is a word's letters arranged in alphabetical order (e.g., LISTEN → EILNST). Competitive word players study alphagrams so they can spot all anagrams from a single mental key.
-  - **Q: How do cryptic crosswords clue anagrams?** — Cryptic clues pair the fodder letters with an 'anagram indicator' verb or adjective such as 'broken', 'confused', 'wild', 'rearranged', or 'dancing'.
-  - **Q: Does Anagram Finder support a '?' blank tile?** — Yes! Entering 6 letters plus '?' (e.g., LISTEN?) finds all 7-letter words you can form using those 6 letters plus any wildcard letter.
-  - **Q: Why did my word return zero anagrams?** — Many English words have unique letter combinations with no same-length permutation; use Word Unscrambler to find shorter sub-words instead.
+- **Summary:** An anagram uses every letter of one word to make another. LISTEN and SILENT are anagrams; LISTEN and LENT aren't, because letters are left over. Type a word here to see every word on our list with exactly the same letters.
+- **Good to know:** LISTEN rearranges into ELINTS, ENLIST, INLETS, SILENT, TINSEL. Put the letters of each in alphabetical order and you get the same thing every time: EILNST. That's how you can check an anagram by hand.
+  - **Q: Does an anagram have to be a real word?** For games and crosswords, yes. This tool only shows words that are on our list.
+  - **Q: Can it find anagrams of a phrase?** It finds single words only. You can type a phrase without spaces, up to 12 letters, and it looks for one word that uses them all.
+  - **Q: Why did my word return nothing?** Many words simply have no partner. Try the Word Unscrambler to see shorter words made from the same letters.
+  - **Q: What is an alphagram?** It's a word's letters in alphabetical order. The alphagram of TRACE is ACERT. Two words are anagrams when their alphagrams match.
 
 ## Rhyme Finder & Songwriting Dictionary (https://wordkitapp.com/rhyme-tool)
-- **Summary:** A phonetic rhyming dictionary matches words by acoustic pronunciation (stressed vowel nucleus + coda consonants) rather than surface spelling—grouping 'rhyme', 'time', and 'climb' together while separating eye-rhymes like 'cough' and 'bough'.
-- **Logic:** `Perfect Rhyme ⟺ StressedNucleus(A) = StressedNucleus(B) ∧ Coda(A) = Coda(B) ∧ Onset(A) ≠ Onset(B)`
-  - **Q: Which English words famously have no exact perfect rhyme?** — Words such as 'orange', 'silver', 'purple', and 'month' lack common everyday single-word perfect rhymes—lyricists pair them with multi-word mosaic rhymes (e.g., 'orange / door hinge') or slant rhymes.
-  - **Q: How does WordKit find rhymes offline vs online?** — Online, WordKit queries CMU Pronouncing Dictionary phonetics via Datamuse and automatically falls back to its built-in vowel-digraph phonetic engine when offline.
-  - **Q: Why do modern songwriters prefer near rhymes over perfect rhymes?** — Perfect rhymes on common words ('love / above', 'fire / desire') can sound predictable; near rhymes ('love / enough', 'time / mind') multiply vocabulary options fivefold.
-  - **Q: What is an eye rhyme?** — Words that look identical in spelling at the end—such as 'move' and 'love' or 'wind' (breeze) and 'find'—but have different vowel sounds when spoken.
+- **Summary:** Rhymes depend on sound, not spelling. NIGHT rhymes with KITE though they share few letters, and COUGH doesn't rhyme with BOUGH though they end the same way. This tool looks words up by how they're pronounced and sorts the results into perfect, near and slant rhymes.
+- **Good to know:** Start with the word that's hardest to rhyme, then write the line before it. Choosing “orange” first and hunting for a rhyme afterwards is how songs get stuck.
+  - **Q: Which words have no rhyme?** ORANGE, SILVER, PURPLE and MONTH have no perfect rhyme in everyday English. Songwriters use near rhymes or split the sound over two words, as in “orange” and “door hinge”.
+  - **Q: Where do the rhymes come from?** On the website, the word you look up is sent to Datamuse, a free word service that uses a pronouncing dictionary. If it can't be reached, the tool works out likely rhymes from the spelling.
+  - **Q: Are near rhymes cheating?** No. Most modern songs use them, because they give you many more words to choose from and sound less predictable.
+  - **Q: Does accent matter?** Yes. The pronunciations are American. In some British accents, for example, CAUGHT and COURT rhyme, but you won't see them paired here.
 
 ## Wordle Helper & Solver (https://wordkitapp.com/wordle-tool)
-- **Summary:** A Wordle constraint solver filters 5-letter dictionary candidates against positional inclusion (Green), non-positional inclusion (Yellow), positional exclusion, and exact per-guess duplicate-letter cardinality bounds (Grey).
-- **Logic:** `If Guess has k Green/Yellow copies of c and ≥1 Grey copy of c ⟹ Answer contains EXACTLY k copies of c`
-  - **Q: How does Wordle score duplicate letters in a guess?** — Green matches lock first, then Yellow matches claim remaining unmatched copies left-to-right; any surplus copy of that letter in your guess turns Grey.
-  - **Q: Why are some result chips highlighted in gold?** — Highlighted chips belong to our curated everyday 5-letter vocabulary list (excluding obscure plurals ending in -S), making them far more likely to be official daily answers.
-  - **Q: Does NYT Wordle ever use 4-letter plurals ending in S (like CATS + S)?** — Standard curated Wordle answer lists avoid regular plural nouns ending in -S or -ES (though words naturally ending in -SS like GLASS or BRASS are valid solutions!).
-  - **Q: What should I do in the '_IGHT' or '_ATCH' rhyme trap?** — Instead of testing one consonant per turn (MIGHT, SIGHT, TIGHT), play an 'eliminator' word like WOMBS or CHUMP that tests 4–5 candidate starting consonants at once!
+- **Summary:** Enter the words you've guessed, set each tile to the color the game showed you, and the helper lists every five-letter word that still fits. Everyday words come first, because they're the likeliest answers.
+- **Good to know:** A letter can be green or yellow and grey in the same guess. If you play SPEED and the first E is green but the second is grey, the answer has exactly one E. The helper knows this rule, so set the tiles just as you see them.
+  - **Q: How are repeated letters colored?** Greens are set first. Yellows are then given out from left to right, until every copy in the answer is used up. Any extra copy in your guess turns grey.
+  - **Q: Why are some words highlighted?** They're on our list of everyday words, so they're more likely to be the answer than rare ones.
+  - **Q: Do you know today's answer?** No. The helper only works from the colors you enter. It has no link to the official game.
+  - **Q: What if several words differ by one letter?** Don't try them one at a time. If you're stuck between FIGHT, LIGHT, SIGHT and MIGHT, play a word such as SHELF that tests S, L and F together.
 
 ## Scrabble Word Finder & Rack Calculator (https://wordkitapp.com/scrabble-tool)
-- **Summary:** A Scrabble rack solver identifies every legal dictionary word constructible from your tiles, summing face tile values (excluding 0-point '?' blanks) and adding the 50-point bonus whenever 7 rack tiles are played in one turn.
-- **Logic:** `Play Score = Σ FaceValue(non-blank tiles) + (50 if 7 rack tiles used else 0)`
-  - **Q: How many total tiles are in an official Scrabble bag?** — Exactly 100 tiles: 98 lettered tiles (42 vowels, 56 consonants) plus 2 zero-point blank tiles.
-  - **Q: Why are 2-letter words like QI, ZA, XI, and XU so important?** — They let you play a 8- or 10-point power tile parallel to an existing word, scoring the power tile TWICE (both Across and Down) in a single turn—often netting 30–62 points from just two tiles!
-  - **Q: When should I spend a blank tile?** — Tournament players hold a blank unless using it gains at least 25–30 extra points over the next-best play (most commonly to complete a +50 Bingo).
-  - **Q: Does Scrabble allow proper nouns, hyphens, or apostrophes?** — No—words requiring capitalization, hyphens, apostrophes, or diacritics are illegal in tournament Scrabble.
+- **Summary:** Type the tiles on your rack and the finder lists every word you can play, with the highest score first. It uses a list of 172,646 tournament words instead of our full dictionary, so you won't be shown a word that gets challenged off the board.
+- **Good to know:** With R, E, T, I, N, A and a blank, use the blank as S and play RETAINS. The six letters are worth 6 points, the blank adds nothing, and using all seven tiles earns 50 more: 56 points before any bonus squares.
+  - **Q: Which word list does it use?** ENABLE, a public list of tournament words, plus the 107 official two-letter words. The official North American and Collins lists differ slightly, so check close calls against the list you play with.
+  - **Q: Why are QI, ZA and XI so useful?** Played beside another word, they can score their big tile twice in one turn. A Q on a triple-letter square that counts in two words is worth 62 points with just QI.
+  - **Q: When should I use a blank?** Usually only when it gains you 25 to 30 points more than your next-best play. That often means holding it for a seven-tile word.
+  - **Q: Can I swap tiles I don't want?** Yes, but you lose your turn, and there must be at least seven tiles left in the bag.
 
 ## Spelling Bee Solver & Pangram Finder (https://wordkitapp.com/spellingbee-tool)
-- **Summary:** In a 7-letter honeycomb Spelling Bee puzzle, letters may be reused an unlimited number of times per word (unlike Scrabble), provided every word has at least 4 letters, contains the center letter, and uses no outside letters.
-- **Logic:** `Score(w) = (1 if |w|=4 else |w|) + (7 if unique_chars(w) = 7 else 0)   |   Genius ≈ 0.70 × MaxScore`
-  - **Q: Why doesn't the letter 'S' ever appear in NYT Spelling Bee?** — Puzzle editors exclude the letter S so players cannot trivially pluralize dozens of nouns or conjugate third-person verbs.
-  - **Q: Can a puzzle have more than one Pangram?** — Yes! Many 7-letter honeycombs contain 2 to 5 distinct pangrams (including 8- or 9-letter pangrams that repeat vowels).
-  - **Q: Can letters be used more than once in the same word?** — Yes—unlike Scrabble or Anagrams, a single honeycomb letter like 'E' or 'N' can appear two or three times in a word (e.g., NINETEEN).
-  - **Q: Which prefixes and suffixes unlock the fastest points?** — Look for UN-, RE-, IN-, NON-, OUT- prefixes and -ING, -ED, -ER, -TION, -ABLE, -LESS, -NESS suffixes whenever those letters are in the hive.
+- **Summary:** Enter the seven letters of the puzzle and the one in the middle. The solver finds every word of four or more letters that uses only those letters and includes the middle one. Letters can be used more than once.
+- **Good to know:** With A, E, I, L, N, R, T and R in the middle, LATRINE uses all seven letters, so it's a pangram. RETRAIN also has seven letters, but it uses R twice and has no L, so it isn't.
+  - **Q: How is it scored?** A four-letter word is worth 1 point. Longer words score 1 point per letter, and a pangram earns 7 extra.
+  - **Q: Can I use a letter twice?** Yes, as often as you like. That's the main difference from Scrabble.
+  - **Q: Why is there never an S?** It would be too easy: almost every noun and verb could be found twice, with and without the S.
+  - **Q: Can there be more than one pangram?** Yes. Plenty of puzzles have two or three.
 
 ## Random Word Generator (https://wordkitapp.com/random-tool)
-- **Summary:** A random word generator draws uniform, unbiased samples without replacement from a filtered dictionary subset using the Fisher-Yates shuffle—used for creative lateral thinking, party games, and memorable multi-word passphrases.
-- **Logic:** `Entropy per Word = log₂(|Filtered Pool|) bits   |   4 words from 32,768 pool ≈ 60 bits entropy`
-  - **Q: Why use Fisher-Yates instead of Array.sort(() => Math.random() - 0.5)?** — Sorting with a random comparator introduces severe positional bias in JavaScript engines; Fisher-Yates guarantees every word in the filtered pool has an identical probability of selection.
-  - **Q: Is this word pool family- and classroom-safe?** — Yes—proper names, slurs, adult terms, and web-scrape junk have been stripped from the underlying dictionary.
-  - **Q: Can I copy individual words or the entire list?** — Click any individual word chip to copy just that word, or click 'Copy All Words' for a comma-separated list.
-  - **Q: Should I use Math.random() for cryptographic master keys?** — For casual prompts it is ideal; for high-security cryptographic passphrases, pair random word lists with physical dice (Diceware) or window.crypto.getRandomValues().
+- **Summary:** Choose how many words you want, how long they should be and, if you like, the first letter. The generator picks them at random from our 329,598-word list. Use it for drawing games, writing prompts, spelling practice or naming things.
+- **Good to know:** For a writing warm-up, draw three words and give yourself five minutes to write a paragraph that uses all of them. The stranger the mix, the better it works.
+  - **Q: Is it safe for a classroom?** Look at the words before you show them. We removed slurs and the strongest swear words, but some mild swear words and adult terms are still in the dictionary.
+  - **Q: Is every word equally likely?** Yes. Every word that fits your settings has the same chance, and a draw never repeats a word.
+  - **Q: Can I use the words as a password?** Not for anything important. Your browser's ordinary random numbers aren't meant for security, so use a password manager for that.
+  - **Q: Why do I get words I've never seen?** Most words in a full dictionary are rare. Shorter lengths bring up more familiar ones.
 
 ## Daily 5-Letter Word Game (https://wordkitapp.com/wordleplay-tool)
-- **Summary:** WordKit's Daily Word Game challenges everyone to deduce the same curated 5-letter English word in six guesses using positional color feedback—plus an instant Practice Unlimited mode for extra rounds.
-- **Logic:** `Green = Exact Match   |   Yellow = Present Elsewhere   |   Grey = Absent / Surplus Copy`
-  - **Q: Is my Daily Word progress saved if I refresh the tab?** — Yes—your guesses on today's Daily Word are stored locally for the calendar day so you won't lose your board.
-  - **Q: Can I play more than one puzzle a day?** — Click 'Practice Word ↻' anytime to play unlimited randomized 5-letter puzzles without affecting your daily streak!
-  - **Q: Are obscure archaic words used as answers?** — No—solutions are drawn strictly from our curated 829-word everyday 5-letter list (while all 12,374 valid 5-letter dictionary words are accepted as guesses).
-  - **Q: Does spoiler-free emoji sharing reveal my letters?** — Never—clicking 'Share Grid' copies only 🟩🟨⬛ emoji squares and your attempt score.
+- **Summary:** Find the hidden five-letter word in six guesses. Everyone gets the same word each day, taken from a list of 829 everyday words, so you'll never lose to something obscure. When you've finished, practice mode gives you as many extra rounds as you like.
+- **Good to know:** Green means the right letter in the right place. Yellow means the letter is in the word but somewhere else. Grey means it isn't in the word, or you've used more copies of it than the word has.
+  - **Q: When does the word change?** Once a day, at midnight UTC. That's 5 a.m. in Pakistan and 7 p.m. in New York during winter.
+  - **Q: Is my game saved?** Yes, on your device. If you close the page, today's guesses will still be there when you come back.
+  - **Q: Do practice rounds affect my streak?** No. Only the daily word counts.
+  - **Q: Is this the official Wordle?** No. It's our own game with our own list of words, so the answers are different.
 
 ## Free Mini Crossword Puzzle (https://wordkitapp.com/crossword-tool)
-- **Summary:** A 5×5 American-style Mini Crossword features 180-degree rotational symmetry and 100% checked squares—meaning every white cell belongs to both an Across word and a Down word, giving you two independent clues for every letter.
-- **Logic:** `5×5 Symmetric Grid = 5 Across Words + 5 Down Words (23–25 Checked Letters)`
-  - **Q: Does this crossword work on iPhone and Android touchscreens?** — Yes—tapping any cell focuses a dedicated mobile keyboard input so your on-screen keyboard opens immediately.
-  - **Q: How do I switch between Across and Down on the same square?** — Tap the currently highlighted square a second time (or click any clue in the Across / Down tabs).
-  - **Q: How many Mini Crossword puzzles are included?** — Five handcrafted, 100% intersection-verified 5×5 Mini puzzles rotate via 'Next Puzzle ↻'.
-  - **Q: What does 'Check' do?** — Check highlights any verified correct letters in green and reports how many complete words you've solved without spoiling remaining empty cells.
+- **Summary:** A mini crossword is a small puzzle you can finish in a few minutes. Ours have ten clues on a 5×5 grid, and every letter belongs to two words, so a clue you can't answer gets filled in by the ones you can. There are 30 puzzles, with a different one first each day.
+- **Good to know:** Read all the clues once and fill in only the ones you're sure of. In a grid this small, three sure answers give you at least one letter in most of the others.
+  - **Q: Is there a new puzzle every day?** A different puzzle comes first each day. The set has 30 puzzles, so they come round again after 30 days. You can play any of them at any time with Next Puzzle.
+  - **Q: Does it work on a phone?** Yes. Tapping a square opens your keyboard.
+  - **Q: Are the spellings American?** Yes, as in COLOR. Clues and answers both use American spelling.
+  - **Q: Found a clue that's wrong?** Please tell us. Our address is on the contact page, and we fix mistakes.
 
 ## Online Word Search Generator (https://wordkitapp.com/wordsearch-tool)
-- **Summary:** A word search puzzle embeds a themed word list along eight compass vectors (E, W, N, S, NE, NW, SE, SW) inside a 12×12 character matrix before filling remaining cells with uniform random letters.
-- **Logic:** `8 Search Vectors = {(0,±1), (±1,0), (±1,±1)} across 144 Grid Cells`
-  - **Q: Is every 'New Grid' freshly generated?** — Yes—words are randomly re-positioned and rotated across all 8 directions every time you click 'New Grid ↻'.
-  - **Q: Can words overlap and share a letter?** — Yes! Just like newspaper word searches, two crossing words may share a common intersecting letter.
-  - **Q: Can I either drag OR click two endpoints?** — Both work seamlessly—drag straight from start to end, or tap the first letter and then tap the last letter.
-  - **Q: Are backward and diagonal words included?** — Yes—words can run forward, backward, vertically, or diagonally.
+- **Summary:** Pick a theme and find ten hidden words in a 12×12 grid of letters. They can run across, down or diagonally, forward or backward. Each theme has 30 words and every grid uses ten of them, placed at random, so you get a different puzzle each time.
+- **Good to know:** Look for a word's rarest letter, not its first. In KOALA, search for the K. In BRAZIL, search for the Z. There'll be only a few of them in the grid.
+  - **Q: Can words overlap?** Yes. Two words can cross and share a letter.
+  - **Q: Do words run backward?** Yes, in all eight directions.
+  - **Q: Can I print it?** You can use your browser's print option, though the page is designed for playing on screen.
+  - **Q: Is there a time limit?** No. Take as long as you like.
 
 ## Play Hangman Online (https://wordkitapp.com/hangman-tool)
-- **Summary:** Hangman is a classic letter-deduction game of imperfect information where optimal strategy follows conditional letter-frequency probabilities given word length and revealed vowel positions.
-- **Logic:** `Optimal Next Guess = argmax_c P(c ∈ CandidateWords | Revealed Pattern & Misses)`
-  - **Q: Why are long words actually easier to win in Hangman than 3-letter words?** — Long words (8–11 letters) contain almost guaranteed high-frequency vowels and common suffixes (-ING, -TION), whereas 3-letter words like JAZ/BOX/GYM hide rare consonants with minimal vowel clues!
-  - **Q: Can I type directly on my laptop keyboard?** — Yes—press A–Z on your physical keyboard or tap the on-screen buttons.
-  - **Q: How many misses end the game?** — Six incorrect letters (head, torso, left arm, right arm, left leg, right leg).
-  - **Q: Are wins saved across sessions?** — Yes—your Wins and Losses tally persists locally in your browser.
+- **Summary:** Guess the hidden word one letter at a time. You can make five mistakes and still win; the sixth ends the game. Choose from five topics with 25 words each: animals, countries, technology, food and sports.
+- **Good to know:** Begin with vowels. Once you can see where A, E, I and O fall, you can often guess the rest from the shape of the word.
+  - **Q: How many wrong guesses do I get?** Six. The game ends on the sixth one.
+  - **Q: Can I use my keyboard?** Yes. Just press the letters.
+  - **Q: Are my wins saved?** Yes, on this device only.
+  - **Q: Does a repeated letter count once?** Yes. One correct guess fills in every copy of that letter.
 
 ## Word Ladder Solver & Game (https://wordkitapp.com/wordladder-tool)
-- **Summary:** Invented by Lewis Carroll ('Doublets', 1877), a Word Ladder models equal-length English words as vertices in an unweighted graph connected whenever their Hamming distance equals 1, solved optimally via Breadth-First Search (BFS).
-- **Logic:** `Edge(u, v) ⟺ HammingDistance(u, v) = 1   |   Shortest Path = Unweighted BFS(Start, Target)`
-  - **Q: Who invented Word Ladders?** — Author and mathematician Charles Lutwidge Dodgson (Lewis Carroll) invented the game on Christmas Day 1877 under the name 'Doublets' for Vanity Fair magazine.
-  - **Q: Does Breadth-First Search guarantee the minimum number of steps?** — Yes—because every single-letter substitution has equal cost 1, BFS explores 1-step, 2-step, and k-step neighbors in strict order, guaranteeing a shortest path.
-  - **Q: Can you add, remove, or rearrange letters in a standard Word Ladder?** — No—standard rules keep word length fixed and substitute exactly one character position per turn without rearranging letters.
-  - **Q: Are there English words with zero neighbors ('aloof' words)?** — Yes! Donald Knuth studied 5-letter words like 'ALOOF' and 'KHAKI' that have zero single-letter Hamming neighbors in small dictionaries.
+- **Summary:** A word ladder turns one word into another by changing one letter at a time, and every step has to be a real word. Enter two words of the same length and the solver finds the shortest way between them. You can also try to build your own route.
+- **Good to know:** COLD becomes WARM in four steps: COLD → CORD → CARD → WARD → WARM. All four letters are different, so four steps is the fewest possible.
+  - **Q: Can I add, remove or swap letters?** No. You change one letter per step, and the others stay where they are.
+  - **Q: Is the answer always the shortest?** Yes, using the words on our list. A different dictionary could have a shorter route.
+  - **Q: Why does it use words I don't know?** The solver counts every word equally, including rare ones. Often there's a slightly longer route with familiar words, like the HEAD to TAIL solution above.
+  - **Q: Do both words need the same length?** Yes. The length never changes.
 

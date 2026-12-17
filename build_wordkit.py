@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Deterministic Static Site + SEO/AEO Generator for WordKit (wordkitapp.com).
-Generates index.html, 12 pre-rendered word tools & games, 5 standalone static
-word-list reference table pages, 4 legal/trust pages, 404.html, sitemap.xml,
-robots.txt, llms.txt, llms-full.txt, _redirects, and _headers.
+Generates the home page, tools and games, word lists, guides, legal pages, 404.html,
+sitemap.xml, robots.txt, llms.txt, llms-full.txt, _redirects and _headers.
+The tools' explanations and the guides are written in wordkit_content.py.
 """
 import math
 import hashlib
@@ -11,13 +11,15 @@ import json
 import os
 import re
 
+import wordkit_content
 from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZATION, ORG_ID,
                          PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro, write_ads_txt)
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT_DIR, "WordKit")
 BASE_URL = "https://wordkitapp.com"
-TODAY = "2026-12-08"
+TODAY = "2026-12-17"
+GUIDES_PUBLISHED = "2026-12-17"
 
 THEME_BOOT = """<script>
 (function(){try{var s=localStorage.getItem('wk-theme');if(s==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();
@@ -64,16 +66,15 @@ TOOLS = [
   {
     "id": "unscramble", "kind": "tool", "slug": "unscramble-tool",
     "h1": "Word Unscrambler",
-    "eyebrow": "Unscrambler · Wildcards",
+    "eyebrow": "Unscramble · Blanks",
     "cta": "Try: AELRST →",
-    "card_desc": "Enter up to 15 jumbled rack letters (plus ? blank tiles) to reveal every legal word ranked by length and Scrabble points.",
+    "card_desc": "Type up to 15 jumbled letters, with ? for a blank, and see every word they make.",
     "title": "Word Unscrambler — Unscramble Letters Instantly | WordKit",
-    "meta_desc": "Unscramble up to 15 scrambled letters and '?' blank tiles into playable words sorted by length and exact Scrabble score.",
-    "sub": "Enter scrambled rack letters (use ? for blank/wildcard tiles) to find every playable English word.",
+    "meta_desc": "Turn up to 15 jumbled letters into every word they can make. Works with blank tiles and shows Scrabble points, with tips for unscrambling by eye.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Word Unscrambler</h1>
-        <p class="tool-desc">Enter scrambled letters to reveal every valid word sorted by length and point value. Use <code>?</code> for blank wildcard tiles.</p>
+        <p class="tool-desc">Type your letters to see every word they can make, longest first. Use <code>?</code> for a blank.</p>
         <div class="input-row">
           <input class="wk-input" id="unscramble-input" aria-label="Scrambled letters" placeholder="Enter letters e.g. AELRST?" maxlength="15">
           <button type="button" class="wk-btn" onclick="doUnscramble()">Unscramble</button>
@@ -102,38 +103,19 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "A word unscrambler tests every multiset subset of your input rack against our %%LEX_COUNT%%-word lexicon, finding all valid words of length 2 through N while accounting for zero-point blank wildcard tiles ('?') and 50-point 7-tile Bingo bonuses.",
-    "formula": "Valid Play ⟺ ∀ char c: count(word, c) − count(rack, c) ≤ blanks_available",
-    "example": "Worked example: Unscrambling the 6-letter stem A-E-L-R-S-T yields 6-letter Bingos/stems (ALERTS, ALTERS, ARTELS, RATELS, SLATER, STAREL, TALERS) plus dozens of 5-, 4-, 3-, and 2-letter plays.",
-    "table_title": "Top 6-Letter Scrabble 'Bingo Stems' Worth Memorizing",
-    "table_headers": ["6-Letter Stem", "Sample 6-Letter Words", "Why Pro Players Study It"],
-    "table_rows": [
-      ["SATINE", "DETAINS (w/ D), RETAINS (w/ R)", "Combines with 20+ letters for 7-letter Bingos"],
-      ["RETINA", "RETAIN, RATINE", "Combines with almost every consonant for +50 pts"],
-      ["ARSENI", "ARISEN", "High-probability vowel-consonant balance"],
-      ["SALINE", "ALIENS, ALINES", "Unloads surplus vowels cleanly"]
-    ],
-    "faqs": [
-      ("How do blank tiles (?) affect the score shown?", "WordKit subtracts the letter value of any character supplied by a '?' blank tile (since blank tiles score 0 points in Scrabble) and adds +50 points whenever all 7 rack tiles are played."),
-      ("What is the difference between Word Unscrambler and Anagram Finder?", "Word Unscrambler finds words of ALL lengths (2 letters up to your full rack), whereas Anagram Finder strictly finds words that rearrange 100% of the input letters."),
-      ("Are offensive words, brand names, and abbreviations filtered out?", "Yes—WordKit's %%LEX_COUNT%%-word lexicon excludes proper nouns, trademarks, internet abbreviations, and explicit terms."),
-      ("Can I link directly to an unscrambled rack?", "Yes! Append ?q=YOURLETTERS (e.g., /unscramble-tool?q=planet) to share a pre-solved rack.")
-    ],
-    "source": "Multiset Subset Frequency Matching & Official Tile Valuation"
   },
   {
     "id": "anagram", "kind": "tool", "slug": "anagram-tool",
     "h1": "Anagram Finder",
-    "eyebrow": "Exact Permutation",
+    "eyebrow": "Uses every letter",
     "cta": "Try: LISTEN →",
-    "card_desc": "Find every exact full-length anagram that rearranges all letters of your word—LISTEN → SILENT, ENLIST, TINSEL.",
+    "card_desc": "Find words that use every letter of yours: LISTEN gives SILENT, ENLIST and TINSEL.",
     "title": "Anagram Finder — Exact Full-Length Anagram Solver | WordKit",
-    "meta_desc": "Find all exact anagrams that use every letter of your input word once. Ideal for cryptic crosswords, Scrabble 7-letter Bingos, and word puzzles.",
-    "sub": "Discover every valid dictionary word formed by rearranging all letters of your input word.",
+    "meta_desc": "Find every word made from exactly the same letters as yours. Handy for cryptic crosswords, with the biggest anagram families and how common anagrams are.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Anagram Finder</h1>
-        <p class="tool-desc">Finds strict anagrams—words of the exact same length using every letter (and optional <code>?</code> wildcard) once.</p>
+        <p class="tool-desc">Finds words of the same length that use every one of your letters once. Use <code>?</code> for an unknown letter.</p>
         <div class="input-row">
           <input class="wk-input" id="anagram-input" aria-label="Word to anagram" placeholder="Enter a word e.g. LISTEN" maxlength="12">
           <button type="button" class="wk-btn" onclick="doAnagram()">Find Anagrams</button>
@@ -153,38 +135,19 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "An anagram is a strict letter permutation where every character of the source word is reused exactly once to form a distinct valid word of identical length—a staple of British cryptic crosswords and 7-tile Scrabble Bingos.",
-    "formula": "Anagram(A, B) ⟺ length(A) = length(B) ∧ sort(A) = sort(B) ∧ A ≠ B",
-    "example": "Worked example: Sorting the letters of LISTEN gives canonical alphagram EILNST, which maps to ENLIST, INLETS, SILENT, and TINSEL.",
-    "table_title": "Famous Multi-Word Alphagram Families in English",
-    "table_headers": ["Alphagram (Sorted)", "Length", "Valid English Anagrams"],
-    "table_rows": [
-      ["AEPRS", "5 letters", "APERS, ASPER, PARES, PEARS, RAEPS, REAPS, SPARE, SPEAR"],
-      ["ACERT", "5 letters", "CARET, CARTE, CATER, CRATE, REACT, TRACE"],
-      ["EILNST", "6 letters", "ENLIST, INLETS, LISTEN, SILENT, TINSEL"],
-      ["AEINRST", "7 letters", "ANTSIER, NASTIER, RATINES, RETAINS, RETSINA, STAINER, STEARIN"]
-    ],
-    "faqs": [
-      ("What is an 'alphagram'?", "An alphagram is a word's letters arranged in alphabetical order (e.g., LISTEN → EILNST). Competitive word players study alphagrams so they can spot all anagrams from a single mental key."),
-      ("How do cryptic crosswords clue anagrams?", "Cryptic clues pair the fodder letters with an 'anagram indicator' verb or adjective such as 'broken', 'confused', 'wild', 'rearranged', or 'dancing'."),
-      ("Does Anagram Finder support a '?' blank tile?", "Yes! Entering 6 letters plus '?' (e.g., LISTEN?) finds all 7-letter words you can form using those 6 letters plus any wildcard letter."),
-      ("Why did my word return zero anagrams?", "Many English words have unique letter combinations with no same-length permutation; use Word Unscrambler to find shorter sub-words instead.")
-    ],
-    "source": "Canonical Alphagram Indexing & Lexicon Permutation Lookup"
   },
   {
     "id": "rhyme", "kind": "tool", "slug": "rhyme-tool",
     "h1": "Rhyme Finder & Songwriting Dictionary",
-    "eyebrow": "Phonetic · Slant Rhymes",
+    "eyebrow": "Perfect · Near · Slant",
     "cta": "Try: NIGHT →",
-    "card_desc": "Find phonetic perfect rhymes, near vowel-family rhymes, and slant consonance rhymes for poetry, lyrics, and hip-hop.",
+    "card_desc": "Find perfect, near and slant rhymes for songs, poems and rap.",
     "title": "Rhyme Finder — Perfect, Near & Slant Rhymes | WordKit",
-    "meta_desc": "Find phonetic perfect rhymes, near family rhymes, and slant rhymes for songwriting, poetry, and rap—matching sound, not just spelling.",
-    "sub": "Phonetic rhyming dictionary categorizing Perfect, Near (vowel-nucleus), and Slant rhymes.",
+    "meta_desc": "Find perfect, near and slant rhymes by sound, not spelling. For songs, poems and rap, with a plain guide to each kind of rhyme.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Rhyme Finder</h1>
-        <p class="tool-desc">Finds true phonetic rhymes (matching stressed vowel sounds even when spelled differently, like <em>night / kite</em>) plus near and slant rhymes.</p>
+        <p class="tool-desc">Finds words that sound alike, even when they're spelled differently, such as <em>night</em> and <em>kite</em>.</p>
         <div class="input-row">
           <input class="wk-input" id="rhyme-input" aria-label="Word to rhyme" placeholder="Enter a word e.g. night" maxlength="20" style="text-transform:lowercase">
           <button type="button" class="wk-btn" onclick="doRhyme()">Find Rhymes</button>
@@ -213,38 +176,19 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "A phonetic rhyming dictionary matches words by acoustic pronunciation (stressed vowel nucleus + coda consonants) rather than surface spelling—grouping 'rhyme', 'time', and 'climb' together while separating eye-rhymes like 'cough' and 'bough'.",
-    "formula": "Perfect Rhyme ⟺ StressedNucleus(A) = StressedNucleus(B) ∧ Coda(A) = Coda(B) ∧ Onset(A) ≠ Onset(B)",
-    "example": "Worked example: 'Night' (/naɪt/) shares its /aɪt/ rime across four distinct English spellings: -ight (light), -ite (write), -yte (byte), and -eight (height).",
-    "table_title": "Types of Poetic & Lyric Rhymes Explained",
-    "table_headers": ["Rhyme Type", "Phonetic Rule", "Examples", "Best Creative Use"],
-    "table_rows": [
-      ["Masculine Perfect", "Final stressed syllable matches exactly", "sky / fly,ream / dream", "Punchy pop hooks & couplets"],
-      ["Feminine Multi-Syllable", "Stressed + unstressed tail matches", "motion / ocean,inder / cinder", "Hip-hop internals & musical theater"],
-      ["Near / Family Rhyme", "Same vowel, phonetic cousin consonant (m/n, p/t/k)", "time / line, heart / dark", "Natural modern songwriting"],
-      ["Slant / Consonance", "Matching final consonant, different vowel", "hold / wild, cut / gate", "Subtle indie/literary verse"]
-    ],
-    "faqs": [
-      ("Which English words famously have no exact perfect rhyme?", "Words such as 'orange', 'silver', 'purple', and 'month' lack common everyday single-word perfect rhymes—lyricists pair them with multi-word mosaic rhymes (e.g., 'orange / door hinge') or slant rhymes."),
-      ("How does WordKit find rhymes offline vs online?", "Online, WordKit queries CMU Pronouncing Dictionary phonetics via Datamuse and automatically falls back to its built-in vowel-digraph phonetic engine when offline."),
-      ("Why do modern songwriters prefer near rhymes over perfect rhymes?", "Perfect rhymes on common words ('love / above', 'fire / desire') can sound predictable; near rhymes ('love / enough', 'time / mind') multiply vocabulary options fivefold."),
-      ("What is an eye rhyme?", "Words that look identical in spelling at the end—such as 'move' and 'love' or 'wind' (breeze) and 'find'—but have different vowel sounds when spoken.")
-    ],
-    "source": "CMU Pronouncing Dictionary Phonetics & English Rime Normalization"
   },
   {
     "id": "wordle", "kind": "tool", "slug": "wordle-tool",
     "h1": "Wordle Helper & Solver",
-    "eyebrow": "Tile Constraint Solver",
+    "eyebrow": "Match the colors",
     "cta": "Solve today →",
-    "card_desc": "Enter your 5-letter guesses and click tiles to match Green, Yellow, and Grey clues—handles tricky duplicate letters accurately.",
+    "card_desc": "Enter your guesses, set the tile colors and see which words still fit.",
     "title": "Wordle Helper & Solver — Filter by Tile Colors | WordKit",
-    "meta_desc": "Narrow down today's Wordle answer in seconds. Enter your guesses, toggle Grey/Yellow/Green tiles (with exact duplicate-letter logic), and rank likely words.",
-    "sub": "Add your guesses and click tiles to cycle Grey → Yellow → Green. Everyday Wordle answers are highlighted first.",
+    "meta_desc": "Enter your guesses and tile colors to see every word that still fits, everyday words first. Includes popular first words compared.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Wordle Helper</h1>
-        <p class="tool-desc">Type each 5-letter guess you played, then click its tiles to cycle <strong>Grey → Yellow → Green</strong>. Handles repeated letters (like E in SPEED) accurately.</p>
+        <p class="tool-desc">Add each word you've guessed, then click its tiles to match the colors you saw: <strong>grey, yellow or green</strong>.</p>
         <div style="margin-bottom:1.25rem">
           <div class="field-label">1. Your Guesses (click tiles to change color)</div>
           <div id="wordle-guesses" style="display:flex;flex-direction:column;gap:8px;margin-bottom:1rem"></div>
@@ -279,38 +223,19 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "A Wordle constraint solver filters 5-letter dictionary candidates against positional inclusion (Green), non-positional inclusion (Yellow), positional exclusion, and exact per-guess duplicate-letter cardinality bounds (Grey).",
-    "formula": "If Guess has k Green/Yellow copies of c and ≥1 Grey copy of c ⟹ Answer contains EXACTLY k copies of c",
-    "example": "Worked example: If you guess SPEED and the first E is Green while the second E is Grey, naive solvers wrongly ban 'E' completely; WordKit enforces w[2] = 'e', w[3] ≠ 'e', and count(w, 'e') = 1—preserving STEAL/STEEP's single-E cousins like SPEAR or SPEND.",
-    "table_title": "Information-Theory Top Wordle Starting Words",
-    "table_headers": ["Starter Word", "Letters Tested", "Strategic Strength"],
-    "table_rows": [
-      ["SLATE", "S, L, A, T, E", "Highest positional hit rate in NYT solutions"],
-      ["CRANE", "C, R, A, N, E", "WordleBot's classic minimum-expected-steps opener"],
-      ["TRACE / CRATE", "T, R, A, C, E", "Tests the top 3 consonants (R, T, C) + top 2 vowels (E, A)"],
-      ["ADIEU / AUDIO", "4 vowels + 1 consonant", "Identifies vowel structure on Turn 1, though leaves consonant traps"]
-    ],
-    "faqs": [
-      ("How does Wordle score duplicate letters in a guess?", "Green matches lock first, then Yellow matches claim remaining unmatched copies left-to-right; any surplus copy of that letter in your guess turns Grey."),
-      ("Why are some result chips highlighted in gold?", "Highlighted chips belong to our curated everyday 5-letter vocabulary list (excluding obscure plurals ending in -S), making them far more likely to be official daily answers."),
-      ("Does NYT Wordle ever use 4-letter plurals ending in S (like CATS + S)?", "Standard curated Wordle answer lists avoid regular plural nouns ending in -S or -ES (though words naturally ending in -SS like GLASS or BRASS are valid solutions!)."),
-      ("What should I do in the '_IGHT' or '_ATCH' rhyme trap?", "Instead of testing one consonant per turn (MIGHT, SIGHT, TIGHT), play an 'eliminator' word like WOMBS or CHUMP that tests 4–5 candidate starting consonants at once!")
-    ],
-    "source": "Exact Positional & Cardinality Constraint Satisfaction"
   },
   {
     "id": "scrabble", "kind": "tool", "slug": "scrabble-tool",
     "h1": "Scrabble Word Finder & Rack Calculator",
-    "eyebrow": "Blank-Aware · +50 Bingo",
+    "eyebrow": "Scores · Blanks · +50",
     "cta": "Try: QUARTZ? →",
-    "card_desc": "Rank your highest-scoring Scrabble plays with accurate 0-pt blank tile math and automatic +50 Bingo detection.",
+    "card_desc": "See every word your rack can make, highest score first.",
     "title": "Scrabble Word Finder — Best-Scoring Rack Plays | WordKit",
-    "meta_desc": "Find the highest-scoring legal Scrabble words from your rack tiles (including '?' blank tiles and +50 7-letter Bingo bonuses).",
-    "sub": "Enter your tile rack (use ? for blank tiles) to rank legal plays by exact Scrabble points or word length.",
+    "meta_desc": "See every tournament word your rack can make, highest score first, with blanks and the 50-point bonus counted. Plus tile values and tips.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Scrabble Word Finder</h1>
-        <p class="tool-desc">Enter your 7 rack tiles (plus board hook letters or <code>?</code> blanks) to rank every valid play with exact blank-adjusted scoring.</p>
+        <p class="tool-desc">Type your tiles, with <code>?</code> for a blank, to see every word you can play and what it scores.</p>
         <div class="input-row">
           <input class="wk-input" id="scr-rack" aria-label="Scrabble rack letters" placeholder="Your rack e.g. QUARTZ?" maxlength="12">
           <button type="button" class="wk-btn" onclick="doScrabble()">Find Best Plays</button>
@@ -333,39 +258,19 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "A Scrabble rack solver identifies every legal dictionary word constructible from your tiles, summing face tile values (excluding 0-point '?' blanks) and adding the 50-point bonus whenever 7 rack tiles are played in one turn.",
-    "formula": "Play Score = Σ FaceValue(non-blank tiles) + (50 if 7 rack tiles used else 0)",
-    "example": "Worked example: With rack Q-U-A-R-T-Z-? playing QUARTZY uses the '?' blank as Y (0 pts instead of 4 pts), scoring 10+1+1+1+1+10+0 = 24 base points + 50 Bingo bonus = 74 points before board multipliers!",
-    "table_title": "Official 100-Tile English Scrabble Distribution & Point Values",
-    "table_headers": ["Points", "Letters (Tile Count in Bag)", "Strategic Role"],
-    "table_rows": [
-      ["0 pts", "Blank '?' (×2)", "Save for +50 7-letter Bingos (~25–30 pt expected value)"],
-      ["1 pt", "E(12), A(9), I(9), O(8), N(6), R(6), T(6), L(4), S(4), U(4)", "Core Bingo & hook glue tiles"],
-      ["2–3 pts", "D(4), G(3) = 2pt · B(2), C(2), M(2), P(2) = 3pt", "Mid-weight consonants"],
-      ["4–5 pts", "F(2), H(2), V(2), W(2), Y(2) = 4pt · K(1) = 5pt", "Target Double/Triple Letter squares"],
-      ["8–10 pts", "J(1), X(1) = 8pt · Q(1), Z(1) = 10pt", "Two-way parallel hooks (ZA, QI, XI, JO, XU)"]
-    ],
-    "faqs": [
-      ("How many total tiles are in an official Scrabble bag?", "Exactly 100 tiles: 98 lettered tiles (42 vowels, 56 consonants) plus 2 zero-point blank tiles."),
-      ("Why are 2-letter words like QI, ZA, XI, and XU so important?", "They let you play a 8- or 10-point power tile parallel to an existing word, scoring the power tile TWICE (both Across and Down) in a single turn—often netting 30–62 points from just two tiles!"),
-      ("When should I spend a blank tile?", "Tournament players hold a blank unless using it gains at least 25–30 extra points over the next-best play (most commonly to complete a +50 Bingo)."),
-      ("Does Scrabble allow proper nouns, hyphens, or apostrophes?", "No—words requiring capitalization, hyphens, apostrophes, or diacritics are illegal in tournament Scrabble.")
-    ],
-    "source": "ENABLE tournament word list (%%TOURN_COUNT%% words) + the 107 official NWL two-letter words; standard tile values & Bingo rule"
   },
   {
     "id": "spellingbee", "kind": "tool", "slug": "spellingbee-tool",
     "h1": "Spelling Bee Solver & Pangram Finder",
-    "eyebrow": "7-Letter Honeycomb",
+    "eyebrow": "Seven letters",
     "cta": "Find Pangrams →",
-    "card_desc": "Enter your 7 honeycomb letters and center letter to find every 4+ letter word, Pangram (+7 bonus), and Genius score threshold.",
+    "card_desc": "Find every word and pangram in a seven-letter honeycomb.",
     "title": "Spelling Bee Solver — Pangrams & Genius Rank | WordKit",
-    "meta_desc": "Enter the 7 Spelling Bee letters and mandatory center letter to find all valid 4+ letter words, +7 bonus Pangrams, and the 70% Genius point target.",
-    "sub": "Enter all 7 honeycomb letters and the required center letter (letters may repeat freely).",
+    "meta_desc": "Enter seven letters and the middle one to find every word and pangram, with points and ranks explained and tips for finding more yourself.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Spelling Bee Solver</h1>
-        <p class="tool-desc">Finds every 4+ letter word built strictly from your 7 letters that includes the mandatory center letter—highlighting <strong>Pangrams</strong> first.</p>
+        <p class="tool-desc">Finds every word of four or more letters that uses only your seven letters and includes the middle one.</p>
         <div style="display:grid;grid-template-columns:1.4fr .8fr;gap:1rem;margin-bottom:1rem">
           <div>
             <label class="field-label" for="bee-all">All 7 Honeycomb Letters</label>
@@ -390,37 +295,19 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "In a 7-letter honeycomb Spelling Bee puzzle, letters may be reused an unlimited number of times per word (unlike Scrabble), provided every word has at least 4 letters, contains the center letter, and uses no outside letters.",
-    "formula": "Score(w) = (1 if |w|=4 else |w|) + (7 if unique_chars(w) = 7 else 0)   |   Genius ≈ 0.70 × MaxScore",
-    "example": "Worked example: With letters A-E-I-L-N-R-T and center R, RETRAIN uses 6 unique letters (7 pts), while LATRINE / TRILINEAR use all 7 unique letters for a +7 Pangram bonus!",
-    "table_title": "Spelling Bee Rank Thresholds (% of Total Available Points)",
-    "table_headers": ["Rank Title", "% of Total Points", "Rank Title", "% of Total Points"],
-    "table_rows": [
-      ["Beginner / Good Start", "0% / 2%", "Solid / Nice", "15% / 25%"],
-      ["Moving Up / Good", "5% / 8%", "Great / Amazing", "40% / 50%"],
-      ["Genius", "70% of max points", "Queen Bee (100%)", "100% (every valid word)"]
-    ],
-    "faqs": [
-      ("Why doesn't the letter 'S' ever appear in NYT Spelling Bee?", "Puzzle editors exclude the letter S so players cannot trivially pluralize dozens of nouns or conjugate third-person verbs."),
-      ("Can a puzzle have more than one Pangram?", "Yes! Many 7-letter honeycombs contain 2 to 5 distinct pangrams (including 8- or 9-letter pangrams that repeat vowels)."),
-      ("Can letters be used more than once in the same word?", "Yes—unlike Scrabble or Anagrams, a single honeycomb letter like 'E' or 'N' can appear two or three times in a word (e.g., NINETEEN)."),
-      ("Which prefixes and suffixes unlock the fastest points?", "Look for UN-, RE-, IN-, NON-, OUT- prefixes and -ING, -ED, -ER, -TION, -ABLE, -LESS, -NESS suffixes whenever those letters are in the hive.")
-    ],
-    "source": "ENABLE tournament word list (%%TOURN_COUNT%% words); honeycomb set-membership & pangram scoring"
   },
   {
     "id": "random", "kind": "tool", "slug": "random-tool",
     "h1": "Random Word Generator",
-    "eyebrow": "Prompts · Charades",
+    "eyebrow": "Games · Prompts",
     "cta": "Generate Words →",
-    "card_desc": "Generate unbiased Fisher-Yates random word sets filtered by length, starting letters, or high Scrabble value.",
+    "card_desc": "Draw random words by length or first letter for games, lessons and writing.",
     "title": "Random Word Generator — Custom Length & Prefix | WordKit",
-    "meta_desc": "Generate random English words by count, letter length, starting prefix, or Scrabble value—for Pictionary, writing prompts, and passphrases.",
-    "sub": "Sample clean random English words filtered by count, word length, prefix, or Scrabble point tier.",
+    "meta_desc": "Draw random English words by number, length or first letter. For drawing games, spelling practice and writing prompts, with ideas to try.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Random Word Generator</h1>
-        <p class="tool-desc">Generates uniform Fisher-Yates random samples from our filtered %%LEX_COUNT%%-word dictionary—offensive terms removed, ideal for classrooms, game nights, and creative prompts.</p>
+        <p class="tool-desc">Draws random words from our %%LEX_COUNT%%-word list. Choose how many, how long and what they start with.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem;margin-bottom:1rem">
           <div><label class="field-label" for="rw-count">Word Count</label><input type="number" class="wk-input" id="rw-count" value="12" min="1" max="50" style="text-transform:none"></div>
           <div><label class="field-label" for="rw-min">Min Letters</label><input type="number" class="wk-input" id="rw-min" value="4" min="2" max="12" style="text-transform:none"></div>
@@ -438,44 +325,25 @@ TOOLS = [
       </div>
       <aside class="tl-side">
         <div class="side-card">
-          <div class="side-title">Instant Presets</div>
+          <div class="side-title">Quick Picks</div>
           <div style="display:flex;flex-direction:column;gap:6px">
             <button type="button" class="wk-btn-outline" onclick="setRWPreset(6,5,5,'','any')">Six 5-Letter Wordle Starters</button>
             <button type="button" class="wk-btn-outline" onclick="setRWPreset(10,5,8,'','any')">10 Pictionary / Catchphrase Words</button>
-            <button type="button" class="wk-btn-outline" onclick="setRWPreset(4,5,9,'','any')">4-Word Diceware Passphrase</button>
+            <button type="button" class="wk-btn-outline" onclick="setRWPreset(3,5,9,'','any')">3 Words for a Story</button>
             <button type="button" class="wk-btn-outline" onclick="setRWPreset(8,4,10,'','highscore')">8 High-Value Scrabble Words</button>
           </div>
         </div>
       </aside>
     </div>""",
-    "definition": "A random word generator draws uniform, unbiased samples without replacement from a filtered dictionary subset using the Fisher-Yates shuffle—used for creative lateral thinking, party games, and memorable multi-word passphrases.",
-    "formula": "Entropy per Word = log₂(|Filtered Pool|) bits   |   4 words from 32,768 pool ≈ 60 bits entropy",
-    "example": "Worked example: Drawing 4 random words without replacement from a 45,000-word pool produces 45,000^4 ≈ 4.1 × 10^18 combinations (~61.8 bits of entropy).",
-    "table_title": "Best Filter Settings by Activity",
-    "table_headers": ["Use Case", "Recommended Count", "Length Filter", "Why It Works"],
-    "table_rows": [
-      ["Pictionary / Charades", "10 words", "4 – 7 letters", "Concrete everyday vocabulary players can sketch"],
-      ["Creative Story Prompt", "3 words", "5 – 10 letters", "Forces surprising narrative bridges between 3 concepts"],
-      ["Wordle / Lingo Practice", "5 words", "5 – 5 letters", "Builds 5-letter pattern recognition"],
-      ["Scrabble Flashcards", "8 words", "High Score (16+ pts)", "Drills J, Q, X, Z, K vocabulary"]
-    ],
-    "faqs": [
-      ("Why use Fisher-Yates instead of Array.sort(() => Math.random() - 0.5)?", "Sorting with a random comparator introduces severe positional bias in JavaScript engines; Fisher-Yates guarantees every word in the filtered pool has an identical probability of selection."),
-      ("Is this word pool family- and classroom-safe?", "Yes—proper names, slurs, adult terms, and web-scrape junk have been stripped from the underlying dictionary."),
-      ("Can I copy individual words or the entire list?", "Click any individual word chip to copy just that word, or click 'Copy All Words' for a comma-separated list."),
-      ("Should I use Math.random() for cryptographic master keys?", "For casual prompts it is ideal; for high-security cryptographic passphrases, pair random word lists with physical dice (Diceware) or window.crypto.getRandomValues().")
-    ],
-    "source": "Fisher-Yates Partial Reservoir Sampling Over Curated Lexicon"
   },
   {
     "id": "wordleplay", "kind": "game", "slug": "wordleplay-tool",
     "h1": "Daily 5-Letter Word Game",
-    "eyebrow": "Game · Daily + Unlimited",
+    "eyebrow": "Game · New each day",
     "cta": "Play today →",
-    "card_desc": "Guess today's shared 5-letter secret word in 6 tries—then switch to Practice Mode for unlimited rounds.",
+    "card_desc": "Guess the hidden five-letter word in six tries. New word each day.",
     "title": "Daily Word Game — Free 5-Letter Puzzle & Practice | WordKit",
-    "meta_desc": "Play today's 5-letter Daily Word puzzle in 6 tries with keyboard & touch controls, streak tracking, emoji sharing, and unlimited Practice Mode.",
-    "sub": "Guess the 5-letter word in 6 attempts. Play today's shared daily word or unlimited practice rounds!",
+    "meta_desc": "Guess the hidden five-letter word in six tries. A new everyday word each day, unlimited practice rounds and good pairs of opening words.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
@@ -511,39 +379,20 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "WordKit's Daily Word Game challenges everyone to deduce the same curated 5-letter English word in six guesses using positional color feedback—plus an instant Practice Unlimited mode for extra rounds.",
-    "formula": "Green = Exact Match   |   Yellow = Present Elsewhere   |   Grey = Absent / Surplus Copy",
-    "example": "Strategy tip: Pairing SLATE (Turn 1) with CRONY or HUMID (Turn 2) tests 10 distinct high-frequency letters in just two guesses.",
-    "table_title": "Two-Turn 10-Letter Opening Pairs",
-    "table_headers": ["Guess 1", "Guess 2", "10 Unique Letters Covered", "Vowels Tested"],
-    "table_rows": [
-      ["SLATE", "CRONY", "S, L, A, T, E, C, R, O, N, Y", "A, E, O + Y"],
-      ["CRANE", "TOILS", "C, R, A, N, E, T, O, I, L, S", "A, E, I, O"],
-      ["TRACE", "LIONS", "T, R, A, C, E, L, I, O, N, S", "A, E, I, O"],
-      ["PARSE", "CLINT", "P, A, R, S, E, C, L, I, N, T", "A, E, I"]
-    ],
-    "faqs": [
-      ("Is my Daily Word progress saved if I refresh the tab?", "Yes—your guesses on today's Daily Word are stored locally for the calendar day so you won't lose your board."),
-      ("Can I play more than one puzzle a day?", "Click 'Practice Word ↻' anytime to play unlimited randomized 5-letter puzzles without affecting your daily streak!"),
-      ("Are obscure archaic words used as answers?", "No—solutions are drawn strictly from our curated 829-word everyday 5-letter list (while all %%FIVE_COUNT%% valid 5-letter dictionary words are accepted as guesses)."),
-      ("Does spoiler-free emoji sharing reveal my letters?", "Never—clicking 'Share Grid' copies only 🟩🟨⬛ emoji squares and your attempt score.")
-    ],
-    "source": "Mastermind / Lingo Positional Deduction Mechanics"
   },
   {
     "id": "crossword", "kind": "game", "slug": "crossword-tool",
     "h1": "Free Mini Crossword Puzzle",
-    "eyebrow": "Game · 5×5 NYT-Mini Style",
+    "eyebrow": "Game · 5×5",
     "cta": "Play Mini →",
-    "card_desc": "Solve crisp 5×5 mini crosswords where every single Across and Down square interlocks cleanly—works on desktop & mobile.",
+    "card_desc": "Ten quick clues on a 5×5 grid, with a different puzzle first each day.",
     "title": "Free Mini Crossword Puzzle — 5×5 Daily Grids | WordKit",
-    "meta_desc": "Play fast, fully interlocked 5×5 Mini Crossword puzzles online for free with keyboard navigation, mobile touch typing, Check, and Reveal.",
-    "sub": "Tap any cell or clue to type. Tap an active square again (or press Tab) to toggle Across ↔ Down.",
+    "meta_desc": "Play free 5×5 mini crosswords on your phone or computer. 30 original puzzles with everyday words, a different one first each day.",
     "main_html": """<div class="tl-main">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
         <div>
           <h1 class="tool-title" style="margin-bottom:.25rem">5×5 Mini Crossword</h1>
-          <p class="tool-desc" style="margin-bottom:0">Every square is checked both Across and Down. Tap an active square twice to flip direction.</p>
+          <p class="tool-desc" style="margin-bottom:0">Ten clues on a 5×5 grid. Every letter belongs to two words. Tap a square twice to switch direction.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="wk-btn-outline" onclick="newCrossword(true)">Next Puzzle ↻</button>
@@ -570,39 +419,20 @@ TOOLS = [
         </div>
       </div>
     </div>""",
-    "definition": "A 5×5 American-style Mini Crossword features 180-degree rotational symmetry and 100% checked squares—meaning every white cell belongs to both an Across word and a Down word, giving you two independent clues for every letter.",
-    "formula": "5×5 Symmetric Grid = 5 Across Words + 5 Down Words (23–25 Checked Letters)",
-    "example": "Solving tip: Fill 4-letter edge entries and fill-in-the-blank clues ('___ firma') first; their crossing letters immediately unlock the central 5-letter spine.",
-    "table_title": "Standard Crossword Clue Conventions Every Solver Should Know",
-    "table_headers": ["Clue Signal", "What It Tells You About the Answer", "Example"],
-    "table_rows": [
-      ["Past-tense clue", "Answer is also past tense", "'Raced' → SPED"],
-      ["Plural clue", "Answer is plural", "'Barnyard layers' → HENS"],
-      ["Fill-in-the-blank (___)", "High-certainty phrase match—solve these first!", "'___ Grey tea' → EARL"],
-      ["Question mark (?)", "Wordplay or pun rather than literal definition", "'Flower bed?' → RIVERBANK"]
-    ],
-    "faqs": [
-      ("Does this crossword work on iPhone and Android touchscreens?", "Yes—tapping any cell focuses a dedicated mobile keyboard input so your on-screen keyboard opens immediately."),
-      ("How do I switch between Across and Down on the same square?", "Tap the currently highlighted square a second time (or click any clue in the Across / Down tabs)."),
-      ("How many Mini Crossword puzzles are included?", "Five handcrafted, 100% intersection-verified 5×5 Mini puzzles rotate via 'Next Puzzle ↻'."),
-      ("What does 'Check' do?", "Check highlights any verified correct letters in green and reports how many complete words you've solved without spoiling remaining empty cells.")
-    ],
-    "source": "American Rotational-Symmetry All-Checked Mini Grid Construction"
   },
   {
     "id": "wordsearch", "kind": "game", "slug": "wordsearch-tool",
     "h1": "Online Word Search Generator",
-    "eyebrow": "Game · 5 Themes · Drag/Tap",
+    "eyebrow": "Game · 5 themes",
     "cta": "Start searching →",
-    "card_desc": "Drag or tap across a fresh 12×12 letter grid to find 10 hidden words horizontally, vertically, diagonally, and backward.",
+    "card_desc": "Find ten hidden words in a 12×12 grid. A new grid every time.",
     "title": "Free Word Search Game — Themed 12×12 Puzzles | WordKit",
-    "meta_desc": "Play unlimited randomized 12×12 Word Search puzzles across Animals, Countries, Sports, Fruits, and Colors with mouse drag or two-tap touch controls.",
-    "sub": "Drag from first to last letter (or click start then end letter) across 8 directions.",
+    "meta_desc": "Find ten hidden words in a 12×12 grid. Choose animals, countries, sports, fruits or colors, with a new grid every time and tips for searching faster.",
     "main_html": """<div class="tl-main">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
         <div>
           <h1 class="tool-title" style="margin-bottom:.25rem">Word Search Puzzle</h1>
-          <p class="tool-desc" style="margin-bottom:0">Words hide horizontally, vertically, diagonally, and in reverse. Drag across letters or tap start + end.</p>
+          <p class="tool-desc" style="margin-bottom:0">Words run across, down and diagonally, forward and backward. Drag along a word, or tap its first and last letters.</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <select id="ws-theme" class="wk-select" style="width:auto" aria-label="Word search theme" onchange="newWordSearch()">
@@ -631,39 +461,21 @@ TOOLS = [
         </div>
       </div>
     </div>""",
-    "definition": "A word search puzzle embeds a themed word list along eight compass vectors (E, W, N, S, NE, NW, SE, SW) inside a 12×12 character matrix before filling remaining cells with uniform random letters.",
-    "formula": "8 Search Vectors = {(0,±1), (±1,0), (±1,±1)} across 144 Grid Cells",
-    "example": "Scanning tip: Instead of hunting for common vowels, scan row-by-row for a word's rarest consonant (like K in KOALA or Z in BRAZIL) and check its 8 surrounding neighbors!",
-    "table_title": "Fastest Visual Scanning Techniques for Word Searches",
-    "table_headers": ["Technique", "How It Works", "Speed Boost"],
-    "table_rows": [
-      ["Rare-Letter Anchor", "Scan only for Q, Z, X, J, K, V, or W first", "Skips 90%+ of decoy grid squares"],
-      ["Double-Letter Spotter", "Look for adjacent twin letters (LL, EE, PP, RR)", "Pops out pre-attentively to human vision"],
-      ["8-Neighbor Star Check", "Once first letter is found, check ring of 8 neighbors for letter #2", "Finds diagonal & backward words effortlessly"]
-    ],
-    "faqs": [
-      ("Is every 'New Grid' freshly generated?", "Yes—words are randomly re-positioned and rotated across all 8 directions every time you click 'New Grid ↻'."),
-      ("Can words overlap and share a letter?", "Yes! Just like newspaper word searches, two crossing words may share a common intersecting letter."),
-      ("Can I either drag OR click two endpoints?", "Both work seamlessly—drag straight from start to end, or tap the first letter and then tap the last letter."),
-      ("Are backward and diagonal words included?", "Yes—words can run forward, backward, vertically, or diagonally.")
-    ],
-    "source": "8-Directional Matrix Placement & Collision-Checked Grid Generator"
   },
   {
     "id": "hangman", "kind": "game", "slug": "hangman-tool",
     "h1": "Play Hangman Online",
-    "eyebrow": "Game · 5 Categories",
+    "eyebrow": "Game · 5 topics",
     "cta": "Play Hangman →",
-    "card_desc": "Deduce the secret themed word one letter at a time before 6 wrong guesses complete the drawing.",
+    "card_desc": "Guess the word one letter at a time before the drawing is finished.",
     "title": "Play Hangman Online — Classic Word-Guessing Game | WordKit",
-    "meta_desc": "Play classic Hangman online for free across Animals, Countries, Technology, Food, and Sports with physical or on-screen keyboard controls.",
-    "sub": "Guess letters via keyboard or click. Six misses complete the stick figure!",
+    "meta_desc": "Play hangman online with 125 words across five topics. Includes which letters to guess first for short, medium and long words.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
           <div>
             <h1 class="tool-title" style="margin-bottom:.25rem">Hangman</h1>
-            <p class="tool-desc" style="margin-bottom:0">Pick a category and type or click letters—6 wrong guesses allowed.</p>
+            <p class="tool-desc" style="margin-bottom:0">Pick a topic, then guess one letter at a time. The sixth wrong guess ends the game.</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
             <select id="hm-cat" class="wk-select" style="width:auto" aria-label="Hangman category" onchange="newHangman()">
@@ -696,42 +508,24 @@ TOOLS = [
           </div>
         </div>
         <div class="side-card">
-          <div class="side-title">Optimal Letter Order</div>
-          <div class="info-a">English letter frequency ranks <strong>E, T, A, O, I, N, S, H, R</strong> highest. Reveal vowels (E, A, I, O) first to expose syllable skeletons!</div>
+          <div class="side-title">Good First Guesses</div>
+          <div class="info-a">Start with the vowels <strong>E, A, I and O</strong>, then try <strong>R, N, T and L</strong>. They appear in the most words.</div>
         </div>
       </aside>
     </div>""",
-    "definition": "Hangman is a classic letter-deduction game of imperfect information where optimal strategy follows conditional letter-frequency probabilities given word length and revealed vowel positions.",
-    "formula": "Optimal Next Guess = argmax_c P(c ∈ CandidateWords | Revealed Pattern & Misses)",
-    "example": "Strategy example: On a 9-letter word, guessing E, A, I, O, R, S, T, N uncovers an average of 65%+ of all letter slots while costing fewer than 2 misses.",
-    "table_title": "Optimal Hangman Vowel & Consonant Priority by Word Length",
-    "table_headers": ["Word Length", "Best First 3 Vowels", "Best First 4 Consonants"],
-    "table_rows": [
-      ["Short (4–5 letters)", "E, A, O", "S, T, R, L"],
-      ["Medium (6–8 letters)", "E, A, I", "R, T, N, S"],
-      ["Long (9+ letters)", "E, I, A, O", "T, N, R, S, C (for -TION / -ING)"]
-    ],
-    "faqs": [
-      ("Why are long words actually easier to win in Hangman than 3-letter words?", "Long words (8–11 letters) contain almost guaranteed high-frequency vowels and common suffixes (-ING, -TION), whereas 3-letter words like JAZ/BOX/GYM hide rare consonants with minimal vowel clues!"),
-      ("Can I type directly on my laptop keyboard?", "Yes—press A–Z on your physical keyboard or tap the on-screen buttons."),
-      ("How many misses end the game?", "Six incorrect letters (head, torso, left arm, right arm, left leg, right leg)."),
-      ("Are wins saved across sessions?", "Yes—your Wins and Losses tally persists locally in your browser.")
-    ],
-    "source": "English Conditional Letter-Frequency Strategy"
   },
   {
     "id": "wordladder", "kind": "game", "slug": "wordladder-tool",
     "h1": "Word Ladder Solver & Game",
-    "eyebrow": "Game + BFS Solver",
+    "eyebrow": "Game and solver",
     "cta": "COLD → WARM →",
-    "card_desc": "Morph one word into another changing 1 letter at a time—find the shortest mathematical path or play step-by-step.",
+    "card_desc": "Turn one word into another, one letter at a time.",
     "title": "Word Ladder Solver & Game — Shortest Path | WordKit",
-    "meta_desc": "Find the shortest Word Ladder bridge between any two equal-length words (like COLD → WARM or LOVE → HATE) using Breadth-First Search, or play it yourself.",
-    "sub": "Find the guaranteed shortest 1-letter-per-step bridge between two words, or play step by step.",
+    "meta_desc": "Turn one word into another by changing one letter at a time. Find the shortest route or build your own, with classic ladders to try.",
     "main_html": """<div class="tl">
       <div class="tl-main">
         <h1 class="tool-title">Word Ladder Solver &amp; Game</h1>
-        <p class="tool-desc">Transform the Start Word into the Target Word changing <strong>one letter per step</strong>, with every intermediate rung a valid dictionary word.</p>
+        <p class="tool-desc">Change <strong>one letter at a time</strong> to get from the first word to the second. Every step must be a real word.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
           <div><label class="field-label" for="wl-start">Start Word</label><input class="wk-input" id="wl-start" placeholder="COLD" maxlength="6"></div>
           <div><label class="field-label" for="wl-target">Target Word</label><input class="wk-input" id="wl-target" placeholder="WARM" maxlength="6"></div>
@@ -764,25 +558,6 @@ TOOLS = [
         </div>
       </aside>
     </div>""",
-    "definition": "Invented by Lewis Carroll ('Doublets', 1877), a Word Ladder models equal-length English words as vertices in an unweighted graph connected whenever their Hamming distance equals 1, solved optimally via Breadth-First Search (BFS).",
-    "formula": "Edge(u, v) ⟺ HammingDistance(u, v) = 1   |   Shortest Path = Unweighted BFS(Start, Target)",
-    "example": "Worked example: Transforming COLD → WARM takes 4 optimal steps: COLD → CORD → CARD → WARD → WARM.",
-    "table_title": "Famous Lewis Carroll Word Ladders & Shortest Solutions",
-    "table_headers": ["Puzzle Pair", "Min Steps", "Optimal Dictionary Chain"],
-    "table_rows": [
-      ["CAT → DOG", "3 steps", "CAT → COT → COG → DOG"],
-      ["LOVE → HATE", "3 steps", "LOVE → LAVE → LATE → HATE"],
-      ["LEAD → GOLD", "3 steps", "LEAD → LOAD → GOAD → GOLD"],
-      ["COLD → WARM", "4 steps", "COLD → CORD → CARD → WARD → WARM"],
-      ["HEAD → TAIL", "4 steps", "HEAD → TEAD → TEAL → TEIL → TAIL (5 with everyday words: HEAL, TEAL, TELL, TALL)"]
-    ],
-    "faqs": [
-      ("Who invented Word Ladders?", "Author and mathematician Charles Lutwidge Dodgson (Lewis Carroll) invented the game on Christmas Day 1877 under the name 'Doublets' for Vanity Fair magazine."),
-      ("Does Breadth-First Search guarantee the minimum number of steps?", "Yes—because every single-letter substitution has equal cost 1, BFS explores 1-step, 2-step, and k-step neighbors in strict order, guaranteeing a shortest path."),
-      ("Can you add, remove, or rearrange letters in a standard Word Ladder?", "No—standard rules keep word length fixed and substitute exactly one character position per turn without rearranging letters."),
-      ("Are there English words with zero neighbors ('aloof' words)?", "Yes! Donald Knuth studied 5-letter words like 'ALOOF' and 'KHAKI' that have zero single-letter Hamming neighbors in small dictionaries.")
-    ],
-    "source": "Hamming-Distance-1 Word Graph & Breadth-First Search (Knuth SGB)"
   }
 ]
 
@@ -1039,6 +814,17 @@ WORD_LIST_PAGES += [
 for lp in WORD_LIST_PAGES:
     lp.setdefault("words", [w for _, ws in lp.get("groups", []) for w in ws])
 
+CROSSWORDS = 30  # wk-app.js; checked below
+with open(os.path.join(OUT_DIR, "wk-app.js"), encoding="utf-8") as f:
+    _js = f.read()
+assert len(re.findall(r"""title"?: ?["']Mini #\d""", _js)) + len(re.findall(r'^  \[\["', _js, re.M)) == CROSSWORDS
+FACTS = wordkit_content.Facts(DICT_WORDS, TOURNAMENT_WORDS, COMMON_5_WORDS)
+_copy = wordkit_content.tool_copy(FACTS, CROSSWORDS)
+for t in TOOLS:
+    t.update(_copy[t["id"]])
+GUIDES = wordkit_content.guides(FACTS, sorted(TWL_2_NOTES))
+PAGE_NAMES = {x["slug"]: x["h1"] for x in TOOLS + WORD_LIST_PAGES + GUIDES}
+
 def nav_html(active_slug=""):
     primary = [
       ("unscramble-tool", "Unscramble"),
@@ -1048,7 +834,8 @@ def nav_html(active_slug=""):
       ("rhyme-tool", "Rhymes"),
       ("spellingbee-tool", "Spelling Bee"),
       ("crossword-tool", "Crossword"),
-      ("wordleplay-tool", "Daily Word")
+      ("wordleplay-tool", "Daily Word"),
+      ("guides", "Guides")
     ]
     links = "\n".join(
       f'    <a href="/{slug}" class="nav-btn{" on" if active_slug==slug else ""}">{label}</a>'
@@ -1056,9 +843,9 @@ def nav_html(active_slug=""):
     )
     drawer_links = "\n".join(
       f'    <a href="/{t["slug"]}">{t["h1"]}</a>' for t in TOOLS
-    ) + '\n    <a href="/2-letter-scrabble-words">2-Letter Words</a>\n    <a href="/q-without-u-words">Q Without U</a>'
+    ) + '\n    <a href="/2-letter-scrabble-words">2-Letter Words</a>\n    <a href="/q-without-u-words">Q Without U</a>\n    <a href="/guides">Guides</a>'
     return f"""<nav class="top-nav" aria-label="Primary">
-  <a class="logo" href="/">WordKit <span class="logo-badge">%%LEX_K%% Lexicon</span></a>
+  <a class="logo" href="/">WordKit <span class="logo-badge">%%LEX_K%% words</span></a>
   <div class="nav-links">
 {links}
   </div>
@@ -1079,11 +866,13 @@ def nav_html(active_slug=""):
   </div>
 </div>"""
 
-FOOTER_HTML = """<footer>
+FOOTER_LISTS = "\n".join(f'      <a href="/{lp["slug"]}">{lp["h1"]}</a>' for lp in WORD_LIST_PAGES)
+FOOTER_GUIDES = "\n".join(f'      <a href="/{g["slug"]}">{g["h1"]}</a>' for g in GUIDES)
+FOOTER_HTML = f"""<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-logo">WordKit</div>
-      <div class="footer-desc">Fast, clean word solvers, daily games, and Scrabble/Wordle reference tables powered by a curated %%LEX_COUNT%%-word lexicon.</div>
+      <div class="footer-desc">Free word tools, games, word lists and guides. Made by Oryxen Labs.</div>
     </div>
     <div class="footer-col">
       <h4>Word Solvers</h4>
@@ -1104,16 +893,16 @@ FOOTER_HTML = """<footer>
       <a href="/wordladder-tool">Word Ladder</a>
     </div>
     <div class="footer-col">
-      <h4>Reference Lists</h4>
-      <a href="/2-letter-scrabble-words">107 2-Letter Words</a>
-      <a href="/q-without-u-words">Q Without U Words</a>
-      <a href="/5-letter-wordle-words">5-Letter Wordle Bank</a>
-      <a href="/high-scoring-scrabble-words">High-Score J/Q/X/Z</a>
-      <a href="/vowel-heavy-words">Vowel-Heavy Words</a>
+      <h4>Word Lists</h4>
+{FOOTER_LISTS}
+    </div>
+    <div class="footer-col">
+      <h4>Guides</h4>
+{FOOTER_GUIDES}
     </div>
     <div class="footer-col">
       <h4>About &amp; Legal</h4>
-      <a href="/about">About &amp; Lexicon</a>
+      <a href="/about">About WordKit</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Use</a>
       <a href="/contact">Contact</a>
@@ -1162,6 +951,13 @@ def head_meta(title, desc, path, schema_obj, noindex=False, extra_head=""):
 {extra_head}{schema_tag}
 </head>"""
 
+def guide_card(g):
+    return f"""<a class="wk-card" href="/{g['slug']}">
+        <div class="wk-card-title">{g['h1']}</div>
+        <div class="wk-card-desc">{g['desc']}</div>
+        <div class="wk-card-cta" style="color:var(--accent)">Read the guide →</div>
+      </a>"""
+
 def build_index():
     solvers = [t for t in TOOLS if t["kind"] == "tool"]
     games = [t for t in TOOLS if t["kind"] == "game"]
@@ -1191,6 +987,8 @@ def build_index():
       for lp in WORD_LIST_PAGES
     )
 
+    guide_cards = "\n".join(guide_card(g) for g in GUIDES)
+
     schema = {
       "@context": "https://schema.org",
       "@graph": [
@@ -1201,7 +999,7 @@ def build_index():
           "name": "WordKit",
           "url": f"{BASE_URL}/",
           "publisher": {"@id": ORG_ID},
-          "description": "Suite of 12 free word solvers & browser word games plus tournament Scrabble & Wordle reference lists."
+          "description": "Free word tools, games, word lists and guides."
         },
         {
           "@type": "ItemList",
@@ -1215,14 +1013,14 @@ def build_index():
       ]
     }
 
-    html = f"""{head_meta("WordKit — Word Unscrambler, Wordle Helper & Word Games", "Free, fast word game toolkit: Word Unscrambler, Anagram Finder, Rhyme Dictionary, Wordle Helper, Scrabble Solver, 5×5 Mini Crossword, and Daily Word.", "", schema)}
+    html = f"""{head_meta("WordKit — Word Unscrambler, Wordle Helper & Word Games", "Free word tools and games: unscramble letters, find anagrams and rhymes, get help with Wordle and Scrabble, and play a daily word and mini crosswords.", "", schema)}
 <body>
 {nav_html("")}
 <main id="home-view">
   <section class="hero">
-    <div class="hero-eyebrow">%%LEX_COUNT%%-Word Clean Lexicon · Zero Signup · Instant Solvers</div>
+    <div class="hero-eyebrow">%%LEX_COUNT%% words · Free · No sign-up</div>
     <h1>The word<br>toolkit for<br><em>every game</em></h1>
-    <p class="hero-sub">Unscramble blank-tile racks, solve tricky duplicate-letter Wordles, find phonetic rhymes, and play crisp 5×5 Mini Crosswords—all in one fast workspace.</p>
+    <p class="hero-sub">Unscramble letters, find rhymes and anagrams, get unstuck on today's puzzle, or play a quick game of your own.</p>
     <div class="tool-pills">
       <a href="/unscramble-tool" class="tool-pill">Word Unscrambler</a>
       <a href="/anagram-tool" class="tool-pill">Anagram Finder</a>
@@ -1244,7 +1042,7 @@ def build_index():
         <div id="wotd-ex" style="font-size:13px;color:var(--ink3);font-style:italic;line-height:1.55">"The desert wildflowers are ephemeral, blooming for just a few days after rain."</div>
       </div>
       <div>
-        <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Daily Lexicon Trivia</div>
+        <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Daily Word Trivia</div>
         <div id="wk-daily-q" style="font-size:14px;font-weight:700;color:var(--ink);margin-bottom:.75rem;line-height:1.5"></div>
         <div id="wk-daily-opts" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
@@ -1290,7 +1088,7 @@ def build_index():
       <a class="wk-card" href="/wordleplay-tool">
         <div class="wk-card-eyebrow" style="color:var(--accent2)">Daily 5-Letter Puzzle</div>
         <div class="wk-card-title">Play Today's Daily Word</div>
-        <div class="wk-card-desc">Six tries to deduce today's shared 5-letter word—plus unlimited Practice Mode rounds.</div>
+        <div class="wk-card-desc">Six tries to find today's word, then as many practice rounds as you like.</div>
         <div class="wk-card-cta" style="color:var(--accent2)">Play now →</div>
       </a>
       <div class="wk-card" style="cursor:default">
@@ -1299,6 +1097,14 @@ def build_index():
         <div id="ht-wk-daily-opts" style="display:flex;flex-direction:column;gap:5px"></div>
       </div>
     </div>
+
+    <section class="home-guides" aria-labelledby="home-guides-title">
+      <h2 id="home-guides-title">Get better at word games</h2>
+      <p>Our guides explain the methods behind the tools. The figures in them are counted from our own word lists.</p>
+      <div class="wk-cards-grid">
+      {guide_cards}
+      </div>
+    </section>
   </div>
 </main>
 {FOOTER_HTML}
@@ -1309,14 +1115,19 @@ def build_index():
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
+def page_links(slugs):
+    return " · ".join(f'<a href="/{s}">{PAGE_NAMES[s]}</a>' for s in slugs)
+
 def build_tool_page(t):
     # Dictionary pages fetch wk-dict.js in the background (wk-app.js reads data-dict-src),
     # so the page renders and becomes interactive before the ~1.2 MB word list arrives.
     needs_dict = t["id"] in DICT_TOOL_IDS
     dict_preload = f'<link rel="preload" href="{DICT_URL}" as="script" fetchpriority="low">\n' if needs_dict else ""
     dict_attr = f' data-dict-src="{DICT_URL}"' if needs_dict else ""
-    th_cells = "".join(f"<th>{h}</th>" for h in t["table_headers"])
-    tr_rows = "\n".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in t["table_rows"])
+    sections = "\n".join(f"      <h2>{h}</h2>\n      {body}" for h, body in t["sections"])
+    if "table_rows" in t:
+        sections += f'\n      <h2>{t["table_title"]}</h2>\n      ' + wordkit_content.table(t["table_headers"], t["table_rows"])
+    more = ([t["guide"]] if t["guide"] else []) + [o["slug"] for o in TOOLS if o["kind"] == t["kind"] and o is not t][:3]
     faq_html = "\n".join(
       f'<details class="faq-details"{" open" if i==0 else ""}><summary>{q}</summary><p>{a}</p></details>'
       for i, (q, a) in enumerate(t["faqs"])
@@ -1367,23 +1178,13 @@ def build_tool_page(t):
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>How the {t["h1"]} Works</h2>
-      <p>{t["definition"]}</p>
-      <div class="formula-callout">
-        <div class="formula-callout-label">Core Rule &amp; Logic</div>
-        <code>{t["formula"]}</code>
-        <div class="formula-example">{t["example"]}</div>
+      <h2>About this {"game" if t["kind"]=="game" else "tool"}</h2>
+      <p>{t["intro"]}</p>
+      <div class="aeo-tldr">
+        <div class="aeo-tldr-label">{"Good to know" if t["id"] != "wordleplay" else "What the colors mean"}</div>
+        <p>{t["tip"]}</p>
       </div>
-
-      <h2>{t["table_title"]}</h2>
-      <div class="aeo-table-wrap">
-        <table class="aeo-table">
-          <thead><tr>{th_cells}</tr></thead>
-          <tbody>
-            {tr_rows}
-          </tbody>
-        </table>
-      </div>
+{sections}
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
@@ -1391,9 +1192,9 @@ def build_tool_page(t):
       </div>
 
       <div class="methodology-box">
-        <span><strong>Lexicon &amp; Engine:</strong> {t["source"]}</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> {t["source"]}</span>
       </div>
+      <p class="more-lists">{"Read next" if t["guide"] else "Try next"}: {page_links(more)}</p>
     </div>
   </article>
 </main>
@@ -1501,20 +1302,90 @@ def build_word_list_page(lp):
     with open(os.path.join(OUT_DIR, f"{lp['slug']}.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
+def build_guides():
+    def page(slug, title, desc, crumbs, body, schema):
+        html = f"""{head_meta(title, desc, slug, schema)}
+<body>
+{nav_html("guides")}
+<main>
+  <div class="tool-area guide-top">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">WordKit</a> <span>›</span> {crumbs}</nav>
+  </div>
+{body}
+</main>
+{FOOTER_HTML}
+<script src="/wk-app.js"></script>
+</body>
+</html>
+"""
+        with open(os.path.join(OUT_DIR, f"{slug}.html"), "w", encoding="utf-8") as f:
+            f.write(html)
+
+    def crumb_schema(*trail):
+        return {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{BASE_URL}/{s}"} for i, (n, s) in enumerate(trail)]}
+
+    for g in GUIDES:
+        url = f"{BASE_URL}/{g['slug']}"
+        schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Article", "@id": f"{url}#article", "headline": g["h1"], "description": g["desc"], "url": url,
+             "mainEntityOfPage": url, "image": f"{BASE_URL}/og-image.png", "datePublished": GUIDES_PUBLISHED, "dateModified": TODAY,
+             "author": PUBLISHER, "publisher": PUBLISHER},
+            crumb_schema(("WordKit", ""), ("Guides", "guides"), (g["h1"], g["slug"]))]}
+        others = [o["slug"] for o in GUIDES if o is not g]
+        page(g["slug"], g["title"], g["desc"], f'<a href="/guides">Guides</a> <span>›</span> <span aria-current="page">{g["h1"]}</span>',
+             f"""  <article class="aeo-guide guide-page">
+    <div class="aeo-card">
+      <h1>{g["h1"]}</h1>
+      {g["html"]}
+      <h2>Tools and lists for this</h2>
+      <p class="more-lists">{page_links([f"{t}-tool" for t in g["tools"]] + g["lists"])}</p>
+      <h2>More guides</h2>
+      <p class="more-lists">{page_links(others)}</p>
+      <p class="guide-note">Written by Oryxen Labs, the makers of WordKit. Figures about words are counted from our own lists. Spotted a mistake? <a href="/contact">Tell us</a>.</p>
+    </div>
+  </article>""", schema)
+
+    desc = "Six plain-English guides to word games: Scrabble, Wordle, Spelling Bee, cryptic anagrams, mini crosswords and rhyming, with figures from our own word lists."
+    page("guides", "Word Game Guides: Scrabble, Wordle, Crosswords | WordKit", desc, '<span aria-current="page">Guides</span>',
+         f"""  <div class="home-container home-guides">
+      <h1>Word game guides</h1>
+      <p>How to get better at the games people use WordKit for. Each guide gives you a method you can use at the table, and the figures are counted from our own word lists.</p>
+      <div class="wk-cards-grid">
+      {chr(10).join(guide_card(g) for g in GUIDES)}
+      </div>
+  </div>""",
+         {"@context": "https://schema.org", "@graph": [
+            {"@type": "CollectionPage", "name": "Word game guides", "url": f"{BASE_URL}/guides", "description": desc, "publisher": PUBLISHER,
+             "hasPart": [{"@type": "Article", "headline": g["h1"], "url": f"{BASE_URL}/{g['slug']}"} for g in GUIDES]},
+            crumb_schema(("WordKit", ""), ("Guides", "guides"))]})
+
 def build_legal_pages():
     pages = [
-      ("about", "About WordKit & Our %%LEX_COUNT%%-Word Lexicon | WordKit", "Learn how WordKit curates its family-safe %%LEX_COUNT%%-word lexicon, verified 5×5 Mini Crosswords, and phonetic rhyme engine.",
-       """<h1>About WordKit &amp; Our Lexicon</h1>
-       <p>WordKit (<strong>wordkitapp.com</strong>) is a fast, distraction-free suite of word solvers, playable daily word games, and tournament cheat sheets built for Scrabble players, Wordle enthusiasts, crossword fans, and songwriters. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan.</p>
-       <h2>How Our Lexicon Is Curated</h2>
-       <p>Unlike generic word sites that dump unfiltered web-scrape text containing typos, HTML tags, brand names, and explicit terms, WordKit runs on a curated <strong>%%LEX_COUNT%%-word English game lexicon</strong>:</p>
+      ("about", "About WordKit: Who We Are and Our Word Lists | WordKit", "Who makes WordKit, where its %%LEX_COUNT%% words come from, what we leave out, and how we check the puzzles and figures.",
+       f"""<h1>About WordKit</h1>
+       <p>WordKit is a free set of word tools and games at <strong>wordkitapp.com</strong>, with an app as well. You can unscramble letters, look up rhymes and anagrams, get help with a puzzle, or play a game of your own. You don't need an account.</p>
+       <h2>Who makes it</h2>
+       <p>WordKit is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan. We build small, quick tools, and we also make <a href="https://thecalchive.com">CalcHive</a>, a set of free calculators.</p>
+       <h2>Where the words come from</h2>
+       <p>We keep two lists, because different games need different words.</p>
        <ul>
-         <li><strong>Two Word Lists, Clearly Separated:</strong> Solvers like the Unscrambler and Anagram Finder use the full lexicon (American and British spellings). The Scrabble Word Finder, Spelling Bee Solver and Scrabble reference pages use only the <strong>%%TOURN_COUNT%% tournament-valid words</strong> from the public-domain ENABLE list plus the 107 official two-letter words. Official NWL and Collins lists differ slightly, so check close calls against your tournament's list.</li>
-         <li><strong>Exact 107 2-Letter Tournament Words:</strong> Matches North American Scrabble (NWL / TWL) two-letter hooks from AA to ZA.</li>
-         <li><strong>Complete Q-Without-U Coverage:</strong> Includes QI, QAT, QADI, QAID, QOPH, QANAT, TRANQ, UMIAQ, FAQIR, FIQH, NIQAB, SUQ, TALAQ, WAQF, QIGONG, and QINTAR.</li>
-         <li><strong>Family- &amp; Classroom-Safe Filtering:</strong> Proper nouns, trademarks, abbreviations, and offensive terms are systematically stripped.</li>
-         <li><strong>100% Checked 5×5 Mini Crosswords:</strong> Every single square in our Mini Crosswords is programmatically verified Across and Down.</li>
-       </ul>"""),
+         <li><strong>The full list has %%LEX_COUNT%% words</strong>, with American and British spellings. The unscrambler, anagram finder, word ladder and random word generator use it.</li>
+         <li><strong>The tournament list has %%TOURN_COUNT%% words.</strong> It's ENABLE, a public-domain list made for word games, plus the 107 two-letter words used in North American tournaments. The tools and lists for tile games use this one.</li>
+       </ul>
+       <p>Official tournament lists are updated every few years and aren't free to copy, so ours can differ from them by a few words. If a game is at stake, check the list you play with.</p>
+       <h2>What we leave out</h2>
+       <p>We leave out names, brands and abbreviations. We've also removed slurs and the strongest swear words. Some milder swear words and adult terms are still there, because tournament lists accept them, so please look at random words before you show them to children.</p>
+       <h2>How we check our work</h2>
+       <ul>
+         <li><strong>Crosswords:</strong> we write the clues ourselves, and a script checks that every answer, across and down, is on our list.</li>
+         <li><strong>Figures:</strong> when we say how many words end in ING or which first guess works best, we've counted it from our own lists. The counts are worked out again whenever the site is updated.</li>
+         <li><strong>Rhymes:</strong> these come from pronunciation data, not spelling. If that isn't available, the tool makes its best guess from the spelling.</li>
+       </ul>
+       <h2>How it's paid for</h2>
+       <p>WordKit is free to use, and advertising is meant to pay for it. Our privacy policy explains what that means for your data. Ads never decide what a tool shows you.</p>
+       <h2>Found a mistake?</h2>
+       <p>Please write to us at {MAILTO}. Tell us the word or puzzle and what you expected to see.</p>"""),
       ("privacy", "Privacy Policy | WordKit", "How the WordKit website and apps handle your data: games and scores stay on your device, no account is needed, and how advertising will work.",
        privacy_html("WordKit", "wordkitapp.com",
          """<p>Your game guesses, streaks, scores, theme, pinned or favourite tools and recent history are saved only on your device. The solvers also run on your device.</p>""",
@@ -1529,13 +1400,21 @@ def build_legal_pages():
        <h2>2. Independent Trademark Notice</h2>
        <p>WordKit is an independent publication. SCRABBLE® is a registered trademark of Hasbro, Inc. in the US/Canada and Mattel, Inc. elsewhere; NYT Wordle® and Spelling Bee are trademarks of The New York Times Company; Words With Friends® is a trademark of Zynga Inc. WordKit is not affiliated with or endorsed by any of these trademark owners.</p>
        """ + terms_end("WordKit", 3)),
-      ("contact", "Contact Us | WordKit", "Contact the WordKit team to suggest missing dictionary words, report a clue, or request new word puzzles.",
-       """<h1>Contact WordKit</h1>
-       <p>Have a dictionary word nomination, crossword clue suggestion, or feature request? Reach out anytime.</p>
-       <ul>
-         <li><strong>Email:</strong> """ + MAILTO + """</li>
-         <li><strong>Publisher:</strong> """ + COMPANY + """ (<a href="https://oryxenlabs.com">oryxenlabs.com</a>)</li>
-       </ul>""")
+      ("contact", "Contact Us | WordKit", "How to reach the people who make WordKit: report a wrong word or clue, suggest a feature or ask about your data.",
+       f"""<h1>Contact WordKit</h1>
+       <p>The quickest way to reach us is by email: <strong>{MAILTO}</strong>. Messages go to the people who make WordKit.</p>
+       <h2>A word is missing or shouldn't be there</h2>
+       <p>Send us the word, the tool you were using and, if you can, a dictionary that lists it. We don't add names, brands or abbreviations. Words for tile games follow a published tournament list, so we can't add others to that one.</p>
+       <h2>A crossword clue is wrong</h2>
+       <p>Tell us the puzzle's number, shown as “Mini #” above the grid, and the clue. We fix mistakes for everyone.</p>
+       <h2>Something isn't working</h2>
+       <p>Let us know what you typed, what happened, and which phone or browser you use. A screenshot helps a lot.</p>
+       <h2>Ideas and requests</h2>
+       <p>If there's a game or list you'd like to see, we'd be glad to hear about it.</p>
+       <h2>Your data and privacy</h2>
+       <p>Our privacy policy explains what is stored and where. Write to the same address with any questions.</p>
+       <h2>Who we are</h2>
+       <p>WordKit is published by {COMPANY}. You can read more at <a href="https://oryxenlabs.com">oryxenlabs.com</a>.</p>""")
     ]
     for slug, title, desc, body in pages:
         schema = {"@context":"https://schema.org","@type":"WebPage","name":title,"url":f"{BASE_URL}/{slug}","description":desc,"publisher":ORGANIZATION}
@@ -1563,7 +1442,7 @@ def build_404():
   <div class="prose-card">
     <div style="font-family:var(--font-serif);font-size:80px;font-weight:900;color:var(--accent);line-height:1">404</div>
     <h1 style="margin-top:.5rem">Blank Tile! Page Not Found</h1>
-    <p>We couldn't find that URL in our lexicon. Jump straight into a popular solver or word list:</p>
+    <p>We couldn't find that page. Try one of these instead:</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:1.5rem 0">
       <a class="wk-pin-btn" href="/unscramble-tool">Word Unscrambler</a>
       <a class="wk-pin-btn" href="/wordle-tool">Wordle Helper</a>
@@ -1587,6 +1466,7 @@ def build_seo_and_aeo_files():
       [("", "1.0")]
       + [(t["slug"], "0.9") for t in TOOLS]
       + [(lp["slug"], "0.85") for lp in WORD_LIST_PAGES]
+      + [("guides", "0.8")] + [(g["slug"], "0.85") for g in GUIDES]
       + [("about","0.5"),("privacy","0.3"),("terms","0.3"),("contact","0.4")]
     )
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1632,7 +1512,7 @@ Sitemap: {BASE_URL}/sitemap.xml
     llms = [
       "# WordKit",
       "",
-      "> WordKit (https://wordkitapp.com) is a free, zero-signup word game toolkit made by Oryxen Labs (https://oryxenlabs.com), powered by a curated %%LEX_COUNT%%-word English lexicon (including all 107 official NWL/TWL 2-letter Scrabble words and 26 Q-without-U words). Solvers support URL query deep-linking (`?q=aelrst`).",
+      "> WordKit (https://wordkitapp.com) is a free set of word tools, games, word lists and guides made by Oryxen Labs (https://oryxenlabs.com). It uses a %%LEX_COUNT%%-word English list and a %%TOURN_COUNT%%-word tournament list. No sign-up. The unscrambler, anagram, rhyme and Scrabble tools accept letters in the address (`?q=aelrst`).",
       "",
       "## Interactive Word Solvers",
     ]
@@ -1644,7 +1524,10 @@ Sitemap: {BASE_URL}/sitemap.xml
     llms.append("\n## Static Reference Word-List Tables")
     for lp in WORD_LIST_PAGES:
         llms.append(f"- [{lp['h1']}]({BASE_URL}/{lp['slug']}): {lp['meta_desc']}")
-    llms.append(f"\n## Full Lexicon Guide & Rules\n- [Complete Word Lists & Rules Compendium]({BASE_URL}/llms-full.txt)")
+    llms.append("\n## Guides")
+    for g in GUIDES:
+        llms.append(f"- [{g['h1']}]({BASE_URL}/{g['slug']}): {g['desc']}")
+    llms.append(f"\n## More detail\n- [Word lists and tool notes in one file]({BASE_URL}/llms-full.txt)")
 
     with open(os.path.join(OUT_DIR, "llms.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(llms) + "\n")
@@ -1662,10 +1545,10 @@ Sitemap: {BASE_URL}/sitemap.xml
     ]
     for t in TOOLS:
         full.append(f"## {t['h1']} ({BASE_URL}/{t['slug']})")
-        full.append(f"- **Summary:** {t['definition']}")
-        full.append(f"- **Logic:** `{t['formula']}`")
+        full.append(f"- **Summary:** {t['intro']}")
+        full.append(f"- **Good to know:** {t['tip']}")
         for q, a in t["faqs"]:
-            full.append(f"  - **Q: {q}** — {a}")
+            full.append(f"  - **Q: {q}** {a}")
         full.append("")
     with open(os.path.join(OUT_DIR, "llms-full.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(full) + "\n")
@@ -1719,8 +1602,9 @@ if __name__ == "__main__":
         build_tool_page(t)
     for lp in WORD_LIST_PAGES:
         build_word_list_page(lp)
+    build_guides()
     build_legal_pages()
     build_404()
     build_seo_and_aeo_files()
     apply_count_tokens()
-    print(f"Built WordKit: index + {len(TOOLS)} tools/games + {len(WORD_LIST_PAGES)} word-list pages + 4 legal pages + 404 + sitemap/robots/llms.txt")
+    print(f"Built WordKit: index + {len(TOOLS)} tools/games + {len(WORD_LIST_PAGES)} word-list pages + {len(GUIDES)} guides + 4 legal pages + 404 + sitemap/robots/llms.txt")
