@@ -52,6 +52,11 @@ REMOVE_B64 = (
 COMMON_5_SWAPS = dict(zip(
     "allan ascii barry betty blair blake clark dover kodak larry marco niger singh".split(),
     "acorn bagel crumb igloo jumbo koala llama mango otter squid tulip jelly kayak".split()))
+COMMON_5_SWAPS.update(zip(
+    ("burke chevy chile china cisco colin costa donna harry henry honda japan jenny jerry jimmy kelly kerry laura "
+     "maria nancy peter perry ralph randy roger sally terry tommy welsh yahoo swiss dutch billy bobby monte slave").split(),
+    ("crane crate slate stare toast spoon stool towel scarf skate zebra peach pasta roast juicy curly chalk cheer "
+     "chill cloak crisp dough ditch fetch flock foggy glove hurry lunar quake shrub spicy swamp vivid waist snail").split()))
 INFLECTIONS = ("", "s", "es", "ed", "d", "ing", "er", "ers", "y", "ies", "ier", "iest", "ted", "ting", "tings")
 
 
