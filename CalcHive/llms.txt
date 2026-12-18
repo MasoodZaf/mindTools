@@ -46,9 +46,9 @@
 - [All-in-One Unit Converter](https://thecalchive.com/unit-calculator): Convert weight, length, temperature, volume, speed and area between metric and imperial units, all at once, with exact conversion figures. Formula: `°F = °C × 9 ÷ 5 + 32   |   °C = (°F − 32) × 5 ÷ 9   |   K = °C + 273.15`
 
 ## Guides & Worked Examples
-- [How is EMI Calculated? Formula with a Worked Example](https://thecalchive.com/blog/emi-calculated-formula-worked-example): Learn how EMI is calculated, see the formula used, and follow a clear worked example. Understand each step and try online calculators for quick answers.
+- [How Is EMI Calculated? Formula and Worked Example | CalcHive](https://thecalchive.com/blog/emi-calculated-formula-worked-example): How EMI is worked out, step by step: the formula, a worked example for 1,00,000 at 12%, where each payment goes, and a spreadsheet check for your bank's figure.
 
 ## Reference & Policy
 - [Full Formula & FAQ Compendium](https://thecalchive.com/llms-full.txt)
-- [About & Methodology](https://thecalchive.com/about)
+- [About CalcHive and how we check our figures](https://thecalchive.com/about)
 - [Terms & Disclaimer](https://thecalchive.com/terms)

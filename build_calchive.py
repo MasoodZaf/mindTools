@@ -16,7 +16,7 @@ from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZ
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "CalcHive")
 BASE_URL = "https://thecalchive.com"
-TODAY = "2026-12-17"
+TODAY = "2026-12-18"
 
 def asset_url(name):
     """Address that changes with the file, so an update isn't hidden by an old cached copy."""
@@ -1387,7 +1387,7 @@ FOOTER_HTML = """<footer>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">CalcHive</div>
-      <div class="footer-desc">33 fast, accurate, privacy-first online calculators for personal finance, health, academics, and everyday math. Calculations stay on your device. No signup.</div>
+      <div class="footer-desc">33 free calculators for money, health, study and everyday sums. Your numbers stay on your device, and you don't need an account.</div>
     </div>
     <div class="footer-col">
       <h4>Popular Tools</h4>
@@ -1410,7 +1410,7 @@ FOOTER_HTML = """<footer>
     </div>
     <div class="footer-col">
       <h4>Company & Info</h4>
-      <a href="/about">About & Methodology</a>
+      <a href="/about">About CalcHive</a>
       <a href="/blog/emi-calculated-formula-worked-example">Guide: How EMI Is Calculated</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms & Disclaimer</a>
@@ -1419,8 +1419,8 @@ FOOTER_HTML = """<footer>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 Oryxen Labs. Calculations are for informational & educational use.</span>
-    <span>100% Free · Zero Signup</span>
+    <span>© 2026 Oryxen Labs. Results are estimates for planning and learning.</span>
+    <span>Free · No account needed</span>
   </div>
 </footer>"""
 
@@ -1692,21 +1692,31 @@ def build_tool_page(t):
 
 def build_legal_pages():
     pages = [
-      ("about", "About CalcHive & Calculation Methodology | CalcHive", "Learn how CalcHive builds, verifies, and maintains 33 privacy-first online finance, health, and academic calculators.",
-       """<h1>About CalcHive &amp; Our Methodology</h1>
-       <p>CalcHive (<strong>thecalchive.com</strong>) is a free set of 33 calculators for money, health, study and everyday maths. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a software company in Pakistan, and needs no account.</p>
-       <p>CalcHive is built for use anywhere. Money calculators work in 91 currencies and start in your local one, based on your device's time zone. Three calculators follow Indian rules: Income Tax, Salary, and CGPA to Percentage. Two follow Pakistani rules: <a href="/pakistan-income-tax-calculator">Pakistan Income Tax</a> and <a href="/pakistan-salary-calculator">Pakistan Salary</a>.</p>
-       <h2>Where Our Formulas Come From</h2>
-       <p>Each calculator uses a published formula or the rules in force. Its page shows the formula, a worked example and where it comes from:</p>
+      ("about", "About CalcHive: Who We Are and How We Check Our Calculators", "CalcHive is a set of 33 free calculators made by Oryxen Labs in Pakistan. Here is how we choose formulas, check every figure and keep tax rules up to date.",
+       """<h1>About CalcHive</h1>
+       <p>CalcHive (<strong>thecalchive.com</strong>) is a set of 33 free calculators for money, health, study and everyday sums. You don't need an account, and the calculations run on your own device. It is made by <a href="https://oryxenlabs.com">Oryxen Labs</a>, a small software company in Pakistan. Apps for Android and iPhone are on the way.</p>
+       <h2>Who it is for</h2>
+       <p>Anyone who wants a quick, clear answer. The money calculators work in 91 currencies and start in yours. Some calculators follow the rules of a particular country:</p>
        <ul>
-         <li><strong>Finance &amp; Loans:</strong> Standard actuarial monthly reducing-balance amortization, geometric CAGR, and AMFI annuity-due SIP valuation.</li>
-         <li><strong>Pakistani Tax &amp; Salary:</strong> Uses the Income Tax Ordinance 2001 as amended by the Finance Act 2026, for tax year 2027 (1 July 2026 to 30 June 2027), checked against the FBR's published text.</li>
-         <li><strong>Indian Tax &amp; Salary:</strong> Uses the rates for FY 2026-27 (1 April 2026 to 31 March 2027) from the Finance Act 2026, including the ₹75,000 standard deduction, the rebate up to ₹12,00,000, surcharge and marginal relief.</li>
-         <li><strong>Health &amp; Fitness:</strong> World Health Organization (WHO) adult BMI brackets, Mifflin-St Jeor (1990) resting energy expenditure, ISSN macronutrient partitioning, and ACOG Naegele's Rule obstetric dating.</li>
-         <li><strong>Academic Grading:</strong> The published rules of CBSE and of universities such as Delhi, VTU, GTU and Mumbai. Each page says which ones we read ourselves.</li>
+         <li><strong>India:</strong> <a href="/tax-calculator">income tax</a>, <a href="/salary-calculator">in-hand salary</a> and <a href="/cgpa-calculator">CGPA to percentage</a>.</li>
+         <li><strong>Pakistan:</strong> <a href="/pakistan-income-tax-calculator">income tax</a> and <a href="/pakistan-salary-calculator">take-home salary</a>.</li>
        </ul>
-       <h2>100% Browser-Local Architecture</h2>
-       <p>All calculations run directly in your browser's JavaScript engine. Inputs such as salary, net worth, weight, or dates are never transmitted to any backend database.</p>"""),
+       <h2>How we check our figures</h2>
+       <ul>
+         <li><strong>Published rules only.</strong> Each calculator uses a standard formula or the law in force, such as the Finance Act 2026 in India or the Income Tax Ordinance 2001, as amended by the Finance Act 2026, in Pakistan. Every page names its sources at the bottom.</li>
+         <li><strong>Worked examples from the same rules.</strong> The examples and tables on each page are worked out with the same rules as the calculator, and we compare them with the calculator before a page goes live.</li>
+         <li><strong>Tests.</strong> We keep automatic tests for the calculators that are easiest to get wrong, such as tax, age, GPA and number to words, and run them before every change.</li>
+         <li><strong>Saying what we couldn't confirm.</strong> When we could only find a rule on other websites, not from the official body, the page says so.</li>
+         <li><strong>Dates you can see.</strong> Tax pages say which tax year they cover. Currency rates show the date they are from, because they are not live.</li>
+       </ul>
+       <h2>Keeping up to date</h2>
+       <p>Tax rules change every year: India's in the budget around February, and Pakistan's in the budget around June. We update those calculators when the new rules are published, and each page shows when it was last checked. If you spot something out of date, please <a href="/contact">tell us</a>. We fix confirmed errors quickly.</p>
+       <h2>Your privacy</h2>
+       <p>The numbers, names and dates you type are worked out on your device and aren't sent to us. Your settings, favourites and recent calculators are stored only on your device. Our <a href="/privacy">privacy policy</a> explains this in full, including how advertising will work.</p>
+       <h2>What CalcHive isn't</h2>
+       <p>CalcHive gives estimates for planning and learning. It isn't financial, tax, legal or medical advice. For decisions that matter, such as filing a tax return, taking out a loan or a health question, please check with a qualified professional. See our <a href="/terms">terms</a>.</p>
+       <h2>Contact</h2>
+       <p>Questions, ideas for new calculators or a university formula we should add: write to """ + MAILTO + """. CalcHive is published by """ + COMPANY + """.</p>"""),
       ("privacy", "Privacy Policy | CalcHive", "How the CalcHive website and apps handle your data: calculations stay on your device, no account is needed, and how advertising will work.",
        privacy_html("CalcHive", "thecalchive.com",
          """<p>The numbers, dates and names you type into CalcHive are worked out on your device and are not sent to us. Your theme, currency, pinned or favourite calculators and recent history are saved only on your device.</p>""",
@@ -1733,7 +1743,7 @@ def build_legal_pages():
        <p>When reporting a calculation question, feel free to include the "Copy Shareable Link" URL from the calculator so we can reproduce the exact inputs immediately.</p>""")
     ]
     for slug, title, desc, body in pages:
-        schema = {"@context":"https://schema.org","@type":"WebPage","name":title,"url":f"{BASE_URL}/{slug}","description":desc,"publisher":ORGANIZATION}
+        schema = {"@context":"https://schema.org","@type":"AboutPage" if slug == "about" else "ContactPage" if slug == "contact" else "WebPage","name":title,"url":f"{BASE_URL}/{slug}","description":desc,"publisher":ORGANIZATION,"dateModified":TODAY}
         html = f"""{head_meta(title, desc, slug, schema)}
 <body>
 {nav_html()}
@@ -1841,6 +1851,15 @@ def build_blog_posts(posts):
         with open(os.path.join(BLOG_DIR, f"{post['slug']}.html"), "w", encoding="utf-8") as f:
             f.write(page)
 
+def plain(text):
+    """HTML to one line of plain text for llms-full.txt: table rows become "a | b" lines, list items "; "."""
+    text = re.sub(r"</t[dh]>", " | ", str(text))
+    text = re.sub(r"</(tr|li|p)>", "; ", text)
+    text = html_lib.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = re.sub(r"\s*;\s*(;\s*)+", "; ", re.sub(r"\s+", " ", text))
+    return re.sub(r"([.!?:])\s*;", r"\1", text).strip(" ;|")
+
+
 def build_seo_and_aeo_files(posts=()):
     # sitemap.xml
     urls = [("", "1.0")] + [(t["slug"], "0.9") for t in TOOLS] + [("about","0.5"),("privacy","0.3"),("terms","0.3"),("contact","0.4")]
@@ -1910,7 +1929,7 @@ Sitemap: {BASE_URL}/sitemap.xml
         llms_lines.append("")
     llms_lines.append("## Reference & Policy")
     llms_lines.append(f"- [Full Formula & FAQ Compendium]({BASE_URL}/llms-full.txt)")
-    llms_lines.append(f"- [About & Methodology]({BASE_URL}/about)")
+    llms_lines.append(f"- [About CalcHive and how we check our figures]({BASE_URL}/about)")
     llms_lines.append(f"- [Terms & Disclaimer]({BASE_URL}/terms)")
 
     with open(os.path.join(OUT_DIR, "llms.txt"), "w", encoding="utf-8") as f:
@@ -1922,9 +1941,15 @@ Sitemap: {BASE_URL}/sitemap.xml
         full_lines.append(f"- **Definition:** {t['definition']}")
         full_lines.append(f"- **Formula:** `{t['formula']}`")
         full_lines.append(f"- **Worked Example:** {t['example']}")
+        if t.get("table_rows"):
+            full_lines.append(f"- **{plain(t['table_title'])}:**")
+            full_lines.append("  | " + " | ".join(plain(h) for h in t["table_headers"]) + " |")
+            full_lines.extend("  | " + " | ".join(plain(c) for c in row) + " |" for row in t["table_rows"])
+        for heading, body in t.get("sections", []):
+            full_lines.append(f"- **{plain(heading)}:** {plain(body)}")
         full_lines.append(f"- **Source:** {t['source']}")
         for q, a in t["faqs"]:
-            full_lines.append(f"  - **Q: {q}** — {a}")
+            full_lines.append(f"  - **Q: {plain(q)}** — {plain(a)}")
         full_lines.append("")
     with open(os.path.join(OUT_DIR, "llms-full.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(full_lines) + "\n")
