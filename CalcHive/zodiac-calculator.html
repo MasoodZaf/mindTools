@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Zodiac Sign Calculator — Sun & Chinese Zodiac | CalcHive</title>
-<meta name="description" content="Find your Western Tropical Sun Sign, approximate Moon Sign, Chinese Zodiac animal, classical element, and ruling planet from your birth date.">
+<meta name="description" content="Find your Western sun sign, a rough moon sign, your Chinese zodiac animal and your element from your date of birth. Just for fun.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/zodiac-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Zodiac Sign Calculator — Sun & Chinese Zodiac | CalcHive">
-<meta property="og:description" content="Find your Western Tropical Sun Sign, approximate Moon Sign, Chinese Zodiac animal, classical element, and ruling planet from your birth date.">
+<meta property="og:description" content="Find your Western sun sign, a rough moon sign, your Chinese zodiac animal and your element from your date of birth. Just for fun.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/zodiac-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Zodiac Sign Calculator — Sun & Chinese Zodiac | CalcHive">
-<meta name="twitter:description" content="Find your Western Tropical Sun Sign, approximate Moon Sign, Chinese Zodiac animal, classical element, and ruling planet from your birth date.">
+<meta name="twitter:description" content="Find your Western sun sign, a rough moon sign, your Chinese zodiac animal and your element from your date of birth. Just for fun.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/zodiac-calculator#app",
       "name": "Zodiac Sign & Birth Chart Calculator",
       "url": "https://thecalchive.com/zodiac-calculator",
-      "description": "Find your Western Tropical Sun Sign, approximate Moon Sign, Chinese Zodiac animal, classical element, and ruling planet from your birth date.",
+      "description": "Find your Western sun sign, a rough moon sign, your Chinese zodiac animal and your element from your date of birth. Just for fun.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What if I was born on a cusp day (e.g., 19th–23rd of a month)?",
+          "name": "Which planets rule the signs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Exact Sun ingress shifts by a few hours across leap-year cycles; births on cusp dates depend on birth hour and timezone."
+            "text": "Each sign is linked with a planet. Modern astrology gives Scorpio to Pluto, Aquarius to Uranus and Pisces to Neptune. Older astrology gave them to Mars, Saturn and Jupiter."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does Vedic (Jyotish) astrology show a different sign?",
+          "name": "Why is the Life Path number shown here?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vedic astrology uses the Sidereal zodiac adjusted for axial precession (~24° lahiri ayanamsa), shifting most dates back by roughly one sign."
+            "text": "Many people who enjoy star signs also like numerology. It is worked out from your date of birth, as on our <a href=\"/lucky-calculator\">numerology page</a>."
           }
         },
         {
           "@type": "Question",
-          "name": "When does the Chinese Zodiac year actually change?",
+          "name": "Is astrology scientific?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The lunar New Year falls between Jan 21 and Feb 20; births in January/early February belong to the prior lunar animal year."
+            "text": "No. Careful studies have found no link between star signs and personality. Enjoy it as a tradition and a talking point."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does Moon sign require birth hour?",
+          "name": "Is my date of birth saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Moon moves ~13.2° per day and crosses sign boundaries roughly every 54 hours."
+            "text": "No. Everything is worked out on your device."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Zodiac Sign & Birth Chart Calculator</h1>
-        <p class="cv-desc">Look up your Tropical Sun Sign, Chinese Zodiac animal, element, and approximate lunar sign.</p>
+        <p class="cv-desc">Enter your date of birth to see your sun sign, Chinese zodiac animal and a rough moon sign. Just for fun.</p>
         <div class="field-group"><label class="field-label" for="zod-dob">Date of Birth</label><input type="date" id="zod-dob" value="1996-08-04"></div>
 <div class="field-group"><label class="field-label" for="zod-hr">Birth Hour (optional, for approx. Moon Sign)</label><select id="zod-hr"><option value="-1">Unknown birth time</option><option value="6">06:00 AM</option><option value="12" selected>12:00 PM (Noon)</option><option value="18">06:00 PM</option><option value="23">11:00 PM</option></select></div>
 <button type="button" class="calc-btn" onclick="calcZodiac()">Reveal Zodiac Profile</button>
@@ -177,22 +177,22 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Tropical Zodiac Dates</div>
-<div class="info-block"><p>Western astrology divides the 360° ecliptic into twelve 30° sectors anchored to the March vernal equinox (0° Aries).</p></div>
+          <div class="cv-info-title">Two Zodiacs</div>
+<div class="info-block"><p>Western astrology ties the signs to the seasons. Indian (Vedic) astrology ties them to the stars, so your sign there is often the one before.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/lucky-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Life Path & Numerology Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute your birth-date Life Path Number (preserving Master Numbers </span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Life Path & Numerology Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter your name and date of birth to see your life path number, name</span></span>
       </a>
 <a class="related-link" href="/age-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Age Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Find your exact chronological age in years, months, and total days—p</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Age Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Find your exact age in years, months and days on any date, and how l</span></span>
       </a>
 <a class="related-link" href="/wyr-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Couple Compatibility Quiz</strong><span style="font-size:11.5px;color:var(--ink3)">Compare two partners across five everyday lifestyle dimensions side </span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Couple Compatibility Quiz</strong><span style="font-size:11.5px;color:var(--ink3)">Both partners answer five everyday questions. See where your habits </span></span>
       </a></div>
         </div>
       </aside>
@@ -202,37 +202,57 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Your Western Sun Sign reflects which of the twelve 30° tropical ecliptic segments the Sun occupied on your calendar date of birth, grouped into four classical elements: Fire, Earth, Air, and Water.</p>
+      <p>Western astrology divides the year into twelve signs, based on where the Sun appears against the sky on your birthday. The Chinese zodiac gives each year an animal, in a twelve-year cycle that starts at Lunar New Year. Astrology isn't a science, but the signs are a popular part of many cultures.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Tropical Ecliptic = 12 Signs × 30°   |   Mean Moon Motion ≈ 13.18° / day (~2.25 days per sign)</code>
-        <div class="formula-example">Worked example: August 4 falls inside July 23 – August 22, placing the Sun in Leo (Fire element, ruled by the Sun).</div>
+        <code>Sun sign = the sign whose dates include your birthday   |   Chinese animal = your lunar year in a 12-year cycle</code>
+        <div class="formula-example">Example: born on 4 August 1996. 4 August falls between 23 July and 22 August, so the sun sign is Leo. 1996 was a Year of the Rat, which began at Lunar New Year on 19 February 1996.</div>
       </div>
 
-      <h2>Complete 12 Tropical Zodiac Signs, Dates & Elements</h2>
+      <h2>Western sun signs</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Zodiac Sign</th><th>Date Window</th><th>Element</th><th>Ruler</th></tr></thead>
+          <thead><tr><th>Sign</th><th>Dates</th><th>Element</th></tr></thead>
           <tbody>
-            <tr><td>♈ Aries / ♉ Taurus / ♊ Gemini</td><td>Mar 21–Apr 19 / Apr 20–May 20 / May 21–Jun 20</td><td>Fire / Earth / Air</td><td>Mars / Venus / Mercury</td></tr>
-<tr><td>♋ Cancer / ♌ Leo / ♍ Virgo</td><td>Jun 21–Jul 22 / Jul 23–Aug 22 / Aug 23–Sep 22</td><td>Water / Fire / Earth</td><td>Moon / Sun / Mercury</td></tr>
-<tr><td>♎ Libra / ♏ Scorpio / ♐ Sagittarius</td><td>Sep 23–Oct 22 / Oct 23–Nov 21 / Nov 22–Dec 21</td><td>Air / Water / Fire</td><td>Venus / Pluto / Jupiter</td></tr>
-<tr><td>♑ Capricorn / ♒ Aquarius / ♓ Pisces</td><td>Dec 22–Jan 19 / Jan 20–Feb 18 / Feb 19–Mar 20</td><td>Earth / Air / Water</td><td>Saturn / Uranus / Neptune</td></tr>
+            <tr><td>Aries</td><td>21 Mar – 19 Apr</td><td>Fire</td></tr>
+<tr><td>Taurus</td><td>20 Apr – 20 May</td><td>Earth</td></tr>
+<tr><td>Gemini</td><td>21 May – 20 Jun</td><td>Air</td></tr>
+<tr><td>Cancer</td><td>21 Jun – 22 Jul</td><td>Water</td></tr>
+<tr><td>Leo</td><td>23 Jul – 22 Aug</td><td>Fire</td></tr>
+<tr><td>Virgo</td><td>23 Aug – 22 Sep</td><td>Earth</td></tr>
+<tr><td>Libra</td><td>23 Sep – 22 Oct</td><td>Air</td></tr>
+<tr><td>Scorpio</td><td>23 Oct – 21 Nov</td><td>Water</td></tr>
+<tr><td>Sagittarius</td><td>22 Nov – 21 Dec</td><td>Fire</td></tr>
+<tr><td>Capricorn</td><td>22 Dec – 19 Jan</td><td>Earth</td></tr>
+<tr><td>Aquarius</td><td>20 Jan – 18 Feb</td><td>Air</td></tr>
+<tr><td>Pisces</td><td>19 Feb – 20 Mar</td><td>Water</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use it</h2>
+      <ol class="aeo-steps"><li>Enter your date of birth.</li><li>If you know roughly when you were born, choose the closest time. This is only needed for the moon sign.</li><li>Press the button to see your signs.</li></ol>
+      <h2>Born on the edge of two signs?</h2>
+      <p>The dates in the table are typical, but the exact moment the Sun moves into a new sign shifts by about a day from year to year. If your birthday is on the first or last day of a sign, you may belong to the other one. An astrologer would check your exact time and place of birth.</p>
+      <h2>Why the Indian zodiac gives a different sign</h2>
+      <p>Vedic, or Indian, astrology measures the signs against the fixed stars. Western astrology measures them from the spring equinox. Over the centuries these two have drifted about 24 degrees apart, almost a whole sign. So someone who is a Leo in Western astrology is often a Cancer in Vedic astrology.</p>
+      <h2>The Chinese zodiac</h2>
+      <p>The twelve animals are Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig. The year changes at Lunar New Year, between 21 January and 20 February, not on 1 January. If you were born in January or early February, your animal may be the one of the year before. The calculator checks this for you.</p>
+      <h2>About the moon sign</h2>
+      <p>The Moon moves through a sign in about two and a half days, so the moon sign depends on the time of birth. The calculator uses a simple average of the Moon's movement and a few set times, so treat it as a rough guess. It can be one sign out.</p>
+      <h2>A note</h2>
+      <p>This is for fun. It has no scientific basis, so please don't make real decisions based on it.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>What if I was born on a cusp day (e.g., 19th–23rd of a month)?</summary><p>Exact Sun ingress shifts by a few hours across leap-year cycles; births on cusp dates depend on birth hour and timezone.</p></details>
-<details class="faq-details"><summary>Why does Vedic (Jyotish) astrology show a different sign?</summary><p>Vedic astrology uses the Sidereal zodiac adjusted for axial precession (~24° lahiri ayanamsa), shifting most dates back by roughly one sign.</p></details>
-<details class="faq-details"><summary>When does the Chinese Zodiac year actually change?</summary><p>The lunar New Year falls between Jan 21 and Feb 20; births in January/early February belong to the prior lunar animal year.</p></details>
-<details class="faq-details"><summary>Why does Moon sign require birth hour?</summary><p>The Moon moves ~13.2° per day and crosses sign boundaries roughly every 54 hours.</p></details>
+        <details class="faq-details" open><summary>Which planets rule the signs?</summary><p>Each sign is linked with a planet. Modern astrology gives Scorpio to Pluto, Aquarius to Uranus and Pisces to Neptune. Older astrology gave them to Mars, Saturn and Jupiter.</p></details>
+<details class="faq-details"><summary>Why is the Life Path number shown here?</summary><p>Many people who enjoy star signs also like numerology. It is worked out from your date of birth, as on our <a href="/lucky-calculator">numerology page</a>.</p></details>
+<details class="faq-details"><summary>Is astrology scientific?</summary><p>No. Careful studies have found no link between star signs and personality. Enjoy it as a tradition and a talking point.</p></details>
+<details class="faq-details"><summary>Is my date of birth saved?</summary><p>No. Everything is worked out on your device.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Tropical Ecliptic Calendar & J2000 Mean Lunar Longitude (Entertainment Only)</span>
+        <span><strong>Where this comes from:</strong> Common Western (tropical) zodiac dates; Chinese zodiac with Lunar New Year dates. For entertainment only.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>

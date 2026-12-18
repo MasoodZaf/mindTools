@@ -233,74 +233,72 @@ Canonical Base: https://thecalchive.com
   - **Q: What if the old number is 0?** — A change from 0 can't be shown as a percentage, because you would be dividing by 0. The calculator asks for another number.
 
 ## Number to Words Converter (https://thecalchive.com/num2words-calculator)
-- **Definition:** Number-to-words conversion maps positional digits into English cardinal words using either 3-2-2 Indian grouping (Thousand, Lakh, Crore) or 3-3-3 International grouping (Thousand, Million, Billion).
-- **Formula:** `1 Lakh = 1,00,000 (10^5)   |   1 Million = 1,000,000 (10^6)   |   1 Crore = 1,00,00,000 (10^7)`
-- **Worked Example:** Worked example: 1,25,400 reads 'One lakh twenty-five thousand four hundred' in the Indian system and 'One hundred and twenty-five thousand four hundred' internationally.
-- **Source:** Reserve Bank of India Cheque Standards & ISO Positional Numbering
-  - **Q: How many lakhs make 1 million?** — Exactly 10 lakhs equal 1 million (1,000,000).
-  - **Q: How many crores make 1 billion?** — Exactly 100 crores equal 1 billion (1,000,000,000).
-  - **Q: What happens if words and figures differ on a bank cheque?** — Under Section 18 of the Negotiable Instruments Act, the amount stated in words is the legally binding amount.
-  - **Q: Should numbers like 25 be hyphenated?** — Standard English style hyphenates compound numbers from twenty-one through ninety-nine.
+- **Definition:** This tool writes a number out in English words. In India and Pakistan, large numbers are grouped in lakhs (1,00,000) and crores (1,00,00,000). Most other countries group them in thousands, millions and billions. The same amount can sound very different in the two systems, so it helps to see both.
+- **Formula:** `1 lakh = 1,00,000   |   10 lakh = 1 million   |   1 crore = 10 million   |   100 crore = 1 billion`
+- **Worked Example:** Example: 1,25,400 is "One lakh twenty-five thousand four hundred" in the Indian system and "One hundred and twenty-five thousand four hundred" internationally.
+- **Source:** Negotiable Instruments Act 1881, section 18 (India and Pakistan). Standard English number names.
+  - **Q: How many lakh make a million?** — 10 lakh make 1 million.
+  - **Q: How many crore make a billion?** — 100 crore make 1 billion.
+  - **Q: Should I write "and" in the amount?** — Both are accepted. "One hundred and twenty" is common in British and South Asian English, and "one hundred twenty" in American English. Banks accept either.
+  - **Q: Should numbers like 25 have a hyphen?** — Yes, in standard English: twenty-one to ninety-nine are written with a hyphen.
+  - **Q: What is the largest number it can handle?** — Up to 999,999,999,999, which is just under one trillion, or about 1 lakh crore.
 
 ## Love Compatibility Calculator (https://thecalchive.com/love-calculator)
-- **Definition:** A name love calculator is a classic party-game algorithm that hashes the characters of two normalized names into a deterministic percentage for lighthearted social sharing.
-- **Formula:** `Pair = sort(lower(Name1), lower(Name2))   |   Score = 56 + (|DJB2Hash(Pair)| mod 41)`
-- **Worked Example:** Worked example: Because both names are sorted alphabetically prior to character hashing, swapping who types their name first never alters your pair's playful score.
-- **Source:** Deterministic Symmetric Character Hash (Entertainment Only)
-  - **Q: Does swapping Name 1 and Name 2 change the score?** — No—we sort both names alphabetically first so the result is 100% symmetric.
-  - **Q: Are the names stored anywhere?** — Never. Calculation runs locally in JavaScript in your browser.
-  - **Q: Is there any scientific validity to name compatibility?** — None at all—psychologists find relationship satisfaction is driven by emotional responsiveness, conflict repair, and shared goals.
-  - **Q: Want a habit-based comparison instead?** — Try our 5-question Couple Compatibility Quiz to compare real lifestyle preferences.
+- **Definition:** A love calculator is a party game. It turns two names into a percentage that you can share and laugh about. Ours always gives the same score for the same pair of names, so you can't get a better result by trying again.
+- **Formula:** `The two names are put in alphabetical order, turned into a number, and that number gives a score from 56% to 96%`
+- **Worked Example:** Example: "Maya" and "Liam" give the same score as "Liam" and "Maya", because the names are sorted before the score is worked out.
+- **Source:** Our own name-matching game. For entertainment only.
+  - **Q: Does swapping the names change the score?** — No. The names are sorted first, so the order doesn't matter.
+  - **Q: Are the names saved anywhere?** — No. The score is worked out on your device and nothing is sent to us.
+  - **Q: Is there any science behind it?** — None. Research on relationships points to things like warmth, respect and how couples deal with disagreements, not names.
+  - **Q: Why does my friend's app give a different score?** — Every love calculator uses its own made-up method, so they never agree.
 
 ## Life Path & Numerology Calculator (https://thecalchive.com/lucky-calculator)
-- **Definition:** In Western Pythagorean numerology, the Life Path Number is the digital root of your Gregorian birth date (reduced to 1–9 or Master Numbers 11, 22, 33), while the Expression Number reduces the letter values of your name.
-- **Formula:** `Digital Root(YYYYMMDD) → 1..9 or {11, 22, 33}   |   Letter Value = ((CharCode − 65) mod 9) + 1`
-- **Worked Example:** Worked example: Birth date 1994-11-18 sums digits 1+9+9+4+1+1+1+8 = 34 → 3 + 4 = Life Path 7.
-- **Source:** Traditional Western Pythagorean Numerology (Entertainment Only)
-  - **Q: What are Master Numbers 11, 22, and 33?** — In traditional numerology, double-digit totals of 11, 22, and 33 are not reduced further to 2, 4, or 6 because they carry distinct symbolic archetypes.
-  - **Q: Should I enter my birth certificate name or everyday nickname?** — Traditional practitioners use the full birth-certificate name for Expression Number and everyday name for 'Minor Expression'.
-  - **Q: Is numerology scientific?** — No—numerology is a symbolic folkloric tradition based on modular arithmetic (mod 9) and is intended purely for entertainment.
-  - **Q: Why does summing digits equal modulo 9?** — In base-10 arithmetic, 10 ≡ 1 (mod 9), so repeatedly summing digits computes n mod 9 (mapping multiples of 9 to 9).
+- **Definition:** Numerology is an old tradition that gives meanings to numbers. Its best-known figure, the life path number, comes from adding the digits of your date of birth until one digit is left. A name number does the same with the letters of your name. There is no evidence that these numbers say anything about a person, but many people enjoy them.
+- **Formula:** `Life path = add every digit of your date of birth, then add again until 1 to 9 is left (11, 22 and 33 are kept)`
+- **Worked Example:** Example: born 18 November 1994. 1 + 9 + 9 + 4 + 1 + 1 + 1 + 8 = 34, and 3 + 4 = 7. The life path number is 7.
+- **Source:** Western (Pythagorean) numerology, a tradition. Lucky number and colour are our own addition. For entertainment only.
+  - **Q: What are 11, 22 and 33?** — In numerology these are called master numbers and aren't reduced further. The calculator keeps them for the life path number.
+  - **Q: Should I use my full name or the name I go by?** — Traditionally, the full name on your birth certificate. Try both if you like; it is only for fun.
+  - **Q: Is numerology scientific?** — No. It is a tradition, not a science, and there is no evidence that it predicts anything.
 
 ## Zodiac Sign & Birth Chart Calculator (https://thecalchive.com/zodiac-calculator)
-- **Definition:** Your Western Sun Sign reflects which of the twelve 30° tropical ecliptic segments the Sun occupied on your calendar date of birth, grouped into four classical elements: Fire, Earth, Air, and Water.
-- **Formula:** `Tropical Ecliptic = 12 Signs × 30°   |   Mean Moon Motion ≈ 13.18° / day (~2.25 days per sign)`
-- **Worked Example:** Worked example: August 4 falls inside July 23 – August 22, placing the Sun in Leo (Fire element, ruled by the Sun).
-- **Source:** Tropical Ecliptic Calendar & J2000 Mean Lunar Longitude (Entertainment Only)
-  - **Q: What if I was born on a cusp day (e.g., 19th–23rd of a month)?** — Exact Sun ingress shifts by a few hours across leap-year cycles; births on cusp dates depend on birth hour and timezone.
-  - **Q: Why does Vedic (Jyotish) astrology show a different sign?** — Vedic astrology uses the Sidereal zodiac adjusted for axial precession (~24° lahiri ayanamsa), shifting most dates back by roughly one sign.
-  - **Q: When does the Chinese Zodiac year actually change?** — The lunar New Year falls between Jan 21 and Feb 20; births in January/early February belong to the prior lunar animal year.
-  - **Q: Why does Moon sign require birth hour?** — The Moon moves ~13.2° per day and crosses sign boundaries roughly every 54 hours.
+- **Definition:** Western astrology divides the year into twelve signs, based on where the Sun appears against the sky on your birthday. The Chinese zodiac gives each year an animal, in a twelve-year cycle that starts at Lunar New Year. Astrology isn't a science, but the signs are a popular part of many cultures.
+- **Formula:** `Sun sign = the sign whose dates include your birthday   |   Chinese animal = your lunar year in a 12-year cycle`
+- **Worked Example:** Example: born on 4 August 1996. 4 August falls between 23 July and 22 August, so the sun sign is Leo. 1996 was a Year of the Rat, which began at Lunar New Year on 19 February 1996.
+- **Source:** Common Western (tropical) zodiac dates; Chinese zodiac with Lunar New Year dates. For entertainment only.
+  - **Q: Which planets rule the signs?** — Each sign is linked with a planet. Modern astrology gives Scorpio to Pluto, Aquarius to Uranus and Pisces to Neptune. Older astrology gave them to Mars, Saturn and Jupiter.
+  - **Q: Why is the Life Path number shown here?** — Many people who enjoy star signs also like numerology. It is worked out from your date of birth, as on our <a href="/lucky-calculator">numerology page</a>.
+  - **Q: Is astrology scientific?** — No. Careful studies have found no link between star signs and personality. Enjoy it as a tradition and a talking point.
+  - **Q: Is my date of birth saved?** — No. Everything is worked out on your device.
 
 ## Couple Compatibility Quiz (https://thecalchive.com/wyr-calculator)
-- **Definition:** This 5-question side-by-side quiz measures lifestyle overlap across social energy, sleep chronotype, travel planning, conflict processing, and financial priorities.
-- **Formula:** `Alignment (%) = (Matching Dimensions ÷ 5) × 100`
-- **Worked Example:** Worked example: Agreeing on 4 out of 5 dimensions yields 80% alignment while highlighting the 1 dimension where explicit compromise helps.
-- **Source:** Behavioral Lifestyle Alignment Prompt Set
-  - **Q: Do happy couples need 100% identical preferences?** — Not at all—relationship research (such as Gottman Institute studies) shows how couples negotiate perpetual differences matters far more than being identical.
-  - **Q: Which single difference causes the most misunderstanding?** — Conflict timing—when one partner wants to resolve an issue immediately while the other needs quiet time to prevent emotional flooding.
-  - **Q: Can friends or roommates use this quiz?** — Yes! Chronotype, social hosting, conflict style, and shared budgeting apply directly to roommates and travel buddies.
-  - **Q: Is any quiz data stored?** — No—selections stay entirely in your browser tab.
+- **Definition:** This quiz asks both partners the same five questions about everyday life. It counts how many answers match and shows the match as a percentage. It is a conversation starter, not a test: couples with different answers can be very happy, as long as they talk about the differences.
+- **Formula:** `Match = number of matching answers ÷ 5 × 100`
+- **Worked Example:** Example: if you answer 4 of the 5 questions the same way, your match is 80%, and the one question where you differ is a good thing to talk about.
+- **Source:** Our own five-question quiz, for conversation. Gottman JM, The Seven Principles for Making Marriage Work (1999).
+  - **Q: Do happy couples need the same answers?** — No. Many happy couples are very different. What matters is respect and how you sort out differences.
+  - **Q: Which difference causes the most trouble?** — Often how you handle disagreements. If one of you wants to talk straight away and the other needs time, agree on a short break and a time to come back to it.
+  - **Q: Are our answers saved?** — No. Everything stays on your device.
 
 ## Age Calculator (https://thecalchive.com/age-calculator)
-- **Definition:** Chronological age measures completed Gregorian calendar years, months, and remaining days from date of birth to a reference date—required on exam eligibility forms, passports, insurance policies, and pediatric charts.
-- **Formula:** `Years = ΔY − borrow_M   |   Months = (ΔM + 12×borrow_M) − borrow_D   |   Days = ΔD + DaysInPrevMonth`
-- **Worked Example:** Worked example: From June 15, 1995 to December 3, 2026 is 31 years, 5 months, and 18 days (377 completed months, or 11,494 total days including 8 leap days).
-- **Source:** Gregorian Calendar Chronological Age Algorithm (ISO 8601)
-  - **Q: Why can't you just divide total days by 365.25?** — Dividing days by 365.25 gives a decimal approximation, whereas legal and exam cut-offs count exact calendar anniversaries (completed years, months, and days).
-  - **Q: How does this calculator avoid timezone off-by-one bugs?** — Dates are parsed directly in local calendar year-month-day components rather than UTC midnight timestamps, preventing Western Hemisphere date shifts.
-  - **Q: When do Feb 29 'leapling' birthdays celebrate in non-leap years?** — It depends on the country. In the UK and Hong Kong, the law counts a leapling as a year older on March 1. Some other countries use Feb 28. This calculator uses March 1.
-  - **Q: Can I check my exact age on a past or future exam cut-off date?** — Yes—change the 'Calculate Age As Of' field to any past or future eligibility date.
+- **Definition:** This calculator counts how many full years, months and days have passed between your date of birth and another date. That is the age used on forms, for exams and for jobs, which count whole birthdays rather than a decimal figure.
+- **Formula:** `Age = full years since birth, then full months since the last birthday, then days since the last monthly date`
+- **Worked Example:** Example: born on 15 June 1995, on 3 December 2026 you are 31 years, 5 months and 18 days old. That is 377 full months, or 11,494 days.
+- **Source:** Gregorian calendar date arithmetic.
+  - **Q: Is the result the same as my age on official forms?** — Yes, it counts full years, months and days the same way. Some forms only want years, which is the first number.
+  - **Q: Can I work out the age of someone on a future date?** — Yes. Put the future date as the second date.
+  - **Q: Does it count the day of birth?** — No. On your birthday you are exactly a whole number of years, months and 0 days old.
+  - **Q: Is my date of birth saved?** — No. Everything is worked out on your device.
 
 ## Date Duration & Business Days Calculator (https://thecalchive.com/date-calculator)
-- **Definition:** A date duration calculator computes exact elapsed days (end minus start) along with Monday–Friday weekday counts, or offsets a calendar date forward or backward by N days.
-- **Formula:** `Elapsed Days = |End Date − Start Date|   |   Target Date = Base Date ± N Calendar Days`
-- **Worked Example:** Worked example: Adding 90 days to March 1 lands on May 30 (since March has 31 days and April has 30 days).
-- **Source:** ISO 8601 Calendar Date Arithmetic
-  - **Q: Is the end date included in 'Days Between Dates'?** — Standard subtraction counts elapsed nights/days (e.g., Jan 1 to Jan 2 = 1 day). Add 1 if you need inclusive calendar days.
-  - **Q: Does the weekday count exclude public holidays?** — It excludes all Saturdays and Sundays; subtract any local bank holidays that fall Monday–Friday in your region.
-  - **Q: How do I subtract days from a date?** — Switch to 'Add / Subtract Days' and enter a negative number such as -30 or -90.
-  - **Q: Why is 1 average month equal to 30.4375 days?** — 365.25 average Gregorian days per year divided by 12 months equals 30.4375 days/month.
+- **Definition:** This calculator does two things. It counts the days between two dates, with the number of weekdays and weekend days in between. Or it adds or subtracts a number of days from a date, so you can find a deadline or look back to a start date.
+- **Formula:** `Days between = End date − Start date   |   New date = Start date + days`
+- **Worked Example:** Example: 90 days after 1 March 2026 is 30 May 2026, because March has 31 days and April 30.
+- **Source:** Gregorian calendar date arithmetic.
+  - **Q: How do I subtract days?** — Choose "Add / subtract days" and type a minus number, such as −45.
+  - **Q: Why does a month show as 30.4 days?** — An average year has 365.25 days. Divided by 12 months, that is 30.4375 days a month. The "approx. months" figure uses this average.
+  - **Q: Does it handle leap years?** — Yes. It uses the real calendar, including 29 February.
 
 ## Tip & Bill Splitter Calculator (https://thecalchive.com/tip-calculator)
 - **Definition:** A tip is extra money given for good service, usually a percentage of the bill. This calculator works out the tip, adds it to the bill and divides the total equally between everyone at the table.
@@ -332,12 +330,12 @@ Canonical Base: https://thecalchive.com
   - **Q: Why does the app show the same rates when I'm offline?** — The rates are part of the app, so it works without internet. They are only as fresh as the date shown.
 
 ## All-in-One Unit Converter (https://thecalchive.com/unit-calculator)
-- **Definition:** Unit conversion translates physical quantities between the International System of Units (SI / Metric) and Imperial / US Customary systems using exact NIST-defined conversion constants.
-- **Formula:** `Base SI = Input ÷ Factor_from   |   Target = Base SI × Factor_to   |   °F = °C × 9/5 + 32`
-- **Worked Example:** Worked example: 10 kg × 2.20462262 = 22.0462 lbs (or 352.74 oz), and 25 °C = (25 × 1.8) + 32 = 77 °F (298.15 K).
-- **Source:** NIST Special Publication 811 & BIPM SI Brochure
-  - **Q: At what temperature are Celsius and Fahrenheit exactly equal?** — At −40 degrees (−40 °C = −40 °F).
-  - **Q: What is the difference between a US Gallon and a UK Imperial Gallon?** — A US liquid gallon is 3.78541 Litres (128 US fl oz), whereas a UK Imperial gallon is ~20% larger at 4.54609 Litres.
-  - **Q: How many square feet are in 1 Acre and 1 Hectare?** — 1 Acre = 43,560 sq ft; 1 Hectare = 107,639 sq ft (~2.471 Acres).
-  - **Q: What is 1 knot in km/h and mph?** — One knot (1 nautical mile per hour) equals exactly 1.852 km/h or 1.15078 mph.
+- **Definition:** A unit converter changes a measurement from one unit to another, for example kilos to pounds or Celsius to Fahrenheit. This one shows every unit in a group at once, so you can compare without converting again.
+- **Formula:** `°F = °C × 9 ÷ 5 + 32   |   °C = (°F − 32) × 5 ÷ 9   |   K = °C + 273.15`
+- **Worked Example:** Example: 10 kg × 2.20462 = 22.05 pounds. 25 °C × 9 ÷ 5 + 32 = 77 °F.
+- **Source:** International yard and pound agreement (1959); NIST Special Publication 811; BIPM SI Brochure.
+  - **Q: At what temperature are Celsius and Fahrenheit the same?** — At −40. −40 °C is exactly −40 °F.
+  - **Q: How many square feet are in an acre?** — 43,560. A hectare is 107,639 square feet, or about 2.47 acres.
+  - **Q: Why are my kitchen scales' pounds different?** — They shouldn't be: 1 pound is exactly 453.59237 g everywhere. Small differences come from rounding on the display.
+  - **Q: Does it work offline?** — Yes. The conversion figures are built into the page, so nothing needs to be downloaded.
 

@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Age Calculator — Exact Years, Months & Days | CalcHive</title>
-<meta name="description" content="Calculate exact chronological age in years, months, and days between your date of birth and any target date, accounting for leap years.">
+<meta name="description" content="Work out your exact age in years, months and days on any date, with total days lived and days until your next birthday. Useful for exam and job age limits.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/age-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Age Calculator — Exact Years, Months & Days | CalcHive">
-<meta property="og:description" content="Calculate exact chronological age in years, months, and days between your date of birth and any target date, accounting for leap years.">
+<meta property="og:description" content="Work out your exact age in years, months and days on any date, with total days lived and days until your next birthday. Useful for exam and job age limits.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/age-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Age Calculator — Exact Years, Months & Days | CalcHive">
-<meta name="twitter:description" content="Calculate exact chronological age in years, months, and days between your date of birth and any target date, accounting for leap years.">
+<meta name="twitter:description" content="Work out your exact age in years, months and days on any date, with total days lived and days until your next birthday. Useful for exam and job age limits.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/age-calculator#app",
       "name": "Age Calculator",
       "url": "https://thecalchive.com/age-calculator",
-      "description": "Calculate exact chronological age in years, months, and days between your date of birth and any target date, accounting for leap years.",
+      "description": "Work out your exact age in years, months and days on any date, with total days lived and days until your next birthday. Useful for exam and job age limits.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why can't you just divide total days by 365.25?",
+          "name": "Is the result the same as my age on official forms?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dividing days by 365.25 gives a decimal approximation, whereas legal and exam cut-offs count exact calendar anniversaries (completed years, months, and days)."
+            "text": "Yes, it counts full years, months and days the same way. Some forms only want years, which is the first number."
           }
         },
         {
           "@type": "Question",
-          "name": "How does this calculator avoid timezone off-by-one bugs?",
+          "name": "Can I work out the age of someone on a future date?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dates are parsed directly in local calendar year-month-day components rather than UTC midnight timestamps, preventing Western Hemisphere date shifts."
+            "text": "Yes. Put the future date as the second date."
           }
         },
         {
           "@type": "Question",
-          "name": "When do Feb 29 'leapling' birthdays celebrate in non-leap years?",
+          "name": "Does it count the day of birth?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the country. In the UK and Hong Kong, the law counts a leapling as a year older on March 1. Some other countries use Feb 28. This calculator uses March 1."
+            "text": "No. On your birthday you are exactly a whole number of years, months and 0 days old."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I check my exact age on a past or future exam cut-off date?",
+          "name": "Is my date of birth saved?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—change the 'Calculate Age As Of' field to any past or future eligibility date."
+            "text": "No. Everything is worked out on your device."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Age Calculator</h1>
-        <p class="cv-desc">Find your exact chronological age in years, months, and total days—plus days until your next birthday.</p>
+        <p class="cv-desc">Find your exact age in years, months and days on any date, and how long until your next birthday.</p>
         <div class="field-group"><label class="field-label" for="dob">Date of Birth</label><input type="date" id="dob" value="1995-06-15"></div>
 <div class="field-group"><label class="field-label" for="calcDate">Calculate Age As Of</label><input type="date" id="calcDate" value="2026-12-17"></div>
 <button type="button" class="calc-btn" onclick="calcAge()">Calculate Exact Age</button>
@@ -173,14 +173,15 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Calendar Precision</div>
-<div class="info-block"><h4>Leap-Year Aware</h4><p>Correctly handles 28-, 29-, 30-, and 31-day months plus century leap-year rules (divisible by 4, except centuries not divisible by 400).</p></div>
+          <div class="cv-info-title">Good to Know</div>
+<div class="info-block"><h4>Age on a Set Date</h4><p>Exams and jobs often set an age limit on a fixed date. Change the second date to that one.</p></div>
+<div class="info-block"><h4>Leap Years Included</h4><p>The calculator counts real month lengths and 29 February.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/date-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Date Duration & Business Days Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Count calendar days, weekdays, and weekends between dates—or project</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Date Duration & Business Days Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Count the days and weekdays between two dates, or add days to a date</span></span>
       </a>
 <a class="related-link" href="/pregnancy-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
@@ -198,37 +199,46 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Chronological age measures completed Gregorian calendar years, months, and remaining days from date of birth to a reference date—required on exam eligibility forms, passports, insurance policies, and pediatric charts.</p>
+      <p>This calculator counts how many full years, months and days have passed between your date of birth and another date. That is the age used on forms, for exams and for jobs, which count whole birthdays rather than a decimal figure.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Years = ΔY − borrow_M   |   Months = (ΔM + 12×borrow_M) − borrow_D   |   Days = ΔD + DaysInPrevMonth</code>
-        <div class="formula-example">Worked example: From June 15, 1995 to December 3, 2026 is 31 years, 5 months, and 18 days (377 completed months, or 11,494 total days including 8 leap days).</div>
+        <code>Age = full years since birth, then full months since the last birthday, then days since the last monthly date</code>
+        <div class="formula-example">Example: born on 15 June 1995, on 3 December 2026 you are 31 years, 5 months and 18 days old. That is 377 full months, or 11,494 days.</div>
       </div>
 
-      <h2>Gregorian Month Lengths & Leap-Year Rules</h2>
+      <h2>How long each month is</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Month Group</th><th>Days</th><th>Calendar Rule</th></tr></thead>
+          <thead><tr><th>Months</th><th>Days</th><th>Note</th></tr></thead>
           <tbody>
-            <tr><td>Jan, Mar, May, Jul, Aug, Oct, Dec</td><td>31 days</td><td>Fixed 31-day months</td></tr>
-<tr><td>Apr, Jun, Sep, Nov</td><td>30 days</td><td>Fixed 30-day months</td></tr>
-<tr><td>February (Common Year)</td><td>28 days</td><td>Years not divisible by 4 (or centuries like 1900, 2100)</td></tr>
-<tr><td>February (Leap Year)</td><td>29 days</td><td>Divisible by 4 (and 400 for centuries, e.g., 2000, 2024, 2028)</td></tr>
+            <tr><td>January, March, May, July, August, October, December</td><td>31</td><td></td></tr>
+<tr><td>April, June, September, November</td><td>30</td><td></td></tr>
+<tr><td>February</td><td>28 or 29</td><td>29 in leap years: years divisible by 4, except 1900, 2100 and other century years not divisible by 400</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Enter your date of birth.</li><li>The second date starts as today. Change it to check your age on another date, such as an exam's age limit date.</li><li>Press Calculate to see your age, total months and days, and your next birthday.</li></ol>
+      <h2>Checking an age limit</h2>
+      <p>Government exams and job adverts in India and Pakistan often say something like "between 21 and 30 years as on 1 August 2027". Enter that date as the second date. If the result is 30 years and some months, you are usually still within a limit of 30, since you haven't turned 31. Always read the advert's own rules: some count up to the day before a birthday, and many allow extra years for some groups.</p>
+      <h2>Why not just divide the days by 365?</h2>
+      <p>Because years aren't all the same length. 11,494 days ÷ 365.25 gives 31.47 years, but forms ask for whole years, months and days. Counting real calendar dates gives the answer an official would get.</p>
+      <h2>Born on 29 February</h2>
+      <p>In a year without 29 February, the calculator treats your birthday as 1 March. That is the rule in some places, such as Hong Kong. Elsewhere it can be 28 February. If the exact date matters legally, check the rule where you live.</p>
+      <h2>Counting months when days don't fit</h2>
+      <p>If you were born on the 31st, some months don't have that day. The calculator then counts the days from the 1st of the next month. For example, from 31 January, one month later is counted as 1 March.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why can't you just divide total days by 365.25?</summary><p>Dividing days by 365.25 gives a decimal approximation, whereas legal and exam cut-offs count exact calendar anniversaries (completed years, months, and days).</p></details>
-<details class="faq-details"><summary>How does this calculator avoid timezone off-by-one bugs?</summary><p>Dates are parsed directly in local calendar year-month-day components rather than UTC midnight timestamps, preventing Western Hemisphere date shifts.</p></details>
-<details class="faq-details"><summary>When do Feb 29 'leapling' birthdays celebrate in non-leap years?</summary><p>It depends on the country. In the UK and Hong Kong, the law counts a leapling as a year older on March 1. Some other countries use Feb 28. This calculator uses March 1.</p></details>
-<details class="faq-details"><summary>Can I check my exact age on a past or future exam cut-off date?</summary><p>Yes—change the 'Calculate Age As Of' field to any past or future eligibility date.</p></details>
+        <details class="faq-details" open><summary>Is the result the same as my age on official forms?</summary><p>Yes, it counts full years, months and days the same way. Some forms only want years, which is the first number.</p></details>
+<details class="faq-details"><summary>Can I work out the age of someone on a future date?</summary><p>Yes. Put the future date as the second date.</p></details>
+<details class="faq-details"><summary>Does it count the day of birth?</summary><p>No. On your birthday you are exactly a whole number of years, months and 0 days old.</p></details>
+<details class="faq-details"><summary>Is my date of birth saved?</summary><p>No. Everything is worked out on your device.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Gregorian Calendar Chronological Age Algorithm (ISO 8601)</span>
+        <span><strong>Where this comes from:</strong> Gregorian calendar date arithmetic.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
