@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Date Calculator — Days Between Two Dates | CalcHive</title>
-<meta name="description" content="Count exact calendar days, business weekdays, weekends, and weeks between two dates, or add/subtract days from any start date.">
+<meta name="description" content="Count the days, weeks and weekdays between two dates, or add or subtract days from a date to find a deadline, notice period or due date.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/date-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Date Calculator — Days Between Two Dates | CalcHive">
-<meta property="og:description" content="Count exact calendar days, business weekdays, weekends, and weeks between two dates, or add/subtract days from any start date.">
+<meta property="og:description" content="Count the days, weeks and weekdays between two dates, or add or subtract days from a date to find a deadline, notice period or due date.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/date-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Date Calculator — Days Between Two Dates | CalcHive">
-<meta name="twitter:description" content="Count exact calendar days, business weekdays, weekends, and weeks between two dates, or add/subtract days from any start date.">
+<meta name="twitter:description" content="Count the days, weeks and weekdays between two dates, or add or subtract days from a date to find a deadline, notice period or due date.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/date-calculator#app",
       "name": "Date Duration & Business Days Calculator",
       "url": "https://thecalchive.com/date-calculator",
-      "description": "Count exact calendar days, business weekdays, weekends, and weeks between two dates, or add/subtract days from any start date.",
+      "description": "Count the days, weeks and weekdays between two dates, or add or subtract days from a date to find a deadline, notice period or due date.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is the end date included in 'Days Between Dates'?",
+          "name": "How do I subtract days?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Standard subtraction counts elapsed nights/days (e.g., Jan 1 to Jan 2 = 1 day). Add 1 if you need inclusive calendar days."
+            "text": "Choose \"Add / subtract days\" and type a minus number, such as −45."
           }
         },
         {
           "@type": "Question",
-          "name": "Does the weekday count exclude public holidays?",
+          "name": "Why does a month show as 30.4 days?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It excludes all Saturdays and Sundays; subtract any local bank holidays that fall Monday–Friday in your region."
+            "text": "An average year has 365.25 days. Divided by 12 months, that is 30.4375 days a month. The \"approx. months\" figure uses this average."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I subtract days from a date?",
+          "name": "Does it handle leap years?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Switch to 'Add / Subtract Days' and enter a negative number such as -30 or -90."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why is 1 average month equal to 30.4375 days?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "365.25 average Gregorian days per year divided by 12 months equals 30.4375 days/month."
+            "text": "Yes. It uses the real calendar, including 29 February."
           }
         }
       ]
@@ -156,7 +148,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Date Duration & Business Days Calculator</h1>
-        <p class="cv-desc">Count calendar days, weekdays, and weekends between dates—or project future/past deadline dates.</p>
+        <p class="cv-desc">Count the days and weekdays between two dates, or add days to a date to find a deadline.</p>
         <div class="field-group"><div class="field-label">Mode</div><div class="toggle-group"><button type="button" class="tg-btn on" id="dt-btn-btw" onclick="setDateMode('between')">Days Between Dates</button><button type="button" class="tg-btn" id="dt-btn-add" onclick="setDateMode('add')">Add / Subtract Days</button></div></div>
 <div id="dt-between-fields">
   <div class="field-group"><label class="field-label" for="dt-start">Start Date</label><input type="date" id="dt-start"></div>
@@ -180,14 +172,14 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Common Deadlines</div>
-<div class="info-block"><ul><li>Net-30 / Net-60 invoice due dates</li><li>90-day Schengen / tourist visa windows</li><li>Notice periods (30, 60, or 90 days)</li></ul></div>
+          <div class="cv-info-title">Common Uses</div>
+<div class="info-block"><p>Notice periods, invoice due dates, visa stays, project deadlines and counting down to an event.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/age-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Age Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Find your exact chronological age in years, months, and total days—p</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Age Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Find your exact age in years, months and days on any date, and how l</span></span>
       </a>
 <a class="related-link" href="/pregnancy-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
@@ -195,7 +187,7 @@
       </a>
 <a class="related-link" href="/unit-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">All-in-One Unit Converter</strong><span style="font-size:11.5px;color:var(--ink3)">Type once to see simultaneous conversions across every metric and im</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">All-in-One Unit Converter</strong><span style="font-size:11.5px;color:var(--ink3)">Type a value once to see it in every unit of that kind, metric and i</span></span>
       </a></div>
         </div>
       </aside>
@@ -205,38 +197,47 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>A date duration calculator computes exact elapsed days (end minus start) along with Monday–Friday weekday counts, or offsets a calendar date forward or backward by N days.</p>
+      <p>This calculator does two things. It counts the days between two dates, with the number of weekdays and weekend days in between. Or it adds or subtracts a number of days from a date, so you can find a deadline or look back to a start date.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Elapsed Days = |End Date − Start Date|   |   Target Date = Base Date ± N Calendar Days</code>
-        <div class="formula-example">Worked example: Adding 90 days to March 1 lands on May 30 (since March has 31 days and April has 30 days).</div>
+        <code>Days between = End date − Start date   |   New date = Start date + days</code>
+        <div class="formula-example">Example: 90 days after 1 March 2026 is 30 May 2026, because March has 31 days and April 30.</div>
       </div>
 
-      <h2>Standard Notice, Visa & Invoice Day Spans</h2>
+      <h2>Common periods</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Day Count</th><th>In Weeks</th><th>Approx. Weekdays (Mon–Fri)</th><th>Common Usage</th></tr></thead>
+          <thead><tr><th>Days</th><th>Weeks</th><th>Weekdays, roughly</th><th>Often used for</th></tr></thead>
           <tbody>
-            <tr><td>14 Days</td><td>2.0 weeks</td><td>10 weekdays</td><td>2-week notice / sprint</td></tr>
-<tr><td>30 Days</td><td>4.3 weeks</td><td>21–22 weekdays</td><td>Net-30 invoice / monthly billing</td></tr>
-<tr><td>60 Days</td><td>8.6 weeks</td><td>42–43 weekdays</td><td>60-day notice / escrow</td></tr>
-<tr><td>90 Days</td><td>12.9 weeks</td><td>64–65 weekdays</td><td>Quarterly OKR / 90-day visa window</td></tr>
-<tr><td>180 Days</td><td>25.7 weeks</td><td>128–129 weekdays</td><td>6-month passport / tax residency test</td></tr>
+            <tr><td>14</td><td>2</td><td>10</td><td>Two weeks' notice</td></tr>
+<tr><td>30</td><td>4.3</td><td>21 to 22</td><td>Invoices due in 30 days, one month's notice</td></tr>
+<tr><td>60</td><td>8.6</td><td>42 to 43</td><td>Two months' notice</td></tr>
+<tr><td>90</td><td>12.9</td><td>64 to 65</td><td>Three months' notice, short visas</td></tr>
+<tr><td>180</td><td>25.7</td><td>128 to 129</td><td>Six months</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose "Days between dates" or "Add / subtract days".</li><li>Pick the dates, or a start date and the number of days. Use a minus sign to go backwards, such as −30.</li><li>Press Calculate.</li></ol>
+      <h2>Is the last day counted?</h2>
+      <p>The count is the number of days from one date to the other, like counting nights in a hotel. 1 January to 2 January is 1 day. If you need to include both the first and last day, as some leave rules do, add 1. For example, 1 January to 31 March 2027 is 89 days, or 90 if both ends count.</p>
+      <h2>Weekdays and holidays</h2>
+      <p>Weekdays are Monday to Friday, counted from the start date up to the day before the end date. 1 January to 31 March 2027 has 63 of them. Public holidays aren't taken off, because they differ by country and region. Subtract any that fall on weekdays in your area.</p><p>If your weekend isn't Saturday and Sunday, the weekday count won't fit. In that case, count from the total days instead.</p>
+      <h2>Notice periods and months</h2>
+      <p>When a contract says "one month's notice", it usually means the same date next month, not 30 days. 15 March to 15 April is 31 days, while 15 February to 15 March is only 28 or 29. If your contract gives a number of days, use that number here.</p>
+      <h2>Visa stays</h2>
+      <p>Some visa rules count days in a rolling period. For example, the Schengen area allows 90 days in any 180-day period, with both the arrival and departure days counted. Check the official rules for your visa, as this calculator doesn't track several trips.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Is the end date included in 'Days Between Dates'?</summary><p>Standard subtraction counts elapsed nights/days (e.g., Jan 1 to Jan 2 = 1 day). Add 1 if you need inclusive calendar days.</p></details>
-<details class="faq-details"><summary>Does the weekday count exclude public holidays?</summary><p>It excludes all Saturdays and Sundays; subtract any local bank holidays that fall Monday–Friday in your region.</p></details>
-<details class="faq-details"><summary>How do I subtract days from a date?</summary><p>Switch to 'Add / Subtract Days' and enter a negative number such as -30 or -90.</p></details>
-<details class="faq-details"><summary>Why is 1 average month equal to 30.4375 days?</summary><p>365.25 average Gregorian days per year divided by 12 months equals 30.4375 days/month.</p></details>
+        <details class="faq-details" open><summary>How do I subtract days?</summary><p>Choose "Add / subtract days" and type a minus number, such as −45.</p></details>
+<details class="faq-details"><summary>Why does a month show as 30.4 days?</summary><p>An average year has 365.25 days. Divided by 12 months, that is 30.4375 days a month. The "approx. months" figure uses this average.</p></details>
+<details class="faq-details"><summary>Does it handle leap years?</summary><p>Yes. It uses the real calendar, including 29 February.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> ISO 8601 Calendar Date Arithmetic</span>
+        <span><strong>Where this comes from:</strong> Gregorian calendar date arithmetic.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>

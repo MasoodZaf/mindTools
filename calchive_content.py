@@ -1411,3 +1411,295 @@ CONTENT["pace"] = {
     ],
     "source": "World Athletics road race distances; Riegel PS, American Scientist (1981) for race time predictions.",
 }
+
+
+# ====================================================================== BATCH 4: EVERYDAY AND FUN
+FUN_NOTE = "This is for fun. It has no scientific basis, so please don't make real decisions based on it."
+
+# ---------------------------------------------------------------- NUMBER TO WORDS
+CONTENT["num2words"] = {
+    "meta_desc": "Write any number in English words, in lakh and crore or in million and billion, with a line ready for a cheque in rupees or dollars.",
+    "sub": "Type a number to see it in words, in lakh and crore or in million and billion, ready for a cheque.",
+    "info": """<div class="cv-info-title">Writing a Cheque</div>
+<div class="info-block"><p>End the amount in words with "Only" and draw a line through any empty space, so nothing can be added later.</p></div>""",
+    "definition": "This tool writes a number out in English words. In India and Pakistan, large numbers are grouped in lakhs (1,00,000) and crores (1,00,00,000). Most other countries group them in thousands, millions and billions. The same amount can sound very different in the two systems, so it helps to see both.",
+    "formula": "1 lakh = 1,00,000   |   10 lakh = 1 million   |   1 crore = 10 million   |   100 crore = 1 billion",
+    "example": "Example: 1,25,400 is \"One lakh twenty-five thousand four hundred\" in the Indian system and \"One hundred and twenty-five thousand four hundred\" internationally.",
+    "table_title": "Indian and international names",
+    "table_headers": ["Number", "Indian way of writing", "Indian name", "International way of writing", "International name"],
+    "table_rows": [["100 thousand", "1,00,000", "1 lakh", "100,000", "100 thousand"], ["1 million", "10,00,000", "10 lakh", "1,000,000", "1 million"], ["10 million", "1,00,00,000", "1 crore", "10,000,000", "10 million"], ["100 million", "10,00,00,000", "10 crore", "100,000,000", "100 million"], ["1 billion", "1,00,00,00,000", "100 crore (1 arab)", "1,000,000,000", "1 billion"]],
+    "sections": [
+        ("How to use it",
+         ol("Type the number. You can include up to two decimal places, such as 2500.75.", "Choose Indian or International.", "The words appear as you type, with a cheque line underneath. Use the copy button to paste them.")),
+        ("Writing a cheque",
+         p("In India and Pakistan, section 18 of the Negotiable Instruments Act says that if the amount in words and the amount in figures don't match, the amount in words counts. So write the words carefully.")
+         + ul("Start the words right at the beginning of the line.", "End with \"Only\", for example \"Rupees Twelve Thousand Five Hundred Only\".", "Draw a line through any space left after the words and after the figures.", "Write paise as \"and Fifty Paise\", or leave them out if the amount is a whole number.")),
+        ("Lakh, crore, arab",
+         p("In Pakistan, and sometimes in India, people go one step further: 100 crore is 1 arab and 100 arab is 1 kharab. Newspapers in both countries often switch to million and billion for very large sums, such as budgets.",
+           "To change between the two quickly: 1 lakh = 0.1 million, 1 crore = 10 million, and 100 crore = 1 billion. So 2.5 crore is 25 million, and 750 million is 75 crore.")),
+        ("Commas in Indian numbers",
+         p("Indian numbers put a comma after the first three digits from the right, then after every two: 12,34,56,789. International numbers put a comma after every three: 123,456,789. Both are the same number.")),
+    ],
+    "faqs": [
+        ("How many lakh make a million?", "10 lakh make 1 million."),
+        ("How many crore make a billion?", "100 crore make 1 billion."),
+        ("Should I write \"and\" in the amount?", "Both are accepted. \"One hundred and twenty\" is common in British and South Asian English, and \"one hundred twenty\" in American English. Banks accept either."),
+        ("Should numbers like 25 have a hyphen?", "Yes, in standard English: twenty-one to ninety-nine are written with a hyphen."),
+        ("What is the largest number it can handle?", "Up to 999,999,999,999, which is just under one trillion, or about 1 lakh crore."),
+    ],
+    "source": "Negotiable Instruments Act 1881, section 18 (India and Pakistan). Standard English number names.",
+}
+
+# ---------------------------------------------------------------- LOVE
+CONTENT["love"] = {
+    "meta_desc": "A playful love calculator: enter two names for a fun compatibility score you can share. The same pair always gets the same score, whichever order you type them.",
+    "sub": "Enter two names for a playful compatibility score. It is just for fun.",
+    "info": """<div class="cv-info-title">Just for Fun</div>
+<div class="info-block"><p>The same two names always get the same score, whichever order you type them in. Real relationships depend on trust, kindness and good communication, not on names.</p></div>""",
+    "definition": "A love calculator is a party game. It turns two names into a percentage that you can share and laugh about. Ours always gives the same score for the same pair of names, so you can't get a better result by trying again.",
+    "formula": "The two names are put in alphabetical order, turned into a number, and that number gives a score from 56% to 96%",
+    "example": "Example: \"Maya\" and \"Liam\" give the same score as \"Liam\" and \"Maya\", because the names are sorted before the score is worked out.",
+    "table_title": "What the scores say",
+    "table_headers": ["Score", "Label"],
+    "table_rows": [["90% to 96%", "Soulmates"], ["78% to 89%", "Great match"], ["66% to 77%", "Good match"], ["56% to 65%", "Spark potential"]],
+    "sections": [
+        ("How to play",
+         ol("Type the first name.", "Type the second name.", "Press Calculate, then share the result with the copy buttons if you like.")
+         + p("Capital letters don't matter, but spelling does: \"Sara\" and \"Sarah\" give different scores, and so do a nickname and a full name.")),
+        ("Why the score is never low",
+         p("Scores always fall between 56% and 96%. That's on purpose. It is a game, and nobody needs a computer telling them their relationship scores 3%.")),
+        ("How it works",
+         p("The calculator puts the two names in alphabetical order, joins them, and turns the letters into one large number. The score comes from that number. It has nothing to do with what the names mean, how they sound or anything about the two people.")),
+        ("Want something more meaningful?",
+         p("Try our <a href=\"/wyr-calculator\">couple quiz</a>. It compares five everyday habits, such as whether you are a morning or night person and how you handle disagreements. It won't predict your future either, but it can start a good conversation.")),
+        ("A note", p(FUN_NOTE)),
+    ],
+    "faqs": [
+        ("Does swapping the names change the score?", "No. The names are sorted first, so the order doesn't matter."),
+        ("Are the names saved anywhere?", "No. The score is worked out on your device and nothing is sent to us."),
+        ("Is there any science behind it?", "None. Research on relationships points to things like warmth, respect and how couples deal with disagreements, not names."),
+        ("Why does my friend's app give a different score?", "Every love calculator uses its own made-up method, so they never agree."),
+    ],
+    "source": "Our own name-matching game. For entertainment only.",
+}
+
+# ---------------------------------------------------------------- LUCKY NUMBER
+def digit_root(n, keep=(11, 22, 33)):
+    while n > 9 and n not in keep:
+        n = sum(int(c) for c in str(n))
+    return n
+
+
+_lp = digit_root(sum(int(c) for c in "19941118"))
+assert _lp == 7
+CONTENT["lucky"] = {
+    "meta_desc": "Find your numerology life path number from your date of birth and a name number from your name, plus a lucky number and colour. Just for fun.",
+    "sub": "Enter your name and date of birth to see your life path number, name number and a lucky number. Just for fun.",
+    "info": """<div class="cv-info-title">How It Adds Up</div>
+<div class="info-block"><p>Letters count from 1 to 9 and then start again: A is 1, I is 9, J is 1 again, Z is 8. Totals are added up until one digit is left, except 11, 22 and 33.</p></div>""",
+    "definition": "Numerology is an old tradition that gives meanings to numbers. Its best-known figure, the life path number, comes from adding the digits of your date of birth until one digit is left. A name number does the same with the letters of your name. There is no evidence that these numbers say anything about a person, but many people enjoy them.",
+    "formula": "Life path = add every digit of your date of birth, then add again until 1 to 9 is left (11, 22 and 33 are kept)",
+    "example": "Example: born 18 November 1994. 1 + 9 + 9 + 4 + 1 + 1 + 1 + 8 = 34, and 3 + 4 = 7. The life path number is 7.",
+    "table_title": "Letter values",
+    "table_headers": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "table_rows": [["A", "B", "C", "D", "E", "F", "G", "H", "I"], ["J", "K", "L", "M", "N", "O", "P", "Q", "R"], ["S", "T", "U", "V", "W", "X", "Y", "Z", ""]],
+    "sections": [
+        ("How to use it",
+         ol("Enter your name. Only the letters A to Z count, so spaces and other characters are ignored.", "Enter your date of birth.", "Press Calculate.")),
+        ("What the results are",
+         ul("<strong>Life path number:</strong> from your date of birth, as in the example above.",
+            "<strong>Name number:</strong> the letter values of your name added up and reduced to one digit.",
+            "<strong>Lucky number and colour:</strong> our own playful mix of the two numbers. They aren't part of traditional numerology.")),
+        ("A name worked out",
+         p("Take ALEX: A = 1, L = 3, E = 5, X = 6. 1 + 3 + 5 + 6 = 15, and 1 + 5 = 6. Add RIVERA the same way, then add the two totals together and reduce again.")),
+        ("Why some numerologists get a different answer",
+         p("Some add the day, month and year separately first and then combine them. Usually this gives the same final digit, but it can change whether you reach 11, 22 or 33. Some also use a different letter system, the Chaldean one. So other websites may give you a different number.")),
+        ("Why adding digits works the way it does",
+         p("Adding the digits of a number again and again gives the same result as dividing by 9 and keeping the remainder, with 9 instead of 0. That is simply how our base-10 counting works, which is why the result always lands between 1 and 9.")),
+        ("A note", p(FUN_NOTE)),
+    ],
+    "faqs": [
+        ("What are 11, 22 and 33?", "In numerology these are called master numbers and aren't reduced further. The calculator keeps them for the life path number."),
+        ("Should I use my full name or the name I go by?", "Traditionally, the full name on your birth certificate. Try both if you like; it is only for fun."),
+        ("Is numerology scientific?", "No. It is a tradition, not a science, and there is no evidence that it predicts anything."),
+    ],
+    "source": "Western (Pythagorean) numerology, a tradition. Lucky number and colour are our own addition. For entertainment only.",
+}
+
+# ---------------------------------------------------------------- ZODIAC
+CONTENT["zodiac"] = {
+    "meta_desc": "Find your Western sun sign, a rough moon sign, your Chinese zodiac animal and your element from your date of birth. Just for fun.",
+    "sub": "Enter your date of birth to see your sun sign, Chinese zodiac animal and a rough moon sign. Just for fun.",
+    "info": """<div class="cv-info-title">Two Zodiacs</div>
+<div class="info-block"><p>Western astrology ties the signs to the seasons. Indian (Vedic) astrology ties them to the stars, so your sign there is often the one before.</p></div>""",
+    "definition": "Western astrology divides the year into twelve signs, based on where the Sun appears against the sky on your birthday. The Chinese zodiac gives each year an animal, in a twelve-year cycle that starts at Lunar New Year. Astrology isn't a science, but the signs are a popular part of many cultures.",
+    "formula": "Sun sign = the sign whose dates include your birthday   |   Chinese animal = your lunar year in a 12-year cycle",
+    "example": "Example: born on 4 August 1996. 4 August falls between 23 July and 22 August, so the sun sign is Leo. 1996 was a Year of the Rat, which began at Lunar New Year on 19 February 1996.",
+    "table_title": "Western sun signs",
+    "table_headers": ["Sign", "Dates", "Element"],
+    "table_rows": [["Aries", "21 Mar – 19 Apr", "Fire"], ["Taurus", "20 Apr – 20 May", "Earth"], ["Gemini", "21 May – 20 Jun", "Air"], ["Cancer", "21 Jun – 22 Jul", "Water"], ["Leo", "23 Jul – 22 Aug", "Fire"], ["Virgo", "23 Aug – 22 Sep", "Earth"], ["Libra", "23 Sep – 22 Oct", "Air"], ["Scorpio", "23 Oct – 21 Nov", "Water"], ["Sagittarius", "22 Nov – 21 Dec", "Fire"], ["Capricorn", "22 Dec – 19 Jan", "Earth"], ["Aquarius", "20 Jan – 18 Feb", "Air"], ["Pisces", "19 Feb – 20 Mar", "Water"]],
+    "sections": [
+        ("How to use it",
+         ol("Enter your date of birth.", "If you know roughly when you were born, choose the closest time. This is only needed for the moon sign.", "Press the button to see your signs.")),
+        ("Born on the edge of two signs?",
+         p("The dates in the table are typical, but the exact moment the Sun moves into a new sign shifts by about a day from year to year. If your birthday is on the first or last day of a sign, you may belong to the other one. An astrologer would check your exact time and place of birth.")),
+        ("Why the Indian zodiac gives a different sign",
+         p("Vedic, or Indian, astrology measures the signs against the fixed stars. Western astrology measures them from the spring equinox. Over the centuries these two have drifted about 24 degrees apart, almost a whole sign. So someone who is a Leo in Western astrology is often a Cancer in Vedic astrology.")),
+        ("The Chinese zodiac",
+         p("The twelve animals are Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig. The year changes at Lunar New Year, between 21 January and 20 February, not on 1 January. If you were born in January or early February, your animal may be the one of the year before. The calculator checks this for you.")),
+        ("About the moon sign",
+         p("The Moon moves through a sign in about two and a half days, so the moon sign depends on the time of birth. The calculator uses a simple average of the Moon's movement and a few set times, so treat it as a rough guess. It can be one sign out.")),
+        ("A note", p(FUN_NOTE)),
+    ],
+    "faqs": [
+        ("Which planets rule the signs?", "Each sign is linked with a planet. Modern astrology gives Scorpio to Pluto, Aquarius to Uranus and Pisces to Neptune. Older astrology gave them to Mars, Saturn and Jupiter."),
+        ("Why is the Life Path number shown here?", "Many people who enjoy star signs also like numerology. It is worked out from your date of birth, as on our <a href=\"/lucky-calculator\">numerology page</a>."),
+        ("Is astrology scientific?", "No. Careful studies have found no link between star signs and personality. Enjoy it as a tradition and a talking point."),
+        ("Is my date of birth saved?", "No. Everything is worked out on your device."),
+    ],
+    "source": "Common Western (tropical) zodiac dates; Chinese zodiac with Lunar New Year dates. For entertainment only.",
+}
+
+# ---------------------------------------------------------------- COUPLE QUIZ
+CONTENT["wyr"] = {
+    "meta_desc": "A five-question couple quiz: both partners answer about weekends, sleep, holidays, disagreements and money to see where your habits match and where to talk.",
+    "sub": "Both partners answer five everyday questions. See where your habits match and where to talk.",
+    "info": """<div class="cv-info-title">Why These Five?</div>
+<div class="info-block"><p>Free time, sleep, holidays, disagreements and money are everyday things couples often see differently. Knowing where you differ makes it easier to agree on how to handle it.</p></div>""",
+    "definition": "This quiz asks both partners the same five questions about everyday life. It counts how many answers match and shows the match as a percentage. It is a conversation starter, not a test: couples with different answers can be very happy, as long as they talk about the differences.",
+    "formula": "Match = number of matching answers ÷ 5 × 100",
+    "example": "Example: if you answer 4 of the 5 questions the same way, your match is 80%, and the one question where you differ is a good thing to talk about.",
+    "table_title": "The five questions, and ideas when you differ",
+    "table_headers": ["Question", "Ideas if you answer differently"],
+    "table_rows": [["Ideal Friday evening: in or out?", "Take turns, or do both: dinner out, home early."], ["Early bird or night owl?", "Protect the hours you are both awake, such as dinner."], ["Planned or spontaneous holidays?", "Book the essentials, leave some days free."], ["Talk now or cool off first?", "Agree on a short break, then come back to it at a set time."], ["Save first or enjoy now?", "Save a fixed amount automatically, then spend the rest without guilt."]],
+    "sections": [
+        ("How to play",
+         ol("Sit together, or pass the phone between you.", "Partner 1 picks an answer for each question in the left column. Partner 2 does the same on the right. Try not to look at each other's answers first.", "Press the button to see how many match.")),
+        ("Reading your result",
+         ul("<strong>5 of 5:</strong> your daily habits line up well. Enjoy it, and remember that people change over time.",
+            "<strong>3 or 4 of 5:</strong> common for happy couples. Talk about the ones that differ.",
+            "<strong>2 or fewer:</strong> you are different in many everyday ways. That can work very well. It just means agreeing on how to handle the differences matters more.")),
+        ("Differences are normal",
+         p("Relationship researcher John Gottman found that most disagreements between couples are about lasting differences in personality or habits that never fully go away. What mattered in his studies was not whether couples disagreed, but how kindly and calmly they handled it.")),
+        ("Not just for couples",
+         p("Friends, flatmates and people going on holiday together can play too. The same five questions cover a lot of what people live with day to day.")),
+        ("A note", p("This quiz is a conversation starter. It can't measure love or predict whether a relationship will last.")),
+    ],
+    "faqs": [
+        ("Do happy couples need the same answers?", "No. Many happy couples are very different. What matters is respect and how you sort out differences."),
+        ("Which difference causes the most trouble?", "Often how you handle disagreements. If one of you wants to talk straight away and the other needs time, agree on a short break and a time to come back to it."),
+        ("Are our answers saved?", "No. Everything stays on your device."),
+    ],
+    "source": "Our own five-question quiz, for conversation. Gottman JM, The Seven Principles for Making Marriage Work (1999).",
+}
+
+# ---------------------------------------------------------------- AGE
+_ag = (_dt.date(2026, 12, 3) - _dt.date(1995, 6, 15)).days
+assert _ag == 11494
+CONTENT["age"] = {
+    "meta_desc": "Work out your exact age in years, months and days on any date, with total days lived and days until your next birthday. Useful for exam and job age limits.",
+    "sub": "Find your exact age in years, months and days on any date, and how long until your next birthday.",
+    "info": """<div class="cv-info-title">Good to Know</div>
+<div class="info-block"><h4>Age on a Set Date</h4><p>Exams and jobs often set an age limit on a fixed date. Change the second date to that one.</p></div>
+<div class="info-block"><h4>Leap Years Included</h4><p>The calculator counts real month lengths and 29 February.</p></div>""",
+    "definition": "This calculator counts how many full years, months and days have passed between your date of birth and another date. That is the age used on forms, for exams and for jobs, which count whole birthdays rather than a decimal figure.",
+    "formula": "Age = full years since birth, then full months since the last birthday, then days since the last monthly date",
+    "example": f"Example: born on 15 June 1995, on 3 December 2026 you are 31 years, 5 months and 18 days old. That is 377 full months, or {_ag:,} days.",
+    "table_title": "How long each month is",
+    "table_headers": ["Months", "Days", "Note"],
+    "table_rows": [["January, March, May, July, August, October, December", "31", ""], ["April, June, September, November", "30", ""], ["February", "28 or 29", "29 in leap years: years divisible by 4, except 1900, 2100 and other century years not divisible by 400"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Enter your date of birth.", "The second date starts as today. Change it to check your age on another date, such as an exam's age limit date.", "Press Calculate to see your age, total months and days, and your next birthday.")),
+        ("Checking an age limit",
+         p("Government exams and job adverts in India and Pakistan often say something like \"between 21 and 30 years as on 1 August 2027\". Enter that date as the second date. If the result is 30 years and some months, you are usually still within a limit of 30, since you haven't turned 31. Always read the advert's own rules: some count up to the day before a birthday, and many allow extra years for some groups.")),
+        ("Why not just divide the days by 365?", p(f"Because years aren't all the same length. {_ag:,} days ÷ 365.25 gives 31.47 years, but forms ask for whole years, months and days. Counting real calendar dates gives the answer an official would get.")),
+        ("Born on 29 February",
+         p("In a year without 29 February, the calculator treats your birthday as 1 March. That is the rule in some places, such as Hong Kong. Elsewhere it can be 28 February. If the exact date matters legally, check the rule where you live.")),
+        ("Counting months when days don't fit",
+         p("If you were born on the 31st, some months don't have that day. The calculator then counts the days from the 1st of the next month. For example, from 31 January, one month later is counted as 1 March.")),
+    ],
+    "faqs": [
+        ("Is the result the same as my age on official forms?", "Yes, it counts full years, months and days the same way. Some forms only want years, which is the first number."),
+        ("Can I work out the age of someone on a future date?", "Yes. Put the future date as the second date."),
+        ("Does it count the day of birth?", "No. On your birthday you are exactly a whole number of years, months and 0 days old."),
+        ("Is my date of birth saved?", "No. Everything is worked out on your device."),
+    ],
+    "source": "Gregorian calendar date arithmetic.",
+}
+
+# ---------------------------------------------------------------- DATE
+def weekdays(a, b):
+    return sum(1 for i in range((b - a).days) if (a + _dt.timedelta(i)).weekday() < 5)
+
+
+_a, _b = _dt.date(2027, 1, 1), _dt.date(2027, 3, 31)
+CONTENT["date"] = {
+    "meta_desc": "Count the days, weeks and weekdays between two dates, or add or subtract days from a date to find a deadline, notice period or due date.",
+    "sub": "Count the days and weekdays between two dates, or add days to a date to find a deadline.",
+    "info": """<div class="cv-info-title">Common Uses</div>
+<div class="info-block"><p>Notice periods, invoice due dates, visa stays, project deadlines and counting down to an event.</p></div>""",
+    "definition": "This calculator does two things. It counts the days between two dates, with the number of weekdays and weekend days in between. Or it adds or subtracts a number of days from a date, so you can find a deadline or look back to a start date.",
+    "formula": "Days between = End date − Start date   |   New date = Start date + days",
+    "example": "Example: 90 days after 1 March 2026 is 30 May 2026, because March has 31 days and April 30.",
+    "table_title": "Common periods",
+    "table_headers": ["Days", "Weeks", "Weekdays, roughly", "Often used for"],
+    "table_rows": [["14", "2", "10", "Two weeks' notice"], ["30", "4.3", "21 to 22", "Invoices due in 30 days, one month's notice"], ["60", "8.6", "42 to 43", "Two months' notice"], ["90", "12.9", "64 to 65", "Three months' notice, short visas"], ["180", "25.7", "128 to 129", "Six months"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose \"Days between dates\" or \"Add / subtract days\".", "Pick the dates, or a start date and the number of days. Use a minus sign to go backwards, such as −30.", "Press Calculate.")),
+        ("Is the last day counted?",
+         p(f"The count is the number of days from one date to the other, like counting nights in a hotel. 1 January to 2 January is 1 day. If you need to include both the first and last day, as some leave rules do, add 1. For example, 1 January to 31 March 2027 is {(_b - _a).days} days, or {(_b - _a).days + 1} if both ends count.")),
+        ("Weekdays and holidays",
+         p(f"Weekdays are Monday to Friday, counted from the start date up to the day before the end date. 1 January to 31 March 2027 has {weekdays(_a, _b)} of them. Public holidays aren't taken off, because they differ by country and region. Subtract any that fall on weekdays in your area.",
+           "If your weekend isn't Saturday and Sunday, the weekday count won't fit. In that case, count from the total days instead.")),
+        ("Notice periods and months",
+         p("When a contract says \"one month's notice\", it usually means the same date next month, not 30 days. 15 March to 15 April is 31 days, while 15 February to 15 March is only 28 or 29. If your contract gives a number of days, use that number here.")),
+        ("Visa stays",
+         p("Some visa rules count days in a rolling period. For example, the Schengen area allows 90 days in any 180-day period, with both the arrival and departure days counted. Check the official rules for your visa, as this calculator doesn't track several trips.")),
+    ],
+    "faqs": [
+        ("How do I subtract days?", "Choose \"Add / subtract days\" and type a minus number, such as −45."),
+        ("Why does a month show as 30.4 days?", "An average year has 365.25 days. Divided by 12 months, that is 30.4375 days a month. The \"approx. months\" figure uses this average."),
+        ("Does it handle leap years?", "Yes. It uses the real calendar, including 29 February."),
+    ],
+    "source": "Gregorian calendar date arithmetic.",
+}
+
+# ---------------------------------------------------------------- UNIT
+CONTENT["unit"] = {
+    "meta_desc": "Convert weight, length, temperature, volume, speed and area between metric and imperial units, all at once, with exact conversion figures.",
+    "sub": "Type a value once to see it in every unit of that kind, metric and imperial.",
+    "info": """<div class="cv-info-title">Exact by Definition</div>
+<div class="info-block"><p>1 inch = 2.54 cm. 1 pound = 0.45359237 kg. 1 mile = 1.609344 km. These are exact, set by international agreement in 1959.</p></div>""",
+    "definition": "A unit converter changes a measurement from one unit to another, for example kilos to pounds or Celsius to Fahrenheit. This one shows every unit in a group at once, so you can compare without converting again.",
+    "formula": "°F = °C × 9 ÷ 5 + 32   |   °C = (°F − 32) × 5 ÷ 9   |   K = °C + 273.15",
+    "example": "Example: 10 kg × 2.20462 = 22.05 pounds. 25 °C × 9 ÷ 5 + 32 = 77 °F.",
+    "table_title": "Useful conversions",
+    "table_headers": ["Kind", "Metric", "Imperial or US"],
+    "table_rows": [["Weight", "1 kg = 2.20462 pounds", "1 pound = 453.59 g"], ["Length", "1 metre = 3.28084 feet", "1 inch = 2.54 cm; 1 mile = 1.609344 km"], ["Volume", "1 litre = 0.264172 US gallons", "1 US gallon = 3.78541 litres; 1 US cup = 236.6 ml"], ["Area", "1 hectare = 10,000 m² = 2.47105 acres", "1 acre = 43,560 ft² = 4,046.86 m²"], ["Temperature", "0 °C = 32 °F", "−40 °C = −40 °F"]],
+    "sections": [
+        ("How to use the converter",
+         ol("Choose a kind of measurement: weight, length, temperature, volume, speed or area.", "Choose the unit you have.", "Type the value. Every other unit updates as you type.")),
+        ("Temperature in your head",
+         p("Double the Celsius figure and add 30 for a rough Fahrenheit figure. 20 °C becomes about 70 °F (exactly 68 °F). Going the other way, take 30 off and halve. The error grows at very high or low temperatures.")
+         + table(["Celsius", "Fahrenheit", "What it feels like"], [["0", "32", "Water freezes"], ["20", "68", "Room temperature"], ["37", "98.6", "Normal body temperature"], ["40", "104", "A very hot day"], ["100", "212", "Water boils at sea level"]])),
+        ("US and UK gallons and cups",
+         p("A US gallon is 3.785 litres. A UK (imperial) gallon is 4.546 litres, about 20% larger. This converter uses US gallons, cups and fluid ounces. In recipes, a US cup is 236.6 ml, while many other countries use a metric cup of 250 ml.")),
+        ("Land measures in India and Pakistan",
+         p("Property is often measured in local units that this converter doesn't include:")
+         + ul("1 square yard (gaj) = 9 square feet = 0.836 m².",
+              "In Pakistan, 1 kanal = 20 marla. A marla is 225 square feet in many housing schemes and 272.25 square feet in older land records, so check which one a property uses.",
+              "A bigha varies a great deal from state to state, so always check the local size.")
+         + p("Convert to square feet or square metres first, then use the area converter.")),
+        ("Speed",
+         p("1 knot is exactly 1.852 km/h, the speed of one nautical mile an hour, used at sea and in the air. 100 km/h is about 62 mph.")),
+    ],
+    "faqs": [
+        ("At what temperature are Celsius and Fahrenheit the same?", "At −40. −40 °C is exactly −40 °F."),
+        ("How many square feet are in an acre?", "43,560. A hectare is 107,639 square feet, or about 2.47 acres."),
+        ("Why are my kitchen scales' pounds different?", "They shouldn't be: 1 pound is exactly 453.59237 g everywhere. Small differences come from rounding on the display."),
+        ("Does it work offline?", "Yes. The conversion figures are built into the page, so nothing needs to be downloaded."),
+    ],
+    "source": "International yard and pound agreement (1959); NIST Special Publication 811; BIPM SI Brochure.",
+}

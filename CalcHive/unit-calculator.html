@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Unit Converter — Weight, Length & Temperature | CalcHive</title>
-<meta name="description" content="Convert metric and imperial units simultaneously across Weight (kg/lbs), Length (m/ft/mi), Temperature (°C/°F/K), Volume, Speed, and Area.">
+<meta name="description" content="Convert weight, length, temperature, volume, speed and area between metric and imperial units, all at once, with exact conversion figures.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/unit-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Unit Converter — Weight, Length & Temperature | CalcHive">
-<meta property="og:description" content="Convert metric and imperial units simultaneously across Weight (kg/lbs), Length (m/ft/mi), Temperature (°C/°F/K), Volume, Speed, and Area.">
+<meta property="og:description" content="Convert weight, length, temperature, volume, speed and area between metric and imperial units, all at once, with exact conversion figures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/unit-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Unit Converter — Weight, Length & Temperature | CalcHive">
-<meta name="twitter:description" content="Convert metric and imperial units simultaneously across Weight (kg/lbs), Length (m/ft/mi), Temperature (°C/°F/K), Volume, Speed, and Area.">
+<meta name="twitter:description" content="Convert weight, length, temperature, volume, speed and area between metric and imperial units, all at once, with exact conversion figures.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/unit-calculator#app",
       "name": "All-in-One Unit Converter",
       "url": "https://thecalchive.com/unit-calculator",
-      "description": "Convert metric and imperial units simultaneously across Weight (kg/lbs), Length (m/ft/mi), Temperature (°C/°F/K), Volume, Speed, and Area.",
+      "description": "Convert weight, length, temperature, volume, speed and area between metric and imperial units, all at once, with exact conversion figures.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "At what temperature are Celsius and Fahrenheit exactly equal?",
+          "name": "At what temperature are Celsius and Fahrenheit the same?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At −40 degrees (−40 °C = −40 °F)."
+            "text": "At −40. −40 °C is exactly −40 °F."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between a US Gallon and a UK Imperial Gallon?",
+          "name": "How many square feet are in an acre?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A US liquid gallon is 3.78541 Litres (128 US fl oz), whereas a UK Imperial gallon is ~20% larger at 4.54609 Litres."
+            "text": "43,560. A hectare is 107,639 square feet, or about 2.47 acres."
           }
         },
         {
           "@type": "Question",
-          "name": "How many square feet are in 1 Acre and 1 Hectare?",
+          "name": "Why are my kitchen scales' pounds different?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "1 Acre = 43,560 sq ft; 1 Hectare = 107,639 sq ft (~2.471 Acres)."
+            "text": "They shouldn't be: 1 pound is exactly 453.59237 g everywhere. Small differences come from rounding on the display."
           }
         },
         {
           "@type": "Question",
-          "name": "What is 1 knot in km/h and mph?",
+          "name": "Does it work offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One knot (1 nautical mile per hour) equals exactly 1.852 km/h or 1.15078 mph."
+            "text": "Yes. The conversion figures are built into the page, so nothing needs to be downloaded."
           }
         }
       ]
@@ -156,15 +156,15 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">All-in-One Unit Converter</h1>
-        <p class="cv-desc">Type once to see simultaneous conversions across every metric and imperial unit in that category.</p>
+        <p class="cv-desc">Type a value once to see it in every unit of that kind, metric and imperial.</p>
         <div class="field-group"><label class="field-label" for="unit-cat">Measurement Category</label><select id="unit-cat" onchange="renderUnitFields()"><option value="weight">Weight & Mass (kg, lbs, oz, g, tonnes)</option><option value="length">Length & Distance (m, cm, ft, in, km, miles)</option><option value="temp">Temperature (°C, °F, Kelvin)</option><option value="volume">Volume (Litres, ml, US Gallons, Cups, fl oz)</option><option value="speed">Speed (km/h, mph, m/s, knots)</option><option value="area">Area (m², ft², Acres, Hectares, km²)</option></select></div>
 <div id="unit-fields"></div>
 <div class="result-panel on" id="unit-res" style="display:block;margin-top:.5rem"><div id="unit-results"></div></div>
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Exact NIST Factors</div>
-<div class="info-block"><ul><li>1 inch = 2.54 cm (exact definition)</li><li>1 lb = 0.45359237 kg (exact)</li><li>1 mile = 1.609344 km (exact)</li><li>°F = (°C × 1.8) + 32</li></ul></div>
+          <div class="cv-info-title">Exact by Definition</div>
+<div class="info-block"><p>1 inch = 2.54 cm. 1 pound = 0.45359237 kg. 1 mile = 1.609344 km. These are exact, set by international agreement in 1959.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
@@ -184,38 +184,48 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Unit conversion translates physical quantities between the International System of Units (SI / Metric) and Imperial / US Customary systems using exact NIST-defined conversion constants.</p>
+      <p>A unit converter changes a measurement from one unit to another, for example kilos to pounds or Celsius to Fahrenheit. This one shows every unit in a group at once, so you can compare without converting again.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Base SI = Input ÷ Factor_from   |   Target = Base SI × Factor_to   |   °F = °C × 9/5 + 32</code>
-        <div class="formula-example">Worked example: 10 kg × 2.20462262 = 22.0462 lbs (or 352.74 oz), and 25 °C = (25 × 1.8) + 32 = 77 °F (298.15 K).</div>
+        <code>°F = °C × 9 ÷ 5 + 32   |   °C = (°F − 32) × 5 ÷ 9   |   K = °C + 273.15</code>
+        <div class="formula-example">Example: 10 kg × 2.20462 = 22.05 pounds. 25 °C × 9 ÷ 5 + 32 = 77 °F.</div>
       </div>
 
-      <h2>Essential Metric ↔ Imperial Exact Conversion Constants</h2>
+      <h2>Useful conversions</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Dimension</th><th>1 Metric Unit Equals</th><th>1 Imperial/US Unit Equals</th></tr></thead>
+          <thead><tr><th>Kind</th><th>Metric</th><th>Imperial or US</th></tr></thead>
           <tbody>
-            <tr><td>Mass</td><td>1 kg = 2.20462 lbs = 35.274 oz</td><td>1 lb = 0.45359237 kg (453.59 g)</td></tr>
-<tr><td>Length</td><td>1 metre = 3.28084 ft = 39.3701 in</td><td>1 inch = 2.54 cm · 1 mile = 1.609344 km</td></tr>
-<tr><td>Volume</td><td>1 Litre = 0.264172 US gal = 33.814 fl oz</td><td>1 US gallon = 3.78541 Litres</td></tr>
-<tr><td>Area</td><td>1 Hectare = 10,000 m² = 2.47105 Acres</td><td>1 Acre = 43,560 ft² = 4,046.86 m²</td></tr>
-<tr><td>Temperature</td><td>0 °C = 32 °F = 273.15 K</td><td>−40 °C = −40 °F (exact crossover)</td></tr>
+            <tr><td>Weight</td><td>1 kg = 2.20462 pounds</td><td>1 pound = 453.59 g</td></tr>
+<tr><td>Length</td><td>1 metre = 3.28084 feet</td><td>1 inch = 2.54 cm; 1 mile = 1.609344 km</td></tr>
+<tr><td>Volume</td><td>1 litre = 0.264172 US gallons</td><td>1 US gallon = 3.78541 litres; 1 US cup = 236.6 ml</td></tr>
+<tr><td>Area</td><td>1 hectare = 10,000 m² = 2.47105 acres</td><td>1 acre = 43,560 ft² = 4,046.86 m²</td></tr>
+<tr><td>Temperature</td><td>0 °C = 32 °F</td><td>−40 °C = −40 °F</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the converter</h2>
+      <ol class="aeo-steps"><li>Choose a kind of measurement: weight, length, temperature, volume, speed or area.</li><li>Choose the unit you have.</li><li>Type the value. Every other unit updates as you type.</li></ol>
+      <h2>Temperature in your head</h2>
+      <p>Double the Celsius figure and add 30 for a rough Fahrenheit figure. 20 °C becomes about 70 °F (exactly 68 °F). Going the other way, take 30 off and halve. The error grows at very high or low temperatures.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Celsius</th><th>Fahrenheit</th><th>What it feels like</th></tr></thead><tbody><tr><td>0</td><td>32</td><td>Water freezes</td></tr><tr><td>20</td><td>68</td><td>Room temperature</td></tr><tr><td>37</td><td>98.6</td><td>Normal body temperature</td></tr><tr><td>40</td><td>104</td><td>A very hot day</td></tr><tr><td>100</td><td>212</td><td>Water boils at sea level</td></tr></tbody></table></div>
+      <h2>US and UK gallons and cups</h2>
+      <p>A US gallon is 3.785 litres. A UK (imperial) gallon is 4.546 litres, about 20% larger. This converter uses US gallons, cups and fluid ounces. In recipes, a US cup is 236.6 ml, while many other countries use a metric cup of 250 ml.</p>
+      <h2>Land measures in India and Pakistan</h2>
+      <p>Property is often measured in local units that this converter doesn't include:</p><ul class="aeo-steps"><li>1 square yard (gaj) = 9 square feet = 0.836 m².</li><li>In Pakistan, 1 kanal = 20 marla. A marla is 225 square feet in many housing schemes and 272.25 square feet in older land records, so check which one a property uses.</li><li>A bigha varies a great deal from state to state, so always check the local size.</li></ul><p>Convert to square feet or square metres first, then use the area converter.</p>
+      <h2>Speed</h2>
+      <p>1 knot is exactly 1.852 km/h, the speed of one nautical mile an hour, used at sea and in the air. 100 km/h is about 62 mph.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>At what temperature are Celsius and Fahrenheit exactly equal?</summary><p>At −40 degrees (−40 °C = −40 °F).</p></details>
-<details class="faq-details"><summary>What is the difference between a US Gallon and a UK Imperial Gallon?</summary><p>A US liquid gallon is 3.78541 Litres (128 US fl oz), whereas a UK Imperial gallon is ~20% larger at 4.54609 Litres.</p></details>
-<details class="faq-details"><summary>How many square feet are in 1 Acre and 1 Hectare?</summary><p>1 Acre = 43,560 sq ft; 1 Hectare = 107,639 sq ft (~2.471 Acres).</p></details>
-<details class="faq-details"><summary>What is 1 knot in km/h and mph?</summary><p>One knot (1 nautical mile per hour) equals exactly 1.852 km/h or 1.15078 mph.</p></details>
+        <details class="faq-details" open><summary>At what temperature are Celsius and Fahrenheit the same?</summary><p>At −40. −40 °C is exactly −40 °F.</p></details>
+<details class="faq-details"><summary>How many square feet are in an acre?</summary><p>43,560. A hectare is 107,639 square feet, or about 2.47 acres.</p></details>
+<details class="faq-details"><summary>Why are my kitchen scales' pounds different?</summary><p>They shouldn't be: 1 pound is exactly 453.59237 g everywhere. Small differences come from rounding on the display.</p></details>
+<details class="faq-details"><summary>Does it work offline?</summary><p>Yes. The conversion figures are built into the page, so nothing needs to be downloaded.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> NIST Special Publication 811 & BIPM SI Brochure</span>
+        <span><strong>Where this comes from:</strong> International yard and pound agreement (1959); NIST Special Publication 811; BIPM SI Brochure.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
