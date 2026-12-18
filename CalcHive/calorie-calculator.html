@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Calorie & TDEE Calculator — BMR & Weight Loss | CalcHive</title>
-<meta name="description" content="Calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) with the Mifflin-St Jeor equation for maintenance, fat loss or muscle gain.">
+<meta name="description" content="Estimate how many calories you burn in a day, and what to eat to lose, keep or gain weight, using the Mifflin-St Jeor equation.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/calorie-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Calorie & TDEE Calculator — BMR & Weight Loss | CalcHive">
-<meta property="og:description" content="Calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) with the Mifflin-St Jeor equation for maintenance, fat loss or muscle gain.">
+<meta property="og:description" content="Estimate how many calories you burn in a day, and what to eat to lose, keep or gain weight, using the Mifflin-St Jeor equation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/calorie-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Calorie & TDEE Calculator — BMR & Weight Loss | CalcHive">
-<meta name="twitter:description" content="Calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) with the Mifflin-St Jeor equation for maintenance, fat loss or muscle gain.">
+<meta name="twitter:description" content="Estimate how many calories you burn in a day, and what to eat to lose, keep or gain weight, using the Mifflin-St Jeor equation.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/calorie-calculator#app",
       "name": "Calorie & TDEE Calculator",
       "url": "https://thecalchive.com/calorie-calculator",
-      "description": "Calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) with the Mifflin-St Jeor equation for maintenance, fat loss or muscle gain.",
+      "description": "Estimate how many calories you burn in a day, and what to eat to lose, keep or gain weight, using the Mifflin-St Jeor equation.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why use Mifflin-St Jeor instead of Harris-Benedict?",
+          "name": "What is the difference between BMR and TDEE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The American Dietetic Association found Mifflin-St Jeor (1990) predicts measured resting metabolic rate within 10% more often than the 1919 Harris-Benedict equation."
+            "text": "BMR is the energy you burn at complete rest. TDEE is your total for the day, including all movement, exercise and digestion."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the safe minimum daily calorie floor?",
+          "name": "Why does the calculator need my age?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clinical nutrition guidelines advise staying above 1,200 kcal/day for women and 1,500 kcal/day for men unless supervised by a physician."
+            "text": "Resting burn falls slowly with age, mostly because people tend to lose muscle as they get older."
           }
         },
         {
           "@type": "Question",
-          "name": "How often should I recalculate TDEE during weight loss?",
+          "name": "Do I need to count calories exactly?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Re-estimate every 4–5 kg lost, as a lighter body requires slightly fewer calories at rest and during movement."
+            "text": "No. Many people do well by eating mostly whole foods and watching their weight trend. Counting helps if you want precision or aren't seeing results."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I turn my TDEE into protein, carb, and fat grams?",
+          "name": "How do I split my calories into protein, carbs and fat?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pass your TDEE straight into CalcHive's Macro Calculator to split calories into gram targets."
+            "text": "Use your daily burn in our <a href=\"/macro-calculator\">macro calculator</a>."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Calorie & TDEE Calculator</h1>
-        <p class="cv-desc">Estimate daily maintenance calories (TDEE), resting BMR, and safe deficit/surplus targets.</p>
+        <p class="cv-desc">Estimate the calories you burn each day, and a sensible target to lose or gain weight.</p>
         <div class="field-group"><div class="field-label">Biological Sex</div><div class="toggle-group"><button type="button" class="tg-btn on" id="cal-m" onclick="setCalGender('male')">Male</button><button type="button" class="tg-btn" id="cal-f" onclick="setCalGender('female')">Female</button></div></div>
 <div class="field-group"><label class="field-label" for="cal-age">Age <span>years</span></label><input type="number" id="cal-age" value="28" min="15" max="105"></div>
 <div class="field-group"><label class="field-label" for="cal-wt">Weight <span>kg</span></label><input type="number" id="cal-wt" value="72" min="25" max="300" step="0.5"></div>
@@ -176,23 +176,23 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Energy Balance</div>
-<div class="info-block"><h4>BMR vs TDEE</h4><p>BMR is energy burned in complete rest; TDEE multiplies BMR by physical movement, exercise, and digestion (TEF).</p></div>
-<div class="info-block"><h4>7,700 kcal Rule</h4><p>One kilogram of body fat stores ~7,700 kcal, so a 500 kcal daily deficit loses roughly 0.45 kg (1 lb) per week.</p></div>
+          <div class="cv-info-title">Two Numbers</div>
+<div class="info-block"><h4>Resting Burn</h4><p>What your body uses just to stay alive, even lying still all day.</p></div>
+<div class="info-block"><h4>Daily Burn</h4><p>Your resting burn plus everything you do. Eat this much to keep your weight the same.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/macro-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Macro Calculator (Protein, Carbs & Fats)</strong><span style="font-size:11.5px;color:var(--ink3)">Split daily calories into optimal protein, carbohydrate, and fat gra</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Macro Calculator (Protein, Carbs & Fats)</strong><span style="font-size:11.5px;color:var(--ink3)">Turn your daily calories into grams of protein, carbs and fat for yo</span></span>
       </a>
 <a class="related-link" href="/pace-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Running Pace Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Convert between race finish time, min/km pace, min/mile pace, and km</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Running Pace Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Turn a finish time into pace and speed, or a target pace into a fini</span></span>
       </a>
 <a class="related-link" href="/ideal-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Ideal Weight Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compare four established clinical height-based Ideal Body Weight (IB</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Ideal Weight Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">See what four well-known formulas give as an ideal weight for your h</span></span>
       </a></div>
         </div>
       </aside>
@@ -202,38 +202,48 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Total Daily Energy Expenditure (TDEE) is the total number of kilocalories your body burns in 24 hours, combining Basal Metabolic Rate (BMR), Non-Exercise Activity Thermogenesis (NEAT), exercise, and the Thermic Effect of Food.</p>
+      <p>This calculator estimates two things. Your resting burn (BMR) is the energy your body uses just to keep running. Your daily burn (TDEE) adds the energy for moving, exercising and digesting food. Eating less than your daily burn leads to weight loss over time, and eating more leads to weight gain.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Male BMR = 10W + 6.25H − 5A + 5   |   Female BMR = 10W + 6.25H − 5A − 161   |   TDEE = BMR × Activity</code>
-        <div class="formula-example">Worked example: A 28-year-old male weighing 72 kg at 175 cm has BMR = 720 + 1,093.75 − 140 + 5 = 1,679 kcal/day. At Moderate Activity (×1.55), TDEE = 2,602 kcal/day.</div>
+        <code>Men: BMR = 10 × kg + 6.25 × cm − 5 × age + 5   |   Women: BMR = 10 × kg + 6.25 × cm − 5 × age − 161   |   Daily burn = BMR × activity</code>
+        <div class="formula-example">Example: a 28-year-old man, 72 kg and 175 cm. 720 + 1,093.75 − 140 + 5 = 1,679 calories at rest. With exercise 3 to 5 days a week (× 1.55), the daily burn is 2,602 calories.</div>
       </div>
 
-      <h2>Standard Katch / Harris-Benedict Physical Activity Multipliers</h2>
+      <h2>Activity levels</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Activity Tier</th><th>Multiplier</th><th>Typical Weekly Routine</th></tr></thead>
+          <thead><tr><th>Your week</th><th>Multiply resting burn by</th><th>Woman, 35, 60 kg, 160 cm</th></tr></thead>
           <tbody>
-            <tr><td>Sedentary</td><td>1.20× BMR</td><td>Office/remote work, minimal structured exercise</td></tr>
-<tr><td>Lightly Active</td><td>1.375× BMR</td><td>Light exercise or brisk walking 1–3 days/week</td></tr>
-<tr><td>Moderately Active</td><td>1.55× BMR</td><td>Moderate resistance or cardio training 3–5 days/week</td></tr>
-<tr><td>Very Active</td><td>1.725× BMR</td><td>Hard training 6–7 days/week or active on-feet job</td></tr>
-<tr><td>Extra Active</td><td>1.90× BMR</td><td>Endurance athletes or heavy manual labor</td></tr>
+            <tr><td>Mostly sitting</td><td>1.2</td><td>1,517 calories</td></tr>
+<tr><td>Light exercise 1 to 3 days a week</td><td>1.375</td><td>1,738 calories</td></tr>
+<tr><td>Exercise 3 to 5 days a week</td><td>1.55</td><td>1,959 calories</td></tr>
+<tr><td>Hard exercise 6 to 7 days a week</td><td>1.725</td><td>2,180 calories</td></tr>
+<tr><td>Physical job or training twice a day</td><td>1.9</td><td>2,402 calories</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose male or female. The two formulas differ slightly.</li><li>Enter your age, weight and height.</li><li>Pick the activity level that matches a normal week, not your best week. Most people overestimate this, so if in doubt choose the lower one.</li><li>Press Calculate. You get your daily burn, your resting burn and targets for losing or gaining weight.</li></ol>
+      <h2>What the targets mean</h2>
+      <ul class="aeo-steps"><li><strong>Mild deficit:</strong> 500 calories a day below your daily burn. Many people lose roughly half a kilo a week at first.</li><li><strong>Faster loss:</strong> 1,000 calories below. This is harder to keep up and best done for short periods.</li><li><strong>Lean gain:</strong> 350 calories above, for people building muscle with strength training.</li></ul><p>The calculator won't suggest less than 1,500 calories a day for men or 1,200 for women. Going lower is best done with a doctor's help.</p>
+      <h2>Why weight loss slows down</h2>
+      <p>A common rule says a kilo of body fat holds about 7,700 calories, so 500 calories less each day loses about half a kilo a week. In practice loss is faster at first, partly from water, and then slows. As you get lighter, your body burns less, so the same eating gives a smaller deficit.</p><p>Work out your numbers again after every 4 or 5 kilos you lose, and judge progress over several weeks, not from day to day.</p>
+      <h2>How accurate is this?</h2>
+      <p>The Mifflin-St Jeor equation is one of the most reliable ways to estimate resting burn without lab tests. A review by the American Dietetic Association in 2005 found it was within 10% of measured values for most people. Some people burn noticeably more or less, so treat the result as a starting point. If your weight doesn't change as expected over 3 or 4 weeks, adjust by 100 to 200 calories.</p>
+      <h2>A note on health</h2>
+      <p>This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you. This calculator is not suitable during pregnancy or breastfeeding, for under-18s, or for people with an eating disorder.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why use Mifflin-St Jeor instead of Harris-Benedict?</summary><p>The American Dietetic Association found Mifflin-St Jeor (1990) predicts measured resting metabolic rate within 10% more often than the 1919 Harris-Benedict equation.</p></details>
-<details class="faq-details"><summary>What is the safe minimum daily calorie floor?</summary><p>Clinical nutrition guidelines advise staying above 1,200 kcal/day for women and 1,500 kcal/day for men unless supervised by a physician.</p></details>
-<details class="faq-details"><summary>How often should I recalculate TDEE during weight loss?</summary><p>Re-estimate every 4–5 kg lost, as a lighter body requires slightly fewer calories at rest and during movement.</p></details>
-<details class="faq-details"><summary>How do I turn my TDEE into protein, carb, and fat grams?</summary><p>Pass your TDEE straight into CalcHive's Macro Calculator to split calories into gram targets.</p></details>
+        <details class="faq-details" open><summary>What is the difference between BMR and TDEE?</summary><p>BMR is the energy you burn at complete rest. TDEE is your total for the day, including all movement, exercise and digestion.</p></details>
+<details class="faq-details"><summary>Why does the calculator need my age?</summary><p>Resting burn falls slowly with age, mostly because people tend to lose muscle as they get older.</p></details>
+<details class="faq-details"><summary>Do I need to count calories exactly?</summary><p>No. Many people do well by eating mostly whole foods and watching their weight trend. Counting helps if you want precision or aren't seeing results.</p></details>
+<details class="faq-details"><summary>How do I split my calories into protein, carbs and fat?</summary><p>Use your daily burn in our <a href="/macro-calculator">macro calculator</a>.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition (1990)</span>
+        <span><strong>Where this comes from:</strong> Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition (1990); Frankenfield D et al., Journal of the American Dietetic Association (2005).</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -279,6 +289,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>

@@ -1022,3 +1022,392 @@ CONTENT["currency"] = {
     ],
     "source": "European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates.",
 }
+
+
+# ====================================================================== BATCH 3: HEALTH
+import datetime as _dt
+
+NOT_ADVICE = "This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you."
+
+
+def bmi(kg, cm):
+    return kg / (cm / 100) ** 2
+
+
+CONTENT["bmi"] = {
+    "meta_desc": "Work out your BMI in kg and cm or pounds and inches, see the WHO category, the lower South Asian cut-offs and the healthy weight range for your height.",
+    "sub": "Enter your weight and height to see your BMI, its category and a healthy weight range for your height.",
+    "info": """<div class="cv-info-title">Good to Know</div>
+<div class="info-block"><h4>A Quick Check, Not a Diagnosis</h4><p>BMI can't tell muscle from fat, so it can mislead for very muscular people, older people and during pregnancy.</p></div>
+<div class="info-block"><h4>Check Your Waist Too</h4><p>A waist measurement of less than half your height is a useful second check.</p></div>""",
+    "definition": "BMI, or body mass index, compares your weight with your height. Doctors use it as a quick first check of whether someone's weight may affect their health. It doesn't measure body fat directly, so it is a starting point, not a diagnosis.",
+    "formula": "BMI = weight in kg ÷ (height in metres)²   |   With pounds and inches: 703 × pounds ÷ inches²",
+    "example": f"Example: 70 kg and 172 cm. 1.72 × 1.72 = 2.9584, and 70 ÷ 2.9584 = {bmi(70, 172):.1f}. That is in the WHO's normal range.",
+    "table_title": "BMI categories for adults",
+    "table_headers": ["BMI", "WHO category", "Often used for South Asians"],
+    "table_rows": [
+        ["Below 18.5", "Underweight", "Underweight"],
+        ["18.5 to 22.9", "Normal", "Normal"],
+        ["23 to 24.9", "Normal", "Overweight"],
+        ["25 to 29.9", "Overweight", "Obese"],
+        ["30 and above", "Obese", "Obese"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose metric (kg and cm) or imperial (pounds and inches).",
+            "Enter your weight and height. Weigh yourself in the morning, in light clothes, for the most consistent figure.",
+            "Press Calculate. The result shows your BMI, the WHO category and the weight range that gives a BMI of 18.5 to 24.9 for your height.")),
+        ("Why South Asians use lower cut-offs",
+         p("People of South Asian background, including from India and Pakistan, tend to develop type 2 diabetes and heart disease at a lower BMI than people of European background. A World Health Organization expert group noted this in 2004, and Indian guidelines from 2009 treat a BMI of 23 as overweight and 25 as obese.",
+           "The calculator shows the WHO categories. If you are South Asian and your BMI is 23 or above, it is worth paying attention to your weight, waist and blood sugar, even if the result says normal.")),
+        ("Healthy weight range by height",
+         table(["Height", "BMI 18.5 to 24.9", "BMI 18.5 to 22.9"], [[f"{h} cm", f"{18.5 * (h / 100) ** 2:.0f} – {24.9 * (h / 100) ** 2:.0f} kg", f"{18.5 * (h / 100) ** 2:.0f} – {22.9 * (h / 100) ** 2:.0f} kg"] for h in (150, 155, 160, 165, 170, 175, 180, 185)])),
+        ("When BMI can mislead",
+         ul("<strong>Muscular people</strong> can have a high BMI with little body fat.",
+            "<strong>Older people</strong> lose muscle with age, so a normal BMI can hide extra fat.",
+            "<strong>Children and teenagers</strong> need a chart for their age and sex. The adult categories don't apply.",
+            "<strong>Pregnancy</strong> raises weight for reasons that have nothing to do with fat.")
+         + p("Waist size is a helpful second check, because fat around the middle carries more risk. A common rule is to keep your waist under half your height: for 170 cm, under 85 cm.")),
+        ("A note on health", p(NOT_ADVICE)),
+    ],
+    "faqs": [
+        ("What is a healthy BMI?", "For most adults, the WHO's normal range is 18.5 to 24.9. Many doctors in South Asia aim for 18.5 to 22.9."),
+        ("Can I use this for my child?", "No. For anyone under 18, BMI has to be compared with growth charts for their age and sex. Ask your child's doctor."),
+        ("Why does my gym's scale give a different figure?", "Some scales estimate body fat as well, using a small electric current. That is a different measurement from BMI, and it changes with how much water you have drunk."),
+        ("How is the healthy weight range worked out?", "It is the weight that gives a BMI of 18.5 at your height, up to the weight that gives 24.9."),
+    ],
+    "source": "World Health Organization BMI categories; WHO expert consultation on BMI in Asian populations (2004); Indian consensus guidelines on obesity (2009).",
+}
+
+# ---------------------------------------------------------------- CALORIE
+def mifflin(sex, kg, cm, age):
+    return 10 * kg + 6.25 * cm - 5 * age + (5 if sex == "m" else -161)
+
+
+_b = mifflin("m", 72, 175, 28)
+assert round(_b) == 1679 and round(_b * 1.55) == 2602
+_bf = mifflin("f", 60, 160, 35)
+ACT = [("Mostly sitting", 1.2), ("Light exercise 1 to 3 days a week", 1.375), ("Exercise 3 to 5 days a week", 1.55), ("Hard exercise 6 to 7 days a week", 1.725), ("Physical job or training twice a day", 1.9)]
+
+CONTENT["calorie"] = {
+    "meta_desc": "Estimate how many calories you burn in a day, and what to eat to lose, keep or gain weight, using the Mifflin-St Jeor equation.",
+    "sub": "Estimate the calories you burn each day, and a sensible target to lose or gain weight.",
+    "info": """<div class="cv-info-title">Two Numbers</div>
+<div class="info-block"><h4>Resting Burn</h4><p>What your body uses just to stay alive, even lying still all day.</p></div>
+<div class="info-block"><h4>Daily Burn</h4><p>Your resting burn plus everything you do. Eat this much to keep your weight the same.</p></div>""",
+    "definition": "This calculator estimates two things. Your resting burn (BMR) is the energy your body uses just to keep running. Your daily burn (TDEE) adds the energy for moving, exercising and digesting food. Eating less than your daily burn leads to weight loss over time, and eating more leads to weight gain.",
+    "formula": "Men: BMR = 10 × kg + 6.25 × cm − 5 × age + 5   |   Women: BMR = 10 × kg + 6.25 × cm − 5 × age − 161   |   Daily burn = BMR × activity",
+    "example": f"Example: a 28-year-old man, 72 kg and 175 cm. 720 + 1,093.75 − 140 + 5 = {_b:,.0f} calories at rest. With exercise 3 to 5 days a week (× 1.55), the daily burn is {round(_b * 1.55):,} calories.",
+    "table_title": "Activity levels",
+    "table_headers": ["Your week", "Multiply resting burn by", f"Woman, 35, 60 kg, 160 cm"],
+    "table_rows": [[n, f"{m}", f"{round(_bf * m):,} calories"] for n, m in ACT],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose male or female. The two formulas differ slightly.",
+            "Enter your age, weight and height.",
+            "Pick the activity level that matches a normal week, not your best week. Most people overestimate this, so if in doubt choose the lower one.",
+            "Press Calculate. You get your daily burn, your resting burn and targets for losing or gaining weight.")),
+        ("What the targets mean",
+         ul("<strong>Mild deficit:</strong> 500 calories a day below your daily burn. Many people lose roughly half a kilo a week at first.",
+            "<strong>Faster loss:</strong> 1,000 calories below. This is harder to keep up and best done for short periods.",
+            "<strong>Lean gain:</strong> 350 calories above, for people building muscle with strength training.")
+         + p("The calculator won't suggest less than 1,500 calories a day for men or 1,200 for women. Going lower is best done with a doctor's help.")),
+        ("Why weight loss slows down",
+         p("A common rule says a kilo of body fat holds about 7,700 calories, so 500 calories less each day loses about half a kilo a week. In practice loss is faster at first, partly from water, and then slows. As you get lighter, your body burns less, so the same eating gives a smaller deficit.",
+           "Work out your numbers again after every 4 or 5 kilos you lose, and judge progress over several weeks, not from day to day.")),
+        ("How accurate is this?",
+         p("The Mifflin-St Jeor equation is one of the most reliable ways to estimate resting burn without lab tests. A review by the American Dietetic Association in 2005 found it was within 10% of measured values for most people. Some people burn noticeably more or less, so treat the result as a starting point. If your weight doesn't change as expected over 3 or 4 weeks, adjust by 100 to 200 calories.")),
+        ("A note on health", p(NOT_ADVICE + " This calculator is not suitable during pregnancy or breastfeeding, for under-18s, or for people with an eating disorder.")),
+    ],
+    "faqs": [
+        ("What is the difference between BMR and TDEE?", "BMR is the energy you burn at complete rest. TDEE is your total for the day, including all movement, exercise and digestion."),
+        ("Why does the calculator need my age?", "Resting burn falls slowly with age, mostly because people tend to lose muscle as they get older."),
+        ("Do I need to count calories exactly?", "No. Many people do well by eating mostly whole foods and watching their weight trend. Counting helps if you want precision or aren't seeing results."),
+        ("How do I split my calories into protein, carbs and fat?", "Use your daily burn in our <a href=\"/macro-calculator\">macro calculator</a>."),
+    ],
+    "source": "Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition (1990); Frankenfield D et al., Journal of the American Dietetic Association (2005).",
+}
+
+# ---------------------------------------------------------------- PREGNANCY
+_lmp = _dt.date(2026, 3, 1)
+_due = _lmp + _dt.timedelta(280)
+_d = lambda w: (_lmp + _dt.timedelta(7 * w)).strftime("%-d %B %Y")
+assert _due == _dt.date(2026, 12, 6)
+
+CONTENT["pregnancy"] = {
+    "meta_desc": "Find your estimated due date from your last period or conception date, how many weeks pregnant you are, your trimester and when common scans and tests are due.",
+    "sub": "Enter the first day of your last period, or the conception date, to see your due date and how far along you are.",
+    "info": """<div class="cv-info-title">About Due Dates</div>
+<div class="info-block"><h4>An Estimate</h4><p>Only about 1 in 25 babies arrives on the due date. Most come within two weeks either side.</p></div>
+<div class="info-block"><h4>Your Scan Comes First</h4><p>If an early scan gives a different date, your doctor or midwife will usually go by the scan.</p></div>""",
+    "definition": "The due date is when your baby is expected, 40 weeks after the first day of your last period. Pregnancy is counted from that day, about two weeks before you conceived, because most people know when their period started but not exactly when they ovulated. That is why you are already called 4 weeks pregnant around the time you miss a period.",
+    "formula": "Due date = First day of last period + 280 days   |   or Conception date + 266 days",
+    "example": f"Example: if your last period started on 1 March 2026, add 280 days. The due date is {_due.strftime('%-d %B %Y')}.",
+    "table_title": "The three trimesters",
+    "table_headers": ["Trimester", "Weeks", "What usually happens"],
+    "table_rows": [
+        ["First", "1 to 12", "Pregnancy test turns positive; first scan to check the dates"],
+        ["Second", "13 to 27", "Detailed scan of the baby around 18 to 22 weeks; you start to feel movements"],
+        ["Third", "28 to birth", "Regular check-ups; the baby gains most of its weight"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose whether you know the first day of your last period or the conception date.",
+            "Pick the date.",
+            "Press Calculate. You see the due date, how many weeks pregnant you are today, your trimester, the days left and the coming milestones.")),
+        ("A timeline, worked out",
+         p("For a last period that started on 1 March 2026:")
+         + table(["Week", "Date", "What usually happens"], [
+             [4, _d(4), "Period is missed; a home test may turn positive"],
+             [6, _d(6), "A heartbeat may show on an early scan"],
+             ["11 to 14", f"{_d(11)} to {_d(14)}", "Dating scan, and screening tests if you choose them"],
+             ["18 to 22", f"{_d(18)} to {_d(22)}", "Detailed scan of the baby"],
+             ["24 to 28", f"{_d(24)} to {_d(28)}", "Blood sugar test for diabetes in pregnancy, in many countries"],
+             [37, _d(37), "Early term: the baby is no longer premature"],
+             [40, _d(40), "Due date"]])
+         + p("Exact weeks for scans and tests differ between countries and hospitals. Follow your own care plan.")),
+        ("If your cycle isn't 28 days",
+         p("The calculator assumes a 28-day cycle, with ovulation around day 14. If your cycles are longer, you probably ovulated later, so your due date may be later too: add roughly one day for each day your cycle is longer than 28. An early scan, ideally before 14 weeks, gives the most reliable date.")),
+        ("Full term and late",
+         table(["Name", "Weeks"], [["Early term", "37 weeks to 38 weeks and 6 days"], ["Full term", "39 weeks to 40 weeks and 6 days"], ["Late term", "41 weeks to 41 weeks and 6 days"], ["Post-term", "42 weeks onwards"]])
+         + p("These are the American College of Obstetricians and Gynecologists' names. Your doctor or midwife will talk to you about what happens if you go past your due date.")),
+        ("After IVF",
+         p("With IVF, the date is known exactly. Add 266 days to the egg collection date. After a transfer, add 261 days to a day-5 embryo transfer date or 263 days to a day-3 transfer. To use this calculator, choose \"Conception date\" and enter the egg collection date.")),
+        ("A note on health", p("This calculator gives estimates only. Your doctor or midwife will confirm your dates. If you have bleeding, severe pain or are worried about anything, contact them straight away.")),
+    ],
+    "faqs": [
+        ("Why am I 4 weeks pregnant when I only conceived 2 weeks ago?", "Pregnancy is counted from the first day of your last period, about two weeks before conception. Everyone uses this method, so dates are easy to compare."),
+        ("How likely is it that my baby comes on the due date?", "Not very: about 1 in 25. Most babies are born between 37 and 42 weeks."),
+        ("My scan gives a different date. Which is right?", "Usually the scan, especially an early one. Doctors normally change the due date if the early scan differs by more than about a week."),
+        ("Does the calculator keep my dates?", "No. It works on your device and nothing is sent anywhere."),
+    ],
+    "source": "Naegele's rule (280 days from the last period); American College of Obstetricians and Gynecologists, Committee Opinions 700 (Methods for Estimating the Due Date) and 579 (Definition of Term Pregnancy).",
+}
+
+# ---------------------------------------------------------------- SLEEP
+def _t(mins):
+    mins %= 1440
+    h, m = divmod(mins, 60)
+    return f"{h % 12 or 12}:{m:02d} {'PM' if h >= 12 else 'AM'}"
+
+
+CONTENT["sleep"] = {
+    "meta_desc": "Find a bedtime or wake-up time that fits whole sleep cycles of about 90 minutes, so you are more likely to wake from light sleep.",
+    "sub": "Choose when you need to wake up, or start now, to see times that fit whole sleep cycles.",
+    "info": """<div class="cv-info-title">Sleep in Cycles</div>
+<div class="info-block"><h4>About 90 Minutes Each</h4><p>Through the night you pass from light sleep to deep sleep to dreaming sleep and back, roughly every 90 minutes.</p></div>
+<div class="info-block"><h4>Allow Time to Fall Asleep</h4><p>Most people take 10 to 20 minutes. The calculator adds this for you.</p></div>""",
+    "definition": "During the night you go through several sleep cycles, each about 90 minutes long. Waking from deep sleep can leave you groggy, while waking near the end of a cycle, when sleep is lighter, often feels easier. This calculator counts back or forward in 90-minute steps and adds the time it takes you to fall asleep.",
+    "formula": "Bedtime = Wake-up time − (90 minutes × cycles) − time to fall asleep",
+    "example": f"Example: to wake at 6:30 AM after 5 cycles (7½ hours) and 14 minutes to fall asleep, go to bed at {_t(6 * 60 + 30 - 450 - 14)}.",
+    "table_title": "Bedtimes for a 7:00 AM alarm (14 minutes to fall asleep)",
+    "table_headers": ["Cycles", "Sleep", "Go to bed at"],
+    "table_rows": [[c, f"{c * 1.5:g} hours", _t(7 * 60 - c * 90 - 14)] for c in (6, 5, 4)],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose \"I need to wake up at\" and enter the time, or choose \"I'm going to sleep now\".",
+            "Choose how long you usually take to fall asleep.",
+            "Press the button. You get four times, for 6, 5, 4 and 3 cycles.")),
+        ("How much sleep do you need?",
+         table(["Age", "Hours each night"], [["Children 6 to 12", "9 to 12"], ["Teenagers 13 to 18", "8 to 10"], ["Adults 18 to 64", "7 to 9"], ["65 and over", "7 to 8"]])
+         + p("These are the ranges recommended by the American Academy of Sleep Medicine and the US National Sleep Foundation. For most adults, 5 cycles (7½ hours) or 6 cycles (9 hours) fits. 4 cycles (6 hours) is too little for most people night after night.")),
+        ("Treat the times as a guide",
+         p("90 minutes is an average. Real cycles vary from about 70 to 120 minutes, and they change through the night, so no calculator can promise you'll wake from light sleep. Use the times as a starting point, and adjust by 15 minutes if you still wake up groggy.",
+           "Getting enough sleep matters more than hitting the end of a cycle. Seven and a half hours that ends mid-cycle is still better than six hours that ends neatly.")),
+        ("Habits that help",
+         ul("Get up at the same time every day, including weekends.",
+            "Get daylight in the morning and keep the evening dim.",
+            "Avoid caffeine in the 8 hours before bed.",
+            "Keep the bedroom cool, dark and quiet.",
+            "If you can't sleep after about 20 minutes, get up and do something calm until you feel sleepy.")),
+        ("A note on health", p("If you snore loudly, stop breathing in your sleep, or feel very sleepy during the day even after enough sleep, see a doctor. These can be signs of sleep apnoea or other problems that are worth treating.")),
+    ],
+    "faqs": [
+        ("Is every sleep cycle exactly 90 minutes?", "No. 90 minutes is an average. Cycles vary between people and through the night."),
+        ("Why do I feel tired after 8 hours?", "You may have woken from deep sleep, or the quality of your sleep may be poor. If it happens often, try going to bed 15 to 30 minutes earlier or later."),
+        ("Does pressing snooze help?", "Usually not. Short bits of broken sleep rarely feel restful. It is better to set the alarm for the time you will really get up."),
+        ("Are naps a good idea?", "A short nap of 20 minutes or so can help without leaving you groggy. Long naps late in the day can make it harder to sleep at night."),
+    ],
+    "source": "American Academy of Sleep Medicine consensus statements (2015 and 2016); National Sleep Foundation sleep duration recommendations (2015).",
+}
+
+# ---------------------------------------------------------------- IDEAL WEIGHT
+def ibw(sex, cm):
+    ex = max(0, cm / 2.54 - 60)
+    f = {"m": [(52, 1.9), (56.2, 1.41), (50, 2.3), (48, 2.7)], "f": [(49, 1.7), (53.1, 1.36), (45.5, 2.3), (45.5, 2.2)]}[sex]
+    return [a + b * ex for a, b in f]
+
+
+assert f"{sum(ibw('m', 172)) / 4:.1f}" == "67.6"
+CONTENT["ideal"] = {
+    "meta_desc": "Compare four well-known ideal body weight formulas (Robinson, Miller, Devine and Hamwi) for your height, alongside the healthy BMI range.",
+    "sub": "See what four well-known formulas give as an ideal weight for your height, side by side.",
+    "info": """<div class="cv-info-title">About These Formulas</div>
+<div class="info-block"><h4>Made for Doctors</h4><p>The Devine formula is still used to work out doses of some medicines. It was never meant as a personal goal.</p></div>
+<div class="info-block"><h4>A Range Is Better</h4><p>For your own target, the healthy BMI range for your height is more useful than a single number.</p></div>""",
+    "definition": "An ideal body weight formula gives one reference weight for a given height. Several were published between the 1960s and 1980s, mainly for use in hospitals, for example to work out medicine doses. They only use height and sex, so they can't account for your build, muscle or age.",
+    "formula": "Devine, men: 50 kg + 2.3 kg for each inch over 5 feet   |   Devine, women: 45.5 kg + 2.3 kg for each inch over 5 feet",
+    "example": f"Example: a man of 172 cm. 172 ÷ 2.54 = 67.7 inches, which is 7.7 inches over 5 feet. 50 + 2.3 × 7.7 = {ibw('m', 172)[2]:.1f} kg.",
+    "table_title": "The four formulas",
+    "table_headers": ["Formula", "Men at 5 feet", "Men, each extra inch", "Women at 5 feet", "Women, each extra inch"],
+    "table_rows": [["Hamwi (1964)", "48.0 kg", "+2.7 kg", "45.5 kg", "+2.2 kg"], ["Devine (1974)", "50.0 kg", "+2.3 kg", "45.5 kg", "+2.3 kg"], ["Robinson (1983)", "52.0 kg", "+1.9 kg", "49.0 kg", "+1.7 kg"], ["Miller (1983)", "56.2 kg", "+1.41 kg", "53.1 kg", "+1.36 kg"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose male or female.", "Enter your height in centimetres. 5 feet is 152.4 cm.", "Press Calculate to see all four results and their average.")),
+        ("All four formulas by height",
+         table(["Height", "Men (lowest – highest)", "Women (lowest – highest)", "Healthy BMI range"],
+               [[f"{h} cm", f"{min(ibw('m', h)):.1f} – {max(ibw('m', h)):.1f} kg", f"{min(ibw('f', h)):.1f} – {max(ibw('f', h)):.1f} kg", f"{18.5 * (h / 100) ** 2:.0f} – {24.9 * (h / 100) ** 2:.0f} kg"] for h in (155, 160, 165, 170, 175, 180, 185, 190)])
+         + p("The formulas disagree more as height increases, because they add different amounts per inch. All of them fall inside the healthy BMI range, which is much wider.")),
+        ("Which result should I use?",
+         p("None of them is the one right answer. If you want a target, the healthy BMI range for your height is a better guide. Your doctor may suggest a narrower goal based on your health, build and age.",
+           "Some clinics allow about 10% either way around the Hamwi or Devine result for a small or large frame.")),
+        ("Shorter than 5 feet",
+         p("The formulas are built from 5 feet upwards. Below that, the calculator uses the 5-foot figure, which is too high for very short adults. Use the <a href=\"/bmi-calculator\">BMI calculator</a>'s healthy range instead.")),
+        ("A note on health", p(NOT_ADVICE)),
+    ],
+    "faqs": [
+        ("Why do the four formulas give different results?", "They were built from different groups of people and add different amounts per inch of height. Hamwi rises fastest, Miller slowest."),
+        ("Should athletes aim for these weights?", "Not necessarily. Muscle is heavy, so a fit, muscular person may weigh well above every formula and be perfectly healthy."),
+        ("Is the average of the four the best answer?", "It smooths out the differences, but it is still only a reference figure. A range is more useful than a single number."),
+    ],
+    "source": "Hamwi GJ (1964); Devine BJ (1974); Robinson JD et al. (1983); Miller DR et al. (1983).",
+}
+
+# ---------------------------------------------------------------- WATER
+def water(kg, act=0, clim=0):
+    return kg * .035 + (act + clim) * .5
+
+
+assert f"{water(70, .5, .4):.2f}" == "2.90"
+CONTENT["water"] = {
+    "meta_desc": "Get a rough daily water target in litres and glasses from your weight, with extra for exercise and hot weather, plus official guidance and signs to watch.",
+    "sub": "Get a rough daily water target from your weight, with extra for exercise and heat.",
+    "info": """<div class="cv-info-title">Good to Know</div>
+<div class="info-block"><h4>Food Counts Too</h4><p>About a fifth of the water you take in comes from food, such as fruit, vegetables, curries and soups.</p></div>
+<div class="info-block"><h4>A Simple Check</h4><p>Pale yellow urine usually means you are drinking enough.</p></div>""",
+    "definition": "This calculator gives a rough daily target for how much to drink. It starts from 35 ml for every kilo you weigh and adds more for exercise and hot weather. It is a rule of thumb, not an official figure. Your thirst, the colour of your urine and your doctor's advice matter more.",
+    "formula": "Litres a day = kg × 0.035 + extra for exercise + extra for heat",
+    "example": f"Example: at 70 kg, 70 × 0.035 = 2.45 litres. Moderate exercise adds 0.25 litres and warm weather 0.2 litres, so the target is {water(70, .5, .4):.2f} litres, about {math.ceil(water(70, .5, .4) / .25 - 1e-9)} glasses of 250 ml.",
+    "table_title": "Starting amount by weight, before exercise and heat",
+    "table_headers": ["Weight", "Litres a day", "250 ml glasses"],
+    "table_rows": [[f"{w} kg", f"{water(w):.2f}", math.ceil(water(w) / .25 - 1e-9)] for w in (50, 60, 70, 80, 90, 100)],
+    "sections": [
+        ("How to use the calculator",
+         ol("Enter your weight in kilos.",
+            "Choose how much you exercise on a typical day. Moderate adds 0.25 litres, high 0.5 litres and endurance training 0.8 litres.",
+            "Choose the weather. Warm adds 0.2 litres, hot and humid 0.45 litres and extreme heat 0.7 litres.")),
+        ("What official guidance says",
+         p("Health bodies give figures for total water, from food and drinks together:")
+         + table(["Source", "Women", "Men"], [["European Food Safety Authority (2010)", "2.0 litres", "2.5 litres"], ["US National Academies (2004)", "2.7 litres", "3.7 litres"]])
+         + p("Since about a fifth comes from food, that is roughly 1.6 to 2.2 litres of drinks a day for women and 2.0 to 3.0 litres for men in a mild climate. Our weight-based figure usually falls in the same area.")),
+        ("Heat and fasting",
+         p("In hot weather, such as summer in Pakistan, India or the Gulf, you can lose a litre or more of sweat an hour when working or exercising outside. Drink regularly, not just when you feel thirsty, and include some salt or an oral rehydration drink if you sweat heavily for hours.",
+           "When fasting, for example during Ramadan, spread your drinks between sunset and dawn rather than drinking a lot at once, and choose water-rich foods at suhoor.")),
+        ("Can you drink too much?",
+         p("Yes, though it is rare. Drinking several litres in a short time, especially during long exercise without salt, can lower the salt level in your blood dangerously. Spread your drinks through the day.")),
+        ("A note on health", p("People with kidney, heart or liver problems may be told to drink less. Always follow your doctor's advice over any calculator. " + NOT_ADVICE.split(". ", 1)[0] + ".")),
+    ],
+    "faqs": [
+        ("Do I need 8 glasses a day?", "Eight glasses of 250 ml is 2 litres, a reasonable figure for many adults in mild weather. Larger, active people or people in hot places usually need more."),
+        ("Do tea and coffee count?", "Yes. For people who drink them regularly, tea and coffee add to your daily water. So do milk, lassi and soups."),
+        ("How do I know if I'm drinking enough?", "Pale yellow urine and rarely feeling thirsty are good signs. Dark urine, headaches and tiredness can mean you need more."),
+        ("Where does the 35 ml per kilo come from?", "It is a common rule of thumb used by dietitians. It isn't an official standard, which is why we also show the official figures."),
+    ],
+    "source": "European Food Safety Authority, Scientific Opinion on Dietary Reference Values for Water (2010); US National Academies, Dietary Reference Intakes for Water (2004). The 35 ml per kg starting figure is a common rule of thumb.",
+}
+
+# ---------------------------------------------------------------- MACRO
+def macros(goal, kg, tdee):
+    cals = min(tdee, max(1200, tdee - 500)) if goal == "cut" else tdee + 300 if goal == "bulk" else tdee
+    pg = kg * {"cut": 2.2, "maintain": 1.6, "bulk": 1.9}[goal]
+    fg = cals * .27 / 9
+    cg = max(30, (cals - pg * 4 - fg * 9) / 4)
+    return cals, pg, cg, fg
+
+
+_m = macros("maintain", 72, 2400)
+assert [round(x) for x in _m[1:]] == [115, 323, 72]
+CONTENT["macro"] = {
+    "meta_desc": "Split your daily calories into grams of protein, carbohydrate and fat for losing fat, keeping your weight or gaining muscle.",
+    "sub": "Turn your daily calories into grams of protein, carbs and fat for your goal.",
+    "info": """<div class="cv-info-title">Calories per Gram</div>
+<div class="info-block"><p>Protein: 4 calories per gram. Carbohydrate: 4 calories per gram. Fat: 9 calories per gram.</p></div>
+<div class="info-block"><h4>More Protein When Cutting</h4><p>Extra protein helps keep muscle and keeps you fuller while eating less.</p></div>""",
+    "definition": "Macros, short for macronutrients, are the three main parts of food that give you energy: protein, carbohydrate and fat. This calculator sets protein from your body weight, gives fat 27% of your calories, and fills the rest with carbohydrate.",
+    "formula": "Calories = 4 × protein grams + 4 × carb grams + 9 × fat grams",
+    "example": f"Example: 72 kg, keeping the same weight on 2,400 calories. Protein is 1.6 × 72 = {_m[1]:.0f} g. Fat is 27% of 2,400 = 648 calories, or {_m[3]:.0f} g. The rest, {2400 - _m[1] * 4 - 648:,.0f} calories, is {_m[2]:.0f} g of carbs.",
+    "table_title": "How the calculator sets your targets",
+    "table_headers": ["Goal", "Calories", "Protein", "Fat", "Carbohydrate"],
+    "table_rows": [["Lose fat", "Daily burn − 500 (not below 1,200)", "2.2 g per kg", "27% of calories", "The rest"], ["Keep weight", "Daily burn", "1.6 g per kg", "27% of calories", "The rest"], ["Gain muscle", "Daily burn + 300", "1.9 g per kg", "27% of calories", "The rest"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose your goal.", "Enter your weight in kilos.", "Enter your daily burn. If you don't know it, work it out first with the <a href=\"/calorie-calculator\">calorie calculator</a>.", "Press Calculate to see grams of each and how they split.")),
+        ("The three goals for one person",
+         p("For someone weighing 72 kg with a daily burn of 2,400 calories:")
+         + table(["Goal", "Calories", "Protein", "Carbs", "Fat"], [[n, f"{round(c):,}", f"{round(pg)} g", f"{round(cg)} g", f"{round(fg)} g"] for n, (c, pg, cg, fg) in (("Lose fat", macros("cut", 72, 2400)), ("Keep weight", macros("maintain", 72, 2400)), ("Gain muscle", macros("bulk", 72, 2400)))])),
+        ("What 115 g of protein looks like",
+         table(["Food", "Protein, roughly"], [["100 g cooked chicken breast", "30 g"], ["2 eggs", "12 g"], ["1 bowl cooked dal (200 g)", "10 to 15 g"], ["100 g paneer", "18 g"], ["200 g plain yoghurt", "7 to 10 g"], ["1 cup cooked chickpeas (160 g)", "14 g"]])
+         + p("Spreading protein over 3 or 4 meals is easier than eating a lot at once. If you are vegetarian, dal, chickpeas, paneer, yoghurt, milk and soya help you get there.")),
+        ("Do you need to hit the numbers exactly?",
+         p("No. Getting protein close to the target most days matters most. Carbs and fat can move around as long as total calories stay roughly on track. Weigh yourself a few times a week and adjust if the trend isn't going the way you want after 3 or 4 weeks.")),
+        ("If you carry a lot of body fat",
+         p("Protein is based on your whole weight, which overestimates it for people with a lot of body fat. In that case, use your goal weight in the weight box instead.")),
+        ("A note on health", p(NOT_ADVICE + " People with kidney disease in particular should not raise their protein without medical advice.")),
+    ],
+    "faqs": [
+        ("Why is protein based on body weight and not a percentage?", "Your body's need for protein depends mainly on your size, not on how much you eat in total. A fixed percentage gives too little when calories are low and more than you need when they are high."),
+        ("Is 2.2 g of protein per kg safe?", "For healthy adults, studies have found no harm at these levels. The International Society of Sports Nutrition suggests 1.4 to 2.0 g per kg for people who exercise, and more while losing fat."),
+        ("Can I eat less fat than this?", "Going much below about 20% of calories for a long time can make it harder to absorb some vitamins. The calculator uses 27%."),
+        ("Does fibre count as carbs?", "Food labels differ: some include fibre in total carbohydrate and some list it separately. The difference is small, so don't worry about it."),
+    ],
+    "source": "International Society of Sports Nutrition position stands on protein and exercise (2017) and diets and body composition (2017). Protein values of foods are typical figures and vary by brand and cooking.",
+}
+
+# ---------------------------------------------------------------- PACE
+RACES = [("5K", 5), ("10K", 10), ("Half marathon", 21.0975), ("Marathon", 42.195)]
+
+
+def hms(s, hours=True):
+    s = half_up(s)
+    h, m, sec = s // 3600, s % 3600 // 60, s % 60
+    return f"{h}:{m:02d}:{sec:02d}" if h or hours else f"{m}:{sec:02d}"
+
+
+def per_km(s):
+    s = half_up(s)
+    return f"{s // 60}:{s % 60:02d}"
+
+
+CONTENT["pace"] = {
+    "meta_desc": "Work out your running pace per km and per mile, your speed in km/h and finish times for 5K, 10K, half marathon and marathon.",
+    "sub": "Turn a finish time into pace and speed, or a target pace into a finish time.",
+    "info": """<div class="cv-info-title">Race Distances</div>
+<div class="info-block"><p>5K: 5 km (3.1 miles). 10K: 10 km (6.2 miles). Half marathon: 21.0975 km (13.1 miles). Marathon: 42.195 km (26.2 miles).</p></div>""",
+    "definition": "Pace is how long it takes you to run one kilometre or one mile. Runners use it more than speed because it is easy to check on a watch and to plan a race with. This calculator converts between finish time, pace per kilometre, pace per mile and speed.",
+    "formula": "Pace per km = Total time ÷ Distance in km   |   Pace per mile = Pace per km × 1.609",
+    "example": "Example: 10 km in 50 minutes is 3,000 seconds ÷ 10 = 300 seconds a kilometre, which is 5:00 per km, 8:03 per mile and 12 km/h.",
+    "table_title": "Finish times at an even pace",
+    "table_headers": ["Pace per km", "Pace per mile", "5K", "10K", "Half marathon", "Marathon"],
+    "table_rows": [[per_km(p), per_km(p * 1.609344)] + [hms(p * d, d > 15) for _, d in RACES] for p in (255, 300, 341, 360, 390, 420)],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose the race distance, or Custom to enter any distance in km.",
+            "Choose whether you know the finish time or the pace.",
+            "Enter the time or pace and press Calculate. You get pace per km, pace per mile, speed and finish time.")),
+        ("Pace for common goals",
+         table(["Goal", "Pace per km", "Pace per mile"], [[g, per_km(s / d), per_km(s / d * 1.609344)] for g, s, d in (("5K in 25 minutes", 1500, 5), ("5K in 30 minutes", 1800, 5), ("10K in 1 hour", 3600, 10), ("Half marathon in 2 hours", 7200, 21.0975), ("Marathon in 4 hours", 14400, 42.195), ("Marathon in 5 hours", 18000, 42.195))])
+         + p("Aim to run a few seconds per km faster than this, since you lose time at water stations, in crowds and on turns. GPS watches also often measure a little more than the real course.")),
+        ("Predicting a longer race",
+         p("You can't keep your 5K pace for a marathon. A common estimate is Riegel's formula: time for the new race = time for the known race × (new distance ÷ known distance)<sup>1.06</sup>. It means you slow by about 4% each time the distance doubles.")
+         + table(["Known 5K", "Predicted 10K", "Predicted half", "Predicted marathon"], [[hms(t, False)] + [hms(t * (d / 5) ** 1.06, d > 15) for _, d in RACES[1:]] for t in (1500, 1800, 2100)])
+         + p("These predictions assume you have trained for the longer distance. For the marathon especially, many runners finish slower than predicted.")),
+        ("Even pace wins",
+         p("Starting too fast is the most common mistake. Running the first half at or a little slower than your target pace, then speeding up if you feel good, usually gives a better time and a much nicer race.")),
+        ("A note on health", p("Build up distance gradually. If you are new to running or have a heart or other health condition, check with a doctor before starting hard training.")),
+    ],
+    "faqs": [
+        ("What pace do I need for a 4-hour marathon?", f"{per_km(14400 / 42.195)} per km, or {per_km(14400 / 42.195 * 1.609344)} per mile, held for the whole 42.195 km."),
+        ("What pace do I need for a 2-hour half marathon?", f"{per_km(7200 / 21.0975)} per km, or {per_km(7200 / 21.0975 * 1.609344)} per mile."),
+        ("Why does the calculator use 42.195 km, not 42.2?", "42.195 km is the official marathon distance set by World Athletics. Using 42.2 adds a couple of seconds at most, but it is better to be exact."),
+        ("How do I convert km/h to pace?", "Divide 60 by the speed. 12 km/h is 60 ÷ 12 = 5 minutes per km."),
+    ],
+    "source": "World Athletics road race distances; Riegel PS, American Scientist (1981) for race time predictions.",
+}

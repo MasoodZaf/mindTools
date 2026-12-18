@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Macro Calculator — Protein, Carbs & Fat Grams | CalcHive</title>
-<meta name="description" content="Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.">
+<meta name="description" content="Split your daily calories into grams of protein, carbohydrate and fat for losing fat, keeping your weight or gaining muscle.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/macro-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Macro Calculator — Protein, Carbs & Fat Grams | CalcHive">
-<meta property="og:description" content="Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.">
+<meta property="og:description" content="Split your daily calories into grams of protein, carbohydrate and fat for losing fat, keeping your weight or gaining muscle.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/macro-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Macro Calculator — Protein, Carbs & Fat Grams | CalcHive">
-<meta name="twitter:description" content="Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.">
+<meta name="twitter:description" content="Split your daily calories into grams of protein, carbohydrate and fat for losing fat, keeping your weight or gaining muscle.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/macro-calculator#app",
       "name": "Macro Calculator (Protein, Carbs & Fats)",
       "url": "https://thecalchive.com/macro-calculator",
-      "description": "Calculate daily macronutrient targets in grams for fat loss (cut), maintenance, or lean muscle gain (bulk) using evidence-based g/kg protein targets.",
+      "description": "Split your daily calories into grams of protein, carbohydrate and fat for losing fat, keeping your weight or gaining muscle.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why anchor protein to body weight instead of a fixed percentage?",
+          "name": "Why is protein based on body weight and not a percentage?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A fixed 30% protein split over-prescribes protein on 4,000 kcal bulks and under-prescribes it on 1,500 kcal cuts; g/kg scaling matches physiological muscle protein synthesis needs."
+            "text": "Your body's need for protein depends mainly on your size, not on how much you eat in total. A fixed percentage gives too little when calories are low and more than you need when they are high."
           }
         },
         {
           "@type": "Question",
-          "name": "What if I have high body fat—should I use total weight or goal weight for protein?",
+          "name": "Is 2.2 g of protein per kg safe?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If body fat exceeds ~30%, using your target healthy weight or height-in-cm as grams of protein avoids overestimating protein requirements."
+            "text": "For healthy adults, studies have found no harm at these levels. The International Society of Sports Nutrition suggests 1.4 to 2.0 g per kg for people who exercise, and more while losing fat."
           }
         },
         {
           "@type": "Question",
-          "name": "Is dietary fat below 20% of calories safe?",
+          "name": "Can I eat less fat than this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chronically dropping fat below 0.6 g/kg (~15%–20% of calories) can impair fat-soluble vitamin absorption (A, D, E, K) and endocrine function."
+            "text": "Going much below about 20% of calories for a long time can make it harder to absorb some vitamins. The calculator uses 27%."
           }
         },
         {
           "@type": "Question",
-          "name": "Do fiber calories count?",
+          "name": "Does fibre count as carbs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Soluble fiber yields ~2 kcal/g; tracking total carbs consistently within ±5g is accurate enough for body composition."
+            "text": "Food labels differ: some include fibre in total carbohydrate and some list it separately. The difference is small, so don't worry about it."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Macro Calculator (Protein, Carbs & Fats)</h1>
-        <p class="cv-desc">Split daily calories into optimal protein, carbohydrate, and fat grams based on body weight and goal.</p>
+        <p class="cv-desc">Turn your daily calories into grams of protein, carbs and fat for your goal.</p>
         <div class="field-group"><label class="field-label" for="mac-goal">Fitness Goal</label><select id="mac-goal"><option value="cut">Fat Loss / Cut (−500 kcal, high protein)</option><option value="maintain" selected>Body Recomp / Maintain</option><option value="bulk">Lean Muscle Gain / Bulk (+300 kcal)</option></select></div>
 <div class="field-group"><label class="field-label" for="mac-wt">Body Weight <span>kg</span></label><input type="number" id="mac-wt" value="72" min="30" max="220" step="0.5"></div>
 <div class="field-group"><label class="field-label" for="mac-cals">Maintenance TDEE Calories <span>kcal</span></label><input type="number" id="mac-cals" value="2400" min="1000" max="7000" step="50"></div>
@@ -176,23 +176,23 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Atwater Energy Values</div>
-<div class="info-block"><h4>Caloric Density</h4><ul><li>Protein: 4 kcal per gram</li><li>Carbohydrates: 4 kcal per gram</li><li>Fats: 9 kcal per gram</li></ul></div>
-<div class="info-block"><h4>Why Protein Rises on a Cut</h4><p>Higher protein (2.0–2.2 g/kg) preserves lean muscle mass and increases satiety while in a calorie deficit.</p></div>
+          <div class="cv-info-title">Calories per Gram</div>
+<div class="info-block"><p>Protein: 4 calories per gram. Carbohydrate: 4 calories per gram. Fat: 9 calories per gram.</p></div>
+<div class="info-block"><h4>More Protein When Cutting</h4><p>Extra protein helps keep muscle and keeps you fuller while eating less.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/calorie-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate daily maintenance calories (TDEE), resting BMR, and safe de</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate the calories you burn each day, and a sensible target to lo</span></span>
       </a>
 <a class="related-link" href="/ideal-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Ideal Weight Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compare four established clinical height-based Ideal Body Weight (IB</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Ideal Weight Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">See what four well-known formulas give as an ideal weight for your h</span></span>
       </a>
 <a class="related-link" href="/water-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Determine daily fluid targets in liters and glasses adjusted for bod</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Get a rough daily water target from your weight, with extra for exer</span></span>
       </a></div>
         </div>
       </aside>
@@ -202,36 +202,48 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Macronutrient partitioning sets protein by body mass (1.6–2.2 g/kg), allocates ~25%–30% of total energy to essential dietary fats for hormone health, and fills remaining energy with carbohydrates to fuel training.</p>
+      <p>Macros, short for macronutrients, are the three main parts of food that give you energy: protein, carbohydrate and fat. This calculator sets protein from your body weight, gives fat 27% of your calories, and fills the rest with carbohydrate.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Calories = (4 × Protein_g) + (4 × Carbs_g) + (9 × Fat_g)</code>
-        <div class="formula-example">Worked example: On a 1,900 kcal cut at 72 kg, protein is set to 2.2 g/kg = 158 g (632 kcal), fat at 27% = 57 g (513 kcal), and carbs take the remaining 755 kcal = 189 g.</div>
+        <code>Calories = 4 × protein grams + 4 × carb grams + 9 × fat grams</code>
+        <div class="formula-example">Example: 72 kg, keeping the same weight on 2,400 calories. Protein is 1.6 × 72 = 115 g. Fat is 27% of 2,400 = 648 calories, or 72 g. The rest, 1,291 calories, is 323 g of carbs.</div>
       </div>
 
-      <h2>Evidence-Based Protein & Calorie Targets by Goal</h2>
+      <h2>How the calculator sets your targets</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Goal</th><th>Calorie Adjustment</th><th>Protein Target</th><th>Fat Share</th><th>Carbohydrates</th></tr></thead>
+          <thead><tr><th>Goal</th><th>Calories</th><th>Protein</th><th>Fat</th><th>Carbohydrate</th></tr></thead>
           <tbody>
-            <tr><td>Fat Loss (Cut)</td><td>TDEE − 500 kcal</td><td>2.2 g / kg</td><td>27% of kcal</td><td>Remainder of kcal</td></tr>
-<tr><td>Maintenance</td><td>100% of TDEE</td><td>1.6 g / kg</td><td>27% of kcal</td><td>Remainder of kcal</td></tr>
-<tr><td>Lean Bulk</td><td>TDEE + 300 kcal</td><td>1.9 g / kg</td><td>27% of kcal</td><td>Remainder of kcal</td></tr>
+            <tr><td>Lose fat</td><td>Daily burn − 500 (not below 1,200)</td><td>2.2 g per kg</td><td>27% of calories</td><td>The rest</td></tr>
+<tr><td>Keep weight</td><td>Daily burn</td><td>1.6 g per kg</td><td>27% of calories</td><td>The rest</td></tr>
+<tr><td>Gain muscle</td><td>Daily burn + 300</td><td>1.9 g per kg</td><td>27% of calories</td><td>The rest</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose your goal.</li><li>Enter your weight in kilos.</li><li>Enter your daily burn. If you don't know it, work it out first with the <a href="/calorie-calculator">calorie calculator</a>.</li><li>Press Calculate to see grams of each and how they split.</li></ol>
+      <h2>The three goals for one person</h2>
+      <p>For someone weighing 72 kg with a daily burn of 2,400 calories:</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Goal</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr></thead><tbody><tr><td>Lose fat</td><td>1,900</td><td>158 g</td><td>188 g</td><td>57 g</td></tr><tr><td>Keep weight</td><td>2,400</td><td>115 g</td><td>323 g</td><td>72 g</td></tr><tr><td>Gain muscle</td><td>2,700</td><td>137 g</td><td>356 g</td><td>81 g</td></tr></tbody></table></div>
+      <h2>What 115 g of protein looks like</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Food</th><th>Protein, roughly</th></tr></thead><tbody><tr><td>100 g cooked chicken breast</td><td>30 g</td></tr><tr><td>2 eggs</td><td>12 g</td></tr><tr><td>1 bowl cooked dal (200 g)</td><td>10 to 15 g</td></tr><tr><td>100 g paneer</td><td>18 g</td></tr><tr><td>200 g plain yoghurt</td><td>7 to 10 g</td></tr><tr><td>1 cup cooked chickpeas (160 g)</td><td>14 g</td></tr></tbody></table></div><p>Spreading protein over 3 or 4 meals is easier than eating a lot at once. If you are vegetarian, dal, chickpeas, paneer, yoghurt, milk and soya help you get there.</p>
+      <h2>Do you need to hit the numbers exactly?</h2>
+      <p>No. Getting protein close to the target most days matters most. Carbs and fat can move around as long as total calories stay roughly on track. Weigh yourself a few times a week and adjust if the trend isn't going the way you want after 3 or 4 weeks.</p>
+      <h2>If you carry a lot of body fat</h2>
+      <p>Protein is based on your whole weight, which overestimates it for people with a lot of body fat. In that case, use your goal weight in the weight box instead.</p>
+      <h2>A note on health</h2>
+      <p>This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you. People with kidney disease in particular should not raise their protein without medical advice.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why anchor protein to body weight instead of a fixed percentage?</summary><p>A fixed 30% protein split over-prescribes protein on 4,000 kcal bulks and under-prescribes it on 1,500 kcal cuts; g/kg scaling matches physiological muscle protein synthesis needs.</p></details>
-<details class="faq-details"><summary>What if I have high body fat—should I use total weight or goal weight for protein?</summary><p>If body fat exceeds ~30%, using your target healthy weight or height-in-cm as grams of protein avoids overestimating protein requirements.</p></details>
-<details class="faq-details"><summary>Is dietary fat below 20% of calories safe?</summary><p>Chronically dropping fat below 0.6 g/kg (~15%–20% of calories) can impair fat-soluble vitamin absorption (A, D, E, K) and endocrine function.</p></details>
-<details class="faq-details"><summary>Do fiber calories count?</summary><p>Soluble fiber yields ~2 kcal/g; tracking total carbs consistently within ±5g is accurate enough for body composition.</p></details>
+        <details class="faq-details" open><summary>Why is protein based on body weight and not a percentage?</summary><p>Your body's need for protein depends mainly on your size, not on how much you eat in total. A fixed percentage gives too little when calories are low and more than you need when they are high.</p></details>
+<details class="faq-details"><summary>Is 2.2 g of protein per kg safe?</summary><p>For healthy adults, studies have found no harm at these levels. The International Society of Sports Nutrition suggests 1.4 to 2.0 g per kg for people who exercise, and more while losing fat.</p></details>
+<details class="faq-details"><summary>Can I eat less fat than this?</summary><p>Going much below about 20% of calories for a long time can make it harder to absorb some vitamins. The calculator uses 27%.</p></details>
+<details class="faq-details"><summary>Does fibre count as carbs?</summary><p>Food labels differ: some include fibre in total carbohydrate and some list it separately. The difference is small, so don't worry about it.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> International Society of Sports Nutrition (ISSN) Position Stand on Diets & Body Composition</span>
+        <span><strong>Where this comes from:</strong> International Society of Sports Nutrition position stands on protein and exercise (2017) and diets and body composition (2017). Protein values of foods are typical figures and vary by brand and cooking.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -277,6 +289,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>

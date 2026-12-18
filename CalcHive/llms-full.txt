@@ -122,84 +122,83 @@ Canonical Base: https://thecalchive.com
   - **Q: Is my data saved or sent anywhere?** — No. The calculation runs in your browser. Nothing is stored on our side.
 
 ## BMI Calculator (https://thecalchive.com/bmi-calculator)
-- **Definition:** Body Mass Index (BMI), formulated by Adolphe Quetelet and standardized by the World Health Organization (WHO), is an adult weight-for-height index expressed in kilograms per square meter (kg/m²).
-- **Formula:** `Metric: BMI = weight (kg) ÷ [height (m)]²   |   Imperial: BMI = 703 × weight (lbs) ÷ [height (in)]²`
-- **Worked Example:** Worked example: An adult weighing 70 kg at 172 cm (1.72 m) has BMI = 70 ÷ (1.72 × 1.72) = 70 ÷ 2.9584 = 23.66 kg/m² (Normal weight).
-- **Source:** World Health Organization (WHO) Adult BMI Classification & CDC Anthropometric Standards
-  - **Q: Why can strength athletes show an 'Overweight' BMI despite low body fat?** — Muscle tissue is denser than fat; BMI only uses total scale weight and height, so muscular athletes often score 25–28 with <15% body fat.
-  - **Q: Does this adult BMI table apply to children and teens?** — No. For ages 2–19, clinicians interpret BMI using age- and sex-specific CDC/WHO percentiles rather than fixed adult cut-offs.
-  - **Q: Why do Asian health agencies use a lower 23.0 overweight threshold?** — Epidemiological studies show South and East Asian populations carry higher visceral fat and type-2 diabetes risk at lower BMI levels.
-  - **Q: How is my Healthy Weight Range calculated?** — We multiply 18.5 × height²(m²) for the lower bound and 24.9 × height²(m²) for the upper bound.
+- **Definition:** BMI, or body mass index, compares your weight with your height. Doctors use it as a quick first check of whether someone's weight may affect their health. It doesn't measure body fat directly, so it is a starting point, not a diagnosis.
+- **Formula:** `BMI = weight in kg ÷ (height in metres)²   |   With pounds and inches: 703 × pounds ÷ inches²`
+- **Worked Example:** Example: 70 kg and 172 cm. 1.72 × 1.72 = 2.9584, and 70 ÷ 2.9584 = 23.7. That is in the WHO's normal range.
+- **Source:** World Health Organization BMI categories; WHO expert consultation on BMI in Asian populations (2004); Indian consensus guidelines on obesity (2009).
+  - **Q: What is a healthy BMI?** — For most adults, the WHO's normal range is 18.5 to 24.9. Many doctors in South Asia aim for 18.5 to 22.9.
+  - **Q: Can I use this for my child?** — No. For anyone under 18, BMI has to be compared with growth charts for their age and sex. Ask your child's doctor.
+  - **Q: Why does my gym's scale give a different figure?** — Some scales estimate body fat as well, using a small electric current. That is a different measurement from BMI, and it changes with how much water you have drunk.
+  - **Q: How is the healthy weight range worked out?** — It is the weight that gives a BMI of 18.5 at your height, up to the weight that gives 24.9.
 
 ## Calorie & TDEE Calculator (https://thecalchive.com/calorie-calculator)
-- **Definition:** Total Daily Energy Expenditure (TDEE) is the total number of kilocalories your body burns in 24 hours, combining Basal Metabolic Rate (BMR), Non-Exercise Activity Thermogenesis (NEAT), exercise, and the Thermic Effect of Food.
-- **Formula:** `Male BMR = 10W + 6.25H − 5A + 5   |   Female BMR = 10W + 6.25H − 5A − 161   |   TDEE = BMR × Activity`
-- **Worked Example:** Worked example: A 28-year-old male weighing 72 kg at 175 cm has BMR = 720 + 1,093.75 − 140 + 5 = 1,679 kcal/day. At Moderate Activity (×1.55), TDEE = 2,602 kcal/day.
-- **Source:** Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition (1990)
-  - **Q: Why use Mifflin-St Jeor instead of Harris-Benedict?** — The American Dietetic Association found Mifflin-St Jeor (1990) predicts measured resting metabolic rate within 10% more often than the 1919 Harris-Benedict equation.
-  - **Q: What is the safe minimum daily calorie floor?** — Clinical nutrition guidelines advise staying above 1,200 kcal/day for women and 1,500 kcal/day for men unless supervised by a physician.
-  - **Q: How often should I recalculate TDEE during weight loss?** — Re-estimate every 4–5 kg lost, as a lighter body requires slightly fewer calories at rest and during movement.
-  - **Q: How do I turn my TDEE into protein, carb, and fat grams?** — Pass your TDEE straight into CalcHive's Macro Calculator to split calories into gram targets.
+- **Definition:** This calculator estimates two things. Your resting burn (BMR) is the energy your body uses just to keep running. Your daily burn (TDEE) adds the energy for moving, exercising and digesting food. Eating less than your daily burn leads to weight loss over time, and eating more leads to weight gain.
+- **Formula:** `Men: BMR = 10 × kg + 6.25 × cm − 5 × age + 5   |   Women: BMR = 10 × kg + 6.25 × cm − 5 × age − 161   |   Daily burn = BMR × activity`
+- **Worked Example:** Example: a 28-year-old man, 72 kg and 175 cm. 720 + 1,093.75 − 140 + 5 = 1,679 calories at rest. With exercise 3 to 5 days a week (× 1.55), the daily burn is 2,602 calories.
+- **Source:** Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition (1990); Frankenfield D et al., Journal of the American Dietetic Association (2005).
+  - **Q: What is the difference between BMR and TDEE?** — BMR is the energy you burn at complete rest. TDEE is your total for the day, including all movement, exercise and digestion.
+  - **Q: Why does the calculator need my age?** — Resting burn falls slowly with age, mostly because people tend to lose muscle as they get older.
+  - **Q: Do I need to count calories exactly?** — No. Many people do well by eating mostly whole foods and watching their weight trend. Counting helps if you want precision or aren't seeing results.
+  - **Q: How do I split my calories into protein, carbs and fat?** — Use your daily burn in our <a href="/macro-calculator">macro calculator</a>.
 
 ## Pregnancy Due Date Calculator (https://thecalchive.com/pregnancy-calculator)
-- **Definition:** An Estimated Due Date (EDD) projects full-term delivery at 40 weeks (280 days) of gestational age measured from the first day of the last menstrual period (LMP), assuming a regular 28-day ovulatory cycle.
-- **Formula:** `EDD (from LMP) = LMP + 280 days   |   EDD (from Conception) = Conception + 266 days`
-- **Worked Example:** Worked example: If the first day of your last period was March 1, adding 280 days (40 weeks) places the Estimated Due Date on December 6.
-- **Source:** ACOG Committee Opinion on Methods for Estimating the Due Date (Naegele's Rule)
-  - **Q: Why am I already '4 weeks pregnant' when I miss my period?** — Obstetricians date pregnancy from LMP (roughly 2 weeks before ovulation) because LMP is usually known more reliably than exact ovulation day.
-  - **Q: What if my menstrual cycle is longer or shorter than 28 days?** — Each day your cycle exceeds 28 days pushes ovulation—and likely your due date—roughly one day later; a first-trimester crown-rump length ultrasound confirms exact dating.
-  - **Q: What gestational age is considered full term?** — ACOG defines Early Term as 37w0d–38w6d, Full Term as 39w0d–40w6d, and Late Term as 41w0d–41w6d.
-  - **Q: How is IVF due date calculated?** — Day-5 blastocyst transfer adds 261 days to the transfer date; Day-3 embryo transfer adds 263 days.
+- **Definition:** The due date is when your baby is expected, 40 weeks after the first day of your last period. Pregnancy is counted from that day, about two weeks before you conceived, because most people know when their period started but not exactly when they ovulated. That is why you are already called 4 weeks pregnant around the time you miss a period.
+- **Formula:** `Due date = First day of last period + 280 days   |   or Conception date + 266 days`
+- **Worked Example:** Example: if your last period started on 1 March 2026, add 280 days. The due date is 6 December 2026.
+- **Source:** Naegele's rule (280 days from the last period); American College of Obstetricians and Gynecologists, Committee Opinions 700 (Methods for Estimating the Due Date) and 579 (Definition of Term Pregnancy).
+  - **Q: Why am I 4 weeks pregnant when I only conceived 2 weeks ago?** — Pregnancy is counted from the first day of your last period, about two weeks before conception. Everyone uses this method, so dates are easy to compare.
+  - **Q: How likely is it that my baby comes on the due date?** — Not very: about 1 in 25. Most babies are born between 37 and 42 weeks.
+  - **Q: My scan gives a different date. Which is right?** — Usually the scan, especially an early one. Doctors normally change the due date if the early scan differs by more than about a week.
+  - **Q: Does the calculator keep my dates?** — No. It works on your device and nothing is sent anywhere.
 
 ## Sleep Cycle Calculator (https://thecalchive.com/sleep-calculator)
-- **Definition:** A sleep cycle calculator schedules lights-out or alarm times in multiples of 90 minutes plus sleep-onset latency so your alarm rings during light sleep at the end of a REM phase rather than mid-slow-wave sleep.
-- **Formula:** `Bedtime = Wake Time − (90 min × Cycles + Sleep Latency)`
-- **Worked Example:** Worked example: To wake at 6:30 AM with 5 full cycles (450 min = 7.5 hours) and 14 minutes to fall asleep, turn lights out at 10:46 PM.
-- **Source:** National Sleep Foundation & AASM Ultradian Sleep Architecture Guidelines
-  - **Q: Are all sleep cycles exactly 90 minutes?** — 90 minutes is the population average; individual cycles naturally range between 80 and 110 minutes across the night.
-  - **Q: Why do I feel groggy after sleeping 8 hours?** — If 8 hours interrupts the middle of a deep N3 slow-wave phase, you experience 'sleep inertia'—often avoided at 7.5 or 9 hours.
-  - **Q: How much sleep do adults officially need?** — The American Academy of Sleep Medicine and National Sleep Foundation recommend 7 to 9 hours per night for adults aged 18–64.
-  - **Q: Does snoozing help recovery?** — Fragmented 9-minute snooze intervals prevent restorative REM/N3 re-entry and typically prolong grogginess.
+- **Definition:** During the night you go through several sleep cycles, each about 90 minutes long. Waking from deep sleep can leave you groggy, while waking near the end of a cycle, when sleep is lighter, often feels easier. This calculator counts back or forward in 90-minute steps and adds the time it takes you to fall asleep.
+- **Formula:** `Bedtime = Wake-up time − (90 minutes × cycles) − time to fall asleep`
+- **Worked Example:** Example: to wake at 6:30 AM after 5 cycles (7½ hours) and 14 minutes to fall asleep, go to bed at 10:46 PM.
+- **Source:** American Academy of Sleep Medicine consensus statements (2015 and 2016); National Sleep Foundation sleep duration recommendations (2015).
+  - **Q: Is every sleep cycle exactly 90 minutes?** — No. 90 minutes is an average. Cycles vary between people and through the night.
+  - **Q: Why do I feel tired after 8 hours?** — You may have woken from deep sleep, or the quality of your sleep may be poor. If it happens often, try going to bed 15 to 30 minutes earlier or later.
+  - **Q: Does pressing snooze help?** — Usually not. Short bits of broken sleep rarely feel restful. It is better to set the alarm for the time you will really get up.
+  - **Q: Are naps a good idea?** — A short nap of 20 minutes or so can help without leaving you groggy. Long naps late in the day can make it harder to sleep at night.
 
 ## Ideal Weight Calculator (https://thecalchive.com/ideal-calculator)
-- **Definition:** Ideal Body Weight (IBW) equations estimate a reference adult weight from height above 5 feet (60 inches / 152.4 cm), originally created for clinical pharmacology and mortality-risk research.
-- **Formula:** `Devine Male: 50 + 2.3 × (in − 60) kg   |   Devine Female: 45.5 + 2.3 × (in − 60) kg`
-- **Worked Example:** Worked example: At 172 cm (67.717 inches, or 7.717 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.717 = 67.7 kg.
-- **Source:** Devine BJ (1974), Robinson JD (1983), Miller DR (1983), Hamwi GJ (1964)
-  - **Q: Why do the four formulas give slightly different weights?** — Devine and Hamwi have steeper slopes per inch (favoring taller frames), whereas Miller and Robinson align closer to BMI ~21–22 medians.
-  - **Q: Does body frame size affect Ideal Body Weight?** — Clinicians traditionally allow ±10% around the Hamwi/Devine estimate for small vs large skeletal frame sizes.
-  - **Q: What if someone is shorter than 5 feet (152.4 cm)?** — Linear inch-over-60 equations plateau at 5 feet; for heights under 152 cm, use the BMI healthy range (18.5–24.9 × height²) instead.
-  - **Q: Should athletes aim for clinical IBW?** — Not necessarily—athletes with above-average lean mass should prioritize body fat percentage and performance markers.
+- **Definition:** An ideal body weight formula gives one reference weight for a given height. Several were published between the 1960s and 1980s, mainly for use in hospitals, for example to work out medicine doses. They only use height and sex, so they can't account for your build, muscle or age.
+- **Formula:** `Devine, men: 50 kg + 2.3 kg for each inch over 5 feet   |   Devine, women: 45.5 kg + 2.3 kg for each inch over 5 feet`
+- **Worked Example:** Example: a man of 172 cm. 172 ÷ 2.54 = 67.7 inches, which is 7.7 inches over 5 feet. 50 + 2.3 × 7.7 = 67.7 kg.
+- **Source:** Hamwi GJ (1964); Devine BJ (1974); Robinson JD et al. (1983); Miller DR et al. (1983).
+  - **Q: Why do the four formulas give different results?** — They were built from different groups of people and add different amounts per inch of height. Hamwi rises fastest, Miller slowest.
+  - **Q: Should athletes aim for these weights?** — Not necessarily. Muscle is heavy, so a fit, muscular person may weigh well above every formula and be perfectly healthy.
+  - **Q: Is the average of the four the best answer?** — It smooths out the differences, but it is still only a reference figure. A range is more useful than a single number.
 
 ## Daily Water Intake Calculator (https://thecalchive.com/water-calculator)
-- **Definition:** Daily hydration needs scale primarily with body mass (~35 ml per kilogram of body weight at rest) plus sweat replacement for physical exercise and warm or humid climates.
-- **Formula:** `Daily Water (L) = (Weight_kg × 0.035) + Exercise Allowance + Climate Allowance`
-- **Worked Example:** Worked example: A 70 kg adult has a resting baseline of 70 × 0.035 = 2.45 L/day; adding moderate exercise and warm weather brings total target intake to ~2.90 L (12 standard 250 ml glasses).
-- **Source:** EFSA & National Academies (IOM) Dietary Reference Intakes for Water
-  - **Q: Is the '8 glasses a day' rule accurate for everyone?** — Eight 250 ml glasses (2.0 L) fits a sedentary 57 kg person in cool weather, but underestimates needs for larger or active adults in warm climates.
-  - **Q: Do coffee and tea count toward daily hydration?** — Yes. Moderate caffeinated beverages contribute net positive fluid in habitual drinkers.
-  - **Q: Can you drink too much plain water?** — Drinking several liters rapidly during endurance events without electrolytes can cause hyponatremia (low blood sodium); include electrolytes during prolonged heavy sweating.
-  - **Q: What is the easiest real-time check for hydration?** — Pale straw-colored urine throughout the day reliably indicates adequate hydration.
+- **Definition:** This calculator gives a rough daily target for how much to drink. It starts from 35 ml for every kilo you weigh and adds more for exercise and hot weather. It is a rule of thumb, not an official figure. Your thirst, the colour of your urine and your doctor's advice matter more.
+- **Formula:** `Litres a day = kg × 0.035 + extra for exercise + extra for heat`
+- **Worked Example:** Example: at 70 kg, 70 × 0.035 = 2.45 litres. Moderate exercise adds 0.25 litres and warm weather 0.2 litres, so the target is 2.90 litres, about 12 glasses of 250 ml.
+- **Source:** European Food Safety Authority, Scientific Opinion on Dietary Reference Values for Water (2010); US National Academies, Dietary Reference Intakes for Water (2004). The 35 ml per kg starting figure is a common rule of thumb.
+  - **Q: Do I need 8 glasses a day?** — Eight glasses of 250 ml is 2 litres, a reasonable figure for many adults in mild weather. Larger, active people or people in hot places usually need more.
+  - **Q: Do tea and coffee count?** — Yes. For people who drink them regularly, tea and coffee add to your daily water. So do milk, lassi and soups.
+  - **Q: How do I know if I'm drinking enough?** — Pale yellow urine and rarely feeling thirsty are good signs. Dark urine, headaches and tiredness can mean you need more.
+  - **Q: Where does the 35 ml per kilo come from?** — It is a common rule of thumb used by dietitians. It isn't an official standard, which is why we also show the official figures.
 
 ## Macro Calculator (Protein, Carbs & Fats) (https://thecalchive.com/macro-calculator)
-- **Definition:** Macronutrient partitioning sets protein by body mass (1.6–2.2 g/kg), allocates ~25%–30% of total energy to essential dietary fats for hormone health, and fills remaining energy with carbohydrates to fuel training.
-- **Formula:** `Calories = (4 × Protein_g) + (4 × Carbs_g) + (9 × Fat_g)`
-- **Worked Example:** Worked example: On a 1,900 kcal cut at 72 kg, protein is set to 2.2 g/kg = 158 g (632 kcal), fat at 27% = 57 g (513 kcal), and carbs take the remaining 755 kcal = 189 g.
-- **Source:** International Society of Sports Nutrition (ISSN) Position Stand on Diets & Body Composition
-  - **Q: Why anchor protein to body weight instead of a fixed percentage?** — A fixed 30% protein split over-prescribes protein on 4,000 kcal bulks and under-prescribes it on 1,500 kcal cuts; g/kg scaling matches physiological muscle protein synthesis needs.
-  - **Q: What if I have high body fat—should I use total weight or goal weight for protein?** — If body fat exceeds ~30%, using your target healthy weight or height-in-cm as grams of protein avoids overestimating protein requirements.
-  - **Q: Is dietary fat below 20% of calories safe?** — Chronically dropping fat below 0.6 g/kg (~15%–20% of calories) can impair fat-soluble vitamin absorption (A, D, E, K) and endocrine function.
-  - **Q: Do fiber calories count?** — Soluble fiber yields ~2 kcal/g; tracking total carbs consistently within ±5g is accurate enough for body composition.
+- **Definition:** Macros, short for macronutrients, are the three main parts of food that give you energy: protein, carbohydrate and fat. This calculator sets protein from your body weight, gives fat 27% of your calories, and fills the rest with carbohydrate.
+- **Formula:** `Calories = 4 × protein grams + 4 × carb grams + 9 × fat grams`
+- **Worked Example:** Example: 72 kg, keeping the same weight on 2,400 calories. Protein is 1.6 × 72 = 115 g. Fat is 27% of 2,400 = 648 calories, or 72 g. The rest, 1,291 calories, is 323 g of carbs.
+- **Source:** International Society of Sports Nutrition position stands on protein and exercise (2017) and diets and body composition (2017). Protein values of foods are typical figures and vary by brand and cooking.
+  - **Q: Why is protein based on body weight and not a percentage?** — Your body's need for protein depends mainly on your size, not on how much you eat in total. A fixed percentage gives too little when calories are low and more than you need when they are high.
+  - **Q: Is 2.2 g of protein per kg safe?** — For healthy adults, studies have found no harm at these levels. The International Society of Sports Nutrition suggests 1.4 to 2.0 g per kg for people who exercise, and more while losing fat.
+  - **Q: Can I eat less fat than this?** — Going much below about 20% of calories for a long time can make it harder to absorb some vitamins. The calculator uses 27%.
+  - **Q: Does fibre count as carbs?** — Food labels differ: some include fibre in total carbohydrate and some list it separately. The difference is small, so don't worry about it.
 
 ## Running Pace Calculator (https://thecalchive.com/pace-calculator)
-- **Definition:** Running pace is the time required to cover one unit of distance (minutes per kilometer or minutes per mile), equal to total elapsed seconds divided by race distance.
-- **Formula:** `Pace (sec/km) = Total Seconds ÷ Distance_km   |   Pace (/mi) = Pace (/km) × 1.609344`
-- **Worked Example:** Worked example: Finishing a 10K in 50:00 (3,000 seconds) averages 300 sec/km = 5:00 min/km (8:03 min/mile) at 12.0 km/h.
-- **Source:** World Athletics Official Road Race Distance Standards
-  - **Q: What pace breaks a 4-hour marathon?** — You need an average pace of 5:41 per kilometer (9:09 per mile) across all 42.195 kilometers.
-  - **Q: What pace breaks a 2-hour half marathon?** — An even pace of 5:41 per kilometer (9:09 per mile) finishes 21.0975 km in 1:59:55.
-  - **Q: Why did this calculator use 42.195 km instead of 42.2 km?** — World Athletics defines the official marathon as exactly 42.195 km (26 miles, 385 yards); rounding to 42.2 km skews finish times by several seconds.
-  - **Q: Can I extrapolate my 5K pace directly to a marathon?** — No—aerobic fatigue slows sustainable pace by ~4.5%–6% each time race distance doubles (Riegel's endurance formula: T2 = T1 × (D2/D1)^1.06).
+- **Definition:** Pace is how long it takes you to run one kilometre or one mile. Runners use it more than speed because it is easy to check on a watch and to plan a race with. This calculator converts between finish time, pace per kilometre, pace per mile and speed.
+- **Formula:** `Pace per km = Total time ÷ Distance in km   |   Pace per mile = Pace per km × 1.609`
+- **Worked Example:** Example: 10 km in 50 minutes is 3,000 seconds ÷ 10 = 300 seconds a kilometre, which is 5:00 per km, 8:03 per mile and 12 km/h.
+- **Source:** World Athletics road race distances; Riegel PS, American Scientist (1981) for race time predictions.
+  - **Q: What pace do I need for a 4-hour marathon?** — 5:41 per km, or 9:09 per mile, held for the whole 42.195 km.
+  - **Q: What pace do I need for a 2-hour half marathon?** — 5:41 per km, or 9:09 per mile.
+  - **Q: Why does the calculator use 42.195 km, not 42.2?** — 42.195 km is the official marathon distance set by World Athletics. Using 42.2 adds a couple of seconds at most, but it is better to be exact.
+  - **Q: How do I convert km/h to pace?** — Divide 60 by the speed. 12 km/h is 60 ÷ 12 = 5 minutes per km.
 
 ## GPA Calculator (4.0 & 10-Point) (https://thecalchive.com/gpa-calculator)
 - **Definition:** GPA stands for grade point average. It turns all your grades into one number. Courses with more credits count for more, so a good grade in a 4-credit course helps you twice as much as the same grade in a 2-credit course.
