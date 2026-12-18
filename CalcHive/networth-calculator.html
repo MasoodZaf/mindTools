@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Net Worth Calculator — Assets Minus Liabilities | CalcHive</title>
-<meta name="description" content="Calculate your personal net worth and debt-to-asset ratio privately in your browser with zero login or cloud data uploads.">
+<meta name="description" content="Add up what you own and what you owe to find your net worth, and see what share of your assets is borrowed. Everything stays on your device.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/networth-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Net Worth Calculator — Assets Minus Liabilities | CalcHive">
-<meta property="og:description" content="Calculate your personal net worth and debt-to-asset ratio privately in your browser with zero login or cloud data uploads.">
+<meta property="og:description" content="Add up what you own and what you owe to find your net worth, and see what share of your assets is borrowed. Everything stays on your device.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/networth-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Net Worth Calculator — Assets Minus Liabilities | CalcHive">
-<meta name="twitter:description" content="Calculate your personal net worth and debt-to-asset ratio privately in your browser with zero login or cloud data uploads.">
+<meta name="twitter:description" content="Add up what you own and what you owe to find your net worth, and see what share of your assets is borrowed. Everything stays on your device.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/networth-calculator#app",
       "name": "Net Worth Tracker",
       "url": "https://thecalchive.com/networth-calculator",
-      "description": "Calculate your personal net worth and debt-to-asset ratio privately in your browser with zero login or cloud data uploads.",
+      "description": "Add up what you own and what you owe to find your net worth, and see what share of your assets is borrowed. Everything stays on your device.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is it normal to have negative net worth in your twenties?",
+          "name": "Is a negative net worth normal?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—recent graduates with education loans often start negative; steady career savings and principal payoff flip net worth positive quickly."
+            "text": "Yes, for many people early in their careers, especially with education loans. What matters is that it improves each year."
           }
         },
         {
           "@type": "Question",
-          "name": "What is a healthy debt-to-asset ratio?",
+          "name": "Should I include my home?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Under 35% is considered strong solvency (especially as you approach retirement); 35%–60% is typical for homeowners carrying an active mortgage."
+            "text": "Yes, at what it would sell for, with the home loan listed as a debt. Also look at your net worth without the home, since you can't easily spend it."
           }
         },
         {
           "@type": "Question",
-          "name": "Should I include my primary residence in net worth?",
+          "name": "Should I include my car?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Include your home equity (market value minus mortgage) in total net worth, and also track 'Liquid Investable Net Worth' separately for retirement planning."
+            "text": "You can, at what it would sell for today. Cars lose value fast, so some people leave them out to keep the figure on the safe side."
           }
         },
         {
           "@type": "Question",
-          "name": "How often should I track net worth?",
+          "name": "Is my data saved or sent anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quarterly or semi-annually filters out daily market noise while keeping long-term progress visible."
+            "text": "No. The calculation runs in your browser. Nothing is stored on our side."
           }
         }
       ]
@@ -156,18 +156,18 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Net Worth Tracker</h1>
-        <p class="cv-desc">Tally liquid cash, investments, and property against loans and credit balances—100% private in your browser.</p>
+        <p class="cv-desc">List what you own and what you owe to see your net worth. Nothing you enter leaves your device.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
   <div><div style="font-size:11px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">Assets (What You Own)</div><div id="nw-a-list"></div><button type="button" onclick="addNWRow('a')" style="font-size:12px;font-weight:700;color:var(--accent2);background:none;border:none;cursor:pointer;padding:3px 0;font-family:var(--font-sans)">+ Add asset</button></div>
   <div><div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">Liabilities (What You Owe)</div><div id="nw-l-list"></div><button type="button" onclick="addNWRow('l')" style="font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:3px 0;font-family:var(--font-sans)">+ Add liability</button></div>
 </div>
 <button type="button" class="calc-btn" onclick="calcNetWorth()">Calculate Net Worth</button>
-<div class="result-panel on" id="nw-res"><div class="rp-main" id="nw-main">₹14,65,000</div><div class="rp-sub" id="nw-sub">Positive net worth position ✓</div>
+<div class="result-panel on" id="nw-res"><div class="rp-main" id="nw-main">₹14,65,000</div><div class="rp-sub" id="nw-sub">You own more than you owe</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Total Assets</div><div class="rp-item-v" id="nw-assets">₹30,00,000</div></div>
   <div class="rp-item"><div class="rp-item-l">Total Liabilities</div><div class="rp-item-v" id="nw-liab">₹15,35,000</div></div>
   <div class="rp-item"><div class="rp-item-l">Debt-to-Asset Ratio</div><div class="rp-item-v" id="nw-ratio">51.2%</div></div>
-  <div class="rp-item"><div class="rp-item-l">Balance Sheet Health</div><div class="rp-item-v" id="nw-status">Healthy</div></div>
+  <div class="rp-item"><div class="rp-item-l">Debt Level</div><div class="rp-item-v" id="nw-status">Moderate debt</div></div>
 </div><div class="share-actions">
   <button type="button" class="share-btn-sm" onclick="shareResult('Net Worth','nw-main','Personal Balance Sheet')">Copy Result Summary</button>
   <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
@@ -175,23 +175,23 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Balance Sheet Rules</div>
-<div class="info-block"><h4>Market Value, Not Cost</h4><p>List property and vehicles at conservative current resale value rather than what you originally paid.</p></div>
-<div class="info-block"><h4>100% Client-Side Privacy</h4><p>Numbers entered here never leave your device.</p></div>
+          <div class="cv-info-title">Tips</div>
+<div class="info-block"><h4>Use Today's Value</h4><p>List your home, car and investments at what they would sell for now, not what you paid.</p></div>
+<div class="info-block"><h4>Private</h4><p>The calculation runs on your device. Nothing you type is sent anywhere.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/debt-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Debt Payoff Planner (Avalanche vs Snowball)</strong><span style="font-size:11.5px;color:var(--ink3)">Simulate multi-loan payoff timelines and interest savings using roll</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Debt Payoff Planner (Avalanche vs Snowball)</strong><span style="font-size:11.5px;color:var(--ink3)">List your debts, add what extra you can pay each month, and compare </span></span>
       </a>
 <a class="related-link" href="/compound-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Compound Interest Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Model lump-sum wealth compounding across custom interest rates, hori</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Compound Interest Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">See how a one-off amount grows when interest is added to it again an</span></span>
       </a>
 <a class="related-link" href="/sip-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">SIP Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Project future mutual fund corpus from monthly Systematic Investment</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">SIP Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter a monthly amount, a yearly return and the number of years to s</span></span>
       </a></div>
         </div>
       </aside>
@@ -201,36 +201,47 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Personal net worth is the single clearest scorecard of financial health, calculated by subtracting every outstanding debt or liability from the current market value of everything you own.</p>
+      <p>Your net worth is what you own minus what you owe. It is one number that shows where you stand. If it is growing year after year, your money is going in the right direction, even if your income doesn't change.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Net Worth = Total Assets − Total Liabilities   |   Debt-to-Asset Ratio = Liabilities ÷ Assets</code>
-        <div class="formula-example">Worked example: Owning 300,000 in cash, retirement funds, and home value while owing 153,500 on a mortgage and car loan yields a net worth of +146,500 and a 51.2% debt-to-asset ratio.</div>
+        <code>Net worth = Total assets − Total debts   |   Debt share = Total debts ÷ Total assets</code>
+        <div class="formula-example">Example: savings, investments and a home worth ₹30,00,000 in total, and loans of ₹15,35,000, give a net worth of ₹14,65,000. The debts are 51.2% of the assets.</div>
       </div>
 
-      <h2>What to Include vs Exclude in Personal Net Worth</h2>
+      <h2>What to count</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Include in Assets</th><th>Include in Liabilities</th><th>Optional / Conservative</th></tr></thead>
+          <thead><tr><th>Assets</th><th>Debts</th><th>Leave out</th></tr></thead>
           <tbody>
-            <tr><td>Checking, savings & FDs</td><td>Remaining mortgage principal</td><td>Depreciating electronics/furniture (exclude)</td></tr>
-<tr><td>Stocks, mutual funds, EPF/401(k)</td><td>Auto, student & personal loans</td><td>Unvested stock options (exclude until vested)</td></tr>
-<tr><td>Current market value of real estate</td><td>Credit card & tax balances</td><td>Primary car at wholesale resale value</td></tr>
+            <tr><td>Bank balances and deposits</td><td>What is left on your home loan</td><td>Furniture, phones and clothes</td></tr>
+<tr><td>Shares, mutual funds, EPF and pension funds</td><td>Car, education and personal loans</td><td>Share options you don't own yet</td></tr>
+<tr><td>Property, at what it would sell for</td><td>Credit card balances</td><td>Money people say they will give you</td></tr>
+<tr><td>Gold and other valuables</td><td>Tax you owe</td><td>Your car, if you want a strict figure</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Under assets, list everything you own that could be sold, with today's value. Use the + button to add rows.</li><li>Under liabilities, list every debt with the amount still owed, not the original loan.</li><li>Press Calculate. Change the example names and amounts to your own.</li></ol>
+      <h2>Reading the result</h2>
+      <p><strong>Net worth</strong> is the main figure. A negative number means you owe more than you own. That is common early in a career, or with a new home loan, and it can change quickly as you pay debts down.</p><p><strong>Debt-to-asset ratio</strong> shows what share of what you own was bought with borrowed money. The calculator calls under 35% low, 35% to 60% moderate and above 60% high. These are only rough bands, not official ones. A new home loan can put you in the high band for a few years.</p>
+      <h2>The example, step by step</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Assets</th><th>Value</th><th>Debts</th><th>Owed</th></tr></thead><tbody><tr><td>Cash and savings</td><td>₹1,50,000</td><td>Home loan</td><td>₹14,00,000</td></tr><tr><td>Investments and retirement</td><td>₹6,50,000</td><td>Car or student loan</td><td>₹1,20,000</td></tr><tr><td>Home or car</td><td>₹22,00,000</td><td>Credit card</td><td>₹15,000</td></tr><tr><td>Total</td><td>₹30,00,000</td><td>Total</td><td>₹15,35,000</td></tr></tbody></table></div><p>₹30,00,000 − ₹15,35,000 = ₹14,65,000. Most of it comes from the home: without it, the net worth would be ₹6,65,000. That is why it helps to look at both figures.</p>
+      <h2>Money you could use quickly</h2>
+      <p>A home can't pay an unexpected bill. Many people also track what they could get within a month or so: cash, deposits and investments they could sell, minus short-term debts like credit cards. In the example that is ₹7,85,000, though retirement savings may be hard to take out early.</p>
+      <h2>How often to check</h2>
+      <p>Every three or six months is enough. Share prices move every day, and checking too often makes small ups and downs feel bigger than they are. Write each result down, then look at the trend over a year or two.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Is it normal to have negative net worth in your twenties?</summary><p>Yes—recent graduates with education loans often start negative; steady career savings and principal payoff flip net worth positive quickly.</p></details>
-<details class="faq-details"><summary>What is a healthy debt-to-asset ratio?</summary><p>Under 35% is considered strong solvency (especially as you approach retirement); 35%–60% is typical for homeowners carrying an active mortgage.</p></details>
-<details class="faq-details"><summary>Should I include my primary residence in net worth?</summary><p>Include your home equity (market value minus mortgage) in total net worth, and also track 'Liquid Investable Net Worth' separately for retirement planning.</p></details>
-<details class="faq-details"><summary>How often should I track net worth?</summary><p>Quarterly or semi-annually filters out daily market noise while keeping long-term progress visible.</p></details>
+        <details class="faq-details" open><summary>Is a negative net worth normal?</summary><p>Yes, for many people early in their careers, especially with education loans. What matters is that it improves each year.</p></details>
+<details class="faq-details"><summary>Should I include my home?</summary><p>Yes, at what it would sell for, with the home loan listed as a debt. Also look at your net worth without the home, since you can't easily spend it.</p></details>
+<details class="faq-details"><summary>Should I include my car?</summary><p>You can, at what it would sell for today. Cars lose value fast, so some people leave them out to keep the figure on the safe side.</p></details>
+<details class="faq-details"><summary>Is my data saved or sent anywhere?</summary><p>No. The calculation runs in your browser. Nothing is stored on our side.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Personal Financial Planning Balance-Sheet Accounting Standards</span>
+        <span><strong>Where this comes from:</strong> Standard personal balance sheet: assets minus debts. The ratio bands are our own rough guide.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -276,6 +287,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=4e02b958a6"></script>
+<script src="/app.js?v=2b6f5630a1"></script>
 </body>
 </html>

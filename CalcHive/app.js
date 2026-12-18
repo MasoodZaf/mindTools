@@ -958,7 +958,8 @@ function calcROI(){
   showCalcError('');
   const profit = ret - cost, roi = (profit / cost) * 100;
   const ann = (yrs > 0 && ret > 0) ? (Math.pow(ret / cost, 1 / yrs) - 1) * 100 : null;
-  const verdict = roi < 0 ? 'Net Loss' : roi < 12 ? 'Modest Return' : roi < 35 ? 'Solid Gain' : 'High Return';
+  /* Years to double at the same yearly rate, or a plain note when that can't be shown */
+  const verdict = ann === null ? 'Add the years' : ann <= 0 ? 'Not growing' : (Math.log(2) / Math.log(1 + ann / 100)).toFixed(1) + ' years';
   document.getElementById('roi-main').textContent = (roi>=0?'+':'') + roi.toFixed(2) + '%';
   document.getElementById('roi-profit').textContent = (profit>=0?'+':'') + fmtMoney(profit);
   document.getElementById('roi-pct').textContent = roi.toFixed(2) + '%';
@@ -1421,11 +1422,11 @@ function calcNetWorth(){
   const l = [...document.querySelectorAll('.nw-l-val')].reduce((s,i)=>s+(parseFloat(i.value)||0), 0);
   const nw = a - l;
   document.getElementById('nw-main').textContent = fmtMoney(Math.round(nw));
-  document.getElementById('nw-sub').textContent = nw >= 0 ? 'Positive net worth position ✓' : 'Liabilities exceed assets — prioritize high-APR payoff';
+  document.getElementById('nw-sub').textContent = nw >= 0 ? 'You own more than you owe' : 'You owe more than you own';
   document.getElementById('nw-assets').textContent = fmtMoney(Math.round(a));
   document.getElementById('nw-liab').textContent = fmtMoney(Math.round(l));
   document.getElementById('nw-ratio').textContent = a > 0 ? ((l / a) * 100).toFixed(1) + '%' : '—';
-  document.getElementById('nw-status').textContent = nw > 0 ? (l/a < 0.35 ? 'Strong Solvency' : 'Healthy') : 'Building';
+  document.getElementById('nw-status').textContent = a <= 0 ? '—' : l/a < 0.35 ? 'Low debt' : l/a <= 0.6 ? 'Moderate debt' : 'High debt';
   document.getElementById('nw-res').classList.add('on');
 }
 
@@ -1548,9 +1549,12 @@ function calcDebt(){
   document.getElementById('debt-sb-m').textContent = sb.months >= 600 ? '50+ yrs' : `${sb.months} mos (${(sb.months/12).toFixed(1)} yrs)`;
   document.getElementById('debt-sb-i').textContent = fmtMoney(Math.round(sb.totalInt));
   const diff = Math.round(sb.totalInt - av.totalInt);
+  const head = t => `<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px">${t}</div>`, note = t => `<div style="font-size:12.5px;color:var(--ink2)">${t}</div>`;
   document.getElementById('debt-winner').innerHTML = diff > 0
-    ? `<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px">Recommended: <span style="color:var(--accent)">Debt Avalanche</span> saves ${fmtMoney(diff)} in interest</div><div style="font-size:12.5px;color:var(--ink2)">Putting extra cash toward your highest APR debt minimizes total interest cost while rolling freed minimums forward.</div>`
-    : `<div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px">Both strategies cost the same (${fmtMoney(Math.round(av.totalInt))} interest)</div><div style="font-size:12.5px;color:var(--ink2)">Pick Snowball for quick early payoffs or Avalanche for rate discipline.</div>`;
+    ? head(`Avalanche saves ${fmtMoney(diff)} in interest`) + note('Paying the highest rate first costs least. Snowball clears a small debt sooner, if that helps you keep going.')
+    : diff < 0
+    ? head(`Snowball saves ${fmtMoney(-diff)} in interest`) + note('With these minimums, paying the smallest balance first happens to cost less.')
+    : head(`Both cost the same: ${fmtMoney(Math.round(av.totalInt))} in interest`) + note('Here both methods pay the debts in the same order.');
   document.getElementById('debt-res').classList.add('on');
 }
 

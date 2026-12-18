@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Currency Converter — 30 World Currencies | CalcHive</title>
-<meta name="description" content="Convert between USD, EUR, GBP, INR, JPY, AED, CAD, AUD, SGD, and 21 other currencies. Rates are updated by hand, and the page shows their date.">
+<meta name="description" content="Convert between 30 currencies, including USD, EUR, GBP, INR, PKR and AED, at dated reference rates, and see what a bank's or card's markup costs you.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/currency-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Currency Converter — 30 World Currencies | CalcHive">
-<meta property="og:description" content="Convert between USD, EUR, GBP, INR, JPY, AED, CAD, AUD, SGD, and 21 other currencies. Rates are updated by hand, and the page shows their date.">
+<meta property="og:description" content="Convert between 30 currencies, including USD, EUR, GBP, INR, PKR and AED, at dated reference rates, and see what a bank's or card's markup costs you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/currency-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Currency Converter — 30 World Currencies | CalcHive">
-<meta name="twitter:description" content="Convert between USD, EUR, GBP, INR, JPY, AED, CAD, AUD, SGD, and 21 other currencies. Rates are updated by hand, and the page shows their date.">
+<meta name="twitter:description" content="Convert between 30 currencies, including USD, EUR, GBP, INR, PKR and AED, at dated reference rates, and see what a bank's or card's markup costs you.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/currency-calculator#app",
       "name": "Currency Converter (30 World Currencies)",
       "url": "https://thecalchive.com/currency-calculator",
-      "description": "Convert between USD, EUR, GBP, INR, JPY, AED, CAD, AUD, SGD, and 21 other currencies. Rates are updated by hand, and the page shows their date.",
+      "description": "Convert between 30 currencies, including USD, EUR, GBP, INR, PKR and AED, at dated reference rates, and see what a bank's or card's markup costs you.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why do airport exchange booths give less than mid-market calculators?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Retail exchange desks earn revenue via a bid-ask spread (often 5%–12% at airports vs 0%–2% on zero-forex travel cards)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which currencies have fixed pegs to the US Dollar?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The UAE Dirham (3.6725), Saudi Riyal (3.75), Qatari Riyal (3.64), Omani Rial (0.385), and Hong Kong Dollar (7.75–7.85 band) maintain official USD pegs."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is Dynamic Currency Conversion (DCC) on card machines?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "DCC offers to bill your card in your home currency at a steep 3%–7% markup; declining DCC and paying in local currency is almost always cheaper."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Are these live rates?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. They are from 17 December 2026, mostly the European Central Bank's daily reference rates, and stay the same until we update them. Use them for rough planning, and check with your bank before you exchange money."
+            "text": "No. They are dated reference rates and we update them by hand. Use them for planning, and check the rate with your bank or exchange service before you change money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do the Gulf currencies hardly move against the dollar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Their central banks keep them fixed to the US dollar. They still move against other currencies, such as the rupee, when the dollar moves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the 'mid-market' rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the halfway point between the price at which banks buy a currency and the price at which they sell it. You rarely get exactly this rate yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the app show the same rates when I'm offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rates are part of the app, so it works without internet. They are only as fresh as the date shown."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Currency Converter (30 World Currencies)</h1>
-        <p class="cv-desc">Instant cross-currency conversions across 30 major global currencies.</p>
+        <p class="cv-desc">Convert between 30 currencies at dated reference rates. Banks and card companies will charge a little more.</p>
         <div class="field-group"><label class="field-label" for="cur-amt">Amount to Convert</label><input type="number" id="cur-amt" value="1000" min="0" step="any" oninput="liveCur()"></div>
 <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-bottom:1rem">
   <div><label class="field-label" for="cur-from">From Currency</label><select id="cur-from" onchange="liveCur()"></select></div>
@@ -175,8 +175,8 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Smart Travel FX</div>
-<div class="info-block"><p>When paying by card abroad, always choose to be charged in the <strong>local currency</strong> (decline Dynamic Currency Conversion) so Visa/Mastercard sets the FX rate rather than the merchant's terminal.</p></div>
+          <div class="cv-info-title">Paying by Card Abroad</div>
+<div class="info-block"><p>If a card machine offers to charge you in your own currency, say no and pay in the local currency. The machine's rate is often worse than your card's.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
@@ -190,7 +190,7 @@
       </a>
 <a class="related-link" href="/tip-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Tip & Bill Splitter Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Slide tip percentage and party size to split any restaurant bill cle</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Tip & Bill Splitter Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Choose a tip and the number of people to see what each person pays.</span></span>
       </a></div>
         </div>
       </aside>
@@ -200,37 +200,46 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Foreign exchange (FX) cross-conversion translates a value from Currency A to Currency B via USD-normalized reference mid-market rates—the midpoint between wholesale institutional buy and sell quotes.</p>
+      <p>A currency converter turns an amount in one currency into another using an exchange rate. The rates here are reference rates, close to the middle of what banks buy and sell at. When you actually change money, the bank or exchange shop adds its own margin, so you get a little less.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Cross Rate (A → B) = (USD → B) ÷ (USD → A)   |   Converted = Amount × Cross Rate</code>
-        <div class="formula-example">Worked example: With 1 USD = 0.9336 EUR and 1 USD = 92.30 INR, 1 EUR = 92.30 ÷ 0.9336 = 98.86 INR.</div>
+        <code>Amount in B = Amount in A × (rate of B ÷ rate of A), with both rates against the US dollar</code>
+        <div class="formula-example">Example: with 1 US dollar = 0.93362 euros and 1 US dollar = 92.301 rupees, 1 euro = 92.301 ÷ 0.93362 = 98.86 rupees.</div>
       </div>
 
-      <h2>ISO 4217 Currency Codes & Major Pegged/Floating Regimes</h2>
+      <h2>Currencies fixed to the US dollar</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>ISO Code</th><th>Currency</th><th>Regime Note</th></tr></thead>
+          <thead><tr><th>Currency</th><th>1 US dollar =</th><th>Note</th></tr></thead>
           <tbody>
-            <tr><td>USD / EUR / GBP / JPY</td><td>US Dollar, Euro, Pound, Yen</td><td>Free-floating G4 reserve currencies</td></tr>
-<tr><td>INR /SGD / AUD / CAD</td><td>Indian Rupee, Singapore/Aus/Can Dollar</td><td>Managed or free-floating major trade currencies</td></tr>
-<tr><td>AED / SAR / QAR</td><td>UAE Dirham, Saudi Riyal, Qatari Riyal</td><td>Pegged to USD (1 USD = 3.6725 AED; 3.75 SAR)</td></tr>
-<tr><td>JPY / KRW / IDR</td><td>Yen, Korean Won, Indonesian Rupiah</td><td>Zero-decimal everyday pricing denominations</td></tr>
+            <tr><td>UAE dirham (AED)</td><td>3.6725</td><td>Fixed since 1997</td></tr>
+<tr><td>Saudi riyal (SAR)</td><td>3.75</td><td>Fixed since 1986</td></tr>
+<tr><td>Qatari riyal (QAR)</td><td>3.64</td><td>Fixed</td></tr>
+<tr><td>Omani rial (OMR)</td><td>0.3845</td><td>Fixed</td></tr>
+<tr><td>Hong Kong dollar (HKD)</td><td>7.75 to 7.85</td><td>Kept within this range</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the converter</h2>
+      <ol class="aeo-steps"><li>Enter the amount.</li><li>Choose the currency you have and the one you want. The ⇄ button swaps them.</li><li>The answer updates as you type, with a few other major currencies underneath.</li></ol><p>The rates are from 17 December 2026. They are not live, and we update them by hand. Most come from the European Central Bank's daily reference rates. Rates for the Pakistani rupee, Bangladeshi taka and Taiwan dollar are rounded market rates.</p>
+      <h2>Why you get less than this</h2>
+      <p>Banks, exchange shops and card companies make money in two ways: a rate worse than the reference rate, and a fee. Together these are the markup. Airport exchange desks are often the most expensive.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Markup</th><th>1,000 US dollars in rupees</th><th>You lose</th></tr></thead><tbody><tr><td>0%</td><td>₹92,301</td><td>₹0</td></tr><tr><td>1%</td><td>₹91,378</td><td>₹923</td></tr><tr><td>3.5%</td><td>₹89,070</td><td>₹3,231</td></tr><tr><td>7%</td><td>₹85,840</td><td>₹6,461</td></tr></tbody></table></div><p>To see a provider's markup, compare its rate with this one. If this page says 92.30 and the bank offers 89.07, the markup is (92.30 − 89.07) ÷ 92.30 = 3.5%.</p>
+      <h2>Paying by card abroad</h2>
+      <ul class="aeo-steps"><li>Many Indian bank cards charge a fee on foreign spending, often between 2% and 3.5%, plus 18% GST on that fee. Check your card's terms.</li><li>If a card machine or cash machine offers to charge you in your own currency, choose the local currency. The other option uses the machine's own rate, which is usually worse.</li><li>Cards with no foreign transaction fee, and some travel cards, are often cheaper than cash.</li></ul>
+      <h2>Sending money home</h2>
+      <p>When comparing ways to send money, look at how much arrives, not at the fee alone. A service with no fee can still give a poor rate. For example, 1,000 dirhams at the reference rate is Rs 75,235. A service that offers 2% less delivers about Rs 73,730.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why do airport exchange booths give less than mid-market calculators?</summary><p>Retail exchange desks earn revenue via a bid-ask spread (often 5%–12% at airports vs 0%–2% on zero-forex travel cards).</p></details>
-<details class="faq-details"><summary>Which currencies have fixed pegs to the US Dollar?</summary><p>The UAE Dirham (3.6725), Saudi Riyal (3.75), Qatari Riyal (3.64), Omani Rial (0.385), and Hong Kong Dollar (7.75–7.85 band) maintain official USD pegs.</p></details>
-<details class="faq-details"><summary>What is Dynamic Currency Conversion (DCC) on card machines?</summary><p>DCC offers to bill your card in your home currency at a steep 3%–7% markup; declining DCC and paying in local currency is almost always cheaper.</p></details>
-<details class="faq-details"><summary>Are these live rates?</summary><p>No. They are from 17 December 2026, mostly the European Central Bank's daily reference rates, and stay the same until we update them. Use them for rough planning, and check with your bank before you exchange money.</p></details>
+        <details class="faq-details" open><summary>Are these live rates?</summary><p>No. They are dated reference rates and we update them by hand. Use them for planning, and check the rate with your bank or exchange service before you change money.</p></details>
+<details class="faq-details"><summary>Why do the Gulf currencies hardly move against the dollar?</summary><p>Their central banks keep them fixed to the US dollar. They still move against other currencies, such as the rupee, when the dollar moves.</p></details>
+<details class="faq-details"><summary>What is the 'mid-market' rate?</summary><p>It is the halfway point between the price at which banks buy a currency and the price at which they sell it. You rarely get exactly this rate yourself.</p></details>
+<details class="faq-details"><summary>Why does the app show the same rates when I'm offline?</summary><p>The rates are part of the app, so it works without internet. They are only as fresh as the date shown.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates</span>
+        <span><strong>Where this comes from:</strong> European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -276,6 +285,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=4e02b958a6"></script>
+<script src="/app.js?v=2b6f5630a1"></script>
 </body>
 </html>
