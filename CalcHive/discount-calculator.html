@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Discount Calculator — Sale Price & Exact Savings | CalcHive</title>
-<meta name="description" content="Calculate the final sale price and exact money saved after any percentage markdown.">
+<meta name="description" content="Work out the sale price and how much you save after a discount, and see what stacked discounts and buy-one-get-one offers are really worth.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/discount-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Discount Calculator — Sale Price & Exact Savings | CalcHive">
-<meta property="og:description" content="Calculate the final sale price and exact money saved after any percentage markdown.">
+<meta property="og:description" content="Work out the sale price and how much you save after a discount, and see what stacked discounts and buy-one-get-one offers are really worth.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/discount-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Discount Calculator — Sale Price & Exact Savings | CalcHive">
-<meta name="twitter:description" content="Calculate the final sale price and exact money saved after any percentage markdown.">
+<meta name="twitter:description" content="Work out the sale price and how much you save after a discount, and see what stacked discounts and buy-one-get-one offers are really worth.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/discount-calculator#app",
       "name": "Discount & Sale Price Calculator",
       "url": "https://thecalchive.com/discount-calculator",
-      "description": "Calculate the final sale price and exact money saved after any percentage markdown.",
+      "description": "Work out the sale price and how much you save after a discount, and see what stacked discounts and buy-one-get-one offers are really worth.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why is '50% off + extra 20% off' equal to 60% off instead of 70%?",
+          "name": "Why isn't 50% off plus 20% off the same as 70% off?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The extra 20% applies to the already-reduced 50% balance (20% of 50% = 10%), giving 50% + 10% = 60% total off."
+            "text": "The extra 20% comes off the price that is already halved. 20% of the remaining 50% is 10%, so the total is 60%."
           }
         },
         {
           "@type": "Question",
-          "name": "Does sales tax apply before or after a store discount?",
+          "name": "Is it better to get the discount before or after tax?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For regular store markdowns, sales tax / GST is charged on the discounted transaction price."
+            "text": "If both are percentages, the final price is the same either way, because multiplying in a different order gives the same answer."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does 'Buy 1 Get 1 Free' save less if the two items have different prices?",
+          "name": "How do I compare a discount with cashback?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Retailers always make the cheaper item free, so buying a $100 jacket and $40 shirt for $100 is only 28.6% off ($40 saved on $140 value)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I find the original price from a sale price?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Divide the sale price by (1 − Discount%/100). For example, $75 after 25% off was originally $75 ÷ 0.75 = $100."
+            "text": "Cashback usually comes later and may have conditions or a limit. A 10% discount is worth a little more than 10% cashback, because you keep the money now."
           }
         }
       ]
@@ -156,7 +148,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Discount & Sale Price Calculator</h1>
-        <p class="cv-desc">Find the final checkout price and exact savings amount on any retail discount.</p>
+        <p class="cv-desc">Enter the price and the discount to see what you pay and what you save.</p>
         <div class="field-group"><label class="field-label" for="disc-price">Original Sticker Price <span class="cur-sym">₹</span></label><input type="number" id="disc-price" value="2500" min="0.01" step="any"></div>
 <div class="field-group"><label class="field-label" for="disc-pct">Discount Percentage <span>%</span></label><input type="number" id="disc-pct" value="20" min="0" max="100" step="0.5"></div>
 <button type="button" class="calc-btn" onclick="calcDiscount()">Calculate Sale Price</button>
@@ -169,18 +161,18 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">BOGO & Stacked Sales</div>
-<div class="info-block"><p><strong>Buy 1 Get 1 Free</strong> equals 50% off (if both items cost the same). <strong>Buy 2 Get 1 Free</strong> equals 33.3% off. And "40% + extra 20% off" equals 52% off—not 60%!</p></div>
+          <div class="cv-info-title">Offers Worth Checking</div>
+<div class="info-block"><p><strong>Buy 1 get 1 free</strong> is 50% off only if both items cost the same. <strong>Buy 2 get 1 free</strong> is 33.3% off. <strong>40% plus an extra 20%</strong> is 52% off, not 60%.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/percent-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Percentage Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Four-in-one percentage solver for proportions, percentage change, di</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Percentage Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Four everyday percentage sums in one place: a share of a number, one</span></span>
       </a>
 <a class="related-link" href="/tip-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Tip & Bill Splitter Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Slide tip percentage and party size to split any restaurant bill cle</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Tip & Bill Splitter Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Choose a tip and the number of people to see what each person pays.</span></span>
       </a>
 <a class="related-link" href="/unit-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
@@ -194,38 +186,49 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>A markdown or retail discount subtracts a percentage of the original list price, leaving you paying (100% − Discount%) of the sticker price.</p>
+      <p>A discount takes a percentage off the original price. With 20% off, you pay the other 80%. When a shop takes a second discount off an already reduced price, the two don't simply add up, so offers can be worth less than they sound.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Savings = Price × (Discount% ÷ 100)   |   Final Price = Price − Savings</code>
-        <div class="formula-example">Worked example: 20% off 2,500 saves 500 and reduces the final price to 2,000.</div>
+        <code>Saving = Price × Discount% ÷ 100   |   Sale price = Price − Saving</code>
+        <div class="formula-example">Example: 20% off 2,500 saves 500, so you pay 2,000.</div>
       </div>
 
-      <h2>True Effective Discount of Common Retail Promo Structures</h2>
+      <h2>What common offers are really worth</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Store Promotion</th><th>Effective Discount %</th><th>Final Multiplier Paid</th></tr></thead>
+          <thead><tr><th>Offer</th><th>Real discount</th><th>You pay</th></tr></thead>
           <tbody>
-            <tr><td>Buy 1, Get 1 50% Off</td><td>25.0% off (on 2 equal items)</td><td>0.75 × total</td></tr>
-<tr><td>Buy 2, Get 1 Free</td><td>33.3% off (on 3 equal items)</td><td>0.667 × total</td></tr>
-<tr><td>Buy 1, Get 1 Free (BOGO)</td><td>50.0% off (on 2 equal items)</td><td>0.50 × total</td></tr>
-<tr><td>30% Off + Extra 20% Off</td><td>44.0% off (not 50%!)</td><td>0.70 × 0.80 = 0.56</td></tr>
-<tr><td>50% Off + Extra 20% Off</td><td>60.0% off (not 70%!)</td><td>0.50 × 0.80 = 0.40</td></tr>
+            <tr><td>Buy 1, get the 2nd half price</td><td>25% (two items at the same price)</td><td>75%</td></tr>
+<tr><td>Buy 2, get 1 free</td><td>33.3% (three items at the same price)</td><td>66.7%</td></tr>
+<tr><td>Buy 1, get 1 free</td><td>50% (two items at the same price)</td><td>50%</td></tr>
+<tr><td>30% off, then an extra 20% off</td><td>44%, not 50%</td><td>0.70 × 0.80 = 56%</td></tr>
+<tr><td>50% off, then an extra 20% off</td><td>60%, not 70%</td><td>0.50 × 0.80 = 40%</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Enter the original price.</li><li>Enter the discount. For two discounts in a row, see below.</li><li>Press Calculate to see the sale price and the saving.</li></ol>
+      <h2>Two discounts in a row</h2>
+      <p>Run the calculator twice. First enter the original price and the first discount. Then enter the sale price it gives you and the second discount.</p><p>Or multiply what you pay after each discount. 30% off means you pay 0.70, and an extra 20% off means you pay 0.80 of that. 0.70 × 0.80 = 0.56, so you pay 56% and save 44%.</p>
+      <h2>Finding the original price</h2>
+      <p>If you know the sale price and the discount, divide the sale price by what you paid as a share. An item for 1,800 after 25% off cost 1,800 ÷ 0.75 = 2,400 before.</p>
+      <h2>Buy one, get one free with different prices</h2>
+      <p>The shop usually makes the cheaper item free. Buy a 4,000 jacket and a 1,600 shirt, and you pay 4,000 for 5,600 worth of clothes. That is 1,600 off, or 28.6%, not 50%.</p>
+      <h2>Check the starting price</h2>
+      <p>A big discount means little if the original price was raised just before the sale. Compare with other shops or with the price a few weeks ago. In India, a shop can't charge more than the MRP printed on a packaged product, so check any "discount" against the MRP.</p>
+      <h2>Discounts and tax</h2>
+      <p>For a normal shop discount, GST or sales tax is charged on the reduced price, so the tax goes down too. If prices are shown including tax, the saving shown here already includes the tax you no longer pay.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why is '50% off + extra 20% off' equal to 60% off instead of 70%?</summary><p>The extra 20% applies to the already-reduced 50% balance (20% of 50% = 10%), giving 50% + 10% = 60% total off.</p></details>
-<details class="faq-details"><summary>Does sales tax apply before or after a store discount?</summary><p>For regular store markdowns, sales tax / GST is charged on the discounted transaction price.</p></details>
-<details class="faq-details"><summary>Why does 'Buy 1 Get 1 Free' save less if the two items have different prices?</summary><p>Retailers always make the cheaper item free, so buying a $100 jacket and $40 shirt for $100 is only 28.6% off ($40 saved on $140 value).</p></details>
-<details class="faq-details"><summary>How do I find the original price from a sale price?</summary><p>Divide the sale price by (1 − Discount%/100). For example, $75 after 25% off was originally $75 ÷ 0.75 = $100.</p></details>
+        <details class="faq-details" open><summary>Why isn't 50% off plus 20% off the same as 70% off?</summary><p>The extra 20% comes off the price that is already halved. 20% of the remaining 50% is 10%, so the total is 60%.</p></details>
+<details class="faq-details"><summary>Is it better to get the discount before or after tax?</summary><p>If both are percentages, the final price is the same either way, because multiplying in a different order gives the same answer.</p></details>
+<details class="faq-details"><summary>How do I compare a discount with cashback?</summary><p>Cashback usually comes later and may have conditions or a limit. A 10% discount is worth a little more than 10% cashback, because you keep the money now.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Retail Markdown & Multiplicative Discount Arithmetic</span>
+        <span><strong>Where this comes from:</strong> Basic percentage arithmetic.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -271,6 +274,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=4e02b958a6"></script>
+<script src="/app.js?v=2b6f5630a1"></script>
 </body>
 </html>

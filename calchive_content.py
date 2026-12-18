@@ -566,3 +566,459 @@ CONTENT["cgpa"] = {
     ],
     "source": "Delhi University notification of 10 February 2023; VTU's published CGPA formula and its 2022 regulations (22OB 6.7); GTU Notification 1/2012; and a college copy of Mumbai University circular Exam/ENGG./720 of 2015. Formulas for Delhi's earlier students, VTU's 2021 scheme, Anna University, MAKAUT, CBSE and Mumbai's other faculties come from secondary sources.",
 }
+
+
+# ====================================================================== BATCH 2
+def sip_fv(p, rate, years, step=0):
+    """Monthly payment at the start of each month, monthly rate = yearly ÷ 12; step = yearly rise in %."""
+    r, fv = rate / 1200, 0
+    for m in range(int(years * 12)):
+        fv = (fv + p * (1 + step / 100) ** (m // 12)) * (1 + r)
+    return fv
+
+
+def sip_paid(p, years, step=0):
+    return sum(p * 12 * (1 + step / 100) ** y for y in range(years))
+
+
+_s10 = sip_fv(10000, 12, 10)
+assert half_up(_s10) == 2323391
+
+CONTENT["sip"] = {
+    "meta_desc": "See what a monthly SIP could grow to, how much of it is growth, and what starting earlier or raising the SIP each year would do.",
+    "sub": "Enter a monthly amount, a yearly return and the number of years to see what a SIP could grow to.",
+    "info": """<div class="cv-info-title">How a SIP Grows</div>
+<div class="info-block"><h4>Each Payment Grows on Its Own</h4><p>Your first payment grows for the whole period, and your last one for only a month. That's why most of the growth comes in the later years.</p></div>
+<div class="info-block"><h4>Not a Promise</h4><p>Funds that invest in shares go up and down. The return you enter is a guess, not a promise.</p></div>""",
+    "definition": "A SIP, or systematic investment plan, puts the same amount into a mutual fund every month. Each payment buys units at that day's price. Over many years the growth on your money starts to earn growth of its own, which is why a SIP's value climbs faster towards the end.",
+    "formula": "Value = P × [((1 + r)^n − 1) ÷ r] × (1 + r)",
+    "example": f"P is the monthly amount, r is the yearly return ÷ 12 ÷ 100, and n is the number of months. With {inr(10000)} a month at 12% for 10 years, r is 0.01 and n is 120. You pay in {inr(1200000)} and end with about {inr(_s10)}. The growth is {inr(_s10 - 1200000)}.",
+    "table_title": "What 10,000 a month could grow to",
+    "table_headers": ["Years", "You pay in", "At 8% a year", "At 10% a year", "At 12% a year"],
+    "table_rows": [[y, inr(120000 * y)] + [inr(sip_fv(10000, r, y)) for r in (8, 10, 12)] for y in (5, 10, 15, 20, 25)],
+    "sections": [
+        ("How to use the calculator",
+         ol("<strong>Monthly SIP:</strong> what you will invest each month.",
+            "<strong>Expected return:</strong> a yearly figure. Try a careful one, such as 8% or 10%, as well as a hopeful one.",
+            "<strong>Years:</strong> how long you will keep paying in.")
+         + p("The result assumes the same return every year. Real funds have good years and bad years, so your actual amount will be different. Treat the answer as a rough guide.")),
+        ("Starting early makes the biggest difference",
+         p(f"Two people invest {inr(10000)} a month and both stop at 60. The return is 10% a year.")
+         + table(["Starts at", "Years", "Pays in", "Value at 60"], [[a, 60 - a, inr(120000 * (60 - a)), inr(sip_fv(10000, 10, 60 - a))] for a in (25, 35, 45)])
+         + p(f"Starting at 25 instead of 35 means paying in {inr(1200000)} more, but the value at 60 is about {inr(sip_fv(10000, 10, 35) - sip_fv(10000, 10, 25))} higher. The extra ten years of growth matter far more than the extra money.")),
+        ("Raising your SIP each year",
+         p("Many funds let you raise the SIP by a fixed share every year, often called a step-up or top-up SIP. It is an easy way to invest more as your pay grows.")
+         + table(["Over 15 years at 10%", "You pay in", "Value"], [
+             ["Same 10,000 every month", inr(sip_paid(10000, 15)), inr(sip_fv(10000, 10, 15))],
+             ["10,000, raised 5% each year", inr(sip_paid(10000, 15, 5)), inr(sip_fv(10000, 10, 15, 5))],
+             ["10,000, raised 10% each year", inr(sip_paid(10000, 15, 10)), inr(sip_fv(10000, 10, 15, 10))]])
+         + p("This calculator doesn't have a step-up box, so use these figures as a guide.")),
+        ("What it is worth in today's money",
+         p(f"Prices rise over time, so a large amount in 20 years will buy less than it would today. If prices rise 5% a year, {inr(sip_fv(10000, 12, 20))} in 20 years buys about what {inr(sip_fv(10000, 12, 20) / 1.05 ** 20)} buys now.",
+           "A quick way to allow for this is to take the price rise off the return before you enter it. For 12% growth and 5% price rises, enter 7%. That shows the value in today's money.")),
+        ("Tax on SIP gains in India",
+         p("For equity mutual funds, each SIP payment counts as a separate purchase. Units held for more than 12 months are long-term. Long-term gains above ₹1.25 lakh in a financial year are taxed at 12.5%, and gains on units sold within 12 months are taxed at 20%. Debt funds are taxed differently, at your slab rate.",
+           "The calculator shows the value before tax. If you sell after many years, tax on the gain may reduce what you receive.")),
+        ("If you are in Pakistan",
+         p("Mutual funds in Pakistan also offer monthly investment plans. The maths is the same. Choose Rs at the top of the page and use a return that fits the fund you are looking at. Tax on mutual fund gains depends on how long you hold the units and whether you are on the active taxpayers list, so check your fund's tax note.")),
+    ],
+    "faqs": [
+        ("Is a SIP return guaranteed?", "No. Funds that invest in shares can fall in value, sometimes for years. The calculator only shows what would happen if the fund earned the same return every year."),
+        ("Why does my fund's app show a different figure?", "Apps often use the actual price of each unit on each day, or a slightly different way of turning a yearly rate into a monthly one. Over many years, small differences add up."),
+        ("Should I stop my SIP when the market falls?", "Many people do, but a SIP buys more units when prices are low. Stopping then means missing those cheaper units. If you can afford it, keeping the SIP going is usually better for long-term investors."),
+        ("What is a reasonable return to enter?", "No one knows the future. For funds that invest in shares, many people try 10% to 12% for long periods and a lower figure, such as 8%, to be careful. For debt funds, try a figure close to current deposit rates."),
+        ("Is SIP better than a lump sum?", "If you already have the money, investing it all at once has usually done slightly better over long periods, because it is invested for longer. A SIP suits money you earn month by month and makes timing less of a worry."),
+    ],
+    "source": "Standard future value of monthly payments made at the start of each month. India tax rules: Finance Act 2024, still in force for FY 2026-27.",
+}
+
+# ---------------------------------------------------------------- COMPOUND
+def ci(p, rate, years, n):
+    return p * (1 + rate / 100 / n) ** (n * years)
+
+
+_c10 = ci(100000, 10, 10, 12)
+assert half_up(_c10) == 270704
+_fd = ci(100000, 7, 5, 4)
+
+CONTENT["compound"] = {
+    "meta_desc": "Work out how a one-off amount grows with compound interest, compare yearly, quarterly, monthly and daily compounding, and see how long it takes to double.",
+    "sub": "See how a one-off amount grows when interest is added to it again and again.",
+    "info": """<div class="cv-info-title">Quick Checks</div>
+<div class="info-block"><h4>The Rule of 72</h4><p>Divide 72 by the yearly rate to see roughly how many years it takes to double. At 8%, about 9 years.</p></div>
+<div class="info-block"><h4>More Often Earns a Little More</h4><p>10% added monthly works out to 10.47% over a year, because each month's interest starts earning interest too.</p></div>""",
+    "definition": "Compound interest is interest that is added to your money and then earns interest itself. With simple interest you earn the same amount every year. With compound interest the amount grows each year, because it is worked out on a bigger total.",
+    "formula": "A = P × (1 + r ÷ n)^(n × t)",
+    "example": f"P is the starting amount, r is the yearly rate as a decimal, n is how many times a year interest is added, and t is the number of years. {inr(100000)} at 10% added monthly for 10 years becomes {inr(_c10)}. Over a whole year, that is the same as 10.47% added once.",
+    "table_title": "10,000 at 10% for 10 years, with interest added at different times",
+    "table_headers": ["Interest added", "Same as once a year at", "Value after 10 years", "Interest earned"],
+    "table_rows": [["Never (simple interest)", "10.00%", "20,000", "10,000"]] + [[name, f"{((1 + .1 / n) ** n - 1) * 100:.2f}%", f"{half_up(ci(10000, 10, 10, n)):,}", f"{half_up(ci(10000, 10, 10, n)) - 10000:,}"] for name, n in (("Once a year", 1), ("Every 3 months", 4), ("Every month", 12), ("Every day", 365))],
+    "sections": [
+        ("How to use the calculator",
+         ol("<strong>Starting amount:</strong> what you put in at the start. This calculator doesn't add regular payments. For those, use the <a href=\"/sip-calculator\">SIP calculator</a>.",
+            "<strong>Yearly rate:</strong> the rate as the bank or fund quotes it.",
+            "<strong>Years:</strong> how long you leave the money in.",
+            "<strong>How often:</strong> how often interest is added. Many bank deposits add it every 3 months.")),
+        ("Compound growth gets faster over time",
+         p(f"Here is {inr(100000)} at 8% a year, compared with simple interest at the same rate.")
+         + table(["After", "Simple interest", "Compound, once a year", "Difference"], [[f"{y} years", inr(100000 * (1 + .08 * y)), inr(ci(100000, 8, y, 1)), inr(ci(100000, 8, y, 1) - 100000 * (1 + .08 * y))] for y in (5, 10, 20, 30)])
+         + p("In the first few years the two are close. After 30 years, compound interest has given more than three times as much interest. Time matters more than the rate.")),
+        ("How long does it take to double?",
+         table(["Yearly rate", "Rule of 72 says", "Exact answer"], [[f"{r}%", f"{72 / r:.1f} years", f"{math.log(2) / math.log(1 + r / 100):.1f} years"] for r in (4, 6, 8, 10, 12, 15)])
+         + p("The rule of 72 is close enough for planning. It works best between about 6% and 10%.")),
+        ("A bank deposit example",
+         p(f"A 5-year bank deposit of {inr(100000)} at 7% a year, with interest added every 3 months, grows to {inr(_fd)}. That is {inr(_fd - 135000)} more than simple interest would give.",
+           "In India, bank deposits usually add interest every 3 months when you choose to have it paid at the end. Interest on deposits is taxed at your normal income tax rate each year, even if you don't receive it until the end, so what you keep is a little less.")),
+        ("Price rises shrink your real return",
+         p(f"If your money earns 7% but prices rise 5%, your money buys only about {((1.07 / 1.05) - 1) * 100:.1f}% more each year. To see growth in today's money, enter a rate with the price rise taken off: 7% − 5% = 2% is close enough for a quick check.")),
+    ],
+    "faqs": [
+        ("What is the difference between APR and APY?", "APR is the yearly rate before compounding. APY, sometimes called the effective rate, is what you actually earn in a year once compounding is included. 10% added monthly is an APY of 10.47%."),
+        ("Does daily compounding make a big difference?", "Not much. At 10%, daily compounding gives 10.52% a year, compared with 10.47% for monthly. The rate and the number of years matter far more."),
+        ("Can I use this for a loan?", "It shows how a debt grows if you make no payments, which is useful for seeing what an unpaid card balance becomes. For a loan you pay back monthly, use the <a href=\"/emi-calculator\">EMI calculator</a>."),
+        ("Why is my bank's figure slightly different?", "Banks round at each step, may count days differently and may take tax off the interest. Small differences like this are normal."),
+    ],
+    "source": "Standard compound interest formula and effective yearly rate.",
+}
+
+# ---------------------------------------------------------------- ROI
+def cagr(start, end, years):
+    return ((end / start) ** (1 / years) - 1) * 100
+
+
+_prop_cost = 5000000 + 350000 + 50000
+_prop_sale = 8000000 - 160000
+CONTENT["roi"] = {
+    "meta_desc": "Work out the profit and percentage return on any investment, and the yearly return (CAGR) so you can compare investments held for different lengths of time.",
+    "sub": "Enter what you paid and what you got back to see your total return and your return per year.",
+    "info": """<div class="cv-info-title">Total Return or Yearly?</div>
+<div class="info-block"><h4>Time Changes Everything</h4><p>A 45% gain in 1 year is excellent. Over 10 years it is only 3.79% a year.</p></div>
+<div class="info-block"><h4>Count Every Cost</h4><p>Add fees, taxes and repair costs to what you paid, or the return will look better than it was.</p></div>""",
+    "definition": "ROI, or return on investment, compares your profit with what you put in. It shows the total gain or loss as a percentage. CAGR, or compound annual growth rate, spreads that gain over the years you held the investment, so you can compare a 2-year investment fairly with a 10-year one.",
+    "formula": "ROI = (Final value − Cost) ÷ Cost × 100   |   CAGR = (Final value ÷ Cost)^(1 ÷ Years) − 1",
+    "example": f"Example: you buy for 100,000 and sell for 145,000 after 3 years. The profit is 45,000, so the ROI is 45%. The CAGR is 1.45^(1/3) − 1 = {cagr(100000, 145000, 3):.2f}% a year.",
+    "table_title": "The same 50% total gain over different lengths of time",
+    "table_headers": ["Held for", "Total return", "Yearly return (CAGR)"],
+    "table_rows": [[f"{y} year" + ("s" if y > 1 else ""), "+50%", f"{cagr(1, 1.5, y):.2f}%"] for y in (1, 3, 5, 10, 20)],
+    "sections": [
+        ("How to use the calculator",
+         ol("<strong>Cost:</strong> everything you paid, including fees, taxes and money spent improving the asset.",
+            "<strong>Final value:</strong> what you received or could sell for now, after selling costs. Add any rent, dividends or interest you received along the way.",
+            "<strong>Years:</strong> how long you held it. Use 1.5 for 18 months. Leave it empty if you only want the total return.")),
+        ("A property example with all the costs",
+         p(f"Someone buys a flat for {inr(5000000)}. Stamp duty and registration cost {inr(350000)}, and repairs {inr(50000)}. Eight years later they sell for {inr(8000000)} and pay {inr(160000)} to the agent.")
+         + table(["", "Only the prices", "With all costs"], [
+             ["Paid", inr(5000000), inr(_prop_cost)],
+             ["Received", inr(8000000), inr(_prop_sale)],
+             ["Profit", inr(3000000), inr(_prop_sale - _prop_cost)],
+             ["Total return", "60.0%", f"{(_prop_sale / _prop_cost - 1) * 100:.1f}%"],
+             ["Yearly return", f"{cagr(5000000, 8000000, 8):.2f}%", f"{cagr(_prop_cost, _prop_sale, 8):.2f}%"]])
+         + p("Rent received would raise the return, and tax on the gain would lower it. Include both if you can.")),
+        ("Compare the yearly return, not the total",
+         p(f"Investment A turned 1,00,000 into 1,60,000 in 6 years: a total of 60%. Investment B turned 1,00,000 into 1,35,000 in 3 years: a total of 35%. A looks better, but its yearly return is {cagr(1, 1.6, 6):.2f}%, while B's is {cagr(1, 1.35, 3):.2f}%. Per year, B did better.")),
+        ("When CAGR is the wrong tool",
+         p("CAGR assumes you put money in once at the start and took it out once at the end. If you added money along the way, as with a SIP, or took some out, CAGR will be misleading. For those, use XIRR, which most spreadsheet programs have, or the return your fund's app shows.")),
+        ("Percentage return and real return",
+         p(f"If prices rise 5% a year while your investment grows {cagr(100000, 145000, 3):.2f}% a year, the gain in what your money can buy is only about {(1 + cagr(100000, 145000, 3) / 100) / 1.05 * 100 - 100:.1f}% a year. Keep this in mind when you compare an investment with a savings account.")),
+    ],
+    "faqs": [
+        ("What is a good ROI?", "It depends on the risk and on how long the money was tied up. Compare the yearly return with a safe option, such as a bank deposit, at the same time. A risky investment should beat the safe one by a clear margin."),
+        ("Can ROI be negative?", "Yes. If you get back less than you paid, the ROI is negative. If you lose everything, it is −100%."),
+        ("What does 'Doubles in' mean in the results?", "It shows how many years the investment would take to double if it kept growing at the same yearly rate."),
+        ("What is the difference between ROI and ROAS?", "In advertising, ROAS is sales divided by what the ads cost. ROI first takes off all the costs, including the product itself, and then compares the profit with the money spent."),
+    ],
+    "source": "Standard return on investment and compound annual growth rate formulas.",
+}
+
+# ---------------------------------------------------------------- DEBT
+def debt_sim(debts, extra, key):
+    ds = sorted([dict(d) for d in debts], key=key)
+    budget = extra + sum(d["min"] for d in ds)
+    tot, mo, first = 0, 0, None
+    while any(d["bal"] > .01 for d in ds) and mo < 600:
+        mo += 1
+        pool = budget
+        for d in ds:
+            i = d["bal"] * d["rate"] / 1200
+            tot += i
+            d["bal"] += i
+        for d in ds:
+            pay = min(d["bal"], d["min"]); d["bal"] -= pay; pool -= pay
+        for d in ds:
+            pay = min(d["bal"], pool); d["bal"] -= pay; pool -= pay
+        if first is None and any(d["bal"] <= .01 for d in ds):
+            first = mo
+    return mo, tot, first
+
+
+DEBTS = [{"name": "Credit card", "bal": 35000, "rate": 24, "min": 1200}, {"name": "Personal loan", "bal": 120000, "rate": 13.5, "min": 3500}, {"name": "Car loan", "bal": 180000, "rate": 8.5, "min": 4200}]
+AV = lambda d: -d["rate"]
+SB = lambda d: d["bal"]
+_av, _sb = debt_sim(DEBTS, 3000, AV), debt_sim(DEBTS, 3000, SB)
+# Example where the two orders differ: the smallest debt is the cheapest
+DEBTS2 = [{"name": "Store card", "bal": 20000, "rate": 12, "min": 1000}, {"name": "Credit card", "bal": 90000, "rate": 36, "min": 3000}, {"name": "Personal loan", "bal": 150000, "rate": 16, "min": 4000}]
+_av2, _sb2 = debt_sim(DEBTS2, 4000, AV), debt_sim(DEBTS2, 4000, SB)
+assert _sb2[1] > _av2[1]
+
+CONTENT["debt"] = {
+    "meta_desc": "Plan how to pay off several debts. Compare paying the highest rate first with paying the smallest balance first, and see when you'll be debt-free.",
+    "sub": "List your debts, add what extra you can pay each month, and compare two ways to clear them.",
+    "info": """<div class="cv-info-title">How the Plan Works</div>
+<div class="info-block"><h4>Pay Minimums on Everything</h4><p>Every debt gets its minimum payment. All extra money goes to one debt at a time.</p></div>
+<div class="info-block"><h4>Roll the Payment On</h4><p>When a debt is paid off, its payment moves to the next one, so you keep paying the same total each month.</p></div>""",
+    "definition": "This planner compares two common ways to pay off several debts. In both, you pay the minimum on every debt and put all extra money towards one of them. The avalanche method targets the highest interest rate first and saves the most interest. The snowball method targets the smallest balance first, so you clear a debt sooner, which many people find motivating.",
+    "formula": "Interest each month = Balance × Yearly rate ÷ 12 ÷ 100",
+    "example": f"Example: the debts below, with {inr(3000)} extra a month, are cleared in {_av[0]} months by the avalanche method, with {inr(_av[1])} of interest. Here the snowball order is the same, so the result is the same.",
+    "table_title": "Avalanche or snowball?",
+    "table_headers": ["", "Avalanche", "Snowball"],
+    "table_rows": [
+        ["Pays off first", "The debt with the highest rate", "The debt with the smallest balance"],
+        ["Total interest", "Lowest", "Same or higher"],
+        ["First debt cleared", "Can take longer", "Usually sooner"],
+        ["Suits", "People who want to pay the least", "People who need early wins to keep going"]],
+    "sections": [
+        ("How to use the planner",
+         ol("Enter each debt with its balance, yearly interest rate and minimum monthly payment. Your statements show all three.",
+            "Enter what extra you can pay every month on top of the minimums.",
+            "Press Compare. The planner shows how long each method takes and how much interest it costs.")
+         + p("It assumes the rates stay the same and you don't borrow more. If you use the credit card again, the plan won't work out.")),
+        ("The example filled in for you",
+         table(["Debt", "Balance", "Rate", "Minimum"], [[d["name"], inr(d["bal"]), f"{d['rate']}%", inr(d["min"])] for d in DEBTS])
+         + p(f"With {inr(3000)} extra a month, you pay {inr(3000 + sum(d['min'] for d in DEBTS))} in total each month. Both methods clear the card first here, because it is both the smallest debt and the most expensive one. Everything is paid off in {months_text(_av[0])}.")
+         + table(["Extra each month", "Debt-free in", "Total interest"], [[inr(x), months_text(debt_sim(DEBTS, x, AV)[0]), inr(debt_sim(DEBTS, x, AV)[1])] for x in (0, 3000, 6000, 10000)])),
+        ("When the two methods give different answers",
+         p(f"Now take a cheap store card of {inr(20000)} at 12%, a credit card of {inr(90000)} at 36% and a personal loan of {inr(150000)} at 16%, with {inr(4000)} extra a month.")
+         + table(["", "Avalanche", "Snowball"], [
+             ["Pays first", "Credit card (36%)", "Store card (smallest)"],
+             ["First debt cleared after", months_text(_av2[2]), months_text(_sb2[2])],
+             ["Debt-free in", months_text(_av2[0]), months_text(_sb2[0])],
+             ["Total interest", inr(_av2[1]), inr(_sb2[1])]])
+         + p(f"The avalanche saves {inr(_sb2[1] - _av2[1])}. The snowball clears its first debt sooner. Either is far better than paying only the minimums.")),
+        ("Before you start",
+         ul("Keep a small amount of savings for emergencies, so a surprise bill doesn't go back on a card.",
+            "Stop adding to the debts you are paying off.",
+            "Ask your lender whether there is a fee for paying early. In India, floating-rate loans to individuals that aren't for business have none if approved or renewed from 1 January 2026.",
+            "If a minimum payment is less than that debt's monthly interest, the balance grows. Talk to the lender, or put your extra money there first.")),
+    ],
+    "faqs": [
+        ("Which method should I choose?", "If you are sure you will stick to the plan, the avalanche costs less. If you have given up on plans before, the snowball's quick wins may help you keep going. The best method is the one you will follow."),
+        ("Does the planner roll payments over?", "Yes. The total you pay stays the same every month. When a debt is cleared, its payment goes to the next debt."),
+        ("Should I move my debts to one cheaper loan?", "A lower rate can help, but compare the fees, and close or stop using the old cards. Otherwise you may end up with the new loan and new card debt."),
+        ("Why does it say more than 50 years?", "Your payments barely cover the interest. Raise the extra payment until the planner shows a finish date."),
+    ],
+    "source": "Month-by-month simulation with interest added monthly and payments rolled over when a debt is cleared.",
+}
+
+# ---------------------------------------------------------------- NET WORTH
+_A = [("Cash and savings", 150000), ("Investments and retirement", 650000), ("Home or car", 2200000)]
+_L = [("Home loan", 1400000), ("Car or student loan", 120000), ("Credit card", 15000)]
+_sa, _sl = sum(v for _, v in _A), sum(v for _, v in _L)
+assert _sa - _sl == 1465000
+
+CONTENT["networth"] = {
+    "meta_desc": "Add up what you own and what you owe to find your net worth, and see what share of your assets is borrowed. Everything stays on your device.",
+    "sub": "List what you own and what you owe to see your net worth. Nothing you enter leaves your device.",
+    "info": """<div class="cv-info-title">Tips</div>
+<div class="info-block"><h4>Use Today's Value</h4><p>List your home, car and investments at what they would sell for now, not what you paid.</p></div>
+<div class="info-block"><h4>Private</h4><p>The calculation runs on your device. Nothing you type is sent anywhere.</p></div>""",
+    "definition": "Your net worth is what you own minus what you owe. It is one number that shows where you stand. If it is growing year after year, your money is going in the right direction, even if your income doesn't change.",
+    "formula": "Net worth = Total assets − Total debts   |   Debt share = Total debts ÷ Total assets",
+    "example": f"Example: savings, investments and a home worth {inr(_sa)} in total, and loans of {inr(_sl)}, give a net worth of {inr(_sa - _sl)}. The debts are {_sl / _sa * 100:.1f}% of the assets.",
+    "table_title": "What to count",
+    "table_headers": ["Assets", "Debts", "Leave out"],
+    "table_rows": [
+        ["Bank balances and deposits", "What is left on your home loan", "Furniture, phones and clothes"],
+        ["Shares, mutual funds, EPF and pension funds", "Car, education and personal loans", "Share options you don't own yet"],
+        ["Property, at what it would sell for", "Credit card balances", "Money people say they will give you"],
+        ["Gold and other valuables", "Tax you owe", "Your car, if you want a strict figure"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Under assets, list everything you own that could be sold, with today's value. Use the + button to add rows.",
+            "Under liabilities, list every debt with the amount still owed, not the original loan.",
+            "Press Calculate. Change the example names and amounts to your own.")),
+        ("Reading the result",
+         p("<strong>Net worth</strong> is the main figure. A negative number means you owe more than you own. That is common early in a career, or with a new home loan, and it can change quickly as you pay debts down.",
+           "<strong>Debt-to-asset ratio</strong> shows what share of what you own was bought with borrowed money. The calculator calls under 35% low, 35% to 60% moderate and above 60% high. These are only rough bands, not official ones. A new home loan can put you in the high band for a few years.")),
+        ("The example, step by step",
+         table(["Assets", "Value", "Debts", "Owed"], [[a, inr(av), l, inr(lv)] for (a, av), (l, lv) in zip(_A, _L)] + [["Total", inr(_sa), "Total", inr(_sl)]])
+         + p(f"{inr(_sa)} − {inr(_sl)} = {inr(_sa - _sl)}. Most of it comes from the home: without it, the net worth would be {inr(_sa - 2200000 - _sl + 1400000)}. That is why it helps to look at both figures.")),
+        ("Money you could use quickly",
+         p(f"A home can't pay an unexpected bill. Many people also track what they could get within a month or so: cash, deposits and investments they could sell, minus short-term debts like credit cards. In the example that is {inr(150000 + 650000 - 15000)}, though retirement savings may be hard to take out early.")),
+        ("How often to check",
+         p("Every three or six months is enough. Share prices move every day, and checking too often makes small ups and downs feel bigger than they are. Write each result down, then look at the trend over a year or two.")),
+    ],
+    "faqs": [
+        ("Is a negative net worth normal?", "Yes, for many people early in their careers, especially with education loans. What matters is that it improves each year."),
+        ("Should I include my home?", "Yes, at what it would sell for, with the home loan listed as a debt. Also look at your net worth without the home, since you can't easily spend it."),
+        ("Should I include my car?", "You can, at what it would sell for today. Cars lose value fast, so some people leave them out to keep the figure on the safe side."),
+        ("Is my data saved or sent anywhere?", "No. The calculation runs in your browser. Nothing is stored on our side."),
+    ],
+    "source": "Standard personal balance sheet: assets minus debts. The ratio bands are our own rough guide.",
+}
+
+# ---------------------------------------------------------------- PERCENT
+CONTENT["percent"] = {
+    "meta_desc": "Work out a percentage of a number, what percentage one number is of another, the percentage change between two numbers, or a number plus a percentage.",
+    "sub": "Four everyday percentage sums in one place: a share of a number, one number as a share of another, change, and adding a percentage.",
+    "info": """<div class="cv-info-title">A Handy Trick</div>
+<div class="info-block"><h4>Swap the Numbers</h4><p>X% of Y is the same as Y% of X. 16% of 50 is hard, but 50% of 16 is easy: 8.</p></div>""",
+    "definition": "A percentage is a number out of 100. 25% means 25 out of every 100, or a quarter. Most percentage sums are easy once you know which number you are comparing with. A common mistake is to measure a change against the new number instead of the starting one.",
+    "formula": "X% of Y = X ÷ 100 × Y   |   Change = (New − Old) ÷ Old × 100",
+    "example": "Example: a price goes from 120 to 156. It went up by 36. 36 ÷ 120 × 100 = 30, so that is a 30% rise.",
+    "table_title": "The four sums the calculator does",
+    "table_headers": ["Question", "How to work it out", "Example", "Answer"],
+    "table_rows": [
+        ["What is X% of Y?", "X ÷ 100 × Y", "18% of 250", "45"],
+        ["X is what % of Y?", "X ÷ Y × 100", "45 out of 180", "25%"],
+        ["Change from old to new", "(New − Old) ÷ Old × 100", "80 to 100", "+25%"],
+        ["Y plus X%", "Y × (1 + X ÷ 100)", "500 plus 15%", "575"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Choose the type of sum from the list.",
+            "Enter the two numbers. The labels change to tell you which number goes where.",
+            "Press Calculate. For a decrease, the change shows as a minus figure.")),
+        ("Rises and falls aren't the same size",
+         p("If something falls 20%, it needs to rise 25% to get back to where it was. 100 falls to 80, and 80 needs 20 more, which is 25% of 80.")
+         + table(["Fall", "Rise needed to get back"], [[f"{f}%", f"{f / (100 - f) * 100:.1f}%"] for f in (10, 20, 25, 33.3, 50)])
+         + p("This is why a share price that halves has to double to recover.")),
+        ("Percentages and percentage points",
+         p("If an interest rate goes from 8% to 10%, it rose by 2 percentage points. As a percentage of the old rate, it rose by 25%. News reports mix these up. When the starting figure is already a percentage, \"points\" is clearer.")),
+        ("Removing tax from a price",
+         p("To find the price before tax, divide by 1 plus the tax rate. A bill of 1,180 with 18% GST included was 1,180 ÷ 1.18 = 1,000 before tax. Taking 18% off 1,180 gives 967.60, which is wrong, because the tax was worked out on 1,000, not on 1,180.",
+           "In Pakistan the general sales tax rate is 18% too, and the sum works the same way.")),
+        ("Marks and percentages",
+         p("To turn marks into a percentage, use the second option. 432 out of 500 is 432 ÷ 500 × 100 = 86.4%. To turn a CGPA into a percentage, use your university's own formula with the <a href=\"/cgpa-calculator\">CGPA calculator</a>.")),
+        ("Two changes in a row",
+         p("Multiply, don't add. A 10% rise followed by another 10% rise is 1.1 × 1.1 = 1.21, a total rise of 21%, not 20%. A 10% rise followed by a 10% fall leaves you at 0.99, which is 1% below where you started.")),
+    ],
+    "faqs": [
+        ("Why doesn't a 20% fall and a 20% rise bring me back to the start?", "The rise is worked out on the smaller number. 100 falls 20% to 80, and 20% of 80 is only 16, so you end at 96."),
+        ("How do I work out a percentage in my head?", "Find 10% by moving the decimal point one place to the left, then build from there. 10% of 340 is 34, so 5% is 17 and 15% is 51."),
+        ("Is X% of Y always the same as Y% of X?", "Yes. Both equal X × Y ÷ 100, so you can swap them when one is easier."),
+        ("What if the old number is 0?", "A change from 0 can't be shown as a percentage, because you would be dividing by 0. The calculator asks for another number."),
+    ],
+    "source": "Basic arithmetic of ratios and percentage change.",
+}
+
+# ---------------------------------------------------------------- TIP
+CONTENT["tip"] = {
+    "meta_desc": "Work out a tip and split the bill between friends, with the amount each person pays. Includes tipping customs in common countries.",
+    "sub": "Choose a tip and the number of people to see what each person pays.",
+    "info": """<div class="cv-info-title">Check the Bill First</div>
+<div class="info-block"><p>Many restaurants already add a service charge. If yours has, you don't need to tip on top, unless you want to.</p></div>""",
+    "definition": "A tip is extra money given for good service, usually a percentage of the bill. This calculator works out the tip, adds it to the bill and divides the total equally between everyone at the table.",
+    "formula": "Tip = Bill × Tip% ÷ 100   |   Each person = (Bill + Tip) ÷ People",
+    "example": "Example: on a bill of 85 with an 18% tip, the tip is 15.30 and the total is 100.30. Split between 2 people, each pays 50.15.",
+    "table_title": "Tipping in common countries",
+    "table_headers": ["Country", "At a restaurant", "Good to know"],
+    "table_rows": [
+        ["United States, Canada", "15% to 20%", "Staff often rely on tips. Groups may get a fixed charge added."],
+        ["United Kingdom", "10% to 12.5%", "Many restaurants add a service charge to the bill."],
+        ["India", "Optional, often about 10%", "A service charge can't be added automatically. You can ask for it to be removed."],
+        ["Pakistan, Gulf countries", "Optional, often 5% to 10%", "Check whether service is already on the bill."],
+        ["Japan, South Korea", "Not expected", "A tip may be politely refused."]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Enter the bill before tax. That is what tips are usually based on.",
+            "Move the slider to choose the tip.",
+            "Move the second slider to the number of people. The result updates as you go.")),
+        ("Working out a tip in your head",
+         p("Start with 10%: move the decimal point one place to the left. For a bill of 1,240, 10% is 124. Double it for 20% (248). Add half again for 15% (124 + 62 = 186).")
+         + table(["Bill", "10%", "15%", "18%", "20%"], [[f"{b:,}", f"{b * .10:,.0f}", f"{b * .15:,.0f}", f"{b * .18:,.0f}", f"{b * .20:,.0f}"] for b in (500, 1240, 2500, 5000)])),
+        ("Splitting a bill fairly",
+         p("An equal split is simple but not always fair. If one person had only a drink while others had full meals, work out each person's share of the bill first, then add the same tip percentage to each share. With an 18% tip, someone whose food came to 300 pays 354.",
+           "If the split leaves odd amounts, round each share up to a round number. The extra usually goes to the tip.")),
+        ("Service charges in India",
+         p("Consumer protection guidelines from 2022 say restaurants in India can't add a service charge to the bill automatically or make it a condition of service. If it is there and you didn't agree to it, you can ask for it to be removed. Tipping is then up to you.")),
+    ],
+    "faqs": [
+        ("Should I tip on the price before or after tax?", "Usually before tax. On a large bill the difference is small, so either is acceptable."),
+        ("What if the service was bad?", "In most countries a tip is a thank-you, so you can leave less or none. In the US, staff often depend on tips, so many people still leave something and speak to the manager."),
+        ("Can I change the currency?", "Yes. Use the currency list at the top of the page."),
+        ("Does it round the amounts?", "It shows two decimal places. Round each share up if you are paying in cash."),
+    ],
+    "source": "Basic percentage arithmetic. India service charge: Central Consumer Protection Authority guidelines of 4 July 2022.",
+}
+
+# ---------------------------------------------------------------- DISCOUNT
+CONTENT["discount"] = {
+    "meta_desc": "Work out the sale price and how much you save after a discount, and see what stacked discounts and buy-one-get-one offers are really worth.",
+    "sub": "Enter the price and the discount to see what you pay and what you save.",
+    "info": """<div class="cv-info-title">Offers Worth Checking</div>
+<div class="info-block"><p><strong>Buy 1 get 1 free</strong> is 50% off only if both items cost the same. <strong>Buy 2 get 1 free</strong> is 33.3% off. <strong>40% plus an extra 20%</strong> is 52% off, not 60%.</p></div>""",
+    "definition": "A discount takes a percentage off the original price. With 20% off, you pay the other 80%. When a shop takes a second discount off an already reduced price, the two don't simply add up, so offers can be worth less than they sound.",
+    "formula": "Saving = Price × Discount% ÷ 100   |   Sale price = Price − Saving",
+    "example": "Example: 20% off 2,500 saves 500, so you pay 2,000.",
+    "table_title": "What common offers are really worth",
+    "table_headers": ["Offer", "Real discount", "You pay"],
+    "table_rows": [
+        ["Buy 1, get the 2nd half price", "25% (two items at the same price)", "75%"],
+        ["Buy 2, get 1 free", "33.3% (three items at the same price)", "66.7%"],
+        ["Buy 1, get 1 free", "50% (two items at the same price)", "50%"],
+        ["30% off, then an extra 20% off", "44%, not 50%", "0.70 × 0.80 = 56%"],
+        ["50% off, then an extra 20% off", "60%, not 70%", "0.50 × 0.80 = 40%"]],
+    "sections": [
+        ("How to use the calculator",
+         ol("Enter the original price.", "Enter the discount. For two discounts in a row, see below.", "Press Calculate to see the sale price and the saving.")),
+        ("Two discounts in a row",
+         p("Run the calculator twice. First enter the original price and the first discount. Then enter the sale price it gives you and the second discount.",
+           "Or multiply what you pay after each discount. 30% off means you pay 0.70, and an extra 20% off means you pay 0.80 of that. 0.70 × 0.80 = 0.56, so you pay 56% and save 44%.")),
+        ("Finding the original price",
+         p("If you know the sale price and the discount, divide the sale price by what you paid as a share. An item for 1,800 after 25% off cost 1,800 ÷ 0.75 = 2,400 before.")),
+        ("Buy one, get one free with different prices",
+         p("The shop usually makes the cheaper item free. Buy a 4,000 jacket and a 1,600 shirt, and you pay 4,000 for 5,600 worth of clothes. That is 1,600 off, or 28.6%, not 50%.")),
+        ("Check the starting price",
+         p("A big discount means little if the original price was raised just before the sale. Compare with other shops or with the price a few weeks ago. In India, a shop can't charge more than the MRP printed on a packaged product, so check any \"discount\" against the MRP.")),
+        ("Discounts and tax",
+         p("For a normal shop discount, GST or sales tax is charged on the reduced price, so the tax goes down too. If prices are shown including tax, the saving shown here already includes the tax you no longer pay.")),
+    ],
+    "faqs": [
+        ("Why isn't 50% off plus 20% off the same as 70% off?", "The extra 20% comes off the price that is already halved. 20% of the remaining 50% is 10%, so the total is 60%."),
+        ("Is it better to get the discount before or after tax?", "If both are percentages, the final price is the same either way, because multiplying in a different order gives the same answer."),
+        ("How do I compare a discount with cashback?", "Cashback usually comes later and may have conditions or a limit. A 10% discount is worth a little more than 10% cashback, because you keep the money now."),
+    ],
+    "source": "Basic percentage arithmetic.",
+}
+
+# ---------------------------------------------------------------- CURRENCY
+FX = {"USD": 1, "EUR": 0.93362, "GBP": 0.78282, "INR": 92.301, "AED": 3.6725, "SAR": 3.75, "PKR": 276.3}
+_eur_inr = FX["INR"] / FX["EUR"]
+CONTENT["currency"] = {
+    "meta_desc": "Convert between 30 currencies, including USD, EUR, GBP, INR, PKR and AED, at dated reference rates, and see what a bank's or card's markup costs you.",
+    "sub": "Convert between 30 currencies at dated reference rates. Banks and card companies will charge a little more.",
+    "info": """<div class="cv-info-title">Paying by Card Abroad</div>
+<div class="info-block"><p>If a card machine offers to charge you in your own currency, say no and pay in the local currency. The machine's rate is often worse than your card's.</p></div>""",
+    "definition": "A currency converter turns an amount in one currency into another using an exchange rate. The rates here are reference rates, close to the middle of what banks buy and sell at. When you actually change money, the bank or exchange shop adds its own margin, so you get a little less.",
+    "formula": "Amount in B = Amount in A × (rate of B ÷ rate of A), with both rates against the US dollar",
+    "example": f"Example: with 1 US dollar = {FX['EUR']} euros and 1 US dollar = {FX['INR']} rupees, 1 euro = {FX['INR']} ÷ {FX['EUR']} = {_eur_inr:.2f} rupees.",
+    "table_title": "Currencies fixed to the US dollar",
+    "table_headers": ["Currency", "1 US dollar =", "Note"],
+    "table_rows": [
+        ["UAE dirham (AED)", "3.6725", "Fixed since 1997"],
+        ["Saudi riyal (SAR)", "3.75", "Fixed since 1986"],
+        ["Qatari riyal (QAR)", "3.64", "Fixed"],
+        ["Omani rial (OMR)", "0.3845", "Fixed"],
+        ["Hong Kong dollar (HKD)", "7.75 to 7.85", "Kept within this range"]],
+    "sections": [
+        ("How to use the converter",
+         ol("Enter the amount.", "Choose the currency you have and the one you want. The ⇄ button swaps them.", "The answer updates as you type, with a few other major currencies underneath.")
+         + p(f"The rates are from {'17 December 2026'}. They are not live, and we update them by hand. Most come from the European Central Bank's daily reference rates. Rates for the Pakistani rupee, Bangladeshi taka and Taiwan dollar are rounded market rates.")),
+        ("Why you get less than this",
+         p("Banks, exchange shops and card companies make money in two ways: a rate worse than the reference rate, and a fee. Together these are the markup. Airport exchange desks are often the most expensive.")
+         + table(["Markup", "1,000 US dollars in rupees", "You lose"], [[f"{m}%", inr(1000 * FX["INR"] * (1 - m / 100)), inr(1000 * FX["INR"] * m / 100)] for m in (0, 1, 3.5, 7)])
+         + p("To see a provider's markup, compare its rate with this one. If this page says 92.30 and the bank offers 89.07, the markup is (92.30 − 89.07) ÷ 92.30 = 3.5%.")),
+        ("Paying by card abroad",
+         ul("Many Indian bank cards charge a fee on foreign spending, often between 2% and 3.5%, plus 18% GST on that fee. Check your card's terms.",
+            "If a card machine or cash machine offers to charge you in your own currency, choose the local currency. The other option uses the machine's own rate, which is usually worse.",
+            "Cards with no foreign transaction fee, and some travel cards, are often cheaper than cash.")),
+        ("Sending money home",
+         p(f"When comparing ways to send money, look at how much arrives, not at the fee alone. A service with no fee can still give a poor rate. For example, 1,000 dirhams at the reference rate is {rs(1000 * FX['PKR'] / FX['AED'])}. A service that offers 2% less delivers about {rs(1000 * FX['PKR'] / FX['AED'] * .98)}.")),
+    ],
+    "faqs": [
+        ("Are these live rates?", "No. They are dated reference rates and we update them by hand. Use them for planning, and check the rate with your bank or exchange service before you change money."),
+        ("Why do the Gulf currencies hardly move against the dollar?", "Their central banks keep them fixed to the US dollar. They still move against other currencies, such as the rupee, when the dollar moves."),
+        ("What is the 'mid-market' rate?", "It is the halfway point between the price at which banks buy a currency and the price at which they sell it. You rarely get exactly this rate yourself."),
+        ("Why does the app show the same rates when I'm offline?", "The rates are part of the app, so it works without internet. They are only as fresh as the date shown."),
+    ],
+    "source": "European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates.",
+}

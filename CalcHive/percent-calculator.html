@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Percentage Calculator — % Change, Markup & More | CalcHive</title>
-<meta name="description" content="Solve all 4 percentage formulas instantly: What is X% of Y, X is what % of Y, percentage increase/decrease between two numbers, and adding X%.">
+<meta name="description" content="Work out a percentage of a number, what percentage one number is of another, the percentage change between two numbers, or a number plus a percentage.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/percent-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Percentage Calculator — % Change, Markup & More | CalcHive">
-<meta property="og:description" content="Solve all 4 percentage formulas instantly: What is X% of Y, X is what % of Y, percentage increase/decrease between two numbers, and adding X%.">
+<meta property="og:description" content="Work out a percentage of a number, what percentage one number is of another, the percentage change between two numbers, or a number plus a percentage.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/percent-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Percentage Calculator — % Change, Markup & More | CalcHive">
-<meta name="twitter:description" content="Solve all 4 percentage formulas instantly: What is X% of Y, X is what % of Y, percentage increase/decrease between two numbers, and adding X%.">
+<meta name="twitter:description" content="Work out a percentage of a number, what percentage one number is of another, the percentage change between two numbers, or a number plus a percentage.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/percent-calculator#app",
       "name": "Percentage Calculator",
       "url": "https://thecalchive.com/percent-calculator",
-      "description": "Solve all 4 percentage formulas instantly: What is X% of Y, X is what % of Y, percentage increase/decrease between two numbers, and adding X%.",
+      "description": "Work out a percentage of a number, what percentage one number is of another, the percentage change between two numbers, or a number plus a percentage.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why doesn't a 20% loss followed by a 20% gain get me back to 100?",
+          "name": "Why doesn't a 20% fall and a 20% rise bring me back to the start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "20% off 100 drops you to 80; a 20% gain on 80 only adds 16, leaving you at 96. Recovering from a 20% drop requires a +25% gain."
+            "text": "The rise is worked out on the smaller number. 100 falls 20% to 80, and 20% of 80 is only 16, so you end at 96."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between percentage change and percentage points?",
+          "name": "How do I work out a percentage in my head?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Moving an interest rate from 4% to 6% is a +2 percentage-point (200 bps) increase, but a +50% relative percentage increase."
+            "text": "Find 10% by moving the decimal point one place to the left, then build from there. 10% of 340 is 34, so 5% is 17 and 15% is 51."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I calculate pre-tax price from a GST/VAT-inclusive bill?",
+          "name": "Is X% of Y always the same as Y% of X?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divide the tax-inclusive total by (1 + tax_rate/100). For an 18% GST bill of 1,180, pre-tax price = 1,180 ÷ 1.18 = 1,000."
+            "text": "Yes. Both equal X × Y ÷ 100, so you can swap them when one is easier."
           }
         },
         {
           "@type": "Question",
-          "name": "Is X% of Y really always equal to Y% of X?",
+          "name": "What if the old number is 0?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, because multiplication is commutative: (X/100)×Y = (X×Y)/100 = (Y/100)×X."
+            "text": "A change from 0 can't be shown as a percentage, because you would be dividing by 0. The calculator asks for another number."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Percentage Calculator</h1>
-        <p class="cv-desc">Four-in-one percentage solver for proportions, percentage change, discounts, and markups.</p>
+        <p class="cv-desc">Four everyday percentage sums in one place: a share of a number, one number as a share of another, change, and adding a percentage.</p>
         <div class="field-group"><label class="field-label" for="pct-mode">Calculation Type</label><select id="pct-mode" onchange="renderPctMode()"><option value="of">1. What is X% of Y?</option><option value="is">2. X is what % of Y?</option><option value="change">3. Percentage change from Old to New</option><option value="increase">4. Increase / Markup X by Y%</option></select></div>
 <div id="pct-fields"></div>
 <button type="button" class="calc-btn" onclick="calcPct()">Calculate Percentage</button>
@@ -167,14 +167,14 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Mental Math Shortcut</div>
-<div class="info-block"><h4>Percentages Are Reversible!</h4><p><strong>X% of Y always equals Y% of X.</strong> Need 16% of 50? Flip it to 50% of 16 = 8 in one second!</p></div>
+          <div class="cv-info-title">A Handy Trick</div>
+<div class="info-block"><h4>Swap the Numbers</h4><p>X% of Y is the same as Y% of X. 16% of 50 is hard, but 50% of 16 is easy: 8.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/discount-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Discount & Sale Price Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Find the final checkout price and exact savings amount on any retail</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Discount & Sale Price Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter the price and the discount to see what you pay and what you sa</span></span>
       </a>
 <a class="related-link" href="/num2words-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
@@ -192,37 +192,49 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>A percentage expresses a dimensionless ratio as parts per hundred ('per centum'). Different everyday problems require distinct denominators—especially distinguishing percentage of a total from percentage change over time.</p>
+      <p>A percentage is a number out of 100. 25% means 25 out of every 100, or a quarter. Most percentage sums are easy once you know which number you are comparing with. A common mistake is to measure a change against the new number instead of the starting one.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>X% of Y = (X/100)×Y   |   % Change = ((New − Old) ÷ |Old|) × 100</code>
-        <div class="formula-example">Worked example: Rising from 120 to 156 is a gain of +36; dividing 36 by the original value 120 gives +30.00% change.</div>
+        <code>X% of Y = X ÷ 100 × Y   |   Change = (New − Old) ÷ Old × 100</code>
+        <div class="formula-example">Example: a price goes from 120 to 156. It went up by 36. 36 ÷ 120 × 100 = 30, so that is a 30% rise.</div>
       </div>
 
-      <h2>All Four Core Percentage Formulas & Real Examples</h2>
+      <h2>The four sums the calculator does</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Problem Type</th><th>Formula</th><th>Sample Input</th><th>Exact Output</th></tr></thead>
+          <thead><tr><th>Question</th><th>How to work it out</th><th>Example</th><th>Answer</th></tr></thead>
           <tbody>
-            <tr><td>Find X% of Y</td><td>(X ÷ 100) × Y</td><td>18% of 250</td><td>45</td></tr>
-<tr><td>X is what % of Y?</td><td>(X ÷ Y) × 100</td><td>45 out of 180</td><td>25.00%</td></tr>
-<tr><td>Percentage Change</td><td>((New − Old) ÷ |Old|) × 100</td><td>From 80 to 100</td><td>+25.00%</td></tr>
-<tr><td>Reverse Drop Trap</td><td>((New − Old) ÷ |Old|) × 100</td><td>From 100 down to 80</td><td>−20.00% (needs +25% to recover!)</td></tr>
+            <tr><td>What is X% of Y?</td><td>X ÷ 100 × Y</td><td>18% of 250</td><td>45</td></tr>
+<tr><td>X is what % of Y?</td><td>X ÷ Y × 100</td><td>45 out of 180</td><td>25%</td></tr>
+<tr><td>Change from old to new</td><td>(New − Old) ÷ Old × 100</td><td>80 to 100</td><td>+25%</td></tr>
+<tr><td>Y plus X%</td><td>Y × (1 + X ÷ 100)</td><td>500 plus 15%</td><td>575</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose the type of sum from the list.</li><li>Enter the two numbers. The labels change to tell you which number goes where.</li><li>Press Calculate. For a decrease, the change shows as a minus figure.</li></ol>
+      <h2>Rises and falls aren't the same size</h2>
+      <p>If something falls 20%, it needs to rise 25% to get back to where it was. 100 falls to 80, and 80 needs 20 more, which is 25% of 80.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Fall</th><th>Rise needed to get back</th></tr></thead><tbody><tr><td>10%</td><td>11.1%</td></tr><tr><td>20%</td><td>25.0%</td></tr><tr><td>25%</td><td>33.3%</td></tr><tr><td>33.3%</td><td>49.9%</td></tr><tr><td>50%</td><td>100.0%</td></tr></tbody></table></div><p>This is why a share price that halves has to double to recover.</p>
+      <h2>Percentages and percentage points</h2>
+      <p>If an interest rate goes from 8% to 10%, it rose by 2 percentage points. As a percentage of the old rate, it rose by 25%. News reports mix these up. When the starting figure is already a percentage, "points" is clearer.</p>
+      <h2>Removing tax from a price</h2>
+      <p>To find the price before tax, divide by 1 plus the tax rate. A bill of 1,180 with 18% GST included was 1,180 ÷ 1.18 = 1,000 before tax. Taking 18% off 1,180 gives 967.60, which is wrong, because the tax was worked out on 1,000, not on 1,180.</p><p>In Pakistan the general sales tax rate is 18% too, and the sum works the same way.</p>
+      <h2>Marks and percentages</h2>
+      <p>To turn marks into a percentage, use the second option. 432 out of 500 is 432 ÷ 500 × 100 = 86.4%. To turn a CGPA into a percentage, use your university's own formula with the <a href="/cgpa-calculator">CGPA calculator</a>.</p>
+      <h2>Two changes in a row</h2>
+      <p>Multiply, don't add. A 10% rise followed by another 10% rise is 1.1 × 1.1 = 1.21, a total rise of 21%, not 20%. A 10% rise followed by a 10% fall leaves you at 0.99, which is 1% below where you started.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why doesn't a 20% loss followed by a 20% gain get me back to 100?</summary><p>20% off 100 drops you to 80; a 20% gain on 80 only adds 16, leaving you at 96. Recovering from a 20% drop requires a +25% gain.</p></details>
-<details class="faq-details"><summary>What is the difference between percentage change and percentage points?</summary><p>Moving an interest rate from 4% to 6% is a +2 percentage-point (200 bps) increase, but a +50% relative percentage increase.</p></details>
-<details class="faq-details"><summary>How do I calculate pre-tax price from a GST/VAT-inclusive bill?</summary><p>Divide the tax-inclusive total by (1 + tax_rate/100). For an 18% GST bill of 1,180, pre-tax price = 1,180 ÷ 1.18 = 1,000.</p></details>
-<details class="faq-details"><summary>Is X% of Y really always equal to Y% of X?</summary><p>Yes, because multiplication is commutative: (X/100)×Y = (X×Y)/100 = (Y/100)×X.</p></details>
+        <details class="faq-details" open><summary>Why doesn't a 20% fall and a 20% rise bring me back to the start?</summary><p>The rise is worked out on the smaller number. 100 falls 20% to 80, and 20% of 80 is only 16, so you end at 96.</p></details>
+<details class="faq-details"><summary>How do I work out a percentage in my head?</summary><p>Find 10% by moving the decimal point one place to the left, then build from there. 10% of 340 is 34, so 5% is 17 and 15% is 51.</p></details>
+<details class="faq-details"><summary>Is X% of Y always the same as Y% of X?</summary><p>Yes. Both equal X × Y ÷ 100, so you can swap them when one is easier.</p></details>
+<details class="faq-details"><summary>What if the old number is 0?</summary><p>A change from 0 can't be shown as a percentage, because you would be dividing by 0. The calculator asks for another number.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Standard Arithmetic Ratio & Relative Change Identities</span>
+        <span><strong>Where this comes from:</strong> Basic arithmetic of ratios and percentage change.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -268,6 +280,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=4e02b958a6"></script>
+<script src="/app.js?v=2b6f5630a1"></script>
 </body>
 </html>

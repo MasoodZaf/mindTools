@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>ROI Calculator — Return on Investment & CAGR | CalcHive</title>
-<meta name="description" content="Calculate net profit, percentage Return on Investment (ROI), and annualized CAGR for stocks, real estate, marketing campaigns, or business projects.">
+<meta name="description" content="Work out the profit and percentage return on any investment, and the yearly return (CAGR) so you can compare investments held for different lengths of time.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/roi-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="ROI Calculator — Return on Investment & CAGR | CalcHive">
-<meta property="og:description" content="Calculate net profit, percentage Return on Investment (ROI), and annualized CAGR for stocks, real estate, marketing campaigns, or business projects.">
+<meta property="og:description" content="Work out the profit and percentage return on any investment, and the yearly return (CAGR) so you can compare investments held for different lengths of time.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/roi-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ROI Calculator — Return on Investment & CAGR | CalcHive">
-<meta name="twitter:description" content="Calculate net profit, percentage Return on Investment (ROI), and annualized CAGR for stocks, real estate, marketing campaigns, or business projects.">
+<meta name="twitter:description" content="Work out the profit and percentage return on any investment, and the yearly return (CAGR) so you can compare investments held for different lengths of time.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/roi-calculator#app",
       "name": "ROI & CAGR Calculator",
       "url": "https://thecalchive.com/roi-calculator",
-      "description": "Calculate net profit, percentage Return on Investment (ROI), and annualized CAGR for stocks, real estate, marketing campaigns, or business projects.",
+      "description": "Work out the profit and percentage return on any investment, and the yearly return (CAGR) so you can compare investments held for different lengths of time.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,10 +83,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is a good annualized ROI?",
+          "name": "What is a good ROI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Broad equity indices historically return 9%–12% nominal CAGR; residential real estate averages 7%–10% including rental yield; operating business projects typically target 15%–25%+ IRR."
+            "text": "It depends on the risk and on how long the money was tied up. Compare the yearly return with a safe option, such as a bank deposit, at the same time. A risky investment should beat the safe one by a clear margin."
           }
         },
         {
@@ -94,23 +94,23 @@
           "name": "Can ROI be negative?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. If Final Value is less than Initial Cost, ROI is negative (up to −100% for an unleveraged asset wipeout)."
+            "text": "Yes. If you get back less than you paid, the ROI is negative. If you lose everything, it is −100%."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the difference between ROI and ROAS in marketing?",
+          "name": "What does 'Doubles in' mean in the results?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ROAS (Return on Ad Spend) is Gross Revenue ÷ Ad Cost, whereas ROI subtracts product cost and ad spend first: (Net Profit ÷ Total Cost) × 100."
+            "text": "It shows how many years the investment would take to double if it kept growing at the same yearly rate."
           }
         },
         {
           "@type": "Question",
-          "name": "When does CAGR not work?",
+          "name": "What is the difference between ROI and ROAS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CAGR applies to single lump-sum investments with positive ending values; for irregular cash flows (like monthly SIPs), use XIRR instead."
+            "text": "In advertising, ROAS is sales divided by what the ads cost. ROI first takes off all the costs, including the product itself, and then compares the profit with the money spent."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">ROI & CAGR Calculator</h1>
-        <p class="cv-desc">Measure absolute return percentage and time-adjusted Compound Annual Growth Rate (CAGR).</p>
+        <p class="cv-desc">Enter what you paid and what you got back to see your total return and your return per year.</p>
         <div class="field-group"><label class="field-label" for="roi-c">Initial Cost / Investment <span class="cur-sym">₹</span></label><input type="number" id="roi-c" value="100000" min="1" step="any"></div>
 <div class="field-group"><label class="field-label" for="roi-r">Final Value / Proceeds <span class="cur-sym">₹</span></label><input type="number" id="roi-r" value="145000" min="0" step="any"></div>
 <div class="field-group"><label class="field-label" for="roi-t">Holding Period <span>years (optional, for CAGR)</span></label><input type="number" id="roi-t" value="3" min="0" step="0.25"></div>
@@ -166,7 +166,7 @@
   <div class="rp-item"><div class="rp-item-l">Net Profit / Loss</div><div class="rp-item-v" id="roi-profit">+₹45,000</div></div>
   <div class="rp-item"><div class="rp-item-l">Absolute ROI</div><div class="rp-item-v" id="roi-pct">45.00%</div></div>
   <div class="rp-item"><div class="rp-item-l">Annualized Return</div><div class="rp-item-v" id="roi-ann">13.19% CAGR</div></div>
-  <div class="rp-item"><div class="rp-item-l">Assessment</div><div class="rp-item-v" id="roi-verd">High Return</div></div>
+  <div class="rp-item"><div class="rp-item-l">Doubles In</div><div class="rp-item-v" id="roi-verd">5.6 years</div></div>
 </div><div class="share-actions">
   <button type="button" class="share-btn-sm" onclick="shareResult('ROI','roi-main','ROI & CAGR')">Copy Result Summary</button>
   <button type="button" class="share-btn-sm" onclick="copyDeepLink()">Copy Shareable Link</button>
@@ -174,23 +174,23 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">ROI vs CAGR</div>
-<div class="info-block"><h4>Why Time Matters</h4><p>A 45% total ROI in 1 year is extraordinary; over 10 years it is just 3.79% CAGR—barely matching inflation.</p></div>
-<div class="info-block"><h4>Include All Costs</h4><p>Add brokerage fees, taxes, maintenance, or ad spend into Initial Cost for true net ROI.</p></div>
+          <div class="cv-info-title">Total Return or Yearly?</div>
+<div class="info-block"><h4>Time Changes Everything</h4><p>A 45% gain in 1 year is excellent. Over 10 years it is only 3.79% a year.</p></div>
+<div class="info-block"><h4>Count Every Cost</h4><p>Add fees, taxes and repair costs to what you paid, or the return will look better than it was.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/compound-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Compound Interest Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Model lump-sum wealth compounding across custom interest rates, hori</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Compound Interest Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">See how a one-off amount grows when interest is added to it again an</span></span>
       </a>
 <a class="related-link" href="/sip-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">SIP Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Project future mutual fund corpus from monthly Systematic Investment</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">SIP Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter a monthly amount, a yearly return and the number of years to s</span></span>
       </a>
 <a class="related-link" href="/networth-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Net Worth Tracker</strong><span style="font-size:11.5px;color:var(--ink3)">Tally liquid cash, investments, and property against loans and credi</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Net Worth Tracker</strong><span style="font-size:11.5px;color:var(--ink3)">List what you own and what you owe to see your net worth. Nothing yo</span></span>
       </a></div>
         </div>
       </aside>
@@ -200,37 +200,48 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Return on Investment (ROI) measures net gain or loss relative to initial capital cost, while Compound Annual Growth Rate (CAGR) normalizes that return across multi-year holding periods.</p>
+      <p>ROI, or return on investment, compares your profit with what you put in. It shows the total gain or loss as a percentage. CAGR, or compound annual growth rate, spreads that gain over the years you held the investment, so you can compare a 2-year investment fairly with a 10-year one.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>ROI (%) = ((Final Value − Cost) / Cost) × 100   |   CAGR = (Final / Cost)^(1 / Years) − 1</code>
-        <div class="formula-example">Worked example: Growing 100,000 to 145,000 over 3 years yields a net profit of 45,000, an absolute ROI of +45.00%, and an annualized CAGR of (1.45^(1/3) − 1) = 13.19% per year.</div>
+        <code>ROI = (Final value − Cost) ÷ Cost × 100   |   CAGR = (Final value ÷ Cost)^(1 ÷ Years) − 1</code>
+        <div class="formula-example">Example: you buy for 100,000 and sell for 145,000 after 3 years. The profit is 45,000, so the ROI is 45%. The CAGR is 1.45^(1/3) − 1 = 13.19% a year.</div>
       </div>
 
-      <h2>How Holding Period Changes Annualized CAGR on a +50% Total ROI</h2>
+      <h2>The same 50% total gain over different lengths of time</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Holding Period</th><th>Absolute ROI</th><th>Annualized CAGR</th><th>Typical Benchmark</th></tr></thead>
+          <thead><tr><th>Held for</th><th>Total return</th><th>Yearly return (CAGR)</th></tr></thead>
           <tbody>
-            <tr><td>1 Year</td><td>+50.0%</td><td>50.00% / yr</td><td>Venture / breakout equity</td></tr>
-<tr><td>3 Years</td><td>+50.0%</td><td>14.47% / yr</td><td>Strong equity index outperformance</td></tr>
-<tr><td>5 Years</td><td>+50.0%</td><td>8.45% / yr</td><td>Balanced 60/40 portfolio</td></tr>
-<tr><td>10 Years</td><td>+50.0%</td><td>4.14% / yr</td><td>Government bonds / savings</td></tr>
+            <tr><td>1 year</td><td>+50%</td><td>50.00%</td></tr>
+<tr><td>3 years</td><td>+50%</td><td>14.47%</td></tr>
+<tr><td>5 years</td><td>+50%</td><td>8.45%</td></tr>
+<tr><td>10 years</td><td>+50%</td><td>4.14%</td></tr>
+<tr><td>20 years</td><td>+50%</td><td>2.05%</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li><strong>Cost:</strong> everything you paid, including fees, taxes and money spent improving the asset.</li><li><strong>Final value:</strong> what you received or could sell for now, after selling costs. Add any rent, dividends or interest you received along the way.</li><li><strong>Years:</strong> how long you held it. Use 1.5 for 18 months. Leave it empty if you only want the total return.</li></ol>
+      <h2>A property example with all the costs</h2>
+      <p>Someone buys a flat for ₹50,00,000. Stamp duty and registration cost ₹3,50,000, and repairs ₹50,000. Eight years later they sell for ₹80,00,000 and pay ₹1,60,000 to the agent.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th></th><th>Only the prices</th><th>With all costs</th></tr></thead><tbody><tr><td>Paid</td><td>₹50,00,000</td><td>₹54,00,000</td></tr><tr><td>Received</td><td>₹80,00,000</td><td>₹78,40,000</td></tr><tr><td>Profit</td><td>₹30,00,000</td><td>₹24,40,000</td></tr><tr><td>Total return</td><td>60.0%</td><td>45.2%</td></tr><tr><td>Yearly return</td><td>6.05%</td><td>4.77%</td></tr></tbody></table></div><p>Rent received would raise the return, and tax on the gain would lower it. Include both if you can.</p>
+      <h2>Compare the yearly return, not the total</h2>
+      <p>Investment A turned 1,00,000 into 1,60,000 in 6 years: a total of 60%. Investment B turned 1,00,000 into 1,35,000 in 3 years: a total of 35%. A looks better, but its yearly return is 8.15%, while B's is 10.52%. Per year, B did better.</p>
+      <h2>When CAGR is the wrong tool</h2>
+      <p>CAGR assumes you put money in once at the start and took it out once at the end. If you added money along the way, as with a SIP, or took some out, CAGR will be misleading. For those, use XIRR, which most spreadsheet programs have, or the return your fund's app shows.</p>
+      <h2>Percentage return and real return</h2>
+      <p>If prices rise 5% a year while your investment grows 13.19% a year, the gain in what your money can buy is only about 7.8% a year. Keep this in mind when you compare an investment with a savings account.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>What is a good annualized ROI?</summary><p>Broad equity indices historically return 9%–12% nominal CAGR; residential real estate averages 7%–10% including rental yield; operating business projects typically target 15%–25%+ IRR.</p></details>
-<details class="faq-details"><summary>Can ROI be negative?</summary><p>Yes. If Final Value is less than Initial Cost, ROI is negative (up to −100% for an unleveraged asset wipeout).</p></details>
-<details class="faq-details"><summary>What is the difference between ROI and ROAS in marketing?</summary><p>ROAS (Return on Ad Spend) is Gross Revenue ÷ Ad Cost, whereas ROI subtracts product cost and ad spend first: (Net Profit ÷ Total Cost) × 100.</p></details>
-<details class="faq-details"><summary>When does CAGR not work?</summary><p>CAGR applies to single lump-sum investments with positive ending values; for irregular cash flows (like monthly SIPs), use XIRR instead.</p></details>
+        <details class="faq-details" open><summary>What is a good ROI?</summary><p>It depends on the risk and on how long the money was tied up. Compare the yearly return with a safe option, such as a bank deposit, at the same time. A risky investment should beat the safe one by a clear margin.</p></details>
+<details class="faq-details"><summary>Can ROI be negative?</summary><p>Yes. If you get back less than you paid, the ROI is negative. If you lose everything, it is −100%.</p></details>
+<details class="faq-details"><summary>What does 'Doubles in' mean in the results?</summary><p>It shows how many years the investment would take to double if it kept growing at the same yearly rate.</p></details>
+<details class="faq-details"><summary>What is the difference between ROI and ROAS?</summary><p>In advertising, ROAS is sales divided by what the ads cost. ROI first takes off all the costs, including the product itself, and then compares the profit with the money spent.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Corporate Finance Standard ROI & Geometric CAGR Formulas</span>
+        <span><strong>Where this comes from:</strong> Standard return on investment and compound annual growth rate formulas.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -276,6 +287,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=4e02b958a6"></script>
+<script src="/app.js?v=2b6f5630a1"></script>
 </body>
 </html>

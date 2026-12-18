@@ -420,7 +420,7 @@ TOOLS = [
   <div class="rp-item"><div class="rp-item-l">Net Profit / Loss</div><div class="rp-item-v" id="roi-profit">+₹45,000</div></div>
   <div class="rp-item"><div class="rp-item-l">Absolute ROI</div><div class="rp-item-v" id="roi-pct">45.00%</div></div>
   <div class="rp-item"><div class="rp-item-l">Annualized Return</div><div class="rp-item-v" id="roi-ann">13.19% CAGR</div></div>
-  <div class="rp-item"><div class="rp-item-l">Assessment</div><div class="rp-item-v" id="roi-verd">High Return</div></div>
+  <div class="rp-item"><div class="rp-item-l">Doubles In</div><div class="rp-item-v" id="roi-verd">5.6 years</div></div>
 </div>{share_btns('ROI','roi-main','ROI & CAGR')}</div>""",
     "info": """<div class="cv-info-title">ROI vs CAGR</div>
 <div class="info-block"><h4>Why Time Matters</h4><p>A 45% total ROI in 1 year is extraordinary; over 10 years it is just 3.79% CAGR—barely matching inflation.</p></div>
@@ -497,12 +497,12 @@ TOOLS = [
   <div><div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">Liabilities (What You Owe)</div><div id="nw-l-list"></div><button type="button" onclick="addNWRow('l')" style="font-size:12px;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;padding:3px 0;font-family:var(--font-sans)">+ Add liability</button></div>
 </div>
 <button type="button" class="calc-btn" onclick="calcNetWorth()">Calculate Net Worth</button>
-<div class="result-panel on" id="nw-res"><div class="rp-main" id="nw-main">₹14,65,000</div><div class="rp-sub" id="nw-sub">Positive net worth position ✓</div>
+<div class="result-panel on" id="nw-res"><div class="rp-main" id="nw-main">₹14,65,000</div><div class="rp-sub" id="nw-sub">You own more than you owe</div>
 <div class="rp-grid">
   <div class="rp-item"><div class="rp-item-l">Total Assets</div><div class="rp-item-v" id="nw-assets">₹30,00,000</div></div>
   <div class="rp-item"><div class="rp-item-l">Total Liabilities</div><div class="rp-item-v" id="nw-liab">₹15,35,000</div></div>
   <div class="rp-item"><div class="rp-item-l">Debt-to-Asset Ratio</div><div class="rp-item-v" id="nw-ratio">51.2%</div></div>
-  <div class="rp-item"><div class="rp-item-l">Balance Sheet Health</div><div class="rp-item-v" id="nw-status">Healthy</div></div>
+  <div class="rp-item"><div class="rp-item-l">Debt Level</div><div class="rp-item-v" id="nw-status">Moderate debt</div></div>
 </div>{share_btns('Net Worth','nw-main','Personal Balance Sheet')}</div>""",
     "info": """<div class="cv-info-title">Balance Sheet Rules</div>
 <div class="info-block"><h4>Market Value, Not Cost</h4><p>List property and vehicles at conservative current resale value rather than what you originally paid.</p></div>

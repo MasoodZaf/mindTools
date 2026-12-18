@@ -60,24 +60,25 @@ Canonical Base: https://thecalchive.com
   - **Q: Does this work for freelancers?** — Use the business option for local freelance income. Foreign earnings that arrive through a bank can fall under the separate export tax in section 154A, which this calculator does not cover.
 
 ## SIP Calculator (https://thecalchive.com/sip-calculator)
-- **Definition:** A Systematic Investment Plan (SIP) invests a fixed sum at monthly intervals into a mutual fund or index ETF. Mathematically, SIP maturity value follows the future value of an annuity-due formula where each monthly contribution compounds independently.
-- **Formula:** `FV = P × [((1 + r)^n − 1) / r] × (1 + r)`
-- **Worked Example:** Worked example: Investing P = ₹10,000/month at 12% p.a. (r = 0.01/month) for 10 years (n = 120 months) invests ₹12,00,000 total and grows to ₹23,23,391 (₹11,23,391 gain).
-- **Source:** AMFI Standard Annuity-Due SIP Valuation Formula
-  - **Q: What monthly rate r is used in SIP calculations?** — Standard AMFI mutual fund calculators divide nominal annual return by 12 (r = R / 12 / 100); some platforms use effective monthly rate (1 + R)^(1/12) − 1, which yields slightly lower estimates.
-  - **Q: Are SIP returns guaranteed?** — No. Equity and hybrid mutual fund returns fluctuate with market performance; historical Nifty 50 10-to-15-year rolling returns have averaged ~11%–13% p.a.
-  - **Q: How are equity SIP gains taxed in India?** — Long-Term Capital Gains (units held >12 months) above ₹1.25 lakh per financial year are taxed at 12.5% without indexation; each SIP installment has its own 12-month holding clock.
-  - **Q: Can I pause or step up a SIP?** — Yes. Most fund houses allow penalty-free SIP pause and annual Step-Up SIPs (e.g., increasing contributions by 10% each year).
+- **Definition:** A SIP, or systematic investment plan, puts the same amount into a mutual fund every month. Each payment buys units at that day's price. Over many years the growth on your money starts to earn growth of its own, which is why a SIP's value climbs faster towards the end.
+- **Formula:** `Value = P × [((1 + r)^n − 1) ÷ r] × (1 + r)`
+- **Worked Example:** P is the monthly amount, r is the yearly return ÷ 12 ÷ 100, and n is the number of months. With ₹10,000 a month at 12% for 10 years, r is 0.01 and n is 120. You pay in ₹12,00,000 and end with about ₹23,23,391. The growth is ₹11,23,391.
+- **Source:** Standard future value of monthly payments made at the start of each month. India tax rules: Finance Act 2024, still in force for FY 2026-27.
+  - **Q: Is a SIP return guaranteed?** — No. Funds that invest in shares can fall in value, sometimes for years. The calculator only shows what would happen if the fund earned the same return every year.
+  - **Q: Why does my fund's app show a different figure?** — Apps often use the actual price of each unit on each day, or a slightly different way of turning a yearly rate into a monthly one. Over many years, small differences add up.
+  - **Q: Should I stop my SIP when the market falls?** — Many people do, but a SIP buys more units when prices are low. Stopping then means missing those cheaper units. If you can afford it, keeping the SIP going is usually better for long-term investors.
+  - **Q: What is a reasonable return to enter?** — No one knows the future. For funds that invest in shares, many people try 10% to 12% for long periods and a lower figure, such as 8%, to be careful. For debt funds, try a figure close to current deposit rates.
+  - **Q: Is SIP better than a lump sum?** — If you already have the money, investing it all at once has usually done slightly better over long periods, because it is invested for longer. A SIP suits money you earn month by month and makes timing less of a worry.
 
 ## Compound Interest Calculator (https://thecalchive.com/compound-calculator)
-- **Definition:** Compound interest is interest calculated on both the initial principal and all previously accumulated interest from prior periods, creating exponential rather than linear wealth growth.
-- **Formula:** `A = P × (1 + r / n)^(n × t)   |   APY = (1 + r / n)^n − 1`
-- **Worked Example:** Worked example: Investing 100,000 at 10% annual interest compounded monthly (n = 12) for 10 years yields A = 100,000 × (1 + 0.10/12)^120 = 270,704 (an effective yield of 10.47% APY).
-- **Source:** Standard Discrete Compound Interest & Effective Annual Rate (EAR) Formulas
-  - **Q: Why does monthly compounding beat annual compounding at the same nominal rate?** — Interest is credited 12 times a year instead of once, allowing each month's interest payout to earn interest for the rest of the year.
-  - **Q: How accurate is the Rule of 72?** — For rates between 6% and 10%, 72 ÷ rate is accurate within ~0.1 years of the exact logarithmic doubling formula ln(2) / ln(1 + r).
-  - **Q: How do Indian bank Fixed Deposits (FDs) compound?** — Most cumulative bank FDs in India compound quarterly (n = 4), even when interest rates are quoted per annum.
-  - **Q: Does inflation reduce real compound returns?** — Yes. Real annual return equals ((1 + nominal rate) / (1 + inflation rate)) − 1.
+- **Definition:** Compound interest is interest that is added to your money and then earns interest itself. With simple interest you earn the same amount every year. With compound interest the amount grows each year, because it is worked out on a bigger total.
+- **Formula:** `A = P × (1 + r ÷ n)^(n × t)`
+- **Worked Example:** P is the starting amount, r is the yearly rate as a decimal, n is how many times a year interest is added, and t is the number of years. ₹1,00,000 at 10% added monthly for 10 years becomes ₹2,70,704. Over a whole year, that is the same as 10.47% added once.
+- **Source:** Standard compound interest formula and effective yearly rate.
+  - **Q: What is the difference between APR and APY?** — APR is the yearly rate before compounding. APY, sometimes called the effective rate, is what you actually earn in a year once compounding is included. 10% added monthly is an APY of 10.47%.
+  - **Q: Does daily compounding make a big difference?** — Not much. At 10%, daily compounding gives 10.52% a year, compared with 10.47% for monthly. The rate and the number of years matter far more.
+  - **Q: Can I use this for a loan?** — It shows how a debt grows if you make no payments, which is useful for seeing what an unpaid card balance becomes. For a loan you pay back monthly, use the <a href="/emi-calculator">EMI calculator</a>.
+  - **Q: Why is my bank's figure slightly different?** — Banks round at each step, may count days differently and may take tax off the interest. Small differences like this are normal.
 
 ## Mortgage / Home Loan Calculator (https://thecalchive.com/mortgage-calculator)
 - **Definition:** A home loan, or mortgage, covers the part of the price you don't pay yourself. You pay it back in equal monthly payments over many years. Each payment covers that month's interest first, and the rest lowers what you owe. If you stop paying, the lender can take the home.
@@ -91,34 +92,34 @@ Canonical Base: https://thecalchive.com
   - **Q: Can I use this calculator in any country?** — Yes, for an ordinary loan with equal monthly payments. Choose your currency at the top. Some countries work out interest differently, so your lender's figure may be a little different.
 
 ## ROI & CAGR Calculator (https://thecalchive.com/roi-calculator)
-- **Definition:** Return on Investment (ROI) measures net gain or loss relative to initial capital cost, while Compound Annual Growth Rate (CAGR) normalizes that return across multi-year holding periods.
-- **Formula:** `ROI (%) = ((Final Value − Cost) / Cost) × 100   |   CAGR = (Final / Cost)^(1 / Years) − 1`
-- **Worked Example:** Worked example: Growing 100,000 to 145,000 over 3 years yields a net profit of 45,000, an absolute ROI of +45.00%, and an annualized CAGR of (1.45^(1/3) − 1) = 13.19% per year.
-- **Source:** Corporate Finance Standard ROI & Geometric CAGR Formulas
-  - **Q: What is a good annualized ROI?** — Broad equity indices historically return 9%–12% nominal CAGR; residential real estate averages 7%–10% including rental yield; operating business projects typically target 15%–25%+ IRR.
-  - **Q: Can ROI be negative?** — Yes. If Final Value is less than Initial Cost, ROI is negative (up to −100% for an unleveraged asset wipeout).
-  - **Q: What is the difference between ROI and ROAS in marketing?** — ROAS (Return on Ad Spend) is Gross Revenue ÷ Ad Cost, whereas ROI subtracts product cost and ad spend first: (Net Profit ÷ Total Cost) × 100.
-  - **Q: When does CAGR not work?** — CAGR applies to single lump-sum investments with positive ending values; for irregular cash flows (like monthly SIPs), use XIRR instead.
+- **Definition:** ROI, or return on investment, compares your profit with what you put in. It shows the total gain or loss as a percentage. CAGR, or compound annual growth rate, spreads that gain over the years you held the investment, so you can compare a 2-year investment fairly with a 10-year one.
+- **Formula:** `ROI = (Final value − Cost) ÷ Cost × 100   |   CAGR = (Final value ÷ Cost)^(1 ÷ Years) − 1`
+- **Worked Example:** Example: you buy for 100,000 and sell for 145,000 after 3 years. The profit is 45,000, so the ROI is 45%. The CAGR is 1.45^(1/3) − 1 = 13.19% a year.
+- **Source:** Standard return on investment and compound annual growth rate formulas.
+  - **Q: What is a good ROI?** — It depends on the risk and on how long the money was tied up. Compare the yearly return with a safe option, such as a bank deposit, at the same time. A risky investment should beat the safe one by a clear margin.
+  - **Q: Can ROI be negative?** — Yes. If you get back less than you paid, the ROI is negative. If you lose everything, it is −100%.
+  - **Q: What does 'Doubles in' mean in the results?** — It shows how many years the investment would take to double if it kept growing at the same yearly rate.
+  - **Q: What is the difference between ROI and ROAS?** — In advertising, ROAS is sales divided by what the ads cost. ROI first takes off all the costs, including the product itself, and then compares the profit with the money spent.
 
 ## Debt Payoff Planner (Avalanche vs Snowball) (https://thecalchive.com/debt-calculator)
-- **Definition:** Debt Avalanche and Debt Snowball are structured debt-elimination methods where you pay minimums on every account, direct all extra cash (plus freed-up minimums from paid-off accounts) at a single priority debt, and repeat until debt-free.
-- **Formula:** `Monthly Interest_i = Balance_i × (APR_i / 12 / 100)   |   Total Outflow = Σ Minimums + Extra`
-- **Worked Example:** Worked example: If you carry a 24% APR credit card and a 9% auto loan, directing extra monthly cash to the 24% card first (Avalanche) avoids 24% annual compounding before tackling the cheaper 9% loan.
-- **Source:** Monthly Rollover Amortization Simulation & Harvard Business Review Debt-Snowball Research
-  - **Q: Does rolling over minimum payments happen automatically in this simulator?** — Yes. As soon as a debt is paid off, its former minimum monthly payment is added to your extra payment pool for the remaining debts.
-  - **Q: What if my minimum payment is less than monthly interest?** — That causes negative amortization where the balance grows each month; increase your extra monthly payment so total payments exceed monthly interest.
-  - **Q: Should I build a starter emergency fund before aggressive debt payoff?** — Keeping 1 month of essential expenses in liquid savings prevents unexpected bills from forcing you back onto high-APR credit cards.
-  - **Q: When do Avalanche and Snowball give the exact same result?** — Whenever your smallest balance also happens to carry your highest interest rate (which is very common with credit cards).
+- **Definition:** This planner compares two common ways to pay off several debts. In both, you pay the minimum on every debt and put all extra money towards one of them. The avalanche method targets the highest interest rate first and saves the most interest. The snowball method targets the smallest balance first, so you clear a debt sooner, which many people find motivating.
+- **Formula:** `Interest each month = Balance × Yearly rate ÷ 12 ÷ 100`
+- **Worked Example:** Example: the debts below, with ₹3,000 extra a month, are cleared in 33 months by the avalanche method, with ₹51,650 of interest. Here the snowball order is the same, so the result is the same.
+- **Source:** Month-by-month simulation with interest added monthly and payments rolled over when a debt is cleared.
+  - **Q: Which method should I choose?** — If you are sure you will stick to the plan, the avalanche costs less. If you have given up on plans before, the snowball's quick wins may help you keep going. The best method is the one you will follow.
+  - **Q: Does the planner roll payments over?** — Yes. The total you pay stays the same every month. When a debt is cleared, its payment goes to the next debt.
+  - **Q: Should I move my debts to one cheaper loan?** — A lower rate can help, but compare the fees, and close or stop using the old cards. Otherwise you may end up with the new loan and new card debt.
+  - **Q: Why does it say more than 50 years?** — Your payments barely cover the interest. Raise the extra payment until the planner shows a finish date.
 
 ## Net Worth Tracker (https://thecalchive.com/networth-calculator)
-- **Definition:** Personal net worth is the single clearest scorecard of financial health, calculated by subtracting every outstanding debt or liability from the current market value of everything you own.
-- **Formula:** `Net Worth = Total Assets − Total Liabilities   |   Debt-to-Asset Ratio = Liabilities ÷ Assets`
-- **Worked Example:** Worked example: Owning 300,000 in cash, retirement funds, and home value while owing 153,500 on a mortgage and car loan yields a net worth of +146,500 and a 51.2% debt-to-asset ratio.
-- **Source:** Personal Financial Planning Balance-Sheet Accounting Standards
-  - **Q: Is it normal to have negative net worth in your twenties?** — Yes—recent graduates with education loans often start negative; steady career savings and principal payoff flip net worth positive quickly.
-  - **Q: What is a healthy debt-to-asset ratio?** — Under 35% is considered strong solvency (especially as you approach retirement); 35%–60% is typical for homeowners carrying an active mortgage.
-  - **Q: Should I include my primary residence in net worth?** — Include your home equity (market value minus mortgage) in total net worth, and also track 'Liquid Investable Net Worth' separately for retirement planning.
-  - **Q: How often should I track net worth?** — Quarterly or semi-annually filters out daily market noise while keeping long-term progress visible.
+- **Definition:** Your net worth is what you own minus what you owe. It is one number that shows where you stand. If it is growing year after year, your money is going in the right direction, even if your income doesn't change.
+- **Formula:** `Net worth = Total assets − Total debts   |   Debt share = Total debts ÷ Total assets`
+- **Worked Example:** Example: savings, investments and a home worth ₹30,00,000 in total, and loans of ₹15,35,000, give a net worth of ₹14,65,000. The debts are 51.2% of the assets.
+- **Source:** Standard personal balance sheet: assets minus debts. The ratio bands are our own rough guide.
+  - **Q: Is a negative net worth normal?** — Yes, for many people early in their careers, especially with education loans. What matters is that it improves each year.
+  - **Q: Should I include my home?** — Yes, at what it would sell for, with the home loan listed as a debt. Also look at your net worth without the home, since you can't easily spend it.
+  - **Q: Should I include my car?** — You can, at what it would sell for today. Cars lose value fast, so some people leave them out to keep the figure on the safe side.
+  - **Q: Is my data saved or sent anywhere?** — No. The calculation runs in your browser. Nothing is stored on our side.
 
 ## BMI Calculator (https://thecalchive.com/bmi-calculator)
 - **Definition:** Body Mass Index (BMI), formulated by Adolphe Quetelet and standardized by the World Health Organization (WHO), is an adult weight-for-height index expressed in kilograms per square meter (kg/m²).
@@ -223,14 +224,14 @@ Canonical Base: https://thecalchive.com
   - **Q: Can I use this for a 5-point scale?** — Yes, choose the 5-point option, which multiplies by 20. It is a simple conversion and not an official rule, so check with your university.
 
 ## Percentage Calculator (https://thecalchive.com/percent-calculator)
-- **Definition:** A percentage expresses a dimensionless ratio as parts per hundred ('per centum'). Different everyday problems require distinct denominators—especially distinguishing percentage of a total from percentage change over time.
-- **Formula:** `X% of Y = (X/100)×Y   |   % Change = ((New − Old) ÷ |Old|) × 100`
-- **Worked Example:** Worked example: Rising from 120 to 156 is a gain of +36; dividing 36 by the original value 120 gives +30.00% change.
-- **Source:** Standard Arithmetic Ratio & Relative Change Identities
-  - **Q: Why doesn't a 20% loss followed by a 20% gain get me back to 100?** — 20% off 100 drops you to 80; a 20% gain on 80 only adds 16, leaving you at 96. Recovering from a 20% drop requires a +25% gain.
-  - **Q: What is the difference between percentage change and percentage points?** — Moving an interest rate from 4% to 6% is a +2 percentage-point (200 bps) increase, but a +50% relative percentage increase.
-  - **Q: How do I calculate pre-tax price from a GST/VAT-inclusive bill?** — Divide the tax-inclusive total by (1 + tax_rate/100). For an 18% GST bill of 1,180, pre-tax price = 1,180 ÷ 1.18 = 1,000.
-  - **Q: Is X% of Y really always equal to Y% of X?** — Yes, because multiplication is commutative: (X/100)×Y = (X×Y)/100 = (Y/100)×X.
+- **Definition:** A percentage is a number out of 100. 25% means 25 out of every 100, or a quarter. Most percentage sums are easy once you know which number you are comparing with. A common mistake is to measure a change against the new number instead of the starting one.
+- **Formula:** `X% of Y = X ÷ 100 × Y   |   Change = (New − Old) ÷ Old × 100`
+- **Worked Example:** Example: a price goes from 120 to 156. It went up by 36. 36 ÷ 120 × 100 = 30, so that is a 30% rise.
+- **Source:** Basic arithmetic of ratios and percentage change.
+  - **Q: Why doesn't a 20% fall and a 20% rise bring me back to the start?** — The rise is worked out on the smaller number. 100 falls 20% to 80, and 20% of 80 is only 16, so you end at 96.
+  - **Q: How do I work out a percentage in my head?** — Find 10% by moving the decimal point one place to the left, then build from there. 10% of 340 is 34, so 5% is 17 and 15% is 51.
+  - **Q: Is X% of Y always the same as Y% of X?** — Yes. Both equal X × Y ÷ 100, so you can swap them when one is easier.
+  - **Q: What if the old number is 0?** — A change from 0 can't be shown as a percentage, because you would be dividing by 0. The calculator asks for another number.
 
 ## Number to Words Converter (https://thecalchive.com/num2words-calculator)
 - **Definition:** Number-to-words conversion maps positional digits into English cardinal words using either 3-2-2 Indian grouping (Thousand, Lakh, Crore) or 3-3-3 International grouping (Thousand, Million, Billion).
@@ -303,34 +304,33 @@ Canonical Base: https://thecalchive.com
   - **Q: Why is 1 average month equal to 30.4375 days?** — 365.25 average Gregorian days per year divided by 12 months equals 30.4375 days/month.
 
 ## Tip & Bill Splitter Calculator (https://thecalchive.com/tip-calculator)
-- **Definition:** A tip and bill-splitting calculator multiplies your check subtotal by the chosen gratuity percentage and divides both the tip and grand total evenly across your group.
-- **Formula:** `Tip = Bill × (Tip% ÷ 100)   |   Per Person = (Bill + Tip) ÷ Party Size`
-- **Worked Example:** Worked example: On an $85.00 dinner with an 18% tip ($15.30), the $100.30 grand total split between 2 diners is $50.15 each.
-- **Source:** Hospitality Gratuity & Even-Split Arithmetic
-  - **Q: How do I calculate a 15% or 20% tip in my head?** — Move the decimal one place left for 10% ($85 → $8.50): double it for 20% ($17.00), or add half of 10% ($4.25) for 15% ($12.75).
-  - **Q: Should I tip on sales tax?** — Standard etiquette calculates tip on the pre-tax subtotal before VAT, GST, or state sales tax.
-  - **Q: What if a restaurant already adds a Service Charge?** — An itemized Service Charge goes to staff/house; additional cash tipping on top is completely optional.
-  - **Q: Can I switch the currency symbol from $ to ₹, €, or £?** — Yes—use the currency selector in the top navigation bar.
+- **Definition:** A tip is extra money given for good service, usually a percentage of the bill. This calculator works out the tip, adds it to the bill and divides the total equally between everyone at the table.
+- **Formula:** `Tip = Bill × Tip% ÷ 100   |   Each person = (Bill + Tip) ÷ People`
+- **Worked Example:** Example: on a bill of 85 with an 18% tip, the tip is 15.30 and the total is 100.30. Split between 2 people, each pays 50.15.
+- **Source:** Basic percentage arithmetic. India service charge: Central Consumer Protection Authority guidelines of 4 July 2022.
+  - **Q: Should I tip on the price before or after tax?** — Usually before tax. On a large bill the difference is small, so either is acceptable.
+  - **Q: What if the service was bad?** — In most countries a tip is a thank-you, so you can leave less or none. In the US, staff often depend on tips, so many people still leave something and speak to the manager.
+  - **Q: Can I change the currency?** — Yes. Use the currency list at the top of the page.
+  - **Q: Does it round the amounts?** — It shows two decimal places. Round each share up if you are paying in cash.
 
 ## Discount & Sale Price Calculator (https://thecalchive.com/discount-calculator)
-- **Definition:** A markdown or retail discount subtracts a percentage of the original list price, leaving you paying (100% − Discount%) of the sticker price.
-- **Formula:** `Savings = Price × (Discount% ÷ 100)   |   Final Price = Price − Savings`
-- **Worked Example:** Worked example: 20% off 2,500 saves 500 and reduces the final price to 2,000.
-- **Source:** Retail Markdown & Multiplicative Discount Arithmetic
-  - **Q: Why is '50% off + extra 20% off' equal to 60% off instead of 70%?** — The extra 20% applies to the already-reduced 50% balance (20% of 50% = 10%), giving 50% + 10% = 60% total off.
-  - **Q: Does sales tax apply before or after a store discount?** — For regular store markdowns, sales tax / GST is charged on the discounted transaction price.
-  - **Q: Why does 'Buy 1 Get 1 Free' save less if the two items have different prices?** — Retailers always make the cheaper item free, so buying a $100 jacket and $40 shirt for $100 is only 28.6% off ($40 saved on $140 value).
-  - **Q: How do I find the original price from a sale price?** — Divide the sale price by (1 − Discount%/100). For example, $75 after 25% off was originally $75 ÷ 0.75 = $100.
+- **Definition:** A discount takes a percentage off the original price. With 20% off, you pay the other 80%. When a shop takes a second discount off an already reduced price, the two don't simply add up, so offers can be worth less than they sound.
+- **Formula:** `Saving = Price × Discount% ÷ 100   |   Sale price = Price − Saving`
+- **Worked Example:** Example: 20% off 2,500 saves 500, so you pay 2,000.
+- **Source:** Basic percentage arithmetic.
+  - **Q: Why isn't 50% off plus 20% off the same as 70% off?** — The extra 20% comes off the price that is already halved. 20% of the remaining 50% is 10%, so the total is 60%.
+  - **Q: Is it better to get the discount before or after tax?** — If both are percentages, the final price is the same either way, because multiplying in a different order gives the same answer.
+  - **Q: How do I compare a discount with cashback?** — Cashback usually comes later and may have conditions or a limit. A 10% discount is worth a little more than 10% cashback, because you keep the money now.
 
 ## Currency Converter (30 World Currencies) (https://thecalchive.com/currency-calculator)
-- **Definition:** Foreign exchange (FX) cross-conversion translates a value from Currency A to Currency B via USD-normalized reference mid-market rates—the midpoint between wholesale institutional buy and sell quotes.
-- **Formula:** `Cross Rate (A → B) = (USD → B) ÷ (USD → A)   |   Converted = Amount × Cross Rate`
-- **Worked Example:** Worked example: With 1 USD = 0.9336 EUR and 1 USD = 92.30 INR, 1 EUR = 92.30 ÷ 0.9336 = 98.86 INR.
-- **Source:** European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates
-  - **Q: Why do airport exchange booths give less than mid-market calculators?** — Retail exchange desks earn revenue via a bid-ask spread (often 5%–12% at airports vs 0%–2% on zero-forex travel cards).
-  - **Q: Which currencies have fixed pegs to the US Dollar?** — The UAE Dirham (3.6725), Saudi Riyal (3.75), Qatari Riyal (3.64), Omani Rial (0.385), and Hong Kong Dollar (7.75–7.85 band) maintain official USD pegs.
-  - **Q: What is Dynamic Currency Conversion (DCC) on card machines?** — DCC offers to bill your card in your home currency at a steep 3%–7% markup; declining DCC and paying in local currency is almost always cheaper.
-  - **Q: Are these live rates?** — No. They are from 17 December 2026, mostly the European Central Bank's daily reference rates, and stay the same until we update them. Use them for rough planning, and check with your bank before you exchange money.
+- **Definition:** A currency converter turns an amount in one currency into another using an exchange rate. The rates here are reference rates, close to the middle of what banks buy and sell at. When you actually change money, the bank or exchange shop adds its own margin, so you get a little less.
+- **Formula:** `Amount in B = Amount in A × (rate of B ÷ rate of A), with both rates against the US dollar`
+- **Worked Example:** Example: with 1 US dollar = 0.93362 euros and 1 US dollar = 92.301 rupees, 1 euro = 92.301 ÷ 0.93362 = 98.86 rupees.
+- **Source:** European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates.
+  - **Q: Are these live rates?** — No. They are dated reference rates and we update them by hand. Use them for planning, and check the rate with your bank or exchange service before you change money.
+  - **Q: Why do the Gulf currencies hardly move against the dollar?** — Their central banks keep them fixed to the US dollar. They still move against other currencies, such as the rupee, when the dollar moves.
+  - **Q: What is the 'mid-market' rate?** — It is the halfway point between the price at which banks buy a currency and the price at which they sell it. You rarely get exactly this rate yourself.
+  - **Q: Why does the app show the same rates when I'm offline?** — The rates are part of the app, so it works without internet. They are only as fresh as the date shown.
 
 ## All-in-One Unit Converter (https://thecalchive.com/unit-calculator)
 - **Definition:** Unit conversion translates physical quantities between the International System of Units (SI / Metric) and Imperial / US Customary systems using exact NIST-defined conversion constants.
