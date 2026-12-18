@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Pregnancy Due Date Calculator — Week & Trimester | CalcHive</title>
-<meta name="description" content="Calculate estimated delivery date (EDD), current gestational week, trimester timeline, and key prenatal scan milestones from LMP or conception date.">
+<meta name="description" content="Find your estimated due date from your last period or conception date, how many weeks pregnant you are, your trimester and when common scans and tests are due.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/pregnancy-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Pregnancy Due Date Calculator — Week & Trimester | CalcHive">
-<meta property="og:description" content="Calculate estimated delivery date (EDD), current gestational week, trimester timeline, and key prenatal scan milestones from LMP or conception date.">
+<meta property="og:description" content="Find your estimated due date from your last period or conception date, how many weeks pregnant you are, your trimester and when common scans and tests are due.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/pregnancy-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pregnancy Due Date Calculator — Week & Trimester | CalcHive">
-<meta name="twitter:description" content="Calculate estimated delivery date (EDD), current gestational week, trimester timeline, and key prenatal scan milestones from LMP or conception date.">
+<meta name="twitter:description" content="Find your estimated due date from your last period or conception date, how many weeks pregnant you are, your trimester and when common scans and tests are due.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/pregnancy-calculator#app",
       "name": "Pregnancy Due Date Calculator",
       "url": "https://thecalchive.com/pregnancy-calculator",
-      "description": "Calculate estimated delivery date (EDD), current gestational week, trimester timeline, and key prenatal scan milestones from LMP or conception date.",
+      "description": "Find your estimated due date from your last period or conception date, how many weeks pregnant you are, your trimester and when common scans and tests are due.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why am I already '4 weeks pregnant' when I miss my period?",
+          "name": "Why am I 4 weeks pregnant when I only conceived 2 weeks ago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Obstetricians date pregnancy from LMP (roughly 2 weeks before ovulation) because LMP is usually known more reliably than exact ovulation day."
+            "text": "Pregnancy is counted from the first day of your last period, about two weeks before conception. Everyone uses this method, so dates are easy to compare."
           }
         },
         {
           "@type": "Question",
-          "name": "What if my menstrual cycle is longer or shorter than 28 days?",
+          "name": "How likely is it that my baby comes on the due date?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each day your cycle exceeds 28 days pushes ovulation—and likely your due date—roughly one day later; a first-trimester crown-rump length ultrasound confirms exact dating."
+            "text": "Not very: about 1 in 25. Most babies are born between 37 and 42 weeks."
           }
         },
         {
           "@type": "Question",
-          "name": "What gestational age is considered full term?",
+          "name": "My scan gives a different date. Which is right?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ACOG defines Early Term as 37w0d–38w6d, Full Term as 39w0d–40w6d, and Late Term as 41w0d–41w6d."
+            "text": "Usually the scan, especially an early one. Doctors normally change the due date if the early scan differs by more than about a week."
           }
         },
         {
           "@type": "Question",
-          "name": "How is IVF due date calculated?",
+          "name": "Does the calculator keep my dates?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Day-5 blastocyst transfer adds 261 days to the transfer date; Day-3 embryo transfer adds 263 days."
+            "text": "No. It works on your device and nothing is sent anywhere."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Pregnancy Due Date Calculator</h1>
-        <p class="cv-desc">Estimate your baby's due date, current pregnancy week, trimester, and upcoming clinical milestones.</p>
+        <p class="cv-desc">Enter the first day of your last period, or the conception date, to see your due date and how far along you are.</p>
         <div class="field-group"><div class="field-label">Calculation Method</div><div class="toggle-group"><button type="button" class="tg-btn on" id="preg-lmp" onclick="setPregMode('lmp')">Last Period (LMP)</button><button type="button" class="tg-btn" id="preg-con" onclick="setPregMode('con')">Conception Date</button></div></div>
 <div class="field-group"><label class="field-label" id="preg-lbl" for="preg-date">First day of last period (LMP)</label><input type="date" id="preg-date"></div>
 <button type="button" class="calc-btn" onclick="calcPreg()">Calculate Due Date</button>
@@ -175,9 +175,9 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Obstetric Dating</div>
-<div class="info-block"><h4>Naegele's Rule</h4><p>Standard obstetric dating counts 280 days (40 weeks) from the first day of your Last Menstrual Period, or 266 days from ovulation/conception.</p></div>
-<div class="info-block"><h4>Clinical Disclaimer</h4><p>Only ~4%–5% of births occur on the exact EDD; first-trimester ultrasound is the clinical gold standard.</p></div>
+          <div class="cv-info-title">About Due Dates</div>
+<div class="info-block"><h4>An Estimate</h4><p>Only about 1 in 25 babies arrives on the due date. Most come within two weeks either side.</p></div>
+<div class="info-block"><h4>Your Scan Comes First</h4><p>If an early scan gives a different date, your doctor or midwife will usually go by the scan.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
@@ -191,7 +191,7 @@
       </a>
 <a class="related-link" href="/water-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Determine daily fluid targets in liters and glasses adjusted for bod</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Get a rough daily water target from your weight, with extra for exer</span></span>
       </a></div>
         </div>
       </aside>
@@ -201,36 +201,48 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>An Estimated Due Date (EDD) projects full-term delivery at 40 weeks (280 days) of gestational age measured from the first day of the last menstrual period (LMP), assuming a regular 28-day ovulatory cycle.</p>
+      <p>The due date is when your baby is expected, 40 weeks after the first day of your last period. Pregnancy is counted from that day, about two weeks before you conceived, because most people know when their period started but not exactly when they ovulated. That is why you are already called 4 weeks pregnant around the time you miss a period.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>EDD (from LMP) = LMP + 280 days   |   EDD (from Conception) = Conception + 266 days</code>
-        <div class="formula-example">Worked example: If the first day of your last period was March 1, adding 280 days (40 weeks) places the Estimated Due Date on December 6.</div>
+        <code>Due date = First day of last period + 280 days   |   or Conception date + 266 days</code>
+        <div class="formula-example">Example: if your last period started on 1 March 2026, add 280 days. The due date is 6 December 2026.</div>
       </div>
 
-      <h2>Pregnancy Trimesters & Key Prenatal Milestones</h2>
+      <h2>The three trimesters</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Trimester</th><th>Gestational Weeks</th><th>Key Developmental & Screening Milestones</th></tr></thead>
+          <thead><tr><th>Trimester</th><th>Weeks</th><th>What usually happens</th></tr></thead>
           <tbody>
-            <tr><td>First Trimester</td><td>Weeks 1 – 12</td><td>Implantation, cardiac activity (~Wk 6), dating & NT ultrasound (Wk 11–13)</td></tr>
-<tr><td>Second Trimester</td><td>Weeks 13 – 27</td><td>Detailed anatomy scan (Wk 18–22), fetal movement, glucose screening (Wk 24–28)</td></tr>
-<tr><td>Third Trimester</td><td>Weeks 28 – 40+</td><td>Rapid fetal weight gain, lung maturation, early term at Wk 37, full term Wk 39–40</td></tr>
+            <tr><td>First</td><td>1 to 12</td><td>Pregnancy test turns positive; first scan to check the dates</td></tr>
+<tr><td>Second</td><td>13 to 27</td><td>Detailed scan of the baby around 18 to 22 weeks; you start to feel movements</td></tr>
+<tr><td>Third</td><td>28 to birth</td><td>Regular check-ups; the baby gains most of its weight</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose whether you know the first day of your last period or the conception date.</li><li>Pick the date.</li><li>Press Calculate. You see the due date, how many weeks pregnant you are today, your trimester, the days left and the coming milestones.</li></ol>
+      <h2>A timeline, worked out</h2>
+      <p>For a last period that started on 1 March 2026:</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Week</th><th>Date</th><th>What usually happens</th></tr></thead><tbody><tr><td>4</td><td>29 March 2026</td><td>Period is missed; a home test may turn positive</td></tr><tr><td>6</td><td>12 April 2026</td><td>A heartbeat may show on an early scan</td></tr><tr><td>11 to 14</td><td>17 May 2026 to 7 June 2026</td><td>Dating scan, and screening tests if you choose them</td></tr><tr><td>18 to 22</td><td>5 July 2026 to 2 August 2026</td><td>Detailed scan of the baby</td></tr><tr><td>24 to 28</td><td>16 August 2026 to 13 September 2026</td><td>Blood sugar test for diabetes in pregnancy, in many countries</td></tr><tr><td>37</td><td>15 November 2026</td><td>Early term: the baby is no longer premature</td></tr><tr><td>40</td><td>6 December 2026</td><td>Due date</td></tr></tbody></table></div><p>Exact weeks for scans and tests differ between countries and hospitals. Follow your own care plan.</p>
+      <h2>If your cycle isn't 28 days</h2>
+      <p>The calculator assumes a 28-day cycle, with ovulation around day 14. If your cycles are longer, you probably ovulated later, so your due date may be later too: add roughly one day for each day your cycle is longer than 28. An early scan, ideally before 14 weeks, gives the most reliable date.</p>
+      <h2>Full term and late</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Name</th><th>Weeks</th></tr></thead><tbody><tr><td>Early term</td><td>37 weeks to 38 weeks and 6 days</td></tr><tr><td>Full term</td><td>39 weeks to 40 weeks and 6 days</td></tr><tr><td>Late term</td><td>41 weeks to 41 weeks and 6 days</td></tr><tr><td>Post-term</td><td>42 weeks onwards</td></tr></tbody></table></div><p>These are the American College of Obstetricians and Gynecologists' names. Your doctor or midwife will talk to you about what happens if you go past your due date.</p>
+      <h2>After IVF</h2>
+      <p>With IVF, the date is known exactly. Add 266 days to the egg collection date. After a transfer, add 261 days to a day-5 embryo transfer date or 263 days to a day-3 transfer. To use this calculator, choose "Conception date" and enter the egg collection date.</p>
+      <h2>A note on health</h2>
+      <p>This calculator gives estimates only. Your doctor or midwife will confirm your dates. If you have bleeding, severe pain or are worried about anything, contact them straight away.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why am I already '4 weeks pregnant' when I miss my period?</summary><p>Obstetricians date pregnancy from LMP (roughly 2 weeks before ovulation) because LMP is usually known more reliably than exact ovulation day.</p></details>
-<details class="faq-details"><summary>What if my menstrual cycle is longer or shorter than 28 days?</summary><p>Each day your cycle exceeds 28 days pushes ovulation—and likely your due date—roughly one day later; a first-trimester crown-rump length ultrasound confirms exact dating.</p></details>
-<details class="faq-details"><summary>What gestational age is considered full term?</summary><p>ACOG defines Early Term as 37w0d–38w6d, Full Term as 39w0d–40w6d, and Late Term as 41w0d–41w6d.</p></details>
-<details class="faq-details"><summary>How is IVF due date calculated?</summary><p>Day-5 blastocyst transfer adds 261 days to the transfer date; Day-3 embryo transfer adds 263 days.</p></details>
+        <details class="faq-details" open><summary>Why am I 4 weeks pregnant when I only conceived 2 weeks ago?</summary><p>Pregnancy is counted from the first day of your last period, about two weeks before conception. Everyone uses this method, so dates are easy to compare.</p></details>
+<details class="faq-details"><summary>How likely is it that my baby comes on the due date?</summary><p>Not very: about 1 in 25. Most babies are born between 37 and 42 weeks.</p></details>
+<details class="faq-details"><summary>My scan gives a different date. Which is right?</summary><p>Usually the scan, especially an early one. Doctors normally change the due date if the early scan differs by more than about a week.</p></details>
+<details class="faq-details"><summary>Does the calculator keep my dates?</summary><p>No. It works on your device and nothing is sent anywhere.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> ACOG Committee Opinion on Methods for Estimating the Due Date (Naegele's Rule)</span>
+        <span><strong>Where this comes from:</strong> Naegele's rule (280 days from the last period); American College of Obstetricians and Gynecologists, Committee Opinions 700 (Methods for Estimating the Due Date) and 579 (Definition of Term Pregnancy).</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -276,6 +288,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>

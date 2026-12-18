@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Running Pace Calculator — Min/km & Race Splits | CalcHive</title>
-<meta name="description" content="Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).">
+<meta name="description" content="Work out your running pace per km and per mile, your speed in km/h and finish times for 5K, 10K, half marathon and marathon.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/pace-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Running Pace Calculator — Min/km & Race Splits | CalcHive">
-<meta property="og:description" content="Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).">
+<meta property="og:description" content="Work out your running pace per km and per mile, your speed in km/h and finish times for 5K, 10K, half marathon and marathon.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/pace-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Running Pace Calculator — Min/km & Race Splits | CalcHive">
-<meta name="twitter:description" content="Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).">
+<meta name="twitter:description" content="Work out your running pace per km and per mile, your speed in km/h and finish times for 5K, 10K, half marathon and marathon.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/pace-calculator#app",
       "name": "Running Pace Calculator",
       "url": "https://thecalchive.com/pace-calculator",
-      "description": "Calculate running pace in min/km and min/mile, speed in km/h, and finish times for 5K, 10K, Half Marathon (21.1 km), and Full Marathon (42.2 km).",
+      "description": "Work out your running pace per km and per mile, your speed in km/h and finish times for 5K, 10K, half marathon and marathon.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What pace breaks a 4-hour marathon?",
+          "name": "What pace do I need for a 4-hour marathon?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You need an average pace of 5:41 per kilometer (9:09 per mile) across all 42.195 kilometers."
+            "text": "5:41 per km, or 9:09 per mile, held for the whole 42.195 km."
           }
         },
         {
           "@type": "Question",
-          "name": "What pace breaks a 2-hour half marathon?",
+          "name": "What pace do I need for a 2-hour half marathon?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An even pace of 5:41 per kilometer (9:09 per mile) finishes 21.0975 km in 1:59:55."
+            "text": "5:41 per km, or 9:09 per mile."
           }
         },
         {
           "@type": "Question",
-          "name": "Why did this calculator use 42.195 km instead of 42.2 km?",
+          "name": "Why does the calculator use 42.195 km, not 42.2?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "World Athletics defines the official marathon as exactly 42.195 km (26 miles, 385 yards); rounding to 42.2 km skews finish times by several seconds."
+            "text": "42.195 km is the official marathon distance set by World Athletics. Using 42.2 adds a couple of seconds at most, but it is better to be exact."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I extrapolate my 5K pace directly to a marathon?",
+          "name": "How do I convert km/h to pace?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No—aerobic fatigue slows sustainable pace by ~4.5%–6% each time race distance doubles (Riegel's endurance formula: T2 = T1 × (D2/D1)^1.06)."
+            "text": "Divide 60 by the speed. 12 km/h is 60 ÷ 12 = 5 minutes per km."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Running Pace Calculator</h1>
-        <p class="cv-desc">Convert between race finish time, min/km pace, min/mile pace, and km/h speed.</p>
+        <p class="cv-desc">Turn a finish time into pace and speed, or a target pace into a finish time.</p>
         <div class="field-group"><label class="field-label" for="pace-dist">Race Distance</label><select id="pace-dist" onchange="document.getElementById('pace-cust-f').style.display=this.value==='custom'?'':'none';calcPace()"><option value="5">5K (5.0 km)</option><option value="10" selected>10K (10.0 km)</option><option value="21.0975">Half Marathon (21.1 km)</option><option value="42.195">Full Marathon (42.2 km)</option><option value="custom">Custom Distance (km)</option></select></div>
 <div class="field-group" id="pace-cust-f" style="display:none"><label class="field-label" for="pace-cust">Custom Distance <span>km</span></label><input type="number" id="pace-cust" value="15" min="0.1" step="0.1"></div>
 <div class="field-group"><div class="field-label">Input Mode</div><div class="toggle-group"><button type="button" class="tg-btn on" id="pace-mt" onclick="setPaceMode('time')">From Finish Time</button><button type="button" class="tg-btn" id="pace-mp" onclick="setPaceMode('pace')">From Target Pace</button></div></div>
@@ -176,22 +176,22 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Exact Race Distances</div>
-<div class="info-block"><ul><li>5K: 5.000 km (3.107 mi)</li><li>10K: 10.000 km (6.214 mi)</li><li>Half Marathon: 21.0975 km (13.109 mi)</li><li>Marathon: 42.195 km (26.219 mi)</li></ul></div>
+          <div class="cv-info-title">Race Distances</div>
+<div class="info-block"><p>5K: 5 km (3.1 miles). 10K: 10 km (6.2 miles). Half marathon: 21.0975 km (13.1 miles). Marathon: 42.195 km (26.2 miles).</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/calorie-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate daily maintenance calories (TDEE), resting BMR, and safe de</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate the calories you burn each day, and a sensible target to lo</span></span>
       </a>
 <a class="related-link" href="/bmi-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute Body Mass Index in Metric or Imperial units with WHO categor</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter your weight and height to see your BMI, its category and a hea</span></span>
       </a>
 <a class="related-link" href="/water-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Determine daily fluid targets in liters and glasses adjusted for bod</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Get a rough daily water target from your weight, with extra for exer</span></span>
       </a></div>
         </div>
       </aside>
@@ -201,37 +201,49 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Running pace is the time required to cover one unit of distance (minutes per kilometer or minutes per mile), equal to total elapsed seconds divided by race distance.</p>
+      <p>Pace is how long it takes you to run one kilometre or one mile. Runners use it more than speed because it is easy to check on a watch and to plan a race with. This calculator converts between finish time, pace per kilometre, pace per mile and speed.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Pace (sec/km) = Total Seconds ÷ Distance_km   |   Pace (/mi) = Pace (/km) × 1.609344</code>
-        <div class="formula-example">Worked example: Finishing a 10K in 50:00 (3,000 seconds) averages 300 sec/km = 5:00 min/km (8:03 min/mile) at 12.0 km/h.</div>
+        <code>Pace per km = Total time ÷ Distance in km   |   Pace per mile = Pace per km × 1.609</code>
+        <div class="formula-example">Example: 10 km in 50 minutes is 3,000 seconds ÷ 10 = 300 seconds a kilometre, which is 5:00 per km, 8:03 per mile and 12 km/h.</div>
       </div>
 
-      <h2>Common Race Finish Times by Even Split Pace</h2>
+      <h2>Finish times at an even pace</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Pace (min/km)</th><th>Pace (min/mi)</th><th>5K Finish</th><th>10K Finish</th><th>Half Marathon</th><th>Full Marathon</th></tr></thead>
+          <thead><tr><th>Pace per km</th><th>Pace per mile</th><th>5K</th><th>10K</th><th>Half marathon</th><th>Marathon</th></tr></thead>
           <tbody>
-            <tr><td>4:15 /km</td><td>6:50 /mi</td><td>21:15</td><td>42:30</td><td>1:29:40</td><td>2:59:20</td></tr>
-<tr><td>5:00 /km</td><td>8:03 /mi</td><td>25:00</td><td>50:00</td><td>1:45:29</td><td>3:30:59</td></tr>
-<tr><td>5:41 /km</td><td>9:09 /mi</td><td>28:25</td><td>56:50</td><td>1:59:55</td><td>3:59:50</td></tr>
-<tr><td>6:30 /km</td><td>10:28 /mi</td><td>32:30</td><td>1:05:00</td><td>2:17:08</td><td>4:34:16</td></tr>
+            <tr><td>4:15</td><td>6:50</td><td>21:15</td><td>42:30</td><td>1:29:40</td><td>2:59:20</td></tr>
+<tr><td>5:00</td><td>8:03</td><td>25:00</td><td>50:00</td><td>1:45:29</td><td>3:30:59</td></tr>
+<tr><td>5:41</td><td>9:09</td><td>28:25</td><td>56:50</td><td>1:59:54</td><td>3:59:48</td></tr>
+<tr><td>6:00</td><td>9:39</td><td>30:00</td><td>1:00:00</td><td>2:06:35</td><td>4:13:10</td></tr>
+<tr><td>6:30</td><td>10:28</td><td>32:30</td><td>1:05:00</td><td>2:17:08</td><td>4:34:16</td></tr>
+<tr><td>7:00</td><td>11:16</td><td>35:00</td><td>1:10:00</td><td>2:27:41</td><td>4:55:22</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose the race distance, or Custom to enter any distance in km.</li><li>Choose whether you know the finish time or the pace.</li><li>Enter the time or pace and press Calculate. You get pace per km, pace per mile, speed and finish time.</li></ol>
+      <h2>Pace for common goals</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Goal</th><th>Pace per km</th><th>Pace per mile</th></tr></thead><tbody><tr><td>5K in 25 minutes</td><td>5:00</td><td>8:03</td></tr><tr><td>5K in 30 minutes</td><td>6:00</td><td>9:39</td></tr><tr><td>10K in 1 hour</td><td>6:00</td><td>9:39</td></tr><tr><td>Half marathon in 2 hours</td><td>5:41</td><td>9:09</td></tr><tr><td>Marathon in 4 hours</td><td>5:41</td><td>9:09</td></tr><tr><td>Marathon in 5 hours</td><td>7:07</td><td>11:27</td></tr></tbody></table></div><p>Aim to run a few seconds per km faster than this, since you lose time at water stations, in crowds and on turns. GPS watches also often measure a little more than the real course.</p>
+      <h2>Predicting a longer race</h2>
+      <p>You can't keep your 5K pace for a marathon. A common estimate is Riegel's formula: time for the new race = time for the known race × (new distance ÷ known distance)<sup>1.06</sup>. It means you slow by about 4% each time the distance doubles.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Known 5K</th><th>Predicted 10K</th><th>Predicted half</th><th>Predicted marathon</th></tr></thead><tbody><tr><td>25:00</td><td>52:07</td><td>1:55:00</td><td>3:59:47</td></tr><tr><td>30:00</td><td>1:02:33</td><td>2:18:00</td><td>4:47:44</td></tr><tr><td>35:00</td><td>1:12:58</td><td>2:41:00</td><td>5:35:41</td></tr></tbody></table></div><p>These predictions assume you have trained for the longer distance. For the marathon especially, many runners finish slower than predicted.</p>
+      <h2>Even pace wins</h2>
+      <p>Starting too fast is the most common mistake. Running the first half at or a little slower than your target pace, then speeding up if you feel good, usually gives a better time and a much nicer race.</p>
+      <h2>A note on health</h2>
+      <p>Build up distance gradually. If you are new to running or have a heart or other health condition, check with a doctor before starting hard training.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>What pace breaks a 4-hour marathon?</summary><p>You need an average pace of 5:41 per kilometer (9:09 per mile) across all 42.195 kilometers.</p></details>
-<details class="faq-details"><summary>What pace breaks a 2-hour half marathon?</summary><p>An even pace of 5:41 per kilometer (9:09 per mile) finishes 21.0975 km in 1:59:55.</p></details>
-<details class="faq-details"><summary>Why did this calculator use 42.195 km instead of 42.2 km?</summary><p>World Athletics defines the official marathon as exactly 42.195 km (26 miles, 385 yards); rounding to 42.2 km skews finish times by several seconds.</p></details>
-<details class="faq-details"><summary>Can I extrapolate my 5K pace directly to a marathon?</summary><p>No—aerobic fatigue slows sustainable pace by ~4.5%–6% each time race distance doubles (Riegel's endurance formula: T2 = T1 × (D2/D1)^1.06).</p></details>
+        <details class="faq-details" open><summary>What pace do I need for a 4-hour marathon?</summary><p>5:41 per km, or 9:09 per mile, held for the whole 42.195 km.</p></details>
+<details class="faq-details"><summary>What pace do I need for a 2-hour half marathon?</summary><p>5:41 per km, or 9:09 per mile.</p></details>
+<details class="faq-details"><summary>Why does the calculator use 42.195 km, not 42.2?</summary><p>42.195 km is the official marathon distance set by World Athletics. Using 42.2 adds a couple of seconds at most, but it is better to be exact.</p></details>
+<details class="faq-details"><summary>How do I convert km/h to pace?</summary><p>Divide 60 by the speed. 12 km/h is 60 ÷ 12 = 5 minutes per km.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> World Athletics Official Road Race Distance Standards</span>
+        <span><strong>Where this comes from:</strong> World Athletics road race distances; Riegel PS, American Scientist (1981) for race time predictions.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -277,6 +289,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>

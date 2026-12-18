@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Sleep Calculator — Bedtime & Wake-Up Times | CalcHive</title>
-<meta name="description" content="Find the best bedtime or wake-up time aligned to 90-minute NREM/REM sleep cycles and sleep-onset latency so you wake up alert.">
+<meta name="description" content="Find a bedtime or wake-up time that fits whole sleep cycles of about 90 minutes, so you are more likely to wake from light sleep.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/sleep-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Sleep Calculator — Bedtime & Wake-Up Times | CalcHive">
-<meta property="og:description" content="Find the best bedtime or wake-up time aligned to 90-minute NREM/REM sleep cycles and sleep-onset latency so you wake up alert.">
+<meta property="og:description" content="Find a bedtime or wake-up time that fits whole sleep cycles of about 90 minutes, so you are more likely to wake from light sleep.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/sleep-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sleep Calculator — Bedtime & Wake-Up Times | CalcHive">
-<meta name="twitter:description" content="Find the best bedtime or wake-up time aligned to 90-minute NREM/REM sleep cycles and sleep-onset latency so you wake up alert.">
+<meta name="twitter:description" content="Find a bedtime or wake-up time that fits whole sleep cycles of about 90 minutes, so you are more likely to wake from light sleep.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/sleep-calculator#app",
       "name": "Sleep Cycle Calculator",
       "url": "https://thecalchive.com/sleep-calculator",
-      "description": "Find the best bedtime or wake-up time aligned to 90-minute NREM/REM sleep cycles and sleep-onset latency so you wake up alert.",
+      "description": "Find a bedtime or wake-up time that fits whole sleep cycles of about 90 minutes, so you are more likely to wake from light sleep.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Are all sleep cycles exactly 90 minutes?",
+          "name": "Is every sleep cycle exactly 90 minutes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "90 minutes is the population average; individual cycles naturally range between 80 and 110 minutes across the night."
+            "text": "No. 90 minutes is an average. Cycles vary between people and through the night."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do I feel groggy after sleeping 8 hours?",
+          "name": "Why do I feel tired after 8 hours?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If 8 hours interrupts the middle of a deep N3 slow-wave phase, you experience 'sleep inertia'—often avoided at 7.5 or 9 hours."
+            "text": "You may have woken from deep sleep, or the quality of your sleep may be poor. If it happens often, try going to bed 15 to 30 minutes earlier or later."
           }
         },
         {
           "@type": "Question",
-          "name": "How much sleep do adults officially need?",
+          "name": "Does pressing snooze help?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The American Academy of Sleep Medicine and National Sleep Foundation recommend 7 to 9 hours per night for adults aged 18–64."
+            "text": "Usually not. Short bits of broken sleep rarely feel restful. It is better to set the alarm for the time you will really get up."
           }
         },
         {
           "@type": "Question",
-          "name": "Does snoozing help recovery?",
+          "name": "Are naps a good idea?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fragmented 9-minute snooze intervals prevent restorative REM/N3 re-entry and typically prolong grogginess."
+            "text": "A short nap of 20 minutes or so can help without leaving you groggy. Long naps late in the day can make it harder to sleep at night."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Sleep Cycle Calculator</h1>
-        <p class="cv-desc">Time your alarm between 90-minute sleep cycles to reduce morning sleep inertia.</p>
+        <p class="cv-desc">Choose when you need to wake up, or start now, to see times that fit whole sleep cycles.</p>
         <div class="field-group"><div class="field-label">Planning Mode</div><div class="toggle-group"><button type="button" class="tg-btn on" id="slp-wake" onclick="setSleepMode('wake')">I need to wake up at…</button><button type="button" class="tg-btn" id="slp-bed" onclick="setSleepMode('bed')">I'm going to sleep now</button></div></div>
 <div class="field-group" id="slp-time-field"><label class="field-label" id="slp-time-lbl" for="slp-time">Target Wake-Up Time</label><input type="time" id="slp-time" value="06:30"></div>
 <div class="field-group"><label class="field-label" for="slp-fall">Average Time to Fall Asleep</label><select id="slp-fall"><option value="7">7 minutes (fast sleeper)</option><option value="14" selected>14 minutes (healthy adult average)</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div>
@@ -165,19 +165,19 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Sleep Architecture</div>
-<div class="info-block"><h4>90-Minute Ultradian Rhythm</h4><p>Healthy sleep progresses through Light N1/N2, Deep Slow-Wave N3, and REM dreaming in ~90-minute waves.</p></div>
-<div class="info-block"><h4>Sleep Latency</h4><p>Healthy adults take ~10–20 minutes (14 min mean) to transition from lights-out to Stage N1 sleep.</p></div>
+          <div class="cv-info-title">Sleep in Cycles</div>
+<div class="info-block"><h4>About 90 Minutes Each</h4><p>Through the night you pass from light sleep to deep sleep to dreaming sleep and back, roughly every 90 minutes.</p></div>
+<div class="info-block"><h4>Allow Time to Fall Asleep</h4><p>Most people take 10 to 20 minutes. The calculator adds this for you.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/water-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Determine daily fluid targets in liters and glasses adjusted for bod</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Daily Water Intake Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Get a rough daily water target from your weight, with extra for exer</span></span>
       </a>
 <a class="related-link" href="/calorie-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate daily maintenance calories (TDEE), resting BMR, and safe de</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate the calories you burn each day, and a sensible target to lo</span></span>
       </a>
 <a class="related-link" href="/age-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
@@ -191,37 +191,46 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>A sleep cycle calculator schedules lights-out or alarm times in multiples of 90 minutes plus sleep-onset latency so your alarm rings during light sleep at the end of a REM phase rather than mid-slow-wave sleep.</p>
+      <p>During the night you go through several sleep cycles, each about 90 minutes long. Waking from deep sleep can leave you groggy, while waking near the end of a cycle, when sleep is lighter, often feels easier. This calculator counts back or forward in 90-minute steps and adds the time it takes you to fall asleep.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Bedtime = Wake Time − (90 min × Cycles + Sleep Latency)</code>
-        <div class="formula-example">Worked example: To wake at 6:30 AM with 5 full cycles (450 min = 7.5 hours) and 14 minutes to fall asleep, turn lights out at 10:46 PM.</div>
+        <code>Bedtime = Wake-up time − (90 minutes × cycles) − time to fall asleep</code>
+        <div class="formula-example">Example: to wake at 6:30 AM after 5 cycles (7½ hours) and 14 minutes to fall asleep, go to bed at 10:46 PM.</div>
       </div>
 
-      <h2>Sleep Cycle Count vs Total Sleep Duration (for a 7:00 AM Alarm, 14m Latency)</h2>
+      <h2>Bedtimes for a 7:00 AM alarm (14 minutes to fall asleep)</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Cycles</th><th>Net Sleep Duration</th><th>Lights-Out Time</th><th>Suitability</th></tr></thead>
+          <thead><tr><th>Cycles</th><th>Sleep</th><th>Go to bed at</th></tr></thead>
           <tbody>
-            <tr><td>6 Cycles</td><td>9 hours 00 min</td><td>9:46 PM</td><td>Athletes, teens & high recovery</td></tr>
-<tr><td>5 Cycles</td><td>7 hours 30 min</td><td>11:16 PM</td><td>Optimal target for most adults</td></tr>
-<tr><td>4 Cycles</td><td>6 hours 00 min</td><td>12:46 AM</td><td>Short-term minimum</td></tr>
-<tr><td>3 Cycles</td><td>4 hours 30 min</td><td>2:16 AM</td><td>Emergency late night only</td></tr>
+            <tr><td>6</td><td>9 hours</td><td>9:46 PM</td></tr>
+<tr><td>5</td><td>7.5 hours</td><td>11:16 PM</td></tr>
+<tr><td>4</td><td>6 hours</td><td>12:46 AM</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose "I need to wake up at" and enter the time, or choose "I'm going to sleep now".</li><li>Choose how long you usually take to fall asleep.</li><li>Press the button. You get four times, for 6, 5, 4 and 3 cycles.</li></ol>
+      <h2>How much sleep do you need?</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Age</th><th>Hours each night</th></tr></thead><tbody><tr><td>Children 6 to 12</td><td>9 to 12</td></tr><tr><td>Teenagers 13 to 18</td><td>8 to 10</td></tr><tr><td>Adults 18 to 64</td><td>7 to 9</td></tr><tr><td>65 and over</td><td>7 to 8</td></tr></tbody></table></div><p>These are the ranges recommended by the American Academy of Sleep Medicine and the US National Sleep Foundation. For most adults, 5 cycles (7½ hours) or 6 cycles (9 hours) fits. 4 cycles (6 hours) is too little for most people night after night.</p>
+      <h2>Treat the times as a guide</h2>
+      <p>90 minutes is an average. Real cycles vary from about 70 to 120 minutes, and they change through the night, so no calculator can promise you'll wake from light sleep. Use the times as a starting point, and adjust by 15 minutes if you still wake up groggy.</p><p>Getting enough sleep matters more than hitting the end of a cycle. Seven and a half hours that ends mid-cycle is still better than six hours that ends neatly.</p>
+      <h2>Habits that help</h2>
+      <ul class="aeo-steps"><li>Get up at the same time every day, including weekends.</li><li>Get daylight in the morning and keep the evening dim.</li><li>Avoid caffeine in the 8 hours before bed.</li><li>Keep the bedroom cool, dark and quiet.</li><li>If you can't sleep after about 20 minutes, get up and do something calm until you feel sleepy.</li></ul>
+      <h2>A note on health</h2>
+      <p>If you snore loudly, stop breathing in your sleep, or feel very sleepy during the day even after enough sleep, see a doctor. These can be signs of sleep apnoea or other problems that are worth treating.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Are all sleep cycles exactly 90 minutes?</summary><p>90 minutes is the population average; individual cycles naturally range between 80 and 110 minutes across the night.</p></details>
-<details class="faq-details"><summary>Why do I feel groggy after sleeping 8 hours?</summary><p>If 8 hours interrupts the middle of a deep N3 slow-wave phase, you experience 'sleep inertia'—often avoided at 7.5 or 9 hours.</p></details>
-<details class="faq-details"><summary>How much sleep do adults officially need?</summary><p>The American Academy of Sleep Medicine and National Sleep Foundation recommend 7 to 9 hours per night for adults aged 18–64.</p></details>
-<details class="faq-details"><summary>Does snoozing help recovery?</summary><p>Fragmented 9-minute snooze intervals prevent restorative REM/N3 re-entry and typically prolong grogginess.</p></details>
+        <details class="faq-details" open><summary>Is every sleep cycle exactly 90 minutes?</summary><p>No. 90 minutes is an average. Cycles vary between people and through the night.</p></details>
+<details class="faq-details"><summary>Why do I feel tired after 8 hours?</summary><p>You may have woken from deep sleep, or the quality of your sleep may be poor. If it happens often, try going to bed 15 to 30 minutes earlier or later.</p></details>
+<details class="faq-details"><summary>Does pressing snooze help?</summary><p>Usually not. Short bits of broken sleep rarely feel restful. It is better to set the alarm for the time you will really get up.</p></details>
+<details class="faq-details"><summary>Are naps a good idea?</summary><p>A short nap of 20 minutes or so can help without leaving you groggy. Long naps late in the day can make it harder to sleep at night.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> National Sleep Foundation & AASM Ultradian Sleep Architecture Guidelines</span>
+        <span><strong>Where this comes from:</strong> American Academy of Sleep Medicine consensus statements (2015 and 2016); National Sleep Foundation sleep duration recommendations (2015).</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -267,6 +276,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>

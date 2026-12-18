@@ -818,8 +818,8 @@ function calcSleep(){
     document.getElementById('slp-heading').textContent = 'Recommended wake-up times if you lie down now:';
   }
   showCalcError('');
-  const cycles=[6,5,4,3], labels=['9 hrs · 6 full cycles','7.5 hrs · 5 full cycles','6 hrs · 4 full cycles','4.5 hrs · 3 cycles'];
-  const quality=['Ideal Recovery','Optimal Daily','Minimum Full','Power Recovery'];
+  const cycles=[6,5,4,3], labels=['9 hours · 6 cycles','7.5 hours · 5 cycles','6 hours · 4 cycles','4.5 hours · 3 cycles'];
+  const quality=['Long night','Good for most adults','Short night','Too short'];
   const container = document.getElementById('slp-times');
   container.innerHTML = cycles.map((c,i)=>{
     const mins = sleepMode==='wake' ? baseMin - (c*90 + fall) : baseMin + (c*90 + fall);
@@ -829,7 +829,7 @@ function calcSleep(){
     const h12 = hh % 12 || 12;
     const timeStr = `${h12}:${String(mm).padStart(2,'0')} ${ampm}`;
     return `<div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem">
-      <div><div style="font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--ink)">${timeStr}</div><div style="font-size:11.5px;color:var(--ink3)">${labels[i]} (incl. ${fall}m sleep latency)</div></div>
+      <div><div style="font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--ink)">${timeStr}</div><div style="font-size:11.5px;color:var(--ink3)">${labels[i]}, plus ${fall} min to fall asleep</div></div>
       <span class="cc-badge ${i<2?'badge-hot':'badge-new'}">${quality[i]}</span>
     </div>`;
   }).join('');
@@ -871,7 +871,7 @@ function calcWater(){
   showCalcError('');
   const base = w * 0.035, extra = (act + clim) * 0.5, tot = base + extra;
   document.getElementById('wat-main').textContent = tot.toFixed(2) + ' L / day';
-  document.getElementById('wat-gl').textContent = Math.ceil(tot / 0.25) + ' glasses (250 ml)';
+  document.getElementById('wat-gl').textContent = Math.ceil(tot / 0.25 - 1e-9) + ' glasses (250 ml)';
   document.getElementById('wat-ml').textContent = Math.round(tot * 1000).toLocaleString() + ' ml';
   document.getElementById('wat-base').textContent = base.toFixed(2) + ' L';
   document.getElementById('wat-extra').textContent = '+' + extra.toFixed(2) + ' L';

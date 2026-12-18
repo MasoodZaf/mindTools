@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>BMI Calculator — Body Mass Index & Healthy Range | CalcHive</title>
-<meta name="description" content="Calculate your Body Mass Index (BMI) in metric (kg/cm) or imperial (lbs/in), view WHO weight categories, and check your healthy weight range.">
+<meta name="description" content="Work out your BMI in kg and cm or pounds and inches, see the WHO category, the lower South Asian cut-offs and the healthy weight range for your height.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/bmi-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="BMI Calculator — Body Mass Index & Healthy Range | CalcHive">
-<meta property="og:description" content="Calculate your Body Mass Index (BMI) in metric (kg/cm) or imperial (lbs/in), view WHO weight categories, and check your healthy weight range.">
+<meta property="og:description" content="Work out your BMI in kg and cm or pounds and inches, see the WHO category, the lower South Asian cut-offs and the healthy weight range for your height.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/bmi-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BMI Calculator — Body Mass Index & Healthy Range | CalcHive">
-<meta name="twitter:description" content="Calculate your Body Mass Index (BMI) in metric (kg/cm) or imperial (lbs/in), view WHO weight categories, and check your healthy weight range.">
+<meta name="twitter:description" content="Work out your BMI in kg and cm or pounds and inches, see the WHO category, the lower South Asian cut-offs and the healthy weight range for your height.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/bmi-calculator#app",
       "name": "BMI Calculator",
       "url": "https://thecalchive.com/bmi-calculator",
-      "description": "Calculate your Body Mass Index (BMI) in metric (kg/cm) or imperial (lbs/in), view WHO weight categories, and check your healthy weight range.",
+      "description": "Work out your BMI in kg and cm or pounds and inches, see the WHO category, the lower South Asian cut-offs and the healthy weight range for your height.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why can strength athletes show an 'Overweight' BMI despite low body fat?",
+          "name": "What is a healthy BMI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Muscle tissue is denser than fat; BMI only uses total scale weight and height, so muscular athletes often score 25–28 with <15% body fat."
+            "text": "For most adults, the WHO's normal range is 18.5 to 24.9. Many doctors in South Asia aim for 18.5 to 22.9."
           }
         },
         {
           "@type": "Question",
-          "name": "Does this adult BMI table apply to children and teens?",
+          "name": "Can I use this for my child?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. For ages 2–19, clinicians interpret BMI using age- and sex-specific CDC/WHO percentiles rather than fixed adult cut-offs."
+            "text": "No. For anyone under 18, BMI has to be compared with growth charts for their age and sex. Ask your child's doctor."
           }
         },
         {
           "@type": "Question",
-          "name": "Why do Asian health agencies use a lower 23.0 overweight threshold?",
+          "name": "Why does my gym's scale give a different figure?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Epidemiological studies show South and East Asian populations carry higher visceral fat and type-2 diabetes risk at lower BMI levels."
+            "text": "Some scales estimate body fat as well, using a small electric current. That is a different measurement from BMI, and it changes with how much water you have drunk."
           }
         },
         {
           "@type": "Question",
-          "name": "How is my Healthy Weight Range calculated?",
+          "name": "How is the healthy weight range worked out?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We multiply 18.5 × height²(m²) for the lower bound and 24.9 × height²(m²) for the upper bound."
+            "text": "It is the weight that gives a BMI of 18.5 at your height, up to the weight that gives 24.9."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">BMI Calculator</h1>
-        <p class="cv-desc">Compute Body Mass Index in Metric or Imperial units with WHO category scale and target weight range.</p>
+        <p class="cv-desc">Enter your weight and height to see your BMI, its category and a healthy weight range for your height.</p>
         <div class="field-group"><div class="field-label">Measurement Units</div><div class="toggle-group"><button type="button" class="tg-btn on" id="bmi-m" onclick="setBMIUnit('metric')">Metric (kg / cm)</button><button type="button" class="tg-btn" id="bmi-i" onclick="setBMIUnit('imperial')">Imperial (lbs / in)</button></div></div>
 <div class="field-group"><label class="field-label" for="bmi-weight">Weight <span id="bmi-wu">kg</span></label><input type="number" id="bmi-weight" value="70" min="10" max="500" step="0.1"></div>
 <div class="field-group"><label class="field-label" for="bmi-height">Height <span id="bmi-hu">cm</span></label><input type="number" id="bmi-height" value="172" min="50" max="275" step="0.5"></div>
@@ -176,23 +176,23 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Clinical Context</div>
-<div class="info-block"><h4>Screening Tool, Not Diagnosis</h4><p>BMI screens population weight-for-height quickly but cannot distinguish lean skeletal muscle from visceral adipose tissue.</p></div>
-<div class="info-block"><h4>Waist-to-Height Check</h4><p>Pairing BMI with waist circumference (&lt; 0.5 × height) gives a much stronger cardiometabolic signal.</p></div>
+          <div class="cv-info-title">Good to Know</div>
+<div class="info-block"><h4>A Quick Check, Not a Diagnosis</h4><p>BMI can't tell muscle from fat, so it can mislead for very muscular people, older people and during pregnancy.</p></div>
+<div class="info-block"><h4>Check Your Waist Too</h4><p>A waist measurement of less than half your height is a useful second check.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/ideal-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Ideal Weight Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compare four established clinical height-based Ideal Body Weight (IB</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Ideal Weight Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">See what four well-known formulas give as an ideal weight for your h</span></span>
       </a>
 <a class="related-link" href="/calorie-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate daily maintenance calories (TDEE), resting BMR, and safe de</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate the calories you burn each day, and a sensible target to lo</span></span>
       </a>
 <a class="related-link" href="/pace-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Running Pace Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Convert between race finish time, min/km pace, min/mile pace, and km</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Running Pace Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Turn a finish time into pace and speed, or a target pace into a fini</span></span>
       </a></div>
         </div>
       </aside>
@@ -202,38 +202,48 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Body Mass Index (BMI), formulated by Adolphe Quetelet and standardized by the World Health Organization (WHO), is an adult weight-for-height index expressed in kilograms per square meter (kg/m²).</p>
+      <p>BMI, or body mass index, compares your weight with your height. Doctors use it as a quick first check of whether someone's weight may affect their health. It doesn't measure body fat directly, so it is a starting point, not a diagnosis.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Metric: BMI = weight (kg) ÷ [height (m)]²   |   Imperial: BMI = 703 × weight (lbs) ÷ [height (in)]²</code>
-        <div class="formula-example">Worked example: An adult weighing 70 kg at 172 cm (1.72 m) has BMI = 70 ÷ (1.72 × 1.72) = 70 ÷ 2.9584 = 23.66 kg/m² (Normal weight).</div>
+        <code>BMI = weight in kg ÷ (height in metres)²   |   With pounds and inches: 703 × pounds ÷ inches²</code>
+        <div class="formula-example">Example: 70 kg and 172 cm. 1.72 × 1.72 = 2.9584, and 70 ÷ 2.9584 = 23.7. That is in the WHO's normal range.</div>
       </div>
 
-      <h2>World Health Organization (WHO) Adult BMI Classification</h2>
+      <h2>BMI categories for adults</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>BMI Range (kg/m²)</th><th>WHO Adult Category</th><th>Asian-Pacific Cut-off Guidance</th></tr></thead>
+          <thead><tr><th>BMI</th><th>WHO category</th><th>Often used for South Asians</th></tr></thead>
           <tbody>
-            <tr><td>Below 18.5</td><td>Underweight</td><td>Below 18.5 (Underweight)</td></tr>
-<tr><td>18.5 – 24.9</td><td>Normal / Healthy weight</td><td>18.5 – 22.9 (Normal)</td></tr>
-<tr><td>25.0 – 29.9</td><td>Overweight (Pre-obese)</td><td>23.0 – 24.9 (Overweight at-risk)</td></tr>
-<tr><td>30.0 – 34.9</td><td>Obese Class I</td><td>25.0+ (Obese I/II in Asian guidelines)</td></tr>
-<tr><td>35.0+</td><td>Obese Class II / III</td><td>30.0+ (Severe obesity)</td></tr>
+            <tr><td>Below 18.5</td><td>Underweight</td><td>Underweight</td></tr>
+<tr><td>18.5 to 22.9</td><td>Normal</td><td>Normal</td></tr>
+<tr><td>23 to 24.9</td><td>Normal</td><td>Overweight</td></tr>
+<tr><td>25 to 29.9</td><td>Overweight</td><td>Obese</td></tr>
+<tr><td>30 and above</td><td>Obese</td><td>Obese</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose metric (kg and cm) or imperial (pounds and inches).</li><li>Enter your weight and height. Weigh yourself in the morning, in light clothes, for the most consistent figure.</li><li>Press Calculate. The result shows your BMI, the WHO category and the weight range that gives a BMI of 18.5 to 24.9 for your height.</li></ol>
+      <h2>Why South Asians use lower cut-offs</h2>
+      <p>People of South Asian background, including from India and Pakistan, tend to develop type 2 diabetes and heart disease at a lower BMI than people of European background. A World Health Organization expert group noted this in 2004, and Indian guidelines from 2009 treat a BMI of 23 as overweight and 25 as obese.</p><p>The calculator shows the WHO categories. If you are South Asian and your BMI is 23 or above, it is worth paying attention to your weight, waist and blood sugar, even if the result says normal.</p>
+      <h2>Healthy weight range by height</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Height</th><th>BMI 18.5 to 24.9</th><th>BMI 18.5 to 22.9</th></tr></thead><tbody><tr><td>150 cm</td><td>42 – 56 kg</td><td>42 – 52 kg</td></tr><tr><td>155 cm</td><td>44 – 60 kg</td><td>44 – 55 kg</td></tr><tr><td>160 cm</td><td>47 – 64 kg</td><td>47 – 59 kg</td></tr><tr><td>165 cm</td><td>50 – 68 kg</td><td>50 – 62 kg</td></tr><tr><td>170 cm</td><td>53 – 72 kg</td><td>53 – 66 kg</td></tr><tr><td>175 cm</td><td>57 – 76 kg</td><td>57 – 70 kg</td></tr><tr><td>180 cm</td><td>60 – 81 kg</td><td>60 – 74 kg</td></tr><tr><td>185 cm</td><td>63 – 85 kg</td><td>63 – 78 kg</td></tr></tbody></table></div>
+      <h2>When BMI can mislead</h2>
+      <ul class="aeo-steps"><li><strong>Muscular people</strong> can have a high BMI with little body fat.</li><li><strong>Older people</strong> lose muscle with age, so a normal BMI can hide extra fat.</li><li><strong>Children and teenagers</strong> need a chart for their age and sex. The adult categories don't apply.</li><li><strong>Pregnancy</strong> raises weight for reasons that have nothing to do with fat.</li></ul><p>Waist size is a helpful second check, because fat around the middle carries more risk. A common rule is to keep your waist under half your height: for 170 cm, under 85 cm.</p>
+      <h2>A note on health</h2>
+      <p>This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why can strength athletes show an 'Overweight' BMI despite low body fat?</summary><p>Muscle tissue is denser than fat; BMI only uses total scale weight and height, so muscular athletes often score 25–28 with <15% body fat.</p></details>
-<details class="faq-details"><summary>Does this adult BMI table apply to children and teens?</summary><p>No. For ages 2–19, clinicians interpret BMI using age- and sex-specific CDC/WHO percentiles rather than fixed adult cut-offs.</p></details>
-<details class="faq-details"><summary>Why do Asian health agencies use a lower 23.0 overweight threshold?</summary><p>Epidemiological studies show South and East Asian populations carry higher visceral fat and type-2 diabetes risk at lower BMI levels.</p></details>
-<details class="faq-details"><summary>How is my Healthy Weight Range calculated?</summary><p>We multiply 18.5 × height²(m²) for the lower bound and 24.9 × height²(m²) for the upper bound.</p></details>
+        <details class="faq-details" open><summary>What is a healthy BMI?</summary><p>For most adults, the WHO's normal range is 18.5 to 24.9. Many doctors in South Asia aim for 18.5 to 22.9.</p></details>
+<details class="faq-details"><summary>Can I use this for my child?</summary><p>No. For anyone under 18, BMI has to be compared with growth charts for their age and sex. Ask your child's doctor.</p></details>
+<details class="faq-details"><summary>Why does my gym's scale give a different figure?</summary><p>Some scales estimate body fat as well, using a small electric current. That is a different measurement from BMI, and it changes with how much water you have drunk.</p></details>
+<details class="faq-details"><summary>How is the healthy weight range worked out?</summary><p>It is the weight that gives a BMI of 18.5 at your height, up to the weight that gives 24.9.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> World Health Organization (WHO) Adult BMI Classification & CDC Anthropometric Standards</span>
+        <span><strong>Where this comes from:</strong> World Health Organization BMI categories; WHO expert consultation on BMI in Asian populations (2004); Indian consensus guidelines on obesity (2009).</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -279,6 +289,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>

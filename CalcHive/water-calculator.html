@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Water Intake Calculator — Daily Hydration Goal | CalcHive</title>
-<meta name="description" content="Calculate your optimal daily water intake in liters, milliliters, and 250 ml glasses based on body weight, exercise intensity, and ambient climate.">
+<meta name="description" content="Get a rough daily water target in litres and glasses from your weight, with extra for exercise and hot weather, plus official guidance and signs to watch.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/water-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Water Intake Calculator — Daily Hydration Goal | CalcHive">
-<meta property="og:description" content="Calculate your optimal daily water intake in liters, milliliters, and 250 ml glasses based on body weight, exercise intensity, and ambient climate.">
+<meta property="og:description" content="Get a rough daily water target in litres and glasses from your weight, with extra for exercise and hot weather, plus official guidance and signs to watch.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/water-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Water Intake Calculator — Daily Hydration Goal | CalcHive">
-<meta name="twitter:description" content="Calculate your optimal daily water intake in liters, milliliters, and 250 ml glasses based on body weight, exercise intensity, and ambient climate.">
+<meta name="twitter:description" content="Get a rough daily water target in litres and glasses from your weight, with extra for exercise and hot weather, plus official guidance and signs to watch.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/water-calculator#app",
       "name": "Daily Water Intake Calculator",
       "url": "https://thecalchive.com/water-calculator",
-      "description": "Calculate your optimal daily water intake in liters, milliliters, and 250 ml glasses based on body weight, exercise intensity, and ambient climate.",
+      "description": "Get a rough daily water target in litres and glasses from your weight, with extra for exercise and hot weather, plus official guidance and signs to watch.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Is the '8 glasses a day' rule accurate for everyone?",
+          "name": "Do I need 8 glasses a day?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Eight 250 ml glasses (2.0 L) fits a sedentary 57 kg person in cool weather, but underestimates needs for larger or active adults in warm climates."
+            "text": "Eight glasses of 250 ml is 2 litres, a reasonable figure for many adults in mild weather. Larger, active people or people in hot places usually need more."
           }
         },
         {
           "@type": "Question",
-          "name": "Do coffee and tea count toward daily hydration?",
+          "name": "Do tea and coffee count?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Moderate caffeinated beverages contribute net positive fluid in habitual drinkers."
+            "text": "Yes. For people who drink them regularly, tea and coffee add to your daily water. So do milk, lassi and soups."
           }
         },
         {
           "@type": "Question",
-          "name": "Can you drink too much plain water?",
+          "name": "How do I know if I'm drinking enough?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Drinking several liters rapidly during endurance events without electrolytes can cause hyponatremia (low blood sodium); include electrolytes during prolonged heavy sweating."
+            "text": "Pale yellow urine and rarely feeling thirsty are good signs. Dark urine, headaches and tiredness can mean you need more."
           }
         },
         {
           "@type": "Question",
-          "name": "What is the easiest real-time check for hydration?",
+          "name": "Where does the 35 ml per kilo come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pale straw-colored urine throughout the day reliably indicates adequate hydration."
+            "text": "It is a common rule of thumb used by dietitians. It isn't an official standard, which is why we also show the official figures."
           }
         }
       ]
@@ -156,7 +156,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Daily Water Intake Calculator</h1>
-        <p class="cv-desc">Determine daily fluid targets in liters and glasses adjusted for body mass, sweat rate, and heat.</p>
+        <p class="cv-desc">Get a rough daily water target from your weight, with extra for exercise and heat.</p>
         <div class="field-group"><label class="field-label" for="wat-wt">Body Weight <span>kg</span></label><input type="number" id="wat-wt" value="70" min="15" max="250" step="0.5"></div>
 <div class="field-group"><label class="field-label" for="wat-act">Daily Exercise Level</label><select id="wat-act"><option value="0">Sedentary (minimal sweat)</option><option value="0.5" selected>Moderate (30–45 min workout)</option><option value="1.0">High (60+ min vigorous training)</option><option value="1.6">Endurance athlete (90+ min)</option></select></div>
 <div class="field-group"><label class="field-label" for="wat-clim">Ambient Climate</label><select id="wat-clim"><option value="0">Cool / Temperate (&lt;22°C)</option><option value="0.4" selected>Warm (22–30°C)</option><option value="0.9">Hot / Humid (30–38°C)</option><option value="1.4">Extreme Heat (&gt;38°C)</option></select></div>
@@ -174,22 +174,23 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">Hydration Science</div>
-<div class="info-block"><h4>Food Counts Too</h4><p>Roughly 20% of daily water comes from water-rich foods (fruit, vegetables, yogurt, soups); the remaining 80% comes from beverages.</p></div>
+          <div class="cv-info-title">Good to Know</div>
+<div class="info-block"><h4>Food Counts Too</h4><p>About a fifth of the water you take in comes from food, such as fruit, vegetables, curries and soups.</p></div>
+<div class="info-block"><h4>A Simple Check</h4><p>Pale yellow urine usually means you are drinking enough.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/pace-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Running Pace Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Convert between race finish time, min/km pace, min/mile pace, and km</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Running Pace Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Turn a finish time into pace and speed, or a target pace into a fini</span></span>
       </a>
 <a class="related-link" href="/bmi-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute Body Mass Index in Metric or Imperial units with WHO categor</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter your weight and height to see your BMI, its category and a hea</span></span>
       </a>
 <a class="related-link" href="/sleep-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Sleep Cycle Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Time your alarm between 90-minute sleep cycles to reduce morning sle</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Sleep Cycle Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Choose when you need to wake up, or start now, to see times that fit</span></span>
       </a></div>
         </div>
       </aside>
@@ -199,37 +200,49 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Daily hydration needs scale primarily with body mass (~35 ml per kilogram of body weight at rest) plus sweat replacement for physical exercise and warm or humid climates.</p>
+      <p>This calculator gives a rough daily target for how much to drink. It starts from 35 ml for every kilo you weigh and adds more for exercise and hot weather. It is a rule of thumb, not an official figure. Your thirst, the colour of your urine and your doctor's advice matter more.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Daily Water (L) = (Weight_kg × 0.035) + Exercise Allowance + Climate Allowance</code>
-        <div class="formula-example">Worked example: A 70 kg adult has a resting baseline of 70 × 0.035 = 2.45 L/day; adding moderate exercise and warm weather brings total target intake to ~2.90 L (12 standard 250 ml glasses).</div>
+        <code>Litres a day = kg × 0.035 + extra for exercise + extra for heat</code>
+        <div class="formula-example">Example: at 70 kg, 70 × 0.035 = 2.45 litres. Moderate exercise adds 0.25 litres and warm weather 0.2 litres, so the target is 2.90 litres, about 12 glasses of 250 ml.</div>
       </div>
 
-      <h2>Baseline Resting Water Intake by Body Weight (Before Exercise/Heat)</h2>
+      <h2>Starting amount by weight, before exercise and heat</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Body Weight</th><th>Baseline Liters / Day</th><th>In Milliliters</th><th>250 ml Glasses</th></tr></thead>
+          <thead><tr><th>Weight</th><th>Litres a day</th><th>250 ml glasses</th></tr></thead>
           <tbody>
-            <tr><td>50 kg (110 lbs)</td><td>1.75 L</td><td>1,750 ml</td><td>7 glasses</td></tr>
-<tr><td>65 kg (143 lbs)</td><td>2.28 L</td><td>2,275 ml</td><td>9–10 glasses</td></tr>
-<tr><td>75 kg (165 lbs)</td><td>2.63 L</td><td>2,625 ml</td><td>11 glasses</td></tr>
-<tr><td>90 kg (198 lbs)</td><td>3.15 L</td><td>3,150 ml</td><td>13 glasses</td></tr>
+            <tr><td>50 kg</td><td>1.75</td><td>7</td></tr>
+<tr><td>60 kg</td><td>2.10</td><td>9</td></tr>
+<tr><td>70 kg</td><td>2.45</td><td>10</td></tr>
+<tr><td>80 kg</td><td>2.80</td><td>12</td></tr>
+<tr><td>90 kg</td><td>3.15</td><td>13</td></tr>
+<tr><td>100 kg</td><td>3.50</td><td>14</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Enter your weight in kilos.</li><li>Choose how much you exercise on a typical day. Moderate adds 0.25 litres, high 0.5 litres and endurance training 0.8 litres.</li><li>Choose the weather. Warm adds 0.2 litres, hot and humid 0.45 litres and extreme heat 0.7 litres.</li></ol>
+      <h2>What official guidance says</h2>
+      <p>Health bodies give figures for total water, from food and drinks together:</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Source</th><th>Women</th><th>Men</th></tr></thead><tbody><tr><td>European Food Safety Authority (2010)</td><td>2.0 litres</td><td>2.5 litres</td></tr><tr><td>US National Academies (2004)</td><td>2.7 litres</td><td>3.7 litres</td></tr></tbody></table></div><p>Since about a fifth comes from food, that is roughly 1.6 to 2.2 litres of drinks a day for women and 2.0 to 3.0 litres for men in a mild climate. Our weight-based figure usually falls in the same area.</p>
+      <h2>Heat and fasting</h2>
+      <p>In hot weather, such as summer in Pakistan, India or the Gulf, you can lose a litre or more of sweat an hour when working or exercising outside. Drink regularly, not just when you feel thirsty, and include some salt or an oral rehydration drink if you sweat heavily for hours.</p><p>When fasting, for example during Ramadan, spread your drinks between sunset and dawn rather than drinking a lot at once, and choose water-rich foods at suhoor.</p>
+      <h2>Can you drink too much?</h2>
+      <p>Yes, though it is rare. Drinking several litres in a short time, especially during long exercise without salt, can lower the salt level in your blood dangerously. Spread your drinks through the day.</p>
+      <h2>A note on health</h2>
+      <p>People with kidney, heart or liver problems may be told to drink less. Always follow your doctor's advice over any calculator. This is general information, not medical advice.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Is the '8 glasses a day' rule accurate for everyone?</summary><p>Eight 250 ml glasses (2.0 L) fits a sedentary 57 kg person in cool weather, but underestimates needs for larger or active adults in warm climates.</p></details>
-<details class="faq-details"><summary>Do coffee and tea count toward daily hydration?</summary><p>Yes. Moderate caffeinated beverages contribute net positive fluid in habitual drinkers.</p></details>
-<details class="faq-details"><summary>Can you drink too much plain water?</summary><p>Drinking several liters rapidly during endurance events without electrolytes can cause hyponatremia (low blood sodium); include electrolytes during prolonged heavy sweating.</p></details>
-<details class="faq-details"><summary>What is the easiest real-time check for hydration?</summary><p>Pale straw-colored urine throughout the day reliably indicates adequate hydration.</p></details>
+        <details class="faq-details" open><summary>Do I need 8 glasses a day?</summary><p>Eight glasses of 250 ml is 2 litres, a reasonable figure for many adults in mild weather. Larger, active people or people in hot places usually need more.</p></details>
+<details class="faq-details"><summary>Do tea and coffee count?</summary><p>Yes. For people who drink them regularly, tea and coffee add to your daily water. So do milk, lassi and soups.</p></details>
+<details class="faq-details"><summary>How do I know if I'm drinking enough?</summary><p>Pale yellow urine and rarely feeling thirsty are good signs. Dark urine, headaches and tiredness can mean you need more.</p></details>
+<details class="faq-details"><summary>Where does the 35 ml per kilo come from?</summary><p>It is a common rule of thumb used by dietitians. It isn't an official standard, which is why we also show the official figures.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> EFSA & National Academies (IOM) Dietary Reference Intakes for Water</span>
+        <span><strong>Where this comes from:</strong> European Food Safety Authority, Scientific Opinion on Dietary Reference Values for Water (2010); US National Academies, Dietary Reference Intakes for Water (2004). The 35 ml per kg starting figure is a common rule of thumb.</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -275,6 +288,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>

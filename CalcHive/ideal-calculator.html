@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Ideal Body Weight Calculator — 4 Formulas | CalcHive</title>
-<meta name="description" content="Compare your Ideal Body Weight (IBW) across four peer-reviewed clinical formulas: Devine (1974), Robinson (1983), Miller (1983), and Hamwi (1964).">
+<meta name="description" content="Compare four well-known ideal body weight formulas (Robinson, Miller, Devine and Hamwi) for your height, alongside the healthy BMI range.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/ideal-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Ideal Body Weight Calculator — 4 Formulas | CalcHive">
-<meta property="og:description" content="Compare your Ideal Body Weight (IBW) across four peer-reviewed clinical formulas: Devine (1974), Robinson (1983), Miller (1983), and Hamwi (1964).">
+<meta property="og:description" content="Compare four well-known ideal body weight formulas (Robinson, Miller, Devine and Hamwi) for your height, alongside the healthy BMI range.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/ideal-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ideal Body Weight Calculator — 4 Formulas | CalcHive">
-<meta name="twitter:description" content="Compare your Ideal Body Weight (IBW) across four peer-reviewed clinical formulas: Devine (1974), Robinson (1983), Miller (1983), and Hamwi (1964).">
+<meta name="twitter:description" content="Compare four well-known ideal body weight formulas (Robinson, Miller, Devine and Hamwi) for your height, alongside the healthy BMI range.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/ideal-calculator#app",
       "name": "Ideal Weight Calculator",
       "url": "https://thecalchive.com/ideal-calculator",
-      "description": "Compare your Ideal Body Weight (IBW) across four peer-reviewed clinical formulas: Devine (1974), Robinson (1983), Miller (1983), and Hamwi (1964).",
+      "description": "Compare four well-known ideal body weight formulas (Robinson, Miller, Devine and Hamwi) for your height, alongside the healthy BMI range.",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why do the four formulas give slightly different weights?",
+          "name": "Why do the four formulas give different results?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Devine and Hamwi have steeper slopes per inch (favoring taller frames), whereas Miller and Robinson align closer to BMI ~21–22 medians."
+            "text": "They were built from different groups of people and add different amounts per inch of height. Hamwi rises fastest, Miller slowest."
           }
         },
         {
           "@type": "Question",
-          "name": "Does body frame size affect Ideal Body Weight?",
+          "name": "Should athletes aim for these weights?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clinicians traditionally allow ±10% around the Hamwi/Devine estimate for small vs large skeletal frame sizes."
+            "text": "Not necessarily. Muscle is heavy, so a fit, muscular person may weigh well above every formula and be perfectly healthy."
           }
         },
         {
           "@type": "Question",
-          "name": "What if someone is shorter than 5 feet (152.4 cm)?",
+          "name": "Is the average of the four the best answer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Linear inch-over-60 equations plateau at 5 feet; for heights under 152 cm, use the BMI healthy range (18.5–24.9 × height²) instead."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Should athletes aim for clinical IBW?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Not necessarily—athletes with above-average lean mass should prioritize body fat percentage and performance markers."
+            "text": "It smooths out the differences, but it is still only a reference figure. A range is more useful than a single number."
           }
         }
       ]
@@ -156,7 +148,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Ideal Weight Calculator</h1>
-        <p class="cv-desc">Compare four established clinical height-based Ideal Body Weight (IBW) equations side by side.</p>
+        <p class="cv-desc">See what four well-known formulas give as an ideal weight for your height, side by side.</p>
         <div class="field-group"><div class="field-label">Biological Sex</div><div class="toggle-group"><button type="button" class="tg-btn on" id="iw-m" onclick="setIWGender('male')">Male</button><button type="button" class="tg-btn" id="iw-f" onclick="setIWGender('female')">Female</button></div></div>
 <div class="field-group"><label class="field-label" for="iw-ht">Height <span>cm</span></label><input type="number" id="iw-ht" value="172" min="120" max="240" step="0.5"></div>
 <button type="button" class="calc-btn" onclick="calcIdeal()">Calculate Ideal Weight</button>
@@ -173,22 +165,23 @@
       </section>
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
-          <div class="cv-info-title">About IBW Equations</div>
-<div class="info-block"><h4>Clinical Origin</h4><p>Devine (1974) is the medical standard for weight-based medication dosing and ventilator tidal volume; Miller and Robinson refined it using actuarial longevity tables.</p></div>
+          <div class="cv-info-title">About These Formulas</div>
+<div class="info-block"><h4>Made for Doctors</h4><p>The Devine formula is still used to work out doses of some medicines. It was never meant as a personal goal.</p></div>
+<div class="info-block"><h4>A Range Is Better</h4><p>For your own target, the healthy BMI range for your height is more useful than a single number.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/bmi-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute Body Mass Index in Metric or Imperial units with WHO categor</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">BMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Enter your weight and height to see your BMI, its category and a hea</span></span>
       </a>
 <a class="related-link" href="/calorie-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate daily maintenance calories (TDEE), resting BMR, and safe de</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Calorie & TDEE Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Estimate the calories you burn each day, and a sensible target to lo</span></span>
       </a>
 <a class="related-link" href="/macro-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">Macro Calculator (Protein, Carbs & Fats)</strong><span style="font-size:11.5px;color:var(--ink3)">Split daily calories into optimal protein, carbohydrate, and fat gra</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">Macro Calculator (Protein, Carbs & Fats)</strong><span style="font-size:11.5px;color:var(--ink3)">Turn your daily calories into grams of protein, carbs and fat for yo</span></span>
       </a></div>
         </div>
       </aside>
@@ -198,37 +191,46 @@
   <article class="aeo-guide">
     <div class="aeo-card">
       <h2>About This Calculator</h2>
-      <p>Ideal Body Weight (IBW) equations estimate a reference adult weight from height above 5 feet (60 inches / 152.4 cm), originally created for clinical pharmacology and mortality-risk research.</p>
+      <p>An ideal body weight formula gives one reference weight for a given height. Several were published between the 1960s and 1980s, mainly for use in hospitals, for example to work out medicine doses. They only use height and sex, so they can't account for your build, muscle or age.</p>
       <div class="formula-callout">
         <div class="formula-callout-label">Formula</div>
-        <code>Devine Male: 50 + 2.3 × (in − 60) kg   |   Devine Female: 45.5 + 2.3 × (in − 60) kg</code>
-        <div class="formula-example">Worked example: At 172 cm (67.717 inches, or 7.717 inches over 5 ft), Male Devine IBW = 50 + 2.3 × 7.717 = 67.7 kg.</div>
+        <code>Devine, men: 50 kg + 2.3 kg for each inch over 5 feet   |   Devine, women: 45.5 kg + 2.3 kg for each inch over 5 feet</code>
+        <div class="formula-example">Example: a man of 172 cm. 172 ÷ 2.54 = 67.7 inches, which is 7.7 inches over 5 feet. 50 + 2.3 × 7.7 = 67.7 kg.</div>
       </div>
 
-      <h2>Comparison of the Four Standard Clinical IBW Formulas</h2>
+      <h2>The four formulas</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Formula</th><th>Male Baseline (at 5'0")</th><th>Male per inch > 5'</th><th>Female Baseline (at 5'0")</th><th>Female per inch > 5'</th></tr></thead>
+          <thead><tr><th>Formula</th><th>Men at 5 feet</th><th>Men, each extra inch</th><th>Women at 5 feet</th><th>Women, each extra inch</th></tr></thead>
           <tbody>
-            <tr><td>Hamwi (1964)</td><td>48.0 kg</td><td>+2.70 kg</td><td>45.5 kg</td><td>+2.20 kg</td></tr>
-<tr><td>Devine (1974)</td><td>50.0 kg</td><td>+2.30 kg</td><td>45.5 kg</td><td>+2.30 kg</td></tr>
-<tr><td>Robinson (1983)</td><td>52.0 kg</td><td>+1.90 kg</td><td>49.0 kg</td><td>+1.70 kg</td></tr>
+            <tr><td>Hamwi (1964)</td><td>48.0 kg</td><td>+2.7 kg</td><td>45.5 kg</td><td>+2.2 kg</td></tr>
+<tr><td>Devine (1974)</td><td>50.0 kg</td><td>+2.3 kg</td><td>45.5 kg</td><td>+2.3 kg</td></tr>
+<tr><td>Robinson (1983)</td><td>52.0 kg</td><td>+1.9 kg</td><td>49.0 kg</td><td>+1.7 kg</td></tr>
 <tr><td>Miller (1983)</td><td>56.2 kg</td><td>+1.41 kg</td><td>53.1 kg</td><td>+1.36 kg</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li>Choose male or female.</li><li>Enter your height in centimetres. 5 feet is 152.4 cm.</li><li>Press Calculate to see all four results and their average.</li></ol>
+      <h2>All four formulas by height</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Height</th><th>Men (lowest – highest)</th><th>Women (lowest – highest)</th><th>Healthy BMI range</th></tr></thead><tbody><tr><td>155 cm</td><td>50.8 – 57.6 kg</td><td>47.8 – 54.5 kg</td><td>44 – 60 kg</td></tr><tr><td>160 cm</td><td>56.1 – 60.4 kg</td><td>52.1 – 57.2 kg</td><td>47 – 64 kg</td></tr><tr><td>165 cm</td><td>61.4 – 63.2 kg</td><td>56.4 – 59.8 kg</td><td>50 – 68 kg</td></tr><tr><td>170 cm</td><td>65.2 – 66.7 kg</td><td>60.7 – 62.5 kg</td><td>53 – 72 kg</td></tr><tr><td>175 cm</td><td>68.7 – 72.0 kg</td><td>64.1 – 66.0 kg</td><td>57 – 76 kg</td></tr><tr><td>180 cm</td><td>71.5 – 77.3 kg</td><td>67.5 – 70.5 kg</td><td>60 – 81 kg</td></tr><tr><td>185 cm</td><td>74.3 – 82.7 kg</td><td>70.6 – 75.0 kg</td><td>63 – 85 kg</td></tr><tr><td>190 cm</td><td>77.1 – 88.0 kg</td><td>73.2 – 79.5 kg</td><td>67 – 90 kg</td></tr></tbody></table></div><p>The formulas disagree more as height increases, because they add different amounts per inch. All of them fall inside the healthy BMI range, which is much wider.</p>
+      <h2>Which result should I use?</h2>
+      <p>None of them is the one right answer. If you want a target, the healthy BMI range for your height is a better guide. Your doctor may suggest a narrower goal based on your health, build and age.</p><p>Some clinics allow about 10% either way around the Hamwi or Devine result for a small or large frame.</p>
+      <h2>Shorter than 5 feet</h2>
+      <p>The formulas are built from 5 feet upwards. Below that, the calculator uses the 5-foot figure, which is too high for very short adults. Use the <a href="/bmi-calculator">BMI calculator</a>'s healthy range instead.</p>
+      <h2>A note on health</h2>
+      <p>This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you.</p>
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>Why do the four formulas give slightly different weights?</summary><p>Devine and Hamwi have steeper slopes per inch (favoring taller frames), whereas Miller and Robinson align closer to BMI ~21–22 medians.</p></details>
-<details class="faq-details"><summary>Does body frame size affect Ideal Body Weight?</summary><p>Clinicians traditionally allow ±10% around the Hamwi/Devine estimate for small vs large skeletal frame sizes.</p></details>
-<details class="faq-details"><summary>What if someone is shorter than 5 feet (152.4 cm)?</summary><p>Linear inch-over-60 equations plateau at 5 feet; for heights under 152 cm, use the BMI healthy range (18.5–24.9 × height²) instead.</p></details>
-<details class="faq-details"><summary>Should athletes aim for clinical IBW?</summary><p>Not necessarily—athletes with above-average lean mass should prioritize body fat percentage and performance markers.</p></details>
+        <details class="faq-details" open><summary>Why do the four formulas give different results?</summary><p>They were built from different groups of people and add different amounts per inch of height. Hamwi rises fastest, Miller slowest.</p></details>
+<details class="faq-details"><summary>Should athletes aim for these weights?</summary><p>Not necessarily. Muscle is heavy, so a fit, muscular person may weigh well above every formula and be perfectly healthy.</p></details>
+<details class="faq-details"><summary>Is the average of the four the best answer?</summary><p>It smooths out the differences, but it is still only a reference figure. A range is more useful than a single number.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Where this comes from:</strong> Devine BJ (1974), Robinson JD (1983), Miller DR (1983), Hamwi GJ (1964)</span>
+        <span><strong>Where this comes from:</strong> Hamwi GJ (1964); Devine BJ (1974); Robinson JD et al. (1983); Miller DR et al. (1983).</span>
         <span>Last checked: December 2026</span>
       </div>
     </div>
@@ -274,6 +276,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=2b6f5630a1"></script>
+<script src="/app.js?v=cbdffc74da"></script>
 </body>
 </html>
