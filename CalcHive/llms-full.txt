@@ -5,6 +5,19 @@ Canonical Base: https://thecalchive.com
 - **Definition:** EMI stands for equated monthly installment. It is the fixed amount you pay the lender each month until the loan is finished. Part of every payment is interest on what you still owe, and the rest pays back the money you borrowed. Home, car, education and personal loans usually work this way.
 - **Formula:** `EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`
 - **Worked Example:** P is the loan, r is the yearly rate ÷ 12 ÷ 100, and n is the number of months. For ₹5,00,000 at 8.5% over 5 years, r is 0.0070833 and n is 60. The EMI is ₹10,258, you pay back ₹6,15,496 in total, and ₹1,15,496 of that is interest.
+- **Monthly EMI for every 1,00,000 you borrow:**
+  | Interest rate | 3 years | 5 years | 10 years | 20 years |
+  | 7.5% | 3,111 | 2,004 | 1,187 | 806 |
+  | 8.5% | 3,157 | 2,052 | 1,240 | 868 |
+  | 10% | 3,227 | 2,125 | 1,322 | 965 |
+  | 12% | 3,321 | 2,224 | 1,435 | 1,101 |
+  | 15% | 3,467 | 2,379 | 1,613 | 1,317 |
+- **How to use the calculator:** Loan amount: enter what you will borrow, not the full price. Take off your down payment first. Interest rate: use the yearly rate in your loan offer. Check that it isn't a flat rate, which is explained below. Loan length: enter years. Use 1.5 for 18 months. The table above helps with quick sums. If you want to borrow 7,00,000, multiply the figure for your rate and length by 7. The maths is the same in any currency.
+- **Where your money goes each year:** Take the ₹5,00,000 loan at 8.5%. In the first month the interest is ₹3,542, so only ₹6,716 of your ₹10,258 payment reduces the loan. As the balance falls, the interest falls too, and more of each payment goes towards the loan. Year | Loan paid back | Interest paid | Still owed | ; 1 | ₹83,815 | ₹39,285 | ₹4,16,185 | ; 2 | ₹91,223 | ₹31,876 | ₹3,24,962 | ; 3 | ₹99,286 | ₹23,813 | ₹2,25,676 | ; 4 | ₹1,08,062 | ₹15,037 | ₹1,17,614 | ; 5 | ₹1,17,614 | ₹5,485 | ₹0 | ; In year 1 you pay ₹39,285 in interest. In year 5 it is ₹5,485. This is why extra payments save the most when you make them early.
+- **A longer loan has a smaller EMI but costs more:** Here is the same ₹5,00,000 at 8.5%, paid back over different lengths. Loan length | Monthly EMI | Total interest | ; 3 years | ₹15,784 | ₹68,216 | ; 5 years | ₹10,258 | ₹1,15,496 | ; 7 years | ₹7,918 | ₹1,65,132 | ; 10 years | ₹6,199 | ₹2,43,914 | ; Going from 5 years to 10 cuts the EMI by ₹4,059 a month, but you pay ₹1,28,418 more in interest. A good rule is to choose the shortest loan whose EMI you can still pay in a bad month.
+- **Watch out for flat rates:** Some car, shop and personal loans are sold with a flat rate. A flat rate charges interest on the full amount for the whole loan, even after you have paid most of it back. It looks low, but it isn't. Borrow ₹5,00,000 at a flat 10% for 5 years and the interest is ₹2,50,000. With an ordinary 10% loan it is ₹1,37,411. Loan length | A flat 10% is the same as an ordinary rate of | ; 1 year | 18.0% | ; 3 years | 17.9% | ; 5 years | 17.3% | ; 7 years | 16.7% | ; Before you compare two loans, ask each lender for the reducing-balance rate, or for the yearly cost with all fees included.
+- **What extra payments save:** Add ₹2,000 a month to the ₹5,00,000 loan above and it ends after 4 years and 1 month instead of 5 years. You save ₹23,322 in interest. After an extra payment, a lender can either shorten the loan or lower the EMI. Shortening it saves more. Ask which one they will do, and get it in writing. In India, the Reserve Bank's rules stop lenders from charging individuals a fee for paying early on a floating-rate loan that isn't for business, if the loan was approved or renewed on or after 1 January 2026. Fixed-rate loans can still have a fee, so check your agreement.
+- **Costs the EMI doesn't show:** A processing fee, often taken out of the loan before you receive it; Insurance sold together with the loan; Interest for the days between getting the money and your first full month; Late payment charges; Two loans with the same EMI can cost different amounts because of these. Ask for one figure that includes everything.
 - **Source:** Standard reducing-balance loan formula. Early payment rule: Reserve Bank of India (Pre-payment Charges on Loans) Directions, 2025.
   - **Q: How do I work out the monthly rate in the EMI formula?** — Divide the yearly rate by 12, then by 100. For 9% a year, that is 9 ÷ 12 ÷ 100 = 0.0075.
   - **Q: Why is most of my first EMI interest?** — Interest is charged on what you still owe, and you owe the most at the start. On long loans such as home loans, more than half of the early payments can be interest.
@@ -16,6 +29,21 @@ Canonical Base: https://thecalchive.com
 - **Definition:** In-hand salary, or take-home pay, is what reaches your bank account each month. It is your gross salary minus income tax and your own provident fund (EPF) share. It is always less than your CTC, because CTC also counts money your employer pays on your behalf.
 - **Formula:** `Monthly In-Hand = (Annual Gross − Income Tax − Employee EPF) ÷ 12`
 - **Worked Example:** Worked example: with a gross salary of ₹12,00,000 in the new regime, taxable income is ₹11,25,000, so there is no income tax. EPF at 12% of ₹6,00,000 basic pay is ₹72,000 a year. That leaves ₹11,28,000, or ₹94,000 a month.
+- **In-hand salary for FY 2026-27 (new regime, 12% EPF):**
+  | Gross salary per year | Income tax | Your EPF | In hand per month |
+  | ₹8,00,000 | ₹0 | ₹48,000 | ₹62,667 |
+  | ₹12,00,000 | ₹0 | ₹72,000 | ₹94,000 |
+  | ₹12,75,000 | ₹0 | ₹76,500 | ₹99,875 |
+  | ₹16,00,000 | ₹1,13,100 | ₹96,000 | ₹1,15,908 |
+  | ₹20,00,000 | ₹1,92,400 | ₹1,20,000 | ₹1,40,633 |
+  | ₹24,00,000 | ₹2,92,500 | ₹1,44,000 | ₹1,63,625 |
+  | ₹36,00,000 | ₹6,63,000 | ₹2,16,000 | ₹2,26,750 |
+- **CTC, gross and in-hand: what's the difference?:** CTC is everything you cost the company. It often includes the employer's EPF share, gratuity, insurance and the full yearly bonus. Gross salary is your pay before anything is taken off. This is what you enter here. In-hand salary is what is left after tax, EPF and other deductions. Say your offer is ₹15,00,000 CTC with basic pay of ₹6,00,000. If the CTC includes 12% employer EPF (₹72,000) and gratuity (₹28,846), your gross salary is only ₹13,99,154. Enter that figure, not the CTC. Otherwise the result will be too high.
+- **How to use the calculator:** Gross salary: for the full year. Take the employer's EPF and gratuity off your CTC first. Tax regime: choose New unless you have large deductions. Our income tax calculator compares the two. EPF rate: leave it at 12%, or change it so that the yearly EPF matches your payslip.
+- **If your EPF is based on the limit:** Many employers take 12% of your full basic pay. Others take it only up to the legal pay limit, which went up from ₹15,000 to ₹25,000 a month on 17 September 2026. In that case your share is at most ₹3,000 a month. This changes your in-hand pay. At ₹16,00,000 gross, EPF on the full basic pay gives ₹1,15,908 a month. With EPF at the limit it is ₹1,20,908. The extra EPF isn't lost, because it goes into your own savings and earns interest. To show the limit in the calculator, divide ₹36,000 by half your gross salary. For ₹16,00,000, that is 4.5%. Type 4.5 in the EPF box.
+- **What a raise is really worth:** Going from ₹12,00,000 to ₹15,00,000 gross is a 25% raise, or ₹25,000 more a month before deductions. In hand, you go from ₹94,000 to ₹1,09,375, which is ₹15,375 more, or 16%. The difference goes to income tax, which starts above ₹12,75,000, and to a higher EPF share. When you compare two offers, compare the monthly in-hand pay, and treat any bonus that isn't guaranteed separately.
+- **Why your payslip may be different:** Professional tax: some states take up to ₹2,500 a year. Bonus months: a bonus raises your yearly income, so more tax is taken. Starting mid-year: tax depends on what you earn from April to March. If you change jobs, tell the new employer what you earned before, or you may owe tax later. Other deductions: health insurance, meals, transport or a company loan. Basic pay: if yours isn't half of gross, your EPF will be different.
+- **How to check your own payslip:** Take the ₹16,00,000 salary. Gross pay is ₹1,33,333 a month. Income tax is ₹1,13,100 a year, so about ₹9,425 a month. EPF is ₹8,000 a month. What is left is ₹1,15,908. If your payslip is far from this, compare it line by line and ask your payroll team about the part you can't explain.
 - **Source:** Income-tax Act 2025 and Finance Act 2026 (India), and the EPF pay limit in force from 17 September 2026.
   - **Q: Why do I pay no income tax up to ₹12.75 lakh?** — The ₹75,000 standard deduction brings ₹12,75,000 down to ₹12,00,000 of taxable income. At that level a rebate cancels the whole tax in the new regime.
   - **Q: What happens if I earn slightly more than ₹12.75 lakh?** — You pay only a small amount. The tax can't be more than the income above the limit, plus 4% cess. For example, at ₹12,85,000 the tax is ₹10,400 for the year.
@@ -27,6 +55,24 @@ Canonical Base: https://thecalchive.com
 - **Definition:** In India you can choose between two ways of working out income tax. The new regime has lower rates but allows few deductions, and you get it unless you ask for the other one. The old regime has higher rates but lets you take off things like house rent, insurance and some savings. This calculator works out both for a resident under 60 with a salary.
 - **Formula:** `Total Tax Payable = (Slab Tax − Rebate + Surcharge) × 1.04`
 - **Worked Example:** Worked example (new regime): a salary of ₹16,00,000 less the ₹75,000 standard deduction leaves ₹15,25,000. The tax is nothing on the first ₹4 lakh, ₹20,000 on the next ₹4 lakh, ₹40,000 on the next, and 15% of the last ₹3,25,000, which is ₹48,750. That makes ₹1,08,750. With the 4% cess, you pay ₹1,13,100.
+- **Income tax slabs for FY 2026-27:**
+  | Taxable income | New regime | Old regime (under 60) |
+  | Up to ₹2,50,000 | No tax | No tax |
+  | ₹2,50,001 – ₹4,00,000 | No tax | 5% |
+  | ₹4,00,001 – ₹5,00,000 | 5% | 5% |
+  | ₹5,00,001 – ₹8,00,000 | 5% | 20% |
+  | ₹8,00,001 – ₹10,00,000 | 10% | 20% |
+  | ₹10,00,001 – ₹12,00,000 | 10% | 30% |
+  | ₹12,00,001 – ₹16,00,000 | 15% | 30% |
+  | ₹16,00,001 – ₹20,00,000 | 20% | 30% |
+  | ₹20,00,001 – ₹24,00,000 | 25% | 30% |
+  | Above ₹24,00,000 | 30% | 30% |
+- **What the slabs mean for you:** Each rate applies only to the part of your income inside that slab. Moving into a higher slab never makes your whole income taxed at the higher rate. A rebate then cancels the tax for lower incomes. In the new regime you pay nothing if your taxable income is ₹12 lakh or less. In the old regime the limit is ₹5 lakh. The 4% health and education cess is added to whatever tax is left, and people with taxable income above ₹50 lakh also pay a surcharge.
+- **How to fill in the calculator:** Income: your gross salary for the year. Don't take off the standard deduction, because the calculator does that for you. 80C: your own EPF, PPF, life insurance, children's tuition fees, home loan principal and similar, up to ₹1.5 lakh in total. HRA or home loan interest: the part of your house rent allowance that is tax-free, not the whole allowance. An example is below. 80D and NPS: health insurance premiums, and up to ₹50,000 of your own extra NPS payments. The last three only affect the old regime.
+- **How much in deductions makes the old regime cheaper?:** This table shows the deductions you need before the old regime costs the same as the new one. They are on top of the standard deduction. With more than this, choose the old regime. Gross salary | New regime tax | Deductions needed | ; ₹13,00,000 | ₹26,000 | ₹6,88,000 | ; ₹15,00,000 | ₹97,500 | ₹5,44,000 | ; ₹18,00,000 | ₹1,50,800 | ₹6,42,000 | ; ₹20,00,000 | ₹1,92,400 | ₹7,09,000 | ; ₹24,75,000 | ₹3,12,000 | ₹8,00,000 | ; ₹30,00,000 | ₹4,75,800 | ₹8,00,000 | ; ₹40,00,000 | ₹7,87,800 | ₹8,00,000 | ; From ₹24,75,000 upwards the figure stays at ₹8,00,000, because both regimes then charge 30% on the last part of your income. The table stops before the surcharge starts. Most people reach these amounts only with a high rent or a large home loan. With a gross salary up to ₹12,75,000, the new regime already brings the tax to zero.
+- **An example with rent and savings:** Asha earns ₹15,00,000 a year. She has ₹1,50,000 under 80C, ₹2,00,000 of tax-free HRA and ₹50,000 of health insurance and NPS. | New regime | Old regime | ; Gross salary | ₹15,00,000 | ₹15,00,000 | ; Standard deduction | ₹75,000 | ₹50,000 | ; Other deductions | ₹0 | ₹4,00,000 | ; Taxable income | ₹14,25,000 | ₹10,50,000 | ; Tax with cess | ₹97,500 | ₹1,32,600 | ; The new regime saves Asha ₹35,100, even though she has ₹4,00,000 in deductions. The table above shows she would need ₹5,44,000.
+- **How to work out tax-free HRA:** In the old regime, the tax-free part of your house rent allowance is the smallest of these three amounts: The HRA you actually received; Your rent for the year minus 10% of your basic pay; 50% of your basic pay in the eight listed cities, or 40% anywhere else; From 1 April 2026 the eight cities are Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Basic pay here includes dearness allowance if it counts towards your retirement benefits. Example: basic pay is ₹6,00,000, HRA is ₹3,00,000 and rent is ₹2,64,000 a year, or ₹22,000 a month, in Pune. The three amounts are ₹3,00,000, ₹2,04,000 and ₹3,00,000. The smallest, ₹2,04,000, is tax-free. Enter that in the calculator.
+- **Just over the ₹12 lakh limit:** Suppose your gross salary is ₹12,85,000, so your taxable income is ₹12,10,000. The slabs alone give ₹61,500 of tax, for going only ₹10,000 over the limit. The law prevents this with marginal relief: the tax can't be more than the amount you went over. You pay ₹10,000 plus cess, which is ₹10,400. The calculator does this for you.
 - **Source:** Income-tax Act 2025, Finance Act 2026 and Income-tax Rules 2026 (India).
   - **Q: Which regime is better for FY 2026-27?** — For most people with few deductions, the new one. At ₹15,00,000 you need about ₹5,44,000 in deductions before the old regime costs less, and at ₹24,75,000 or more you need about ₹8,00,000.
   - **Q: Did the tax rates change for FY 2026-27?** — No. The slabs, rebate and surcharge are the same as in FY 2025-26. What changed is the law itself: the Income-tax Act 2025 replaced the 1961 Act on 1 April 2026, so many section numbers are new. We still say 80C and 80D because most people know those names.
@@ -40,6 +86,23 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Monthly take-home salary in Pakistan is your gross monthly salary minus income tax, EOBI and any provident fund or other deductions. Your employer works out the tax on your yearly taxable salary with the FBR slabs and deducts it from each month's pay.
 - **Formula:** `Monthly Take-Home = Gross Salary − (Yearly Income Tax ÷ 12) − EOBI − Other Deductions`
 - **Worked Example:** Worked example: A salary of Rs 200,000 a month is Rs 2,400,000 a year. Tax is Rs 116,000 plus 20% of the Rs 200,000 above Rs 2,200,000, which is Rs 156,000 a year or Rs 13,000 a month. After Rs 407 EOBI, take-home pay is Rs 186,593 a month.
+- **Take-Home Salary in Pakistan, 2026-27 (after income tax, before EOBI):**
+  | Gross Monthly Salary | Tax per Year | Tax per Month | Monthly Pay After Tax | Monthly Tax Last Year |
+  | Rs 50,000 | Rs 0 | Rs 0 | Rs 50,000 | Rs 0 |
+  | Rs 75,000 | Rs 3,000 | Rs 250 | Rs 74,750 | Rs 250 |
+  | Rs 100,000 | Rs 6,000 | Rs 500 | Rs 99,500 | Rs 500 |
+  | Rs 150,000 | Rs 72,000 | Rs 6,000 | Rs 144,000 | Rs 6,000 |
+  | Rs 200,000 | Rs 156,000 | Rs 13,000 | Rs 187,000 | Rs 13,500 |
+  | Rs 250,000 | Rs 276,000 | Rs 23,000 | Rs 227,000 | Rs 25,000 |
+  | Rs 300,000 | Rs 416,000 | Rs 34,667 | Rs 265,333 | Rs 38,833 |
+  | Rs 400,000 | Rs 744,000 | Rs 62,000 | Rs 338,000 | Rs 71,750 |
+  | Rs 500,000 | Rs 1,104,000 | Rs 92,000 | Rs 408,000 | Rs 106,750 |
+  | Rs 750,000 | Rs 2,124,000 | Rs 177,000 | Rs 573,000 | Rs 194,250 |
+- **How to use the calculator:** Gross monthly salary: your pay before any deductions, with all taxable allowances added. Medical allowance: only the tax-free part, which is at most 10% of your basic pay. Put 0 if you aren't sure. EOBI: Rs 407 a month if it is taken from your pay, or 0 if not. Other deductions: your own provident fund share, a loan from your employer, and so on.
+- **What a raise is worth after tax:** A higher slab never lowers your pay, because the higher rate applies only to the part above the limit. Suppose your salary goes from Rs 180,000 to Rs 200,000 a month. Your yearly pay then passes the Rs 2,200,000 limit, where the rate goes from 11% to 20%. Your pay after tax goes from Rs 170,700 to Rs 187,000. You keep Rs 16,300 of the Rs 20,000 raise.
+- **What a bonus does to your tax:** A bonus counts as salary for the year. On Rs 200,000 a month, your yearly tax is Rs 156,000. Add a bonus of one month's pay and it is Rs 196,000. The tax on the bonus is Rs 40,000, so Rs 160,000 of it is yours. Some employers take all of this tax in the month they pay the bonus. Others spread it over the rest of the year. The total for the year is the same.
+- **If you start work during the year:** The tax year runs from July to June, and the tax depends on what you earn in that time. If you start in January on Rs 200,000 a month, you earn Rs 1,200,000 by the end of June. The tax on that is Rs 6,000, or Rs 1,000 a month, not the Rs 13,000 a month that this calculator shows for a full year. If you had another job earlier in the same tax year, give your new employer the details of that salary and tax. Otherwise too little may be taken, and you would have to pay the rest when you file.
+- **Medical allowance: an example:** Your gross salary is Rs 200,000, with basic pay of Rs 120,000 and a medical allowance of Rs 12,000. The allowance is exactly 10% of basic pay, so all of it is tax-free if your job gives you no other medical cover. Your yearly tax falls from Rs 156,000 to Rs 127,200, which is Rs 2,400 less each month.
 - **Source:** Income Tax Ordinance 2001, as amended by the Finance Act 2026 (First Schedule, Part I, Division I; section 4AB; Second Schedule, clause 139)
   - **Q: How much salary is tax-free in Pakistan in 2026-27?** — Taxable salary up to Rs 600,000 a year, or Rs 50,000 a month, is tax-free. Up to Rs 1,200,000 a year, the tax is only 1% of the amount above Rs 600,000.
   - **Q: How much tax do I pay on a salary of Rs 100,000 a month in Pakistan?** — Rs 500 a month. Rs 100,000 a month is Rs 1,200,000 a year, and the tax is 1% of the Rs 600,000 above the tax-free limit: Rs 6,000 a year.
@@ -52,6 +115,20 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Income tax in Pakistan is charged in slabs, and each rate applies only to the part of your income inside its slab. Salaried people, whose salary is more than 75% of their taxable income, pay 1% to 35% in 2026-27. Business owners and others pay 15% to 45%. The first Rs 600,000 is tax-free for both.
 - **Formula:** `Income Tax = Fixed Tax for Your Slab + Slab Rate × (Taxable Income − Start of Slab)`
 - **Worked Example:** Worked example: On a taxable salary of Rs 3,600,000, tax is Rs 316,000 plus 25% of the Rs 400,000 above Rs 3,200,000, which is Rs 416,000. On the same amount of business income it is Rs 650,000 plus 40% of Rs 400,000, which is Rs 810,000.
+- **Salary Tax Slabs in Pakistan, 2026-27 Compared With 2025-26:**
+  | Taxable Salary per Year | Tax in 2026-27 | Tax in 2025-26 |
+  | Up to Rs 600,000 | No tax | No tax |
+  | Rs 600,001 – 1,200,000 | 1% of the amount above Rs 600,000 | Same |
+  | Rs 1,200,001 – 2,200,000 | Rs 6,000 + 11% above Rs 1,200,000 | Same |
+  | Rs 2,200,001 – 3,200,000 | Rs 116,000 + 20% above Rs 2,200,000 | Rs 116,000 + 23% above Rs 2,200,000 |
+  | Rs 3,200,001 – 4,100,000 | Rs 316,000 + 25% above Rs 3,200,000 | Rs 346,000 + 30% above Rs 3,200,000 |
+  | Rs 4,100,001 – 5,600,000 | Rs 541,000 + 29% above Rs 4,100,000 | Rs 616,000 + 35% above Rs 4,100,000 |
+  | Rs 5,600,001 – 7,000,000 | Rs 976,000 + 32% above Rs 5,600,000 | Rs 616,000 + 35% above Rs 4,100,000 |
+  | Above Rs 7,000,000 | Rs 1,424,000 + 35% above Rs 7,000,000 | Rs 616,000 + 35% above Rs 4,100,000, plus 9% surcharge above Rs 10 million |
+- **How slabs work, step by step:** Here is the tax on a taxable salary of Rs 3,600,000, slab by slab. Part of your income | Rate | Tax | ; First Rs 600,000 | 0% | Rs 0 | ; Next Rs 600,000 | 1% | Rs 6,000 | ; Next Rs 1,000,000 | 11% | Rs 110,000 | ; Next Rs 1,000,000 | 20% | Rs 200,000 | ; Last Rs 400,000 | 25% | Rs 100,000 | ; Total | | Rs 416,000 | ; The highest rate is 25%, but the tax is only 11.6% of the whole income. The fixed amounts in the FBR table, such as Rs 316,000, are simply the tax on all the lower slabs added up.
+- **The 75% rule can change your tax a lot:** If you have a job and a business, the share that comes from salary decides which rates you pay. Take two people who each have a taxable income of Rs 3,000,000. | Salary | Other income | Rates used | Tax | ; Person A | Rs 2,400,000 (80%) | Rs 600,000 | Salaried | Rs 276,000 | ; Person B | Rs 2,100,000 (70%) | Rs 900,000 | Business | Rs 590,000 | ; They have the same income, but Person B pays Rs 314,000 more. If you are close to 75%, speak to a tax adviser before the tax year ends.
+- **What to enter as taxable income:** Salary: your yearly pay, without any tax-free part such as a qualifying medical allowance. Business: your profit, which is sales minus the costs the tax law allows. Don't enter your total sales. Leave out income taxed under its own rules, such as bank profit and dividends. Those need a separate calculation.
+- **Tax that has already been taken:** The calculator shows your full tax for the year. You may have paid some of it already. Employers take tax from salaries each month, and tax is also collected on some phone bills, vehicle payments and other items. Keep the certificates or receipts. When you file your return, you may be able to set tax that counts as an advance payment against the total, and pay only the difference.
 - **Source:** Income Tax Ordinance 2001, as amended by the Finance Act 2026 (First Schedule, Part I, Division I; section 4AB)
   - **Q: What are the income tax slabs for salaried people in Pakistan for 2026-27?** — No tax up to Rs 600,000, then 1% up to Rs 1,200,000, 11% up to Rs 2,200,000, 20% up to Rs 3,200,000, 25% up to Rs 4,100,000, 29% up to Rs 5,600,000, 32% up to Rs 7,000,000 and 35% above that. Each rate applies only to the income inside its slab.
   - **Q: Who counts as salaried for income tax in Pakistan?** — You are taxed at the salaried rates when your salary is more than 75% of your taxable income for the year. Otherwise the business rates apply to all of your normal income, including the salary.
@@ -63,6 +140,19 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A SIP, or systematic investment plan, puts the same amount into a mutual fund every month. Each payment buys units at that day's price. Over many years the growth on your money starts to earn growth of its own, which is why a SIP's value climbs faster towards the end.
 - **Formula:** `Value = P × [((1 + r)^n − 1) ÷ r] × (1 + r)`
 - **Worked Example:** P is the monthly amount, r is the yearly return ÷ 12 ÷ 100, and n is the number of months. With ₹10,000 a month at 12% for 10 years, r is 0.01 and n is 120. You pay in ₹12,00,000 and end with about ₹23,23,391. The growth is ₹11,23,391.
+- **What 10,000 a month could grow to:**
+  | Years | You pay in | At 8% a year | At 10% a year | At 12% a year |
+  | 5 | ₹6,00,000 | ₹7,39,667 | ₹7,80,824 | ₹8,24,864 |
+  | 10 | ₹12,00,000 | ₹18,41,657 | ₹20,65,520 | ₹23,23,391 |
+  | 15 | ₹18,00,000 | ₹34,83,451 | ₹41,79,243 | ₹50,45,760 |
+  | 20 | ₹24,00,000 | ₹59,29,472 | ₹76,56,969 | ₹99,91,479 |
+  | 25 | ₹30,00,000 | ₹95,73,666 | ₹1,33,78,903 | ₹1,89,76,351 |
+- **How to use the calculator:** Monthly SIP: what you will invest each month. Expected return: a yearly figure. Try a careful one, such as 8% or 10%, as well as a hopeful one. Years: how long you will keep paying in. The result assumes the same return every year. Real funds have good years and bad years, so your actual amount will be different. Treat the answer as a rough guide.
+- **Starting early makes the biggest difference:** Two people invest ₹10,000 a month and both stop at 60. The return is 10% a year. Starts at | Years | Pays in | Value at 60 | ; 25 | 35 | ₹42,00,000 | ₹3,82,82,767 | ; 35 | 25 | ₹30,00,000 | ₹1,33,78,903 | ; 45 | 15 | ₹18,00,000 | ₹41,79,243 | ; Starting at 25 instead of 35 means paying in ₹12,00,000 more, but the value at 60 is about ₹2,49,03,864 higher. The extra ten years of growth matter far more than the extra money.
+- **Raising your SIP each year:** Many funds let you raise the SIP by a fixed share every year, often called a step-up or top-up SIP. It is an easy way to invest more as your pay grows. Over 15 years at 10% | You pay in | Value | ; Same 10,000 every month | ₹18,00,000 | ₹41,79,243 | ; 10,000, raised 5% each year | ₹25,89,428 | ₹54,99,931 | ; 10,000, raised 10% each year | ₹38,12,698 | ₹74,37,840 | ; This calculator doesn't have a step-up box, so use these figures as a guide.
+- **What it is worth in today's money:** Prices rise over time, so a large amount in 20 years will buy less than it would today. If prices rise 5% a year, ₹99,91,479 in 20 years buys about what ₹37,65,683 buys now. A quick way to allow for this is to take the price rise off the return before you enter it. For 12% growth and 5% price rises, enter 7%. That shows the value in today's money.
+- **Tax on SIP gains in India:** For equity mutual funds, each SIP payment counts as a separate purchase. Units held for more than 12 months are long-term. Long-term gains above ₹1.25 lakh in a financial year are taxed at 12.5%, and gains on units sold within 12 months are taxed at 20%. Debt funds are taxed differently, at your slab rate. The calculator shows the value before tax. If you sell after many years, tax on the gain may reduce what you receive.
+- **If you are in Pakistan:** Mutual funds in Pakistan also offer monthly investment plans. The maths is the same. Choose Rs at the top of the page and use a return that fits the fund you are looking at. Tax on mutual fund gains depends on how long you hold the units and whether you are on the active taxpayers list, so check your fund's tax note.
 - **Source:** Standard future value of monthly payments made at the start of each month. India tax rules: Finance Act 2024, still in force for FY 2026-27.
   - **Q: Is a SIP return guaranteed?** — No. Funds that invest in shares can fall in value, sometimes for years. The calculator only shows what would happen if the fund earned the same return every year.
   - **Q: Why does my fund's app show a different figure?** — Apps often use the actual price of each unit on each day, or a slightly different way of turning a yearly rate into a monthly one. Over many years, small differences add up.
@@ -74,16 +164,40 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Compound interest is interest that is added to your money and then earns interest itself. With simple interest you earn the same amount every year. With compound interest the amount grows each year, because it is worked out on a bigger total.
 - **Formula:** `A = P × (1 + r ÷ n)^(n × t)`
 - **Worked Example:** P is the starting amount, r is the yearly rate as a decimal, n is how many times a year interest is added, and t is the number of years. ₹1,00,000 at 10% added monthly for 10 years becomes ₹2,70,704. Over a whole year, that is the same as 10.47% added once.
+- **10,000 at 10% for 10 years, with interest added at different times:**
+  | Interest added | Same as once a year at | Value after 10 years | Interest earned |
+  | Never (simple interest) | 10.00% | 20,000 | 10,000 |
+  | Once a year | 10.00% | 25,937 | 15,937 |
+  | Every 3 months | 10.38% | 26,851 | 16,851 |
+  | Every month | 10.47% | 27,070 | 17,070 |
+  | Every day | 10.52% | 27,179 | 17,179 |
+- **How to use the calculator:** Starting amount: what you put in at the start. This calculator doesn't add regular payments. For those, use the SIP calculator . Yearly rate: the rate as the bank or fund quotes it. Years: how long you leave the money in. How often: how often interest is added. Many bank deposits add it every 3 months.
+- **Compound growth gets faster over time:** Here is ₹1,00,000 at 8% a year, compared with simple interest at the same rate. After | Simple interest | Compound, once a year | Difference | ; 5 years | ₹1,40,000 | ₹1,46,933 | ₹6,933 | ; 10 years | ₹1,80,000 | ₹2,15,892 | ₹35,892 | ; 20 years | ₹2,60,000 | ₹4,66,096 | ₹2,06,096 | ; 30 years | ₹3,40,000 | ₹10,06,266 | ₹6,66,266 | ; In the first few years the two are close. After 30 years, compound interest has given more than three times as much interest. Time matters more than the rate.
+- **How long does it take to double?:** Yearly rate | Rule of 72 says | Exact answer | ; 4% | 18.0 years | 17.7 years | ; 6% | 12.0 years | 11.9 years | ; 8% | 9.0 years | 9.0 years | ; 10% | 7.2 years | 7.3 years | ; 12% | 6.0 years | 6.1 years | ; 15% | 4.8 years | 5.0 years | ; The rule of 72 is close enough for planning. It works best between about 6% and 10%.
+- **A bank deposit example:** A 5-year bank deposit of ₹1,00,000 at 7% a year, with interest added every 3 months, grows to ₹1,41,478. That is ₹6,478 more than simple interest would give. In India, bank deposits usually add interest every 3 months when you choose to have it paid at the end. Interest on deposits is taxed at your normal income tax rate each year, even if you don't receive it until the end, so what you keep is a little less.
+- **Price rises shrink your real return:** If your money earns 7% but prices rise 5%, your money buys only about 1.9% more each year. To see growth in today's money, enter a rate with the price rise taken off: 7% − 5% = 2% is close enough for a quick check.
 - **Source:** Standard compound interest formula and effective yearly rate.
   - **Q: What is the difference between APR and APY?** — APR is the yearly rate before compounding. APY, sometimes called the effective rate, is what you actually earn in a year once compounding is included. 10% added monthly is an APY of 10.47%.
   - **Q: Does daily compounding make a big difference?** — Not much. At 10%, daily compounding gives 10.52% a year, compared with 10.47% for monthly. The rate and the number of years matter far more.
-  - **Q: Can I use this for a loan?** — It shows how a debt grows if you make no payments, which is useful for seeing what an unpaid card balance becomes. For a loan you pay back monthly, use the <a href="/emi-calculator">EMI calculator</a>.
+  - **Q: Can I use this for a loan?** — It shows how a debt grows if you make no payments, which is useful for seeing what an unpaid card balance becomes. For a loan you pay back monthly, use the EMI calculator .
   - **Q: Why is my bank's figure slightly different?** — Banks round at each step, may count days differently and may take tax off the interest. Small differences like this are normal.
 
 ## Mortgage / Home Loan Calculator (https://thecalchive.com/mortgage-calculator)
 - **Definition:** A home loan, or mortgage, covers the part of the price you don't pay yourself. You pay it back in equal monthly payments over many years. Each payment covers that month's interest first, and the rest lowers what you owe. If you stop paying, the lender can take the home.
 - **Formula:** `Loan = Price − Down Payment   |   M = Loan × [r(1 + r)^n] / [(1 + r)^n − 1]`
 - **Worked Example:** A home costs 5,000,000 and you pay 1,000,000 yourself, so the loan is 4,000,000. At 8.5% over 20 years (240 payments), you pay 34,713 a month. The total interest is 4,331,103, which is more than the loan itself.
+- **The same loan over 15, 20, 25 and 30 years (for every 1,000,000 borrowed at 8.5%):**
+  | Loan length | Monthly payment | Total interest | Interest compared with the loan |
+  | 15 years | 9,847 | 772,531 | 77% |
+  | 20 years | 8,678 | 1,082,776 | 108% |
+  | 25 years | 8,052 | 1,415,681 | 142% |
+  | 30 years | 7,689 | 1,768,089 | 177% |
+- **How to use the calculator:** Price: the price of the home, without taxes and fees. Down payment: the part you pay yourself. Keep some savings back for moving, repairs and the costs listed below. Interest rate: the yearly rate. If it is fixed for only a few years, try a higher rate as well. Loan length: in years. Compare two or three lengths before you decide.
+- **How slowly a home loan goes down:** This is the 4,000,000 loan at 8.5% over 20 years. After | Paid to the lender | Of that, interest | Still owed | ; 1 year | 416,555 | 336,946 | 3,920,391 | ; 5 years | 2,082,776 | 1,607,863 | 3,525,087 | ; 10 years | 4,165,552 | 2,965,304 | 2,799,753 | ; 15 years | 6,248,327 | 3,940,277 | 1,691,949 | ; 20 years | 8,331,103 | 4,331,103 | 0 | ; After 10 years you are halfway through the loan, but you still owe 70% of it. You only pay off half in year 14. Keep this in mind if you may sell after a few years: you will own less of the home than you might expect.
+- **What a bigger down payment does:** Down payment on 5,000,000 | Loan | Monthly payment | Total interest | ; 10% | 4,500,000 | 39,052 | 4,872,491 | ; 20% | 4,000,000 | 34,713 | 4,331,103 | ; 30% | 3,500,000 | 30,374 | 3,789,715 | ; 40% | 3,000,000 | 26,035 | 3,248,327 | ; These figures use the same rate in every row. In real life a bigger down payment may also get you a lower rate.
+- **What if the rate goes up?:** Many home loans have a rate that can change. Before you sign, check that you could still pay if it rose by one or two points. Rate | Monthly payment | Change | ; 7.5% | 32,224 | −2,489 | ; 8.5% | 34,713 | — | ; 9.5% | 37,285 | +2,572 | ; 10.5% | 39,935 | +5,222 | ; Some lenders keep your payment the same when the rate rises and make the loan longer instead. That feels easier, but you pay much more interest. Ask your lender what they do.
+- **Paying the loan off early:** Make one extra monthly payment each year on this loan and it ends after 16 years and 9 months instead of 20 years. You save 823,311 in interest. Check three things first: whether there is a fee for paying early, whether the extra money goes towards the loan and not future payments, and whether you have a more expensive debt, such as a credit card, to clear before this one.
+- **Costs to add to your budget:** Property tax and home insurance; Repairs, and building or society charges; Stamp duty or transfer tax, registration and legal fees, which are usually paid at the start; Mortgage insurance, if your down payment is small; This calculator covers only the loan and its interest. Add these costs to see what the home will really cost each month.
 - **Source:** Standard reducing-balance loan formula, with monthly payments and a rate that stays the same.
   - **Q: Why is the interest more than the loan?** — You borrow a large amount for a long time. At 8.5% over 20 years, the interest comes to about 108% of the loan. Over 15 years it is about 77%.
   - **Q: Is a 15-year or a 20-year loan better?** — At 8.5%, the 15-year payment is about 13% higher, but the total interest is about 29% lower. If the higher payment feels tight, take the longer loan and pay extra when you can.
@@ -95,6 +209,18 @@ Canonical Base: https://thecalchive.com
 - **Definition:** ROI, or return on investment, compares your profit with what you put in. It shows the total gain or loss as a percentage. CAGR, or compound annual growth rate, spreads that gain over the years you held the investment, so you can compare a 2-year investment fairly with a 10-year one.
 - **Formula:** `ROI = (Final value − Cost) ÷ Cost × 100   |   CAGR = (Final value ÷ Cost)^(1 ÷ Years) − 1`
 - **Worked Example:** Example: you buy for 100,000 and sell for 145,000 after 3 years. The profit is 45,000, so the ROI is 45%. The CAGR is 1.45^(1/3) − 1 = 13.19% a year.
+- **The same 50% total gain over different lengths of time:**
+  | Held for | Total return | Yearly return (CAGR) |
+  | 1 year | +50% | 50.00% |
+  | 3 years | +50% | 14.47% |
+  | 5 years | +50% | 8.45% |
+  | 10 years | +50% | 4.14% |
+  | 20 years | +50% | 2.05% |
+- **How to use the calculator:** Cost: everything you paid, including fees, taxes and money spent improving the asset. Final value: what you received or could sell for now, after selling costs. Add any rent, dividends or interest you received along the way. Years: how long you held it. Use 1.5 for 18 months. Leave it empty if you only want the total return.
+- **A property example with all the costs:** Someone buys a flat for ₹50,00,000. Stamp duty and registration cost ₹3,50,000, and repairs ₹50,000. Eight years later they sell for ₹80,00,000 and pay ₹1,60,000 to the agent. | Only the prices | With all costs | ; Paid | ₹50,00,000 | ₹54,00,000 | ; Received | ₹80,00,000 | ₹78,40,000 | ; Profit | ₹30,00,000 | ₹24,40,000 | ; Total return | 60.0% | 45.2% | ; Yearly return | 6.05% | 4.77% | ; Rent received would raise the return, and tax on the gain would lower it. Include both if you can.
+- **Compare the yearly return, not the total:** Investment A turned 1,00,000 into 1,60,000 in 6 years: a total of 60%. Investment B turned 1,00,000 into 1,35,000 in 3 years: a total of 35%. A looks better, but its yearly return is 8.15%, while B's is 10.52%. Per year, B did better.
+- **When CAGR is the wrong tool:** CAGR assumes you put money in once at the start and took it out once at the end. If you added money along the way, as with a SIP, or took some out, CAGR will be misleading. For those, use XIRR, which most spreadsheet programs have, or the return your fund's app shows.
+- **Percentage return and real return:** If prices rise 5% a year while your investment grows 13.19% a year, the gain in what your money can buy is only about 7.8% a year. Keep this in mind when you compare an investment with a savings account.
 - **Source:** Standard return on investment and compound annual growth rate formulas.
   - **Q: What is a good ROI?** — It depends on the risk and on how long the money was tied up. Compare the yearly return with a safe option, such as a bank deposit, at the same time. A risky investment should beat the safe one by a clear margin.
   - **Q: Can ROI be negative?** — Yes. If you get back less than you paid, the ROI is negative. If you lose everything, it is −100%.
@@ -105,6 +231,16 @@ Canonical Base: https://thecalchive.com
 - **Definition:** This planner compares two common ways to pay off several debts. In both, you pay the minimum on every debt and put all extra money towards one of them. The avalanche method targets the highest interest rate first and saves the most interest. The snowball method targets the smallest balance first, so you clear a debt sooner, which many people find motivating.
 - **Formula:** `Interest each month = Balance × Yearly rate ÷ 12 ÷ 100`
 - **Worked Example:** Example: the debts below, with ₹3,000 extra a month, are cleared in 33 months by the avalanche method, with ₹51,650 of interest. Here the snowball order is the same, so the result is the same.
+- **Avalanche or snowball?:**
+  |  | Avalanche | Snowball |
+  | Pays off first | The debt with the highest rate | The debt with the smallest balance |
+  | Total interest | Lowest | Same or higher |
+  | First debt cleared | Can take longer | Usually sooner |
+  | Suits | People who want to pay the least | People who need early wins to keep going |
+- **How to use the planner:** Enter each debt with its balance, yearly interest rate and minimum monthly payment. Your statements show all three. Enter what extra you can pay every month on top of the minimums. Press Compare. The planner shows how long each method takes and how much interest it costs. It assumes the rates stay the same and you don't borrow more. If you use the credit card again, the plan won't work out.
+- **The example filled in for you:** Debt | Balance | Rate | Minimum | ; Credit card | ₹35,000 | 24% | ₹1,200 | ; Personal loan | ₹1,20,000 | 13.5% | ₹3,500 | ; Car loan | ₹1,80,000 | 8.5% | ₹4,200 | ; With ₹3,000 extra a month, you pay ₹11,900 in total each month. Both methods clear the card first here, because it is both the smallest debt and the most expensive one. Everything is paid off in 2 years and 9 months. Extra each month | Debt-free in | Total interest | ; ₹0 | 4 years | ₹85,345 | ; ₹3,000 | 2 years and 9 months | ₹51,650 | ; ₹6,000 | 2 years and 2 months | ₹38,818 | ; ₹10,000 | 1 year and 8 months | ₹29,551
+- **When the two methods give different answers:** Now take a cheap store card of ₹20,000 at 12%, a credit card of ₹90,000 at 36% and a personal loan of ₹1,50,000 at 16%, with ₹4,000 extra a month. | Avalanche | Snowball | ; Pays first | Credit card (36%) | Store card (smallest) | ; First debt cleared after | 1 year and 5 months | 5 months | ; Debt-free in | 2 years and 4 months | 2 years and 4 months | ; Total interest | ₹66,424 | ₹71,737 | ; The avalanche saves ₹5,312. The snowball clears its first debt sooner. Either is far better than paying only the minimums.
+- **Before you start:** Keep a small amount of savings for emergencies, so a surprise bill doesn't go back on a card. Stop adding to the debts you are paying off. Ask your lender whether there is a fee for paying early. In India, floating-rate loans to individuals that aren't for business have none if approved or renewed from 1 January 2026. If a minimum payment is less than that debt's monthly interest, the balance grows. Talk to the lender, or put your extra money there first.
 - **Source:** Month-by-month simulation with interest added monthly and payments rolled over when a debt is cleared.
   - **Q: Which method should I choose?** — If you are sure you will stick to the plan, the avalanche costs less. If you have given up on plans before, the snowball's quick wins may help you keep going. The best method is the one you will follow.
   - **Q: Does the planner roll payments over?** — Yes. The total you pay stays the same every month. When a debt is cleared, its payment goes to the next debt.
@@ -115,6 +251,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Your net worth is what you own minus what you owe. It is one number that shows where you stand. If it is growing year after year, your money is going in the right direction, even if your income doesn't change.
 - **Formula:** `Net worth = Total assets − Total debts   |   Debt share = Total debts ÷ Total assets`
 - **Worked Example:** Example: savings, investments and a home worth ₹30,00,000 in total, and loans of ₹15,35,000, give a net worth of ₹14,65,000. The debts are 51.2% of the assets.
+- **What to count:**
+  | Assets | Debts | Leave out |
+  | Bank balances and deposits | What is left on your home loan | Furniture, phones and clothes |
+  | Shares, mutual funds, EPF and pension funds | Car, education and personal loans | Share options you don't own yet |
+  | Property, at what it would sell for | Credit card balances | Money people say they will give you |
+  | Gold and other valuables | Tax you owe | Your car, if you want a strict figure |
+- **How to use the calculator:** Under assets, list everything you own that could be sold, with today's value. Use the + button to add rows. Under liabilities, list every debt with the amount still owed, not the original loan. Press Calculate. Change the example names and amounts to your own.
+- **Reading the result:** Net worth is the main figure. A negative number means you owe more than you own. That is common early in a career, or with a new home loan, and it can change quickly as you pay debts down. Debt-to-asset ratio shows what share of what you own was bought with borrowed money. The calculator calls under 35% low, 35% to 60% moderate and above 60% high. These are only rough bands, not official ones. A new home loan can put you in the high band for a few years.
+- **The example, step by step:** Assets | Value | Debts | Owed | ; Cash and savings | ₹1,50,000 | Home loan | ₹14,00,000 | ; Investments and retirement | ₹6,50,000 | Car or student loan | ₹1,20,000 | ; Home or car | ₹22,00,000 | Credit card | ₹15,000 | ; Total | ₹30,00,000 | Total | ₹15,35,000 | ; ₹30,00,000 − ₹15,35,000 = ₹14,65,000. Most of it comes from the home: without it, the net worth would be ₹6,65,000. That is why it helps to look at both figures.
+- **Money you could use quickly:** A home can't pay an unexpected bill. Many people also track what they could get within a month or so: cash, deposits and investments they could sell, minus short-term debts like credit cards. In the example that is ₹7,85,000, though retirement savings may be hard to take out early.
+- **How often to check:** Every three or six months is enough. Share prices move every day, and checking too often makes small ups and downs feel bigger than they are. Write each result down, then look at the trend over a year or two.
 - **Source:** Standard personal balance sheet: assets minus debts. The ratio bands are our own rough guide.
   - **Q: Is a negative net worth normal?** — Yes, for many people early in their careers, especially with education loans. What matters is that it improves each year.
   - **Q: Should I include my home?** — Yes, at what it would sell for, with the home loan listed as a debt. Also look at your net worth without the home, since you can't easily spend it.
@@ -125,6 +272,18 @@ Canonical Base: https://thecalchive.com
 - **Definition:** BMI, or body mass index, compares your weight with your height. Doctors use it as a quick first check of whether someone's weight may affect their health. It doesn't measure body fat directly, so it is a starting point, not a diagnosis.
 - **Formula:** `BMI = weight in kg ÷ (height in metres)²   |   With pounds and inches: 703 × pounds ÷ inches²`
 - **Worked Example:** Example: 70 kg and 172 cm. 1.72 × 1.72 = 2.9584, and 70 ÷ 2.9584 = 23.7. That is in the WHO's normal range.
+- **BMI categories for adults:**
+  | BMI | WHO category | Often used for South Asians |
+  | Below 18.5 | Underweight | Underweight |
+  | 18.5 to 22.9 | Normal | Normal |
+  | 23 to 24.9 | Normal | Overweight |
+  | 25 to 29.9 | Overweight | Obese |
+  | 30 and above | Obese | Obese |
+- **How to use the calculator:** Choose metric (kg and cm) or imperial (pounds and inches). Enter your weight and height. Weigh yourself in the morning, in light clothes, for the most consistent figure. Press Calculate. The result shows your BMI, the WHO category and the weight range that gives a BMI of 18.5 to 24.9 for your height.
+- **Why South Asians use lower cut-offs:** People of South Asian background, including from India and Pakistan, tend to develop type 2 diabetes and heart disease at a lower BMI than people of European background. A World Health Organization expert group noted this in 2004, and Indian guidelines from 2009 treat a BMI of 23 as overweight and 25 as obese. The calculator shows the WHO categories. If you are South Asian and your BMI is 23 or above, it is worth paying attention to your weight, waist and blood sugar, even if the result says normal.
+- **Healthy weight range by height:** Height | BMI 18.5 to 24.9 | BMI 18.5 to 22.9 | ; 150 cm | 42 – 56 kg | 42 – 52 kg | ; 155 cm | 44 – 60 kg | 44 – 55 kg | ; 160 cm | 47 – 64 kg | 47 – 59 kg | ; 165 cm | 50 – 68 kg | 50 – 62 kg | ; 170 cm | 53 – 72 kg | 53 – 66 kg | ; 175 cm | 57 – 76 kg | 57 – 70 kg | ; 180 cm | 60 – 81 kg | 60 – 74 kg | ; 185 cm | 63 – 85 kg | 63 – 78 kg
+- **When BMI can mislead:** Muscular people can have a high BMI with little body fat. Older people lose muscle with age, so a normal BMI can hide extra fat. Children and teenagers need a chart for their age and sex. The adult categories don't apply. Pregnancy raises weight for reasons that have nothing to do with fat. Waist size is a helpful second check, because fat around the middle carries more risk. A common rule is to keep your waist under half your height: for 170 cm, under 85 cm.
+- **A note on health:** This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you.
 - **Source:** World Health Organization BMI categories; WHO expert consultation on BMI in Asian populations (2004); Indian consensus guidelines on obesity (2009).
   - **Q: What is a healthy BMI?** — For most adults, the WHO's normal range is 18.5 to 24.9. Many doctors in South Asia aim for 18.5 to 22.9.
   - **Q: Can I use this for my child?** — No. For anyone under 18, BMI has to be compared with growth charts for their age and sex. Ask your child's doctor.
@@ -135,16 +294,39 @@ Canonical Base: https://thecalchive.com
 - **Definition:** This calculator estimates two things. Your resting burn (BMR) is the energy your body uses just to keep running. Your daily burn (TDEE) adds the energy for moving, exercising and digesting food. Eating less than your daily burn leads to weight loss over time, and eating more leads to weight gain.
 - **Formula:** `Men: BMR = 10 × kg + 6.25 × cm − 5 × age + 5   |   Women: BMR = 10 × kg + 6.25 × cm − 5 × age − 161   |   Daily burn = BMR × activity`
 - **Worked Example:** Example: a 28-year-old man, 72 kg and 175 cm. 720 + 1,093.75 − 140 + 5 = 1,679 calories at rest. With exercise 3 to 5 days a week (× 1.55), the daily burn is 2,602 calories.
+- **Activity levels:**
+  | Your week | Multiply resting burn by | Woman, 35, 60 kg, 160 cm |
+  | Mostly sitting | 1.2 | 1,517 calories |
+  | Light exercise 1 to 3 days a week | 1.375 | 1,738 calories |
+  | Exercise 3 to 5 days a week | 1.55 | 1,959 calories |
+  | Hard exercise 6 to 7 days a week | 1.725 | 2,180 calories |
+  | Physical job or training twice a day | 1.9 | 2,402 calories |
+- **How to use the calculator:** Choose male or female. The two formulas differ slightly. Enter your age, weight and height. Pick the activity level that matches a normal week, not your best week. Most people overestimate this, so if in doubt choose the lower one. Press Calculate. You get your daily burn, your resting burn and targets for losing or gaining weight.
+- **What the targets mean:** Mild deficit: 500 calories a day below your daily burn. Many people lose roughly half a kilo a week at first. Faster loss: 1,000 calories below. This is harder to keep up and best done for short periods. Lean gain: 350 calories above, for people building muscle with strength training. The calculator won't suggest less than 1,500 calories a day for men or 1,200 for women. Going lower is best done with a doctor's help.
+- **Why weight loss slows down:** A common rule says a kilo of body fat holds about 7,700 calories, so 500 calories less each day loses about half a kilo a week. In practice loss is faster at first, partly from water, and then slows. As you get lighter, your body burns less, so the same eating gives a smaller deficit. Work out your numbers again after every 4 or 5 kilos you lose, and judge progress over several weeks, not from day to day.
+- **How accurate is this?:** The Mifflin-St Jeor equation is one of the most reliable ways to estimate resting burn without lab tests. A review by the American Dietetic Association in 2005 found it was within 10% of measured values for most people. Some people burn noticeably more or less, so treat the result as a starting point. If your weight doesn't change as expected over 3 or 4 weeks, adjust by 100 to 200 calories.
+- **A note on health:** This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you. This calculator is not suitable during pregnancy or breastfeeding, for under-18s, or for people with an eating disorder.
 - **Source:** Mifflin MD, St Jeor ST et al., American Journal of Clinical Nutrition (1990); Frankenfield D et al., Journal of the American Dietetic Association (2005).
   - **Q: What is the difference between BMR and TDEE?** — BMR is the energy you burn at complete rest. TDEE is your total for the day, including all movement, exercise and digestion.
   - **Q: Why does the calculator need my age?** — Resting burn falls slowly with age, mostly because people tend to lose muscle as they get older.
   - **Q: Do I need to count calories exactly?** — No. Many people do well by eating mostly whole foods and watching their weight trend. Counting helps if you want precision or aren't seeing results.
-  - **Q: How do I split my calories into protein, carbs and fat?** — Use your daily burn in our <a href="/macro-calculator">macro calculator</a>.
+  - **Q: How do I split my calories into protein, carbs and fat?** — Use your daily burn in our macro calculator .
 
 ## Pregnancy Due Date Calculator (https://thecalchive.com/pregnancy-calculator)
 - **Definition:** The due date is when your baby is expected, 40 weeks after the first day of your last period. Pregnancy is counted from that day, about two weeks before you conceived, because most people know when their period started but not exactly when they ovulated. That is why you are already called 4 weeks pregnant around the time you miss a period.
 - **Formula:** `Due date = First day of last period + 280 days   |   or Conception date + 266 days`
 - **Worked Example:** Example: if your last period started on 1 March 2026, add 280 days. The due date is 6 December 2026.
+- **The three trimesters:**
+  | Trimester | Weeks | What usually happens |
+  | First | 1 to 12 | Pregnancy test turns positive; first scan to check the dates |
+  | Second | 13 to 27 | Detailed scan of the baby around 18 to 22 weeks; you start to feel movements |
+  | Third | 28 to birth | Regular check-ups; the baby gains most of its weight |
+- **How to use the calculator:** Choose whether you know the first day of your last period or the conception date. Pick the date. Press Calculate. You see the due date, how many weeks pregnant you are today, your trimester, the days left and the coming milestones.
+- **A timeline, worked out:** For a last period that started on 1 March 2026: Week | Date | What usually happens | ; 4 | 29 March 2026 | Period is missed; a home test may turn positive | ; 6 | 12 April 2026 | A heartbeat may show on an early scan | ; 11 to 14 | 17 May 2026 to 7 June 2026 | Dating scan, and screening tests if you choose them | ; 18 to 22 | 5 July 2026 to 2 August 2026 | Detailed scan of the baby | ; 24 to 28 | 16 August 2026 to 13 September 2026 | Blood sugar test for diabetes in pregnancy, in many countries | ; 37 | 15 November 2026 | Early term: the baby is no longer premature | ; 40 | 6 December 2026 | Due date | ; Exact weeks for scans and tests differ between countries and hospitals. Follow your own care plan.
+- **If your cycle isn't 28 days:** The calculator assumes a 28-day cycle, with ovulation around day 14. If your cycles are longer, you probably ovulated later, so your due date may be later too: add roughly one day for each day your cycle is longer than 28. An early scan, ideally before 14 weeks, gives the most reliable date.
+- **Full term and late:** Name | Weeks | ; Early term | 37 weeks to 38 weeks and 6 days | ; Full term | 39 weeks to 40 weeks and 6 days | ; Late term | 41 weeks to 41 weeks and 6 days | ; Post-term | 42 weeks onwards | ; These are the American College of Obstetricians and Gynecologists' names. Your doctor or midwife will talk to you about what happens if you go past your due date.
+- **After IVF:** With IVF, the date is known exactly. Add 266 days to the egg collection date. After a transfer, add 261 days to a day-5 embryo transfer date or 263 days to a day-3 transfer. To use this calculator, choose "Conception date" and enter the egg collection date.
+- **A note on health:** This calculator gives estimates only. Your doctor or midwife will confirm your dates. If you have bleeding, severe pain or are worried about anything, contact them straight away.
 - **Source:** Naegele's rule (280 days from the last period); American College of Obstetricians and Gynecologists, Committee Opinions 700 (Methods for Estimating the Due Date) and 579 (Definition of Term Pregnancy).
   - **Q: Why am I 4 weeks pregnant when I only conceived 2 weeks ago?** — Pregnancy is counted from the first day of your last period, about two weeks before conception. Everyone uses this method, so dates are easy to compare.
   - **Q: How likely is it that my baby comes on the due date?** — Not very: about 1 in 25. Most babies are born between 37 and 42 weeks.
@@ -155,6 +337,16 @@ Canonical Base: https://thecalchive.com
 - **Definition:** During the night you go through several sleep cycles, each about 90 minutes long. Waking from deep sleep can leave you groggy, while waking near the end of a cycle, when sleep is lighter, often feels easier. This calculator counts back or forward in 90-minute steps and adds the time it takes you to fall asleep.
 - **Formula:** `Bedtime = Wake-up time − (90 minutes × cycles) − time to fall asleep`
 - **Worked Example:** Example: to wake at 6:30 AM after 5 cycles (7½ hours) and 14 minutes to fall asleep, go to bed at 10:46 PM.
+- **Bedtimes for a 7:00 AM alarm (14 minutes to fall asleep):**
+  | Cycles | Sleep | Go to bed at |
+  | 6 | 9 hours | 9:46 PM |
+  | 5 | 7.5 hours | 11:16 PM |
+  | 4 | 6 hours | 12:46 AM |
+- **How to use the calculator:** Choose "I need to wake up at" and enter the time, or choose "I'm going to sleep now". Choose how long you usually take to fall asleep. Press the button. You get four times, for 6, 5, 4 and 3 cycles.
+- **How much sleep do you need?:** Age | Hours each night | ; Children 6 to 12 | 9 to 12 | ; Teenagers 13 to 18 | 8 to 10 | ; Adults 18 to 64 | 7 to 9 | ; 65 and over | 7 to 8 | ; These are the ranges recommended by the American Academy of Sleep Medicine and the US National Sleep Foundation. For most adults, 5 cycles (7½ hours) or 6 cycles (9 hours) fits. 4 cycles (6 hours) is too little for most people night after night.
+- **Treat the times as a guide:** 90 minutes is an average. Real cycles vary from about 70 to 120 minutes, and they change through the night, so no calculator can promise you'll wake from light sleep. Use the times as a starting point, and adjust by 15 minutes if you still wake up groggy. Getting enough sleep matters more than hitting the end of a cycle. Seven and a half hours that ends mid-cycle is still better than six hours that ends neatly.
+- **Habits that help:** Get up at the same time every day, including weekends. Get daylight in the morning and keep the evening dim. Avoid caffeine in the 8 hours before bed. Keep the bedroom cool, dark and quiet. If you can't sleep after about 20 minutes, get up and do something calm until you feel sleepy.
+- **A note on health:** If you snore loudly, stop breathing in your sleep, or feel very sleepy during the day even after enough sleep, see a doctor. These can be signs of sleep apnoea or other problems that are worth treating.
 - **Source:** American Academy of Sleep Medicine consensus statements (2015 and 2016); National Sleep Foundation sleep duration recommendations (2015).
   - **Q: Is every sleep cycle exactly 90 minutes?** — No. 90 minutes is an average. Cycles vary between people and through the night.
   - **Q: Why do I feel tired after 8 hours?** — You may have woken from deep sleep, or the quality of your sleep may be poor. If it happens often, try going to bed 15 to 30 minutes earlier or later.
@@ -165,6 +357,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** An ideal body weight formula gives one reference weight for a given height. Several were published between the 1960s and 1980s, mainly for use in hospitals, for example to work out medicine doses. They only use height and sex, so they can't account for your build, muscle or age.
 - **Formula:** `Devine, men: 50 kg + 2.3 kg for each inch over 5 feet   |   Devine, women: 45.5 kg + 2.3 kg for each inch over 5 feet`
 - **Worked Example:** Example: a man of 172 cm. 172 ÷ 2.54 = 67.7 inches, which is 7.7 inches over 5 feet. 50 + 2.3 × 7.7 = 67.7 kg.
+- **The four formulas:**
+  | Formula | Men at 5 feet | Men, each extra inch | Women at 5 feet | Women, each extra inch |
+  | Hamwi (1964) | 48.0 kg | +2.7 kg | 45.5 kg | +2.2 kg |
+  | Devine (1974) | 50.0 kg | +2.3 kg | 45.5 kg | +2.3 kg |
+  | Robinson (1983) | 52.0 kg | +1.9 kg | 49.0 kg | +1.7 kg |
+  | Miller (1983) | 56.2 kg | +1.41 kg | 53.1 kg | +1.36 kg |
+- **How to use the calculator:** Choose male or female. Enter your height in centimetres. 5 feet is 152.4 cm. Press Calculate to see all four results and their average.
+- **All four formulas by height:** Height | Men (lowest – highest) | Women (lowest – highest) | Healthy BMI range | ; 155 cm | 50.8 – 57.6 kg | 47.8 – 54.5 kg | 44 – 60 kg | ; 160 cm | 56.1 – 60.4 kg | 52.1 – 57.2 kg | 47 – 64 kg | ; 165 cm | 61.4 – 63.2 kg | 56.4 – 59.8 kg | 50 – 68 kg | ; 170 cm | 65.2 – 66.7 kg | 60.7 – 62.5 kg | 53 – 72 kg | ; 175 cm | 68.7 – 72.0 kg | 64.1 – 66.0 kg | 57 – 76 kg | ; 180 cm | 71.5 – 77.3 kg | 67.5 – 70.5 kg | 60 – 81 kg | ; 185 cm | 74.3 – 82.7 kg | 70.6 – 75.0 kg | 63 – 85 kg | ; 190 cm | 77.1 – 88.0 kg | 73.2 – 79.5 kg | 67 – 90 kg | ; The formulas disagree more as height increases, because they add different amounts per inch. All of them fall inside the healthy BMI range, which is much wider.
+- **Which result should I use?:** None of them is the one right answer. If you want a target, the healthy BMI range for your height is a better guide. Your doctor may suggest a narrower goal based on your health, build and age. Some clinics allow about 10% either way around the Hamwi or Devine result for a small or large frame.
+- **Shorter than 5 feet:** The formulas are built from 5 feet upwards. Below that, the calculator uses the 5-foot figure, which is too high for very short adults. Use the BMI calculator 's healthy range instead.
+- **A note on health:** This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you.
 - **Source:** Hamwi GJ (1964); Devine BJ (1974); Robinson JD et al. (1983); Miller DR et al. (1983).
   - **Q: Why do the four formulas give different results?** — They were built from different groups of people and add different amounts per inch of height. Hamwi rises fastest, Miller slowest.
   - **Q: Should athletes aim for these weights?** — Not necessarily. Muscle is heavy, so a fit, muscular person may weigh well above every formula and be perfectly healthy.
@@ -174,6 +377,19 @@ Canonical Base: https://thecalchive.com
 - **Definition:** This calculator gives a rough daily target for how much to drink. It starts from 35 ml for every kilo you weigh and adds more for exercise and hot weather. It is a rule of thumb, not an official figure. Your thirst, the colour of your urine and your doctor's advice matter more.
 - **Formula:** `Litres a day = kg × 0.035 + extra for exercise + extra for heat`
 - **Worked Example:** Example: at 70 kg, 70 × 0.035 = 2.45 litres. Moderate exercise adds 0.25 litres and warm weather 0.2 litres, so the target is 2.90 litres, about 12 glasses of 250 ml.
+- **Starting amount by weight, before exercise and heat:**
+  | Weight | Litres a day | 250 ml glasses |
+  | 50 kg | 1.75 | 7 |
+  | 60 kg | 2.10 | 9 |
+  | 70 kg | 2.45 | 10 |
+  | 80 kg | 2.80 | 12 |
+  | 90 kg | 3.15 | 13 |
+  | 100 kg | 3.50 | 14 |
+- **How to use the calculator:** Enter your weight in kilos. Choose how much you exercise on a typical day. Moderate adds 0.25 litres, high 0.5 litres and endurance training 0.8 litres. Choose the weather. Warm adds 0.2 litres, hot and humid 0.45 litres and extreme heat 0.7 litres.
+- **What official guidance says:** Health bodies give figures for total water, from food and drinks together: Source | Women | Men | ; European Food Safety Authority (2010) | 2.0 litres | 2.5 litres | ; US National Academies (2004) | 2.7 litres | 3.7 litres | ; Since about a fifth comes from food, that is roughly 1.6 to 2.2 litres of drinks a day for women and 2.0 to 3.0 litres for men in a mild climate. Our weight-based figure usually falls in the same area.
+- **Heat and fasting:** In hot weather, such as summer in Pakistan, India or the Gulf, you can lose a litre or more of sweat an hour when working or exercising outside. Drink regularly, not just when you feel thirsty, and include some salt or an oral rehydration drink if you sweat heavily for hours. When fasting, for example during Ramadan, spread your drinks between sunset and dawn rather than drinking a lot at once, and choose water-rich foods at suhoor.
+- **Can you drink too much?:** Yes, though it is rare. Drinking several litres in a short time, especially during long exercise without salt, can lower the salt level in your blood dangerously. Spread your drinks through the day.
+- **A note on health:** People with kidney, heart or liver problems may be told to drink less. Always follow your doctor's advice over any calculator. This is general information, not medical advice.
 - **Source:** European Food Safety Authority, Scientific Opinion on Dietary Reference Values for Water (2010); US National Academies, Dietary Reference Intakes for Water (2004). The 35 ml per kg starting figure is a common rule of thumb.
   - **Q: Do I need 8 glasses a day?** — Eight glasses of 250 ml is 2 litres, a reasonable figure for many adults in mild weather. Larger, active people or people in hot places usually need more.
   - **Q: Do tea and coffee count?** — Yes. For people who drink them regularly, tea and coffee add to your daily water. So do milk, lassi and soups.
@@ -184,6 +400,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Macros, short for macronutrients, are the three main parts of food that give you energy: protein, carbohydrate and fat. This calculator sets protein from your body weight, gives fat 27% of your calories, and fills the rest with carbohydrate.
 - **Formula:** `Calories = 4 × protein grams + 4 × carb grams + 9 × fat grams`
 - **Worked Example:** Example: 72 kg, keeping the same weight on 2,400 calories. Protein is 1.6 × 72 = 115 g. Fat is 27% of 2,400 = 648 calories, or 72 g. The rest, 1,291 calories, is 323 g of carbs.
+- **How the calculator sets your targets:**
+  | Goal | Calories | Protein | Fat | Carbohydrate |
+  | Lose fat | Daily burn − 500 (not below 1,200) | 2.2 g per kg | 27% of calories | The rest |
+  | Keep weight | Daily burn | 1.6 g per kg | 27% of calories | The rest |
+  | Gain muscle | Daily burn + 300 | 1.9 g per kg | 27% of calories | The rest |
+- **How to use the calculator:** Choose your goal. Enter your weight in kilos. Enter your daily burn. If you don't know it, work it out first with the calorie calculator . Press Calculate to see grams of each and how they split.
+- **The three goals for one person:** For someone weighing 72 kg with a daily burn of 2,400 calories: Goal | Calories | Protein | Carbs | Fat | ; Lose fat | 1,900 | 158 g | 188 g | 57 g | ; Keep weight | 2,400 | 115 g | 323 g | 72 g | ; Gain muscle | 2,700 | 137 g | 356 g | 81 g
+- **What 115 g of protein looks like:** Food | Protein, roughly | ; 100 g cooked chicken breast | 30 g | ; 2 eggs | 12 g | ; 1 bowl cooked dal (200 g) | 10 to 15 g | ; 100 g paneer | 18 g | ; 200 g plain yoghurt | 7 to 10 g | ; 1 cup cooked chickpeas (160 g) | 14 g | ; Spreading protein over 3 or 4 meals is easier than eating a lot at once. If you are vegetarian, dal, chickpeas, paneer, yoghurt, milk and soya help you get there.
+- **Do you need to hit the numbers exactly?:** No. Getting protein close to the target most days matters most. Carbs and fat can move around as long as total calories stay roughly on track. Weigh yourself a few times a week and adjust if the trend isn't going the way you want after 3 or 4 weeks.
+- **If you carry a lot of body fat:** Protein is based on your whole weight, which overestimates it for people with a lot of body fat. In that case, use your goal weight in the weight box instead.
+- **A note on health:** This is general information, not medical advice. If you have a health condition, are pregnant or take regular medicine, ask your doctor what is right for you. People with kidney disease in particular should not raise their protein without medical advice.
 - **Source:** International Society of Sports Nutrition position stands on protein and exercise (2017) and diets and body composition (2017). Protein values of foods are typical figures and vary by brand and cooking.
   - **Q: Why is protein based on body weight and not a percentage?** — Your body's need for protein depends mainly on your size, not on how much you eat in total. A fixed percentage gives too little when calories are low and more than you need when they are high.
   - **Q: Is 2.2 g of protein per kg safe?** — For healthy adults, studies have found no harm at these levels. The International Society of Sports Nutrition suggests 1.4 to 2.0 g per kg for people who exercise, and more while losing fat.
@@ -194,6 +421,19 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Pace is how long it takes you to run one kilometre or one mile. Runners use it more than speed because it is easy to check on a watch and to plan a race with. This calculator converts between finish time, pace per kilometre, pace per mile and speed.
 - **Formula:** `Pace per km = Total time ÷ Distance in km   |   Pace per mile = Pace per km × 1.609`
 - **Worked Example:** Example: 10 km in 50 minutes is 3,000 seconds ÷ 10 = 300 seconds a kilometre, which is 5:00 per km, 8:03 per mile and 12 km/h.
+- **Finish times at an even pace:**
+  | Pace per km | Pace per mile | 5K | 10K | Half marathon | Marathon |
+  | 4:15 | 6:50 | 21:15 | 42:30 | 1:29:40 | 2:59:20 |
+  | 5:00 | 8:03 | 25:00 | 50:00 | 1:45:29 | 3:30:59 |
+  | 5:41 | 9:09 | 28:25 | 56:50 | 1:59:54 | 3:59:48 |
+  | 6:00 | 9:39 | 30:00 | 1:00:00 | 2:06:35 | 4:13:10 |
+  | 6:30 | 10:28 | 32:30 | 1:05:00 | 2:17:08 | 4:34:16 |
+  | 7:00 | 11:16 | 35:00 | 1:10:00 | 2:27:41 | 4:55:22 |
+- **How to use the calculator:** Choose the race distance, or Custom to enter any distance in km. Choose whether you know the finish time or the pace. Enter the time or pace and press Calculate. You get pace per km, pace per mile, speed and finish time.
+- **Pace for common goals:** Goal | Pace per km | Pace per mile | ; 5K in 25 minutes | 5:00 | 8:03 | ; 5K in 30 minutes | 6:00 | 9:39 | ; 10K in 1 hour | 6:00 | 9:39 | ; Half marathon in 2 hours | 5:41 | 9:09 | ; Marathon in 4 hours | 5:41 | 9:09 | ; Marathon in 5 hours | 7:07 | 11:27 | ; Aim to run a few seconds per km faster than this, since you lose time at water stations, in crowds and on turns. GPS watches also often measure a little more than the real course.
+- **Predicting a longer race:** You can't keep your 5K pace for a marathon. A common estimate is Riegel's formula: time for the new race = time for the known race × (new distance ÷ known distance) 1.06 . It means you slow by about 4% each time the distance doubles. Known 5K | Predicted 10K | Predicted half | Predicted marathon | ; 25:00 | 52:07 | 1:55:00 | 3:59:47 | ; 30:00 | 1:02:33 | 2:18:00 | 4:47:44 | ; 35:00 | 1:12:58 | 2:41:00 | 5:35:41 | ; These predictions assume you have trained for the longer distance. For the marathon especially, many runners finish slower than predicted.
+- **Even pace wins:** Starting too fast is the most common mistake. Running the first half at or a little slower than your target pace, then speeding up if you feel good, usually gives a better time and a much nicer race.
+- **A note on health:** Build up distance gradually. If you are new to running or have a heart or other health condition, check with a doctor before starting hard training.
 - **Source:** World Athletics road race distances; Riegel PS, American Scientist (1981) for race time predictions.
   - **Q: What pace do I need for a 4-hour marathon?** — 5:41 per km, or 9:09 per mile, held for the whole 42.195 km.
   - **Q: What pace do I need for a 2-hour half marathon?** — 5:41 per km, or 9:09 per mile.
@@ -204,6 +444,25 @@ Canonical Base: https://thecalchive.com
 - **Definition:** GPA stands for grade point average. It turns all your grades into one number. Courses with more credits count for more, so a good grade in a 4-credit course helps you twice as much as the same grade in a 2-credit course.
 - **Formula:** `GPA = total of (grade points × credits) ÷ total credits`
 - **Worked Example:** Worked example: a 4.0 in a 4-credit course gives 16 points, and a 3.0 in a 2-credit course gives 6 points. That is 22 points for 6 credits, so the GPA is 22 ÷ 6 = 3.67. A simple average of the two grades would be 3.50, which is wrong here.
+- **Letter grades on the 4.0 scale:**
+  | Letter | Grade points | Typical marks |
+  | A+ / A | 4.0 | 93 – 100% |
+  | A− | 3.7 | 90 – 92% |
+  | B+ | 3.3 | 87 – 89% |
+  | B | 3.0 | 83 – 86% |
+  | B− | 2.7 | 80 – 82% |
+  | C+ | 2.3 | 77 – 79% |
+  | C | 2.0 | 73 – 76% |
+  | C− | 1.7 | 70 – 72% |
+  | D+ | 1.3 | 67 – 69% |
+  | D | 1.0 | 60 – 66% |
+  | F | 0.0 | Below 60% |
+- **How to use the calculator:** Choose the 4.0 scale or the 10-point scale. For each course, enter the grade points and not the letter. The table above shows the points for each letter. Enter the credits, also called credit hours or units. They are on your timetable or transcript. Add a row for every course, then calculate. The marks in the table are common in the US, but each school sets its own. Some give 4.3 for an A+, and some don't use minus grades. If your school's handbook has different points, use those.
+- **A full semester, worked out:** Course | Grade points | Credits | Points × credits | ; Mathematics | 3.8 | 4 | 15.2 | ; Computer Science | 4.0 | 4 | 16.0 | ; Economics | 3.5 | 3 | 10.5 | ; Writing Seminar | 3.7 | 3 | 11.1 | ; Total | | 14 | 52.8 | ; 52.8 ÷ 14 = 3.77. These are the courses already filled in when you open the calculator.
+- **Adding this semester to your earlier GPA:** You don't need to enter every old course again. Add one row with your GPA so far as the grade points and all the credits you have finished as the credits. Then add this semester's courses below it. For example, with a 3.20 GPA over 60 credits and a 3.77 this semester over 14 credits, the new GPA is (3.20 × 60 + 3.77 × 14) ÷ 74 = 3.31. It moves slowly, because the 60 older credits count for much more.
+- **What do I need to reach my target?:** Multiply your target GPA by all the credits you will have at the end. Take away your GPA now multiplied by the credits you have. Then divide by the credits still to come. Say you have a 3.20 after 60 credits and want a 3.40. Credits still to take | Average you need | ; 15 | 4.20 (not possible on a 4.0 scale) | ; 30 | 3.80 | ; 45 | 3.67 | ; 60 | 3.60 | ; If the answer is above 4.0, the target can't be reached in that many credits. The earlier you start, the easier it is to raise your GPA.
+- **The 10-point scale in India:** Many Indian universities use the letter grades in the University Grants Commission's 2015 guidelines: O is 10, A+ is 9, A is 8, B+ is 7, B is 6, C is 5 and P, a pass, is 4. The average for one semester is called the SGPA. The average for the whole course is the CGPA. The calculation is the same as on the 4.0 scale. To turn a CGPA into marks, use our CGPA to percentage calculator .
+- **Changing a 10-point GPA to a 4.0 GPA:** There is no official formula. Dividing by 2.5 is common online, but it often gives a lower figure than a proper evaluation would. Universities abroad usually look at your transcript as it is, or ask an evaluation service to convert it course by course. If a form asks for your GPA, give it on your own scale and say what the scale is, such as 8.2 out of 10, unless the form tells you to convert it.
 - **Source:** Standard credit-weighted average. The 10-point grades are from the UGC's 2015 guidelines for the Choice Based Credit System.
   - **Q: What is a good GPA?** — It depends on what you need it for. In the US, 3.0 is a B average and a common minimum for master's courses. Many scholarships ask for 3.5 or more. Check the exact number for the place you are applying to.
   - **Q: What is the difference between a weighted and an unweighted GPA?** — In US high schools, an unweighted GPA stops at 4.0. A weighted one gives extra points for harder classes, often 0.5 for Honors and 1.0 for AP or IB. To get a weighted GPA here, you would need a scale above 4.0, which this calculator doesn't have.
@@ -215,6 +474,21 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A CGPA is an average of your grades on a scale, usually out of 10. Many job and college forms in India ask for a percentage instead. There is no single formula for the whole country. Each board or university sets its own, so the same CGPA can mean a different percentage depending on where you studied.
 - **Formula:** `CBSE: % = CGPA × 9.5   |   Most others: % = CGPA × 10, or (CGPA − a fixed number) × 10`
 - **Worked Example:** Worked example: a CGPA of 8.4 is 79.8% at CBSE, 84% at Anna University, 76.5% under VTU's 2018 scheme and 79% at GTU.
+- **The same CGPA under each formula:**
+  | CGPA | × 9.5 | × 10 | VTU 2015–2018, MAKAUT | GTU | Mumbai (before 2026) | Mumbai engineering (before 2026) |
+  | 6.0 | 57.00% | 60% | 52.5% | 55% | 53.60% | 55% |
+  | 6.5 | 61.75% | 65% | 57.5% | 60% | 57.15% | 59% |
+  | 7.0 | 66.50% | 70% | 62.5% | 65% | 60.70% | 64% |
+  | 7.5 | 71.25% | 75% | 67.5% | 70% | 64.25% | 68% |
+  | 8.0 | 76.00% | 80% | 72.5% | 75% | 67.80% | 72% |
+  | 8.5 | 80.75% | 85% | 77.5% | 80% | 71.35% | 75% |
+  | 9.0 | 85.50% | 90% | 82.5% | 85% | 74.90% | 79% |
+  | 9.5 | 90.25% | 95% | 87.5% | 90% | 78.45% | 83% |
+- **Which formula is mine?:** Board or university | Who it is for | Formula | ; CBSE | Class 10 results with a CGPA (2010 to 2017) | CGPA × 9.5 | ; Delhi University | Undergraduates who started in 2022-23 or later | CGPA × 10 | ; Delhi University | Undergraduates who started earlier under CBCS, and postgraduates | CGPA × 9.5 | ; VTU | 2021 and 2022 schemes | CGPA × 10 | ; VTU | 2015, 2017 and 2018 schemes | (CGPA − 0.75) × 10 | ; MAKAUT | Degree grade point average (DGPA) | (DGPA − 0.75) × 10 | ; GTU | CPI or CGPA | (CGPA − 0.5) × 10 | ; Anna University | Regulations 2021 and several earlier ones | CGPA × 10 | ; Mumbai University | Results before 1 January 2026 | 7.1 × CGPA + 11 | ; Mumbai University engineering | Results before 1 January 2026 | 7.1 × CGPI + 12 below 7, or 7.4 × CGPI + 12 from 7, then up to the next whole number | ; Universities change these rules. If your transcript shows a formula, use that one, even if it is different from this table.
+- **Mumbai University has stopped using a formula:** Mumbai University is reported to have withdrawn its conversion formulas on 1 January 2026. Colleges now work out the percentage from the marks you actually got, and the university gives a certificate if you ask for one. We keep the old formulas here for people checking earlier results. For a job or college form, ask your college for the official percentage. We could not open the university's own circular, so please confirm the rule with them.
+- **Why CBSE uses 9.5:** The usual explanation is that students in CBSE's top grade, A1, had between 91 and 100 marks, and their average was about 95. The top grade is worth 10 points, and 95 ÷ 10 is 9.5. This means even a perfect CGPA of 10 becomes 95%, not 100%. CBSE used CGPA for Class 10 from 2010 to 2017. Later results show marks, so they don't need this conversion.
+- **Working out your CGPA from your semesters:** Your CGPA isn't always the simple average of your SGPAs. If your semesters have different credits, multiply each SGPA by its credits, add them up and divide by all the credits. For example, an SGPA of 8.2 over 22 credits and 8.6 over 24 credits gives 8.41. Our GPA calculator does this if you enter each semester as a row on the 10-point scale.
+- **What to write on a form:** If the form has a place for CGPA, give the CGPA and the scale, such as 8.4 out of 10. If it asks for a percentage, use your university's formula and keep the proof, such as the back of your transcript. If the form gives its own formula, use that one. Don't round up to reach a cut-off. If the minimum is 60% and you have 59.8%, ask before you apply. If an employer wants an official figure, ask your university for a conversion certificate.
 - **Source:** Delhi University notification of 10 February 2023; VTU's published CGPA formula and its 2022 regulations (22OB 6.7); GTU Notification 1/2012; and a college copy of Mumbai University circular Exam/ENGG./720 of 2015. Formulas for Delhi's earlier students, VTU's 2021 scheme, Anna University, MAKAUT, CBSE and Mumbai's other faculties come from secondary sources.
   - **Q: Is there one CGPA formula for all of India?** — No. The × 9.5 formula is CBSE's, and it is wrong for many universities. Use the one from your own board or university.
   - **Q: What percentage is a CGPA of 8?** — It is 76% with CBSE's formula, 80% with × 10, 72.5% under VTU's 2018 scheme and 75% at GTU.
@@ -226,6 +500,18 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A percentage is a number out of 100. 25% means 25 out of every 100, or a quarter. Most percentage sums are easy once you know which number you are comparing with. A common mistake is to measure a change against the new number instead of the starting one.
 - **Formula:** `X% of Y = X ÷ 100 × Y   |   Change = (New − Old) ÷ Old × 100`
 - **Worked Example:** Example: a price goes from 120 to 156. It went up by 36. 36 ÷ 120 × 100 = 30, so that is a 30% rise.
+- **The four sums the calculator does:**
+  | Question | How to work it out | Example | Answer |
+  | What is X% of Y? | X ÷ 100 × Y | 18% of 250 | 45 |
+  | X is what % of Y? | X ÷ Y × 100 | 45 out of 180 | 25% |
+  | Change from old to new | (New − Old) ÷ Old × 100 | 80 to 100 | +25% |
+  | Y plus X% | Y × (1 + X ÷ 100) | 500 plus 15% | 575 |
+- **How to use the calculator:** Choose the type of sum from the list. Enter the two numbers. The labels change to tell you which number goes where. Press Calculate. For a decrease, the change shows as a minus figure.
+- **Rises and falls aren't the same size:** If something falls 20%, it needs to rise 25% to get back to where it was. 100 falls to 80, and 80 needs 20 more, which is 25% of 80. Fall | Rise needed to get back | ; 10% | 11.1% | ; 20% | 25.0% | ; 25% | 33.3% | ; 33.3% | 49.9% | ; 50% | 100.0% | ; This is why a share price that halves has to double to recover.
+- **Percentages and percentage points:** If an interest rate goes from 8% to 10%, it rose by 2 percentage points. As a percentage of the old rate, it rose by 25%. News reports mix these up. When the starting figure is already a percentage, "points" is clearer.
+- **Removing tax from a price:** To find the price before tax, divide by 1 plus the tax rate. A bill of 1,180 with 18% GST included was 1,180 ÷ 1.18 = 1,000 before tax. Taking 18% off 1,180 gives 967.60, which is wrong, because the tax was worked out on 1,000, not on 1,180. In Pakistan the general sales tax rate is 18% too, and the sum works the same way.
+- **Marks and percentages:** To turn marks into a percentage, use the second option. 432 out of 500 is 432 ÷ 500 × 100 = 86.4%. To turn a CGPA into a percentage, use your university's own formula with the CGPA calculator .
+- **Two changes in a row:** Multiply, don't add. A 10% rise followed by another 10% rise is 1.1 × 1.1 = 1.21, a total rise of 21%, not 20%. A 10% rise followed by a 10% fall leaves you at 0.99, which is 1% below where you started.
 - **Source:** Basic arithmetic of ratios and percentage change.
   - **Q: Why doesn't a 20% fall and a 20% rise bring me back to the start?** — The rise is worked out on the smaller number. 100 falls 20% to 80, and 20% of 80 is only 16, so you end at 96.
   - **Q: How do I work out a percentage in my head?** — Find 10% by moving the decimal point one place to the left, then build from there. 10% of 340 is 34, so 5% is 17 and 15% is 51.
@@ -236,6 +522,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** This tool writes a number out in English words. In India and Pakistan, large numbers are grouped in lakhs (1,00,000) and crores (1,00,00,000). Most other countries group them in thousands, millions and billions. The same amount can sound very different in the two systems, so it helps to see both.
 - **Formula:** `1 lakh = 1,00,000   |   10 lakh = 1 million   |   1 crore = 10 million   |   100 crore = 1 billion`
 - **Worked Example:** Example: 1,25,400 is "One lakh twenty-five thousand four hundred" in the Indian system and "One hundred and twenty-five thousand four hundred" internationally.
+- **Indian and international names:**
+  | Number | Indian way of writing | Indian name | International way of writing | International name |
+  | 100 thousand | 1,00,000 | 1 lakh | 100,000 | 100 thousand |
+  | 1 million | 10,00,000 | 10 lakh | 1,000,000 | 1 million |
+  | 10 million | 1,00,00,000 | 1 crore | 10,000,000 | 10 million |
+  | 100 million | 10,00,00,000 | 10 crore | 100,000,000 | 100 million |
+  | 1 billion | 1,00,00,00,000 | 100 crore (1 arab) | 1,000,000,000 | 1 billion |
+- **How to use it:** Type the number. You can include up to two decimal places, such as 2500.75. Choose Indian or International. The words appear as you type, with a cheque line underneath. Use the copy button to paste them.
+- **Writing a cheque:** In India and Pakistan, section 18 of the Negotiable Instruments Act says that if the amount in words and the amount in figures don't match, the amount in words counts. So write the words carefully. Start the words right at the beginning of the line. End with "Only", for example "Rupees Twelve Thousand Five Hundred Only". Draw a line through any space left after the words and after the figures. Write paise as "and Fifty Paise", or leave them out if the amount is a whole number.
+- **Lakh, crore, arab:** In Pakistan, and sometimes in India, people go one step further: 100 crore is 1 arab and 100 arab is 1 kharab. Newspapers in both countries often switch to million and billion for very large sums, such as budgets. To change between the two quickly: 1 lakh = 0.1 million, 1 crore = 10 million, and 100 crore = 1 billion. So 2.5 crore is 25 million, and 750 million is 75 crore.
+- **Commas in Indian numbers:** Indian numbers put a comma after the first three digits from the right, then after every two: 12,34,56,789. International numbers put a comma after every three: 123,456,789. Both are the same number.
 - **Source:** Negotiable Instruments Act 1881, section 18 (India and Pakistan). Standard English number names.
   - **Q: How many lakh make a million?** — 10 lakh make 1 million.
   - **Q: How many crore make a billion?** — 100 crore make 1 billion.
@@ -247,6 +544,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A love calculator is a party game. It turns two names into a percentage that you can share and laugh about. Ours always gives the same score for the same pair of names, so you can't get a better result by trying again.
 - **Formula:** `The two names are put in alphabetical order, turned into a number, and that number gives a score from 56% to 96%`
 - **Worked Example:** Example: "Maya" and "Liam" give the same score as "Liam" and "Maya", because the names are sorted before the score is worked out.
+- **What the scores say:**
+  | Score | Label |
+  | 90% to 96% | Soulmates |
+  | 78% to 89% | Great match |
+  | 66% to 77% | Good match |
+  | 56% to 65% | Spark potential |
+- **How to play:** Type the first name. Type the second name. Press Calculate, then share the result with the copy buttons if you like. Capital letters don't matter, but spelling does: "Sara" and "Sarah" give different scores, and so do a nickname and a full name.
+- **Why the score is never low:** Scores always fall between 56% and 96%. That's on purpose. It is a game, and nobody needs a computer telling them their relationship scores 3%.
+- **How it works:** The calculator puts the two names in alphabetical order, joins them, and turns the letters into one large number. The score comes from that number. It has nothing to do with what the names mean, how they sound or anything about the two people.
+- **Want something more meaningful?:** Try our couple quiz . It compares five everyday habits, such as whether you are a morning or night person and how you handle disagreements. It won't predict your future either, but it can start a good conversation.
+- **A note:** This is for fun. It has no scientific basis, so please don't make real decisions based on it.
 - **Source:** Our own name-matching game. For entertainment only.
   - **Q: Does swapping the names change the score?** — No. The names are sorted first, so the order doesn't matter.
   - **Q: Are the names saved anywhere?** — No. The score is worked out on your device and nothing is sent to us.
@@ -257,6 +565,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Numerology is an old tradition that gives meanings to numbers. Its best-known figure, the life path number, comes from adding the digits of your date of birth until one digit is left. A name number does the same with the letters of your name. There is no evidence that these numbers say anything about a person, but many people enjoy them.
 - **Formula:** `Life path = add every digit of your date of birth, then add again until 1 to 9 is left (11, 22 and 33 are kept)`
 - **Worked Example:** Example: born 18 November 1994. 1 + 9 + 9 + 4 + 1 + 1 + 1 + 8 = 34, and 3 + 4 = 7. The life path number is 7.
+- **Letter values:**
+  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+  | A | B | C | D | E | F | G | H | I |
+  | J | K | L | M | N | O | P | Q | R |
+  | S | T | U | V | W | X | Y | Z |  |
+- **How to use it:** Enter your name. Only the letters A to Z count, so spaces and other characters are ignored. Enter your date of birth. Press Calculate.
+- **What the results are:** Life path number: from your date of birth, as in the example above. Name number: the letter values of your name added up and reduced to one digit. Lucky number and colour: our own playful mix of the two numbers. They aren't part of traditional numerology.
+- **A name worked out:** Take ALEX: A = 1, L = 3, E = 5, X = 6. 1 + 3 + 5 + 6 = 15, and 1 + 5 = 6. Add RIVERA the same way, then add the two totals together and reduce again.
+- **Why some numerologists get a different answer:** Some add the day, month and year separately first and then combine them. Usually this gives the same final digit, but it can change whether you reach 11, 22 or 33. Some also use a different letter system, the Chaldean one. So other websites may give you a different number.
+- **Why adding digits works the way it does:** Adding the digits of a number again and again gives the same result as dividing by 9 and keeping the remainder, with 9 instead of 0. That is simply how our base-10 counting works, which is why the result always lands between 1 and 9.
+- **A note:** This is for fun. It has no scientific basis, so please don't make real decisions based on it.
 - **Source:** Western (Pythagorean) numerology, a tradition. Lucky number and colour are our own addition. For entertainment only.
   - **Q: What are 11, 22 and 33?** — In numerology these are called master numbers and aren't reduced further. The calculator keeps them for the life path number.
   - **Q: Should I use my full name or the name I go by?** — Traditionally, the full name on your birth certificate. Try both if you like; it is only for fun.
@@ -266,9 +585,29 @@ Canonical Base: https://thecalchive.com
 - **Definition:** Western astrology divides the year into twelve signs, based on where the Sun appears against the sky on your birthday. The Chinese zodiac gives each year an animal, in a twelve-year cycle that starts at Lunar New Year. Astrology isn't a science, but the signs are a popular part of many cultures.
 - **Formula:** `Sun sign = the sign whose dates include your birthday   |   Chinese animal = your lunar year in a 12-year cycle`
 - **Worked Example:** Example: born on 4 August 1996. 4 August falls between 23 July and 22 August, so the sun sign is Leo. 1996 was a Year of the Rat, which began at Lunar New Year on 19 February 1996.
+- **Western sun signs:**
+  | Sign | Dates | Element |
+  | Aries | 21 Mar – 19 Apr | Fire |
+  | Taurus | 20 Apr – 20 May | Earth |
+  | Gemini | 21 May – 20 Jun | Air |
+  | Cancer | 21 Jun – 22 Jul | Water |
+  | Leo | 23 Jul – 22 Aug | Fire |
+  | Virgo | 23 Aug – 22 Sep | Earth |
+  | Libra | 23 Sep – 22 Oct | Air |
+  | Scorpio | 23 Oct – 21 Nov | Water |
+  | Sagittarius | 22 Nov – 21 Dec | Fire |
+  | Capricorn | 22 Dec – 19 Jan | Earth |
+  | Aquarius | 20 Jan – 18 Feb | Air |
+  | Pisces | 19 Feb – 20 Mar | Water |
+- **How to use it:** Enter your date of birth. If you know roughly when you were born, choose the closest time. This is only needed for the moon sign. Press the button to see your signs.
+- **Born on the edge of two signs?:** The dates in the table are typical, but the exact moment the Sun moves into a new sign shifts by about a day from year to year. If your birthday is on the first or last day of a sign, you may belong to the other one. An astrologer would check your exact time and place of birth.
+- **Why the Indian zodiac gives a different sign:** Vedic, or Indian, astrology measures the signs against the fixed stars. Western astrology measures them from the spring equinox. Over the centuries these two have drifted about 24 degrees apart, almost a whole sign. So someone who is a Leo in Western astrology is often a Cancer in Vedic astrology.
+- **The Chinese zodiac:** The twelve animals are Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig. The year changes at Lunar New Year, between 21 January and 20 February, not on 1 January. If you were born in January or early February, your animal may be the one of the year before. The calculator checks this for you.
+- **About the moon sign:** The Moon moves through a sign in about two and a half days, so the moon sign depends on the time of birth. The calculator uses a simple average of the Moon's movement and a few set times, so treat it as a rough guess. It can be one sign out.
+- **A note:** This is for fun. It has no scientific basis, so please don't make real decisions based on it.
 - **Source:** Common Western (tropical) zodiac dates; Chinese zodiac with Lunar New Year dates. For entertainment only.
   - **Q: Which planets rule the signs?** — Each sign is linked with a planet. Modern astrology gives Scorpio to Pluto, Aquarius to Uranus and Pisces to Neptune. Older astrology gave them to Mars, Saturn and Jupiter.
-  - **Q: Why is the Life Path number shown here?** — Many people who enjoy star signs also like numerology. It is worked out from your date of birth, as on our <a href="/lucky-calculator">numerology page</a>.
+  - **Q: Why is the Life Path number shown here?** — Many people who enjoy star signs also like numerology. It is worked out from your date of birth, as on our numerology page .
   - **Q: Is astrology scientific?** — No. Careful studies have found no link between star signs and personality. Enjoy it as a tradition and a talking point.
   - **Q: Is my date of birth saved?** — No. Everything is worked out on your device.
 
@@ -276,6 +615,18 @@ Canonical Base: https://thecalchive.com
 - **Definition:** This quiz asks both partners the same five questions about everyday life. It counts how many answers match and shows the match as a percentage. It is a conversation starter, not a test: couples with different answers can be very happy, as long as they talk about the differences.
 - **Formula:** `Match = number of matching answers ÷ 5 × 100`
 - **Worked Example:** Example: if you answer 4 of the 5 questions the same way, your match is 80%, and the one question where you differ is a good thing to talk about.
+- **The five questions, and ideas when you differ:**
+  | Question | Ideas if you answer differently |
+  | Ideal Friday evening: in or out? | Take turns, or do both: dinner out, home early. |
+  | Early bird or night owl? | Protect the hours you are both awake, such as dinner. |
+  | Planned or spontaneous holidays? | Book the essentials, leave some days free. |
+  | Talk now or cool off first? | Agree on a short break, then come back to it at a set time. |
+  | Save first or enjoy now? | Save a fixed amount automatically, then spend the rest without guilt. |
+- **How to play:** Sit together, or pass the phone between you. Partner 1 picks an answer for each question in the left column. Partner 2 does the same on the right. Try not to look at each other's answers first. Press the button to see how many match.
+- **Reading your result:** 5 of 5: your daily habits line up well. Enjoy it, and remember that people change over time. 3 or 4 of 5: common for happy couples. Talk about the ones that differ. 2 or fewer: you are different in many everyday ways. That can work very well. It just means agreeing on how to handle the differences matters more.
+- **Differences are normal:** Relationship researcher John Gottman found that most disagreements between couples are about lasting differences in personality or habits that never fully go away. What mattered in his studies was not whether couples disagreed, but how kindly and calmly they handled it.
+- **Not just for couples:** Friends, flatmates and people going on holiday together can play too. The same five questions cover a lot of what people live with day to day.
+- **A note:** This quiz is a conversation starter. It can't measure love or predict whether a relationship will last.
 - **Source:** Our own five-question quiz, for conversation. Gottman JM, The Seven Principles for Making Marriage Work (1999).
   - **Q: Do happy couples need the same answers?** — No. Many happy couples are very different. What matters is respect and how you sort out differences.
   - **Q: Which difference causes the most trouble?** — Often how you handle disagreements. If one of you wants to talk straight away and the other needs time, agree on a short break and a time to come back to it.
@@ -285,6 +636,16 @@ Canonical Base: https://thecalchive.com
 - **Definition:** This calculator counts how many full years, months and days have passed between your date of birth and another date. That is the age used on forms, for exams and for jobs, which count whole birthdays rather than a decimal figure.
 - **Formula:** `Age = full years since birth, then full months since the last birthday, then days since the last monthly date`
 - **Worked Example:** Example: born on 15 June 1995, on 3 December 2026 you are 31 years, 5 months and 18 days old. That is 377 full months, or 11,494 days.
+- **How long each month is:**
+  | Months | Days | Note |
+  | January, March, May, July, August, October, December | 31 |  |
+  | April, June, September, November | 30 |  |
+  | February | 28 or 29 | 29 in leap years: years divisible by 4, except 1900, 2100 and other century years not divisible by 400 |
+- **How to use the calculator:** Enter your date of birth. The second date starts as today. Change it to check your age on another date, such as an exam's age limit date. Press Calculate to see your age, total months and days, and your next birthday.
+- **Checking an age limit:** Government exams and job adverts in India and Pakistan often say something like "between 21 and 30 years as on 1 August 2027". Enter that date as the second date. If the result is 30 years and some months, you are usually still within a limit of 30, since you haven't turned 31. Always read the advert's own rules: some count up to the day before a birthday, and many allow extra years for some groups.
+- **Why not just divide the days by 365?:** Because years aren't all the same length. 11,494 days ÷ 365.25 gives 31.47 years, but forms ask for whole years, months and days. Counting real calendar dates gives the answer an official would get.
+- **Born on 29 February:** In a year without 29 February, the calculator treats your birthday as 1 March. That is the rule in some places, such as Hong Kong. Elsewhere it can be 28 February. If the exact date matters legally, check the rule where you live.
+- **Counting months when days don't fit:** If you were born on the 31st, some months don't have that day. The calculator then counts the days from the 1st of the next month. For example, from 31 January, one month later is counted as 1 March.
 - **Source:** Gregorian calendar date arithmetic.
   - **Q: Is the result the same as my age on official forms?** — Yes, it counts full years, months and days the same way. Some forms only want years, which is the first number.
   - **Q: Can I work out the age of someone on a future date?** — Yes. Put the future date as the second date.
@@ -295,6 +656,18 @@ Canonical Base: https://thecalchive.com
 - **Definition:** This calculator does two things. It counts the days between two dates, with the number of weekdays and weekend days in between. Or it adds or subtracts a number of days from a date, so you can find a deadline or look back to a start date.
 - **Formula:** `Days between = End date − Start date   |   New date = Start date + days`
 - **Worked Example:** Example: 90 days after 1 March 2026 is 30 May 2026, because March has 31 days and April 30.
+- **Common periods:**
+  | Days | Weeks | Weekdays, roughly | Often used for |
+  | 14 | 2 | 10 | Two weeks' notice |
+  | 30 | 4.3 | 21 to 22 | Invoices due in 30 days, one month's notice |
+  | 60 | 8.6 | 42 to 43 | Two months' notice |
+  | 90 | 12.9 | 64 to 65 | Three months' notice, short visas |
+  | 180 | 25.7 | 128 to 129 | Six months |
+- **How to use the calculator:** Choose "Days between dates" or "Add / subtract days". Pick the dates, or a start date and the number of days. Use a minus sign to go backwards, such as −30. Press Calculate.
+- **Is the last day counted?:** The count is the number of days from one date to the other, like counting nights in a hotel. 1 January to 2 January is 1 day. If you need to include both the first and last day, as some leave rules do, add 1. For example, 1 January to 31 March 2027 is 89 days, or 90 if both ends count.
+- **Weekdays and holidays:** Weekdays are Monday to Friday, counted from the start date up to the day before the end date. 1 January to 31 March 2027 has 63 of them. Public holidays aren't taken off, because they differ by country and region. Subtract any that fall on weekdays in your area. If your weekend isn't Saturday and Sunday, the weekday count won't fit. In that case, count from the total days instead.
+- **Notice periods and months:** When a contract says "one month's notice", it usually means the same date next month, not 30 days. 15 March to 15 April is 31 days, while 15 February to 15 March is only 28 or 29. If your contract gives a number of days, use that number here.
+- **Visa stays:** Some visa rules count days in a rolling period. For example, the Schengen area allows 90 days in any 180-day period, with both the arrival and departure days counted. Check the official rules for your visa, as this calculator doesn't track several trips.
 - **Source:** Gregorian calendar date arithmetic.
   - **Q: How do I subtract days?** — Choose "Add / subtract days" and type a minus number, such as −45.
   - **Q: Why does a month show as 30.4 days?** — An average year has 365.25 days. Divided by 12 months, that is 30.4375 days a month. The "approx. months" figure uses this average.
@@ -304,6 +677,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A tip is extra money given for good service, usually a percentage of the bill. This calculator works out the tip, adds it to the bill and divides the total equally between everyone at the table.
 - **Formula:** `Tip = Bill × Tip% ÷ 100   |   Each person = (Bill + Tip) ÷ People`
 - **Worked Example:** Example: on a bill of 85 with an 18% tip, the tip is 15.30 and the total is 100.30. Split between 2 people, each pays 50.15.
+- **Tipping in common countries:**
+  | Country | At a restaurant | Good to know |
+  | United States, Canada | 15% to 20% | Staff often rely on tips. Groups may get a fixed charge added. |
+  | United Kingdom | 10% to 12.5% | Many restaurants add a service charge to the bill. |
+  | India | Optional, often about 10% | A service charge can't be added automatically. You can ask for it to be removed. |
+  | Pakistan, Gulf countries | Optional, often 5% to 10% | Check whether service is already on the bill. |
+  | Japan, South Korea | Not expected | A tip may be politely refused. |
+- **How to use the calculator:** Enter the bill before tax. That is what tips are usually based on. Move the slider to choose the tip. Move the second slider to the number of people. The result updates as you go.
+- **Working out a tip in your head:** Start with 10%: move the decimal point one place to the left. For a bill of 1,240, 10% is 124. Double it for 20% (248). Add half again for 15% (124 + 62 = 186). Bill | 10% | 15% | 18% | 20% | ; 500 | 50 | 75 | 90 | 100 | ; 1,240 | 124 | 186 | 223 | 248 | ; 2,500 | 250 | 375 | 450 | 500 | ; 5,000 | 500 | 750 | 900 | 1,000
+- **Splitting a bill fairly:** An equal split is simple but not always fair. If one person had only a drink while others had full meals, work out each person's share of the bill first, then add the same tip percentage to each share. With an 18% tip, someone whose food came to 300 pays 354. If the split leaves odd amounts, round each share up to a round number. The extra usually goes to the tip.
+- **Service charges in India:** Consumer protection guidelines from 2022 say restaurants in India can't add a service charge to the bill automatically or make it a condition of service. If it is there and you didn't agree to it, you can ask for it to be removed. Tipping is then up to you.
 - **Source:** Basic percentage arithmetic. India service charge: Central Consumer Protection Authority guidelines of 4 July 2022.
   - **Q: Should I tip on the price before or after tax?** — Usually before tax. On a large bill the difference is small, so either is acceptable.
   - **Q: What if the service was bad?** — In most countries a tip is a thank-you, so you can leave less or none. In the US, staff often depend on tips, so many people still leave something and speak to the manager.
@@ -314,6 +698,19 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A discount takes a percentage off the original price. With 20% off, you pay the other 80%. When a shop takes a second discount off an already reduced price, the two don't simply add up, so offers can be worth less than they sound.
 - **Formula:** `Saving = Price × Discount% ÷ 100   |   Sale price = Price − Saving`
 - **Worked Example:** Example: 20% off 2,500 saves 500, so you pay 2,000.
+- **What common offers are really worth:**
+  | Offer | Real discount | You pay |
+  | Buy 1, get the 2nd half price | 25% (two items at the same price) | 75% |
+  | Buy 2, get 1 free | 33.3% (three items at the same price) | 66.7% |
+  | Buy 1, get 1 free | 50% (two items at the same price) | 50% |
+  | 30% off, then an extra 20% off | 44%, not 50% | 0.70 × 0.80 = 56% |
+  | 50% off, then an extra 20% off | 60%, not 70% | 0.50 × 0.80 = 40% |
+- **How to use the calculator:** Enter the original price. Enter the discount. For two discounts in a row, see below. Press Calculate to see the sale price and the saving.
+- **Two discounts in a row:** Run the calculator twice. First enter the original price and the first discount. Then enter the sale price it gives you and the second discount. Or multiply what you pay after each discount. 30% off means you pay 0.70, and an extra 20% off means you pay 0.80 of that. 0.70 × 0.80 = 0.56, so you pay 56% and save 44%.
+- **Finding the original price:** If you know the sale price and the discount, divide the sale price by what you paid as a share. An item for 1,800 after 25% off cost 1,800 ÷ 0.75 = 2,400 before.
+- **Buy one, get one free with different prices:** The shop usually makes the cheaper item free. Buy a 4,000 jacket and a 1,600 shirt, and you pay 4,000 for 5,600 worth of clothes. That is 1,600 off, or 28.6%, not 50%.
+- **Check the starting price:** A big discount means little if the original price was raised just before the sale. Compare with other shops or with the price a few weeks ago. In India, a shop can't charge more than the MRP printed on a packaged product, so check any "discount" against the MRP.
+- **Discounts and tax:** For a normal shop discount, GST or sales tax is charged on the reduced price, so the tax goes down too. If prices are shown including tax, the saving shown here already includes the tax you no longer pay.
 - **Source:** Basic percentage arithmetic.
   - **Q: Why isn't 50% off plus 20% off the same as 70% off?** — The extra 20% comes off the price that is already halved. 20% of the remaining 50% is 10%, so the total is 60%.
   - **Q: Is it better to get the discount before or after tax?** — If both are percentages, the final price is the same either way, because multiplying in a different order gives the same answer.
@@ -323,6 +720,17 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A currency converter turns an amount in one currency into another using an exchange rate. The rates here are reference rates, close to the middle of what banks buy and sell at. When you actually change money, the bank or exchange shop adds its own margin, so you get a little less.
 - **Formula:** `Amount in B = Amount in A × (rate of B ÷ rate of A), with both rates against the US dollar`
 - **Worked Example:** Example: with 1 US dollar = 0.93362 euros and 1 US dollar = 92.301 rupees, 1 euro = 92.301 ÷ 0.93362 = 98.86 rupees.
+- **Currencies fixed to the US dollar:**
+  | Currency | 1 US dollar = | Note |
+  | UAE dirham (AED) | 3.6725 | Fixed since 1997 |
+  | Saudi riyal (SAR) | 3.75 | Fixed since 1986 |
+  | Qatari riyal (QAR) | 3.64 | Fixed |
+  | Omani rial (OMR) | 0.3845 | Fixed |
+  | Hong Kong dollar (HKD) | 7.75 to 7.85 | Kept within this range |
+- **How to use the converter:** Enter the amount. Choose the currency you have and the one you want. The ⇄ button swaps them. The answer updates as you type, with a few other major currencies underneath. The rates are from 17 December 2026. They are not live, and we update them by hand. Most come from the European Central Bank's daily reference rates. Rates for the Pakistani rupee, Bangladeshi taka and Taiwan dollar are rounded market rates.
+- **Why you get less than this:** Banks, exchange shops and card companies make money in two ways: a rate worse than the reference rate, and a fee. Together these are the markup. Airport exchange desks are often the most expensive. Markup | 1,000 US dollars in rupees | You lose | ; 0% | ₹92,301 | ₹0 | ; 1% | ₹91,378 | ₹923 | ; 3.5% | ₹89,070 | ₹3,231 | ; 7% | ₹85,840 | ₹6,461 | ; To see a provider's markup, compare its rate with this one. If this page says 92.30 and the bank offers 89.07, the markup is (92.30 − 89.07) ÷ 92.30 = 3.5%.
+- **Paying by card abroad:** Many Indian bank cards charge a fee on foreign spending, often between 2% and 3.5%, plus 18% GST on that fee. Check your card's terms. If a card machine or cash machine offers to charge you in your own currency, choose the local currency. The other option uses the machine's own rate, which is usually worse. Cards with no foreign transaction fee, and some travel cards, are often cheaper than cash.
+- **Sending money home:** When comparing ways to send money, look at how much arrives, not at the fee alone. A service with no fee can still give a poor rate. For example, 1,000 dirhams at the reference rate is Rs 75,235. A service that offers 2% less delivers about Rs 73,730.
 - **Source:** European Central Bank reference rates, 17 December 2026. Rates for PKR, BDT and TWD are rounded market rates.
   - **Q: Are these live rates?** — No. They are dated reference rates and we update them by hand. Use them for planning, and check the rate with your bank or exchange service before you change money.
   - **Q: Why do the Gulf currencies hardly move against the dollar?** — Their central banks keep them fixed to the US dollar. They still move against other currencies, such as the rupee, when the dollar moves.
@@ -333,6 +741,18 @@ Canonical Base: https://thecalchive.com
 - **Definition:** A unit converter changes a measurement from one unit to another, for example kilos to pounds or Celsius to Fahrenheit. This one shows every unit in a group at once, so you can compare without converting again.
 - **Formula:** `°F = °C × 9 ÷ 5 + 32   |   °C = (°F − 32) × 5 ÷ 9   |   K = °C + 273.15`
 - **Worked Example:** Example: 10 kg × 2.20462 = 22.05 pounds. 25 °C × 9 ÷ 5 + 32 = 77 °F.
+- **Useful conversions:**
+  | Kind | Metric | Imperial or US |
+  | Weight | 1 kg = 2.20462 pounds | 1 pound = 453.59 g |
+  | Length | 1 metre = 3.28084 feet | 1 inch = 2.54 cm; 1 mile = 1.609344 km |
+  | Volume | 1 litre = 0.264172 US gallons | 1 US gallon = 3.78541 litres; 1 US cup = 236.6 ml |
+  | Area | 1 hectare = 10,000 m² = 2.47105 acres | 1 acre = 43,560 ft² = 4,046.86 m² |
+  | Temperature | 0 °C = 32 °F | −40 °C = −40 °F |
+- **How to use the converter:** Choose a kind of measurement: weight, length, temperature, volume, speed or area. Choose the unit you have. Type the value. Every other unit updates as you type.
+- **Temperature in your head:** Double the Celsius figure and add 30 for a rough Fahrenheit figure. 20 °C becomes about 70 °F (exactly 68 °F). Going the other way, take 30 off and halve. The error grows at very high or low temperatures. Celsius | Fahrenheit | What it feels like | ; 0 | 32 | Water freezes | ; 20 | 68 | Room temperature | ; 37 | 98.6 | Normal body temperature | ; 40 | 104 | A very hot day | ; 100 | 212 | Water boils at sea level
+- **US and UK gallons and cups:** A US gallon is 3.785 litres. A UK (imperial) gallon is 4.546 litres, about 20% larger. This converter uses US gallons, cups and fluid ounces. In recipes, a US cup is 236.6 ml, while many other countries use a metric cup of 250 ml.
+- **Land measures in India and Pakistan:** Property is often measured in local units that this converter doesn't include: 1 square yard (gaj) = 9 square feet = 0.836 m². In Pakistan, 1 kanal = 20 marla. A marla is 225 square feet in many housing schemes and 272.25 square feet in older land records, so check which one a property uses. A bigha varies a great deal from state to state, so always check the local size. Convert to square feet or square metres first, then use the area converter.
+- **Speed:** 1 knot is exactly 1.852 km/h, the speed of one nautical mile an hour, used at sea and in the air. 100 km/h is about 62 mph.
 - **Source:** International yard and pound agreement (1959); NIST Special Publication 811; BIPM SI Brochure.
   - **Q: At what temperature are Celsius and Fahrenheit the same?** — At −40. −40 °C is exactly −40 °F.
   - **Q: How many square feet are in an acre?** — 43,560. A hectare is 107,639 square feet, or about 2.47 acres.
