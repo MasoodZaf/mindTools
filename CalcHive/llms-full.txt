@@ -2,36 +2,39 @@
 Canonical Base: https://thecalchive.com
 
 ## EMI Calculator (https://thecalchive.com/emi-calculator)
-- **Definition:** An Equated Monthly Installment (EMI) is the fixed monthly payment a borrower pays a lender to amortize both principal and compound interest over a set loan tenure. Standard retail loans (home, auto, education, and personal loans) use the monthly reducing-balance amortization formula.
+- **Definition:** EMI stands for equated monthly installment. It is the fixed amount you pay the lender each month until the loan is finished. Part of every payment is interest on what you still owe, and the rest pays back the money you borrowed. Home, car, education and personal loans usually work this way.
 - **Formula:** `EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`
-- **Worked Example:** Worked example: On a ₹5,00,000 loan at 10% annual interest (r = 0.10 / 12 = 0.008333) for 5 years (n = 60 months), EMI = ₹10,624/month, total repayment = ₹6,37,411, and total interest = ₹1,37,411.
-- **Source:** Standard Actuarial Reducing-Balance Amortization Formula
-  - **Q: How is monthly rate r calculated in the EMI formula?** — Divide the annual nominal interest rate by 12 and by 100. For example, 9% p.a. equals r = 9 / 12 / 100 = 0.0075 per month.
-  - **Q: Does making part-prepayments reduce EMI or tenure?** — Most banks reduce the remaining loan tenure by default while keeping EMI constant, which saves significantly more total interest than lowering the monthly EMI.
-  - **Q: What is the difference between flat-rate interest and reducing-balance EMI?** — A flat rate charges interest on the original principal for the entire tenure (making a 10% flat rate roughly equivalent to a 17.9%–18.5% reducing-balance APR). Our EMI calculator uses true monthly reducing-balance math.
-  - **Q: What happens if the interest rate is 0% (no-cost EMI)?** — At 0% interest, EMI is simply Principal divided by Total Months (P / n), though lenders may still charge a one-time processing fee.
+- **Worked Example:** P is the loan, r is the yearly rate ÷ 12 ÷ 100, and n is the number of months. For ₹5,00,000 at 8.5% over 5 years, r is 0.0070833 and n is 60. The EMI is ₹10,258, you pay back ₹6,15,496 in total, and ₹1,15,496 of that is interest.
+- **Source:** Standard reducing-balance loan formula. Early payment rule: Reserve Bank of India (Pre-payment Charges on Loans) Directions, 2025.
+  - **Q: How do I work out the monthly rate in the EMI formula?** — Divide the yearly rate by 12, then by 100. For 9% a year, that is 9 ÷ 12 ÷ 100 = 0.0075.
+  - **Q: Why is most of my first EMI interest?** — Interest is charged on what you still owe, and you owe the most at the start. On long loans such as home loans, more than half of the early payments can be interest.
+  - **Q: Can my EMI change during the loan?** — Yes, if the rate is floating. When the rate goes up, the lender may raise the EMI or keep it the same and make the loan longer. With a fixed rate it stays the same.
+  - **Q: Is a no-cost EMI really free?** — Not always. The payments may have no interest, but you could lose a cash discount or pay a processing fee. Compare the total you pay with the cash price.
+  - **Q: How big an EMI can I afford?** — A common guide is to keep all your loan payments under about 36% of your income before tax. With an income of 1,00,000 a month, that is 36,000 for every loan together. If your income changes from month to month, aim lower.
 
 ## Salary Calculator (India FY 2026-27) (https://thecalchive.com/salary-calculator)
-- **Definition:** Monthly take-home (in-hand) salary in India equals annual gross salary minus annual income tax (including 4% Health & Education Cess) and mandatory employee Provident Fund (EPF) contributions, divided by 12 months.
+- **Definition:** In-hand salary, or take-home pay, is what reaches your bank account each month. It is your gross salary minus income tax and your own provident fund (EPF) share. It is always less than your CTC, because CTC also counts money your employer pays on your behalf.
 - **Formula:** `Monthly In-Hand = (Annual Gross − Income Tax − Employee EPF) ÷ 12`
-- **Worked Example:** Worked example: At ₹12,00,000 gross salary in FY 2026-27 under the New Regime, taxable income after the ₹75,000 standard deduction is ₹11,25,000 (≤ ₹12L), so Income Tax is ₹0. With 12% EPF on ₹6,00,000 basic (₹72,000/yr), monthly in-hand pay is ₹94,000.
-- **Source:** Income-tax Act 2025 and Finance Act 2026 (India), and EPFO rules
-  - **Q: Why is income tax zero up to ₹12.75 lakh for salaried employees in FY 2026-27?** — The ₹75,000 standard deduction lowers ₹12,75,000 gross salary to ₹12,00,000 net taxable income, which qualifies for the tax rebate of up to ₹60,000.
-  - **Q: Does this calculator apply marginal relief just above ₹12,75,000?** — Yes. If taxable income slightly exceeds ₹12,00,000, marginal relief caps the tax at the income excess above ₹12,00,000 before 4% cess.
-  - **Q: Is Employer PF part of CTC?** — Many companies include both Employer PF (12% of basic) and gratuity inside headline CTC. Enter your Gross Salary (CTC minus employer PF/gratuity) for exact payslip matching.
-  - **Q: Is Professional Tax included?** — State-level Professional Tax (typically ₹200/month or ₹2,400–₹2,500/year in states like Maharashtra, Karnataka, and West Bengal) is deducted separately on payslips.
+- **Worked Example:** Worked example: with a gross salary of ₹12,00,000 in the new regime, taxable income is ₹11,25,000, so there is no income tax. EPF at 12% of ₹6,00,000 basic pay is ₹72,000 a year. That leaves ₹11,28,000, or ₹94,000 a month.
+- **Source:** Income-tax Act 2025 and Finance Act 2026 (India), and the EPF pay limit in force from 17 September 2026.
+  - **Q: Why do I pay no income tax up to ₹12.75 lakh?** — The ₹75,000 standard deduction brings ₹12,75,000 down to ₹12,00,000 of taxable income. At that level a rebate cancels the whole tax in the new regime.
+  - **Q: What happens if I earn slightly more than ₹12.75 lakh?** — You pay only a small amount. The tax can't be more than the income above the limit, plus 4% cess. For example, at ₹12,85,000 the tax is ₹10,400 for the year.
+  - **Q: Is the employer's EPF part of my in-hand salary?** — No. It goes straight into your EPF account. It is often counted in your CTC, which is one reason CTC looks much higher than your pay.
+  - **Q: Is professional tax included?** — No. It depends on your state. Where it applies, it is usually about ₹200 a month and at most ₹2,500 a year.
+  - **Q: Should I choose the old regime?** — Only if your deductions are large. At ₹15,00,000 you need about ₹5,44,000 on top of the standard deduction before it costs less.
 
 ## Income Tax Calculator (FY 2026-27) (https://thecalchive.com/tax-calculator)
-- **Definition:** India's personal income tax system offers taxpayers a choice between the default New Tax Regime (lower slab rates in ₹4,00,000 increments with ₹75,000 standard deduction and zero tax up to ₹12,00,000 taxable income) and the Old Tax Regime (higher rates but allowing Chapter VI-A deductions like 80C, 80D, and HRA).
+- **Definition:** In India you can choose between two ways of working out income tax. The new regime has lower rates but allows few deductions, and you get it unless you ask for the other one. The old regime has higher rates but lets you take off things like house rent, insurance and some savings. This calculator works out both for a resident under 60 with a salary.
 - **Formula:** `Total Tax Payable = (Slab Tax − Rebate + Surcharge) × 1.04`
-- **Worked Example:** Worked example: On ₹16,00,000 salaried income in the New Regime, taxable income is ₹15,25,000. Slab tax = ₹0 (0–4L) + ₹20,000 (4–8L) + ₹40,000 (8–12L) + ₹48,750 (15% on ₹3.25L) = ₹1,08,750; adding 4% cess gives ₹1,13,100.
-- **Source:** Income-tax Act 2025 and Finance Act 2026, Income Tax Department of India
-  - **Q: How much deduction do I need for the Old Regime to beat the New Regime in FY 2026-27?** — For gross incomes above ₹24.75 lakh, you generally need more than ₹8,00,000 in combined exemptions (HRA + 80C + 80D + Home Loan interest) for the Old Regime to beat the New Regime.
-  - **Q: Does the rebate cover capital gains?** — Not in the New Regime. The rebate only cancels tax worked out with the normal slabs. Tax at special rates, such as on gains from shares, still has to be paid.
-  - **Q: What is the surcharge on income above ₹50 lakh?** — An extra charge on the tax itself: 10% when taxable income is above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore. In the Old Regime it rises to 37% above ₹5 crore. This calculator includes it, with marginal relief, so going slightly over a limit never costs more than the extra income.
-  - **Q: Did the tax rates change for FY 2026-27?** — No. The slabs, rebate and surcharge are the same as in FY 2025-26, so you can use this calculator for either year. What changed is the law itself: the Income-tax Act 2025 replaced the 1961 Act on 1 April 2026, so many section numbers are new. We still say 80C and 80D because most people know those names.
-  - **Q: Can salaried employees switch between Old and New Regime every year?** — Yes. Salaried individuals without business/professional income can choose the more beneficial regime every year when filing their return.
-  - **Q: Are employer NPS contributions allowed in the New Regime?** — Yes. Employer contributions up to 14% of Basic + DA are deductible even under the New Tax Regime.
+- **Worked Example:** Worked example (new regime): a salary of ₹16,00,000 less the ₹75,000 standard deduction leaves ₹15,25,000. The tax is nothing on the first ₹4 lakh, ₹20,000 on the next ₹4 lakh, ₹40,000 on the next, and 15% of the last ₹3,25,000, which is ₹48,750. That makes ₹1,08,750. With the 4% cess, you pay ₹1,13,100.
+- **Source:** Income-tax Act 2025, Finance Act 2026 and Income-tax Rules 2026 (India).
+  - **Q: Which regime is better for FY 2026-27?** — For most people with few deductions, the new one. At ₹15,00,000 you need about ₹5,44,000 in deductions before the old regime costs less, and at ₹24,75,000 or more you need about ₹8,00,000.
+  - **Q: Did the tax rates change for FY 2026-27?** — No. The slabs, rebate and surcharge are the same as in FY 2025-26. What changed is the law itself: the Income-tax Act 2025 replaced the 1961 Act on 1 April 2026, so many section numbers are new. We still say 80C and 80D because most people know those names.
+  - **Q: Can I switch between the regimes every year?** — Yes, if you have a salary and no business income. You choose when you file your return, even if your employer used the other one during the year. People with business income can't switch back and forth freely.
+  - **Q: What is the surcharge on income above ₹50 lakh?** — It is an extra charge on the tax itself: 10% when taxable income is above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore. In the old regime it rises to 37% above ₹5 crore. The calculator includes it, with marginal relief.
+  - **Q: Does the rebate cover profit from shares?** — Not in the new regime. The rebate only cancels tax worked out with the normal slabs. Tax at special rates, such as on gains from shares, still has to be paid, and this calculator doesn't include it.
+  - **Q: Can I claim my employer's NPS payments in the new regime?** — Yes. In the new regime you can deduct what your employer pays into NPS, up to 14% of your basic pay and dearness allowance. In the old regime the limit is 10% if you work for a private company. Your own NPS payments count only in the old regime. This calculator has no box for your employer's payments, so your real tax may be a little lower.
+  - **Q: What about people aged 60 and over?** — In the old regime they have a higher tax-free limit, which this calculator doesn't include. The new regime is the same for every age.
 
 ## Pakistan Salary Calculator 2026-27 (https://thecalchive.com/pakistan-salary-calculator)
 - **Definition:** Monthly take-home salary in Pakistan is your gross monthly salary minus income tax, EOBI and any provident fund or other deductions. Your employer works out the tax on your yearly taxable salary with the FBR slabs and deducts it from each month's pay.
@@ -77,14 +80,15 @@ Canonical Base: https://thecalchive.com
   - **Q: Does inflation reduce real compound returns?** — Yes. Real annual return equals ((1 + nominal rate) / (1 + inflation rate)) − 1.
 
 ## Mortgage / Home Loan Calculator (https://thecalchive.com/mortgage-calculator)
-- **Definition:** A mortgage calculator computes the monthly principal-and-interest payment on real estate financing after subtracting your upfront down payment from the purchase price.
+- **Definition:** A home loan, or mortgage, covers the part of the price you don't pay yourself. You pay it back in equal monthly payments over many years. Each payment covers that month's interest first, and the rest lowers what you owe. If you stop paying, the lender can take the home.
 - **Formula:** `Loan = Price − Down Payment   |   M = Loan × [r(1 + r)^n] / [(1 + r)^n − 1]`
-- **Worked Example:** Worked example: Buying a 5,000,000 home with a 20% down payment (1,000,000) leaves a 4,000,000 loan. At 8.5% over 20 years (240 months), the monthly payment is 34,713 and total interest is 4,331,103.
-- **Source:** Fixed-Rate Mortgage Amortization Formula
-  - **Q: What costs are not included in principal-and-interest EMI?** — Property taxes, homeowner insurance, HOA/maintenance dues, stamp duty, and registration fees are paid on top of loan EMI.
-  - **Q: Why does total interest exceed principal on a 20-year home loan?** — Over 240 months at 8.5%, compound interest accrues on a large unpaid balance during the first decade, making total interest ~108% of the borrowed amount.
-  - **Q: Should I choose a 15-year or 20-year mortgage?** — A 15-year term raises monthly EMI by ~13.5% at 8.5% but cuts total lifetime interest by nearly 29%. Another flexible approach is taking a 20-year term and making voluntary principal prepayments.
-  - **Q: How does switching currency in the top bar affect this calculator?** — Selecting $, ₹, €, or £ scales default examples and formats numbers in your local currency convention using the exact same mortgage math.
+- **Worked Example:** A home costs 5,000,000 and you pay 1,000,000 yourself, so the loan is 4,000,000. At 8.5% over 20 years (240 payments), you pay 34,713 a month. The total interest is 4,331,103, which is more than the loan itself.
+- **Source:** Standard reducing-balance loan formula, with monthly payments and a rate that stays the same.
+  - **Q: Why is the interest more than the loan?** — You borrow a large amount for a long time. At 8.5% over 20 years, the interest comes to about 108% of the loan. Over 15 years it is about 77%.
+  - **Q: Is a 15-year or a 20-year loan better?** — At 8.5%, the 15-year payment is about 13% higher, but the total interest is about 29% lower. If the higher payment feels tight, take the longer loan and pay extra when you can.
+  - **Q: What is loan-to-value (LTV)?** — It is the loan as a share of the home's price. A 4,000,000 loan on a 5,000,000 home has an LTV of 80%. Lenders often give better rates when it is lower.
+  - **Q: Is a fixed or a floating rate better?** — A fixed rate keeps your payment the same, which makes planning easier, but it often starts higher. A floating rate can go down or up. If a higher payment would cause you real trouble, the fixed rate is safer.
+  - **Q: Can I use this calculator in any country?** — Yes, for an ordinary loan with equal monthly payments. Choose your currency at the top. Some countries work out interest differently, so your lender's figure may be a little different.
 
 ## ROI & CAGR Calculator (https://thecalchive.com/roi-calculator)
 - **Definition:** Return on Investment (ROI) measures net gain or loss relative to initial capital cost, while Compound Annual Growth Rate (CAGR) normalizes that return across multi-year holding periods.
@@ -197,24 +201,26 @@ Canonical Base: https://thecalchive.com
   - **Q: Can I extrapolate my 5K pace directly to a marathon?** — No—aerobic fatigue slows sustainable pace by ~4.5%–6% each time race distance doubles (Riegel's endurance formula: T2 = T1 × (D2/D1)^1.06).
 
 ## GPA Calculator (4.0 & 10-Point) (https://thecalchive.com/gpa-calculator)
-- **Definition:** A credit-weighted Grade Point Average (GPA) multiplies each course's numeric grade points by its credit hours, sums those quality points, and divides by total attempted credits.
-- **Formula:** `GPA = Σ (Course Grade Points × Course Credits) ÷ Σ Course Credits`
-- **Worked Example:** Worked example: Earning 4.0 in a 4-credit CS course (16 pts) and 3.0 in a 2-credit elective (6 pts) gives 22 quality points ÷ 6 credits = 3.67 GPA (higher than an unweighted 3.50 average).
-- **Source:** AACRAO / Standard Credit-Hour Quality Point Weighting
-  - **Q: What is the difference between unweighted and weighted high school GPA?** — Unweighted GPA caps all courses at 4.0, whereas weighted high school GPA adds +0.5 for Honors and +1.0 for AP/IB courses (up to 5.0).
-  - **Q: Do Pass/Fail courses affect GPA?** — A 'Pass' awards credit hours toward graduation without adding quality points or credits to the GPA denominator; a 'Fail' usually counts as 0.0.
-  - **Q: How do I combine my previous cumulative GPA with this semester?** — Add one row where 'Course' is 'Prior Credits', 'Grade Pts' is your current cumulative GPA, and 'Credits' is your total completed credits so far.
-  - **Q: Should I convert my 10-point Indian CGPA directly to 4.0 by dividing by 2.5?** — Never divide by 2.5—most US admissions offices and WES map Indian First Class (7.5–8.5+ CGPA) much higher (3.3–3.8+ on 4.0).
+- **Definition:** GPA stands for grade point average. It turns all your grades into one number. Courses with more credits count for more, so a good grade in a 4-credit course helps you twice as much as the same grade in a 2-credit course.
+- **Formula:** `GPA = total of (grade points × credits) ÷ total credits`
+- **Worked Example:** Worked example: a 4.0 in a 4-credit course gives 16 points, and a 3.0 in a 2-credit course gives 6 points. That is 22 points for 6 credits, so the GPA is 22 ÷ 6 = 3.67. A simple average of the two grades would be 3.50, which is wrong here.
+- **Source:** Standard credit-weighted average. The 10-point grades are from the UGC's 2015 guidelines for the Choice Based Credit System.
+  - **Q: What is a good GPA?** — It depends on what you need it for. In the US, 3.0 is a B average and a common minimum for master's courses. Many scholarships ask for 3.5 or more. Check the exact number for the place you are applying to.
+  - **Q: What is the difference between a weighted and an unweighted GPA?** — In US high schools, an unweighted GPA stops at 4.0. A weighted one gives extra points for harder classes, often 0.5 for Honors and 1.0 for AP or IB. To get a weighted GPA here, you would need a scale above 4.0, which this calculator doesn't have.
+  - **Q: Do pass/fail courses count?** — A pass usually gives you credits but doesn't change your GPA, so leave it out. A fail often counts as 0, but this depends on your school.
+  - **Q: Does retaking a course replace the old grade?** — At some schools the new grade replaces the old one. At others both count. Check your school's rule, then enter one row or two.
+  - **Q: Is GPA the same as CGPA?** — CGPA is the cumulative one, for all your semesters together. GPA can mean one semester or all of them, depending on the school.
 
 ## CGPA to Percentage Calculator (https://thecalchive.com/cgpa-calculator)
-- **Definition:** CGPA-to-percentage conversion translates a 10-point Cumulative Grade Point Average into equivalent percentage marks using the specific linear formula mandated by your examining board or university.
-- **Formula:** `CBSE: % = CGPA × 9.5   |   VTU: % = (CGPA − 0.75) × 10   |   GTU: % = (CGPA − 0.5) × 10   |   Mumbai Univ: % = (7.1 × CGPA) + 11`
-- **Worked Example:** Worked example: An 8.40 CGPA equals 79.80% under CBSE (8.4 × 9.5), 84.00% under UGC/DU (8.4 × 10), 76.50% under VTU ((8.4 − 0.75) × 10), 79.00% under GTU ((8.4 − 0.5) × 10), and 70.64% under Mumbai University.
-- **Source:** CBSE Circular, UGC CBCS Guidelines, VTU, GTU & University of Mumbai Ordinances
-  - **Q: Which formula should I use for CAT, GATE, or PSU job forms?** — Use the formula your own university gives, usually on the back of the transcript or in a circular. If it doesn't give one, follow the instructions on the form, or ask your university for a conversion certificate.
-  - **Q: Why can CBSE × 9.5 never reach 100%?** — Because a perfect 10.0 CGPA represents the 91–100 marks band whose midpoint is 95%, capping converted percentage at 95.0%.
-  - **Q: What is First Class with Distinction in CGPA?** — It depends on the university. At GTU it starts at a CGPA of 7.1, with First Class from 6.5 and Second Class from 5.5. At VTU it starts at 70%, with First Class from 60%. Many others use 75% for distinction.
-  - **Q: How do I convert percentage back to 10-point CGPA?** — Divide your percentage by 9.5 (for CBSE) or by 10 (for UGC 10-point scales).
+- **Definition:** A CGPA is an average of your grades on a scale, usually out of 10. Many job and college forms in India ask for a percentage instead. There is no single formula for the whole country. Each board or university sets its own, so the same CGPA can mean a different percentage depending on where you studied.
+- **Formula:** `CBSE: % = CGPA × 9.5   |   Most others: % = CGPA × 10, or (CGPA − a fixed number) × 10`
+- **Worked Example:** Worked example: a CGPA of 8.4 is 79.8% at CBSE, 84% at Anna University, 76.5% under VTU's 2018 scheme and 79% at GTU.
+- **Source:** Delhi University notification of 10 February 2023; VTU's published CGPA formula and its 2022 regulations (22OB 6.7); GTU Notification 1/2012; and a college copy of Mumbai University circular Exam/ENGG./720 of 2015. Formulas for Delhi's earlier students, VTU's 2021 scheme, Anna University, MAKAUT, CBSE and Mumbai's other faculties come from secondary sources.
+  - **Q: Is there one CGPA formula for all of India?** — No. The × 9.5 formula is CBSE's, and it is wrong for many universities. Use the one from your own board or university.
+  - **Q: What percentage is a CGPA of 8?** — It is 76% with CBSE's formula, 80% with × 10, 72.5% under VTU's 2018 scheme and 75% at GTU.
+  - **Q: What is First Class with Distinction?** — It depends on the university. VTU gives it from 70%. GTU gives it from a CGPA of 7.1, which is 66%. Many others use 75%, so the calculator says “usually” when we don't have a university's own rule.
+  - **Q: How do I change a percentage back to a CGPA?** — Turn the formula around. With CBSE, divide the percentage by 9.5. With × 10, divide by 10. At GTU, divide by 10 and add 0.5.
+  - **Q: Can I use this for a 5-point scale?** — Yes, choose the 5-point option, which multiplies by 20. It is a simple conversion and not an official rule, so check with your university.
 
 ## Percentage Calculator (https://thecalchive.com/percent-calculator)
 - **Definition:** A percentage expresses a dimensionless ratio as parts per hundred ('per centum'). Different everyday problems require distinct denominators—especially distinguishing percentage of a total from percentage change over time.

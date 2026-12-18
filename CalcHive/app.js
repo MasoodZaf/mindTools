@@ -930,13 +930,18 @@ function calcCGPA(){
   let pct;
   if(formula === 'vtu') pct = (cgpa - 0.75) * 10;
   else if(formula === 'gtu') pct = (cgpa - 0.5) * 10;
+  else if(formula === 'vtu22') pct = cgpa * 10;
   else if(formula === 'mumbai') pct = 7.1 * cgpa + 11;
+  /* Circular Exam/ENGG./720 of 2015: the answer goes up to the next whole number */
+  else if(formula === 'mumbai-eng') pct = Math.ceil((cgpa < 7 ? 7.1 : 7.4) * cgpa + 12 - 1e-9);
+  else if(formula === 'du') pct = cgpa * 9.5;
   else pct = cgpa * parseFloat(formula);
   pct = Math.min(100, Math.max(0, pct));
   /* VTU and GTU publish their own class limits; elsewhere these are only the usual ones */
-  const limits = formula === 'vtu' ? [70,60,50] : formula === 'gtu' ? [66,60,50] : [75,60,50];
+  const own = /^(vtu|gtu)/.test(formula);
+  const limits = formula.startsWith('vtu') ? [70,60,50] : formula === 'gtu' ? [66,60,50] : [75,60,50];
   const i = limits.findIndex(x => pct >= x - 1e-9);
-  const grade = (formula === 'vtu' || formula === 'gtu' ? '' : 'Usually ') + (i < 0 ? 'Pass Class' : ['First Class with Distinction','First Class','Second Class'][i]);
+  const grade = formula.startsWith('mumbai') ? 'For results before 1 January 2026' : (own ? '' : 'Usually ') + (i < 0 ? 'Pass Class' : ['First Class with Distinction','First Class','Second Class'][i]);
   document.getElementById('cgpa-main').textContent = pct.toFixed(2) + '%';
   document.getElementById('cgpa-grade').textContent = grade;
   document.getElementById('cgpa-inp').textContent = cgpa.toFixed(2) + ' / ' + maxScale;

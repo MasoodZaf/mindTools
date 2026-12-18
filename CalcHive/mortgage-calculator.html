@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10243A">
 <title>Mortgage Calculator — Home Loan EMI & Interest | CalcHive</title>
-<meta name="description" content="Calculate monthly mortgage or home loan payments after down payment, total lifetime interest cost, and loan-to-value breakdown.">
+<meta name="description" content="Work out the monthly payment on a home loan after your down payment, the total interest, and what a bigger deposit, shorter loan or higher rate would change.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://thecalchive.com/mortgage-calculator">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:site_name" content="CalcHive">
 <meta property="og:title" content="Mortgage Calculator — Home Loan EMI & Interest | CalcHive">
-<meta property="og:description" content="Calculate monthly mortgage or home loan payments after down payment, total lifetime interest cost, and loan-to-value breakdown.">
+<meta property="og:description" content="Work out the monthly payment on a home loan after your down payment, the total interest, and what a bigger deposit, shorter loan or higher rate would change.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecalchive.com/mortgage-calculator">
 <meta property="og:image" content="https://thecalchive.com/og-image.png">
@@ -20,13 +20,13 @@
 <meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mortgage Calculator — Home Loan EMI & Interest | CalcHive">
-<meta name="twitter:description" content="Calculate monthly mortgage or home loan payments after down payment, total lifetime interest cost, and loan-to-value breakdown.">
+<meta name="twitter:description" content="Work out the monthly payment on a home loan after your down payment, the total interest, and what a bigger deposit, shorter loan or higher rate would change.">
 <meta name="twitter:image" content="https://thecalchive.com/og-image.png">
 <meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
 <link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
-<link rel="stylesheet" href="/style.css?v=c429f6100d">
+<link rel="stylesheet" href="/style.css?v=3239a667d2">
 <script>
 (function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
 </script>
@@ -39,7 +39,7 @@
       "@id": "https://thecalchive.com/mortgage-calculator#app",
       "name": "Mortgage / Home Loan Calculator",
       "url": "https://thecalchive.com/mortgage-calculator",
-      "description": "Calculate monthly mortgage or home loan payments after down payment, total lifetime interest cost, and loan-to-value breakdown.",
+      "description": "Work out the monthly payment on a home loan after your down payment, the total interest, and what a bigger deposit, shorter loan or higher rate would change.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "offers": {
@@ -83,34 +83,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What costs are not included in principal-and-interest EMI?",
+          "name": "Why is the interest more than the loan?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Property taxes, homeowner insurance, HOA/maintenance dues, stamp duty, and registration fees are paid on top of loan EMI."
+            "text": "You borrow a large amount for a long time. At 8.5% over 20 years, the interest comes to about 108% of the loan. Over 15 years it is about 77%."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does total interest exceed principal on a 20-year home loan?",
+          "name": "Is a 15-year or a 20-year loan better?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Over 240 months at 8.5%, compound interest accrues on a large unpaid balance during the first decade, making total interest ~108% of the borrowed amount."
+            "text": "At 8.5%, the 15-year payment is about 13% higher, but the total interest is about 29% lower. If the higher payment feels tight, take the longer loan and pay extra when you can."
           }
         },
         {
           "@type": "Question",
-          "name": "Should I choose a 15-year or 20-year mortgage?",
+          "name": "What is loan-to-value (LTV)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A 15-year term raises monthly EMI by ~13.5% at 8.5% but cuts total lifetime interest by nearly 29%. Another flexible approach is taking a 20-year term and making voluntary principal prepayments."
+            "text": "It is the loan as a share of the home's price. A 4,000,000 loan on a 5,000,000 home has an LTV of 80%. Lenders often give better rates when it is lower."
           }
         },
         {
           "@type": "Question",
-          "name": "How does switching currency in the top bar affect this calculator?",
+          "name": "Is a fixed or a floating rate better?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Selecting $, ₹, €, or £ scales default examples and formats numbers in your local currency convention using the exact same mortgage math."
+            "text": "A fixed rate keeps your payment the same, which makes planning easier, but it often starts higher. A floating rate can go down or up. If a higher payment would cause you real trouble, the fixed rate is safer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator in any country?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for an ordinary loan with equal monthly payments. Choose your currency at the top. Some countries work out interest differently, so your lender's figure may be a little different."
           }
         }
       ]
@@ -156,7 +164,7 @@
     <div class="cv-layout">
       <section class="cv-main" id="calc-widget" aria-labelledby="page-h1">
         <h1 class="cv-title" id="page-h1">Mortgage / Home Loan Calculator</h1>
-        <p class="cv-desc">Estimate monthly home loan principal & interest payments from property price, down payment, rate, and term.</p>
+        <p class="cv-desc">Enter the price, your down payment, the rate and the years to see your monthly payment and the full cost of the loan.</p>
         <div class="field-group"><label class="field-label" for="mort-price">Property / Home Price <span class="cur-sym">₹</span></label><input type="number" id="mort-price" value="5000000" min="1000" step="any"></div>
 <div class="field-group"><label class="field-label" for="mort-down">Down Payment <span class="cur-sym">₹</span></label><input type="number" id="mort-down" value="1000000" min="0" step="any"></div>
 <div class="field-group"><label class="field-label" for="mort-rate">Interest Rate <span>% per year</span></label><input type="number" id="mort-rate" value="8.5" min="0.1" max="30" step="0.1"></div>
@@ -176,14 +184,14 @@
       <aside class="cv-side">
         <div class="cv-info" id="calc-info">
           <div class="cv-info-title">Home Buying Tips</div>
-<div class="info-block"><h4>20% Down Payment</h4><p>Putting at least 20% down lowers your Loan-to-Value (LTV) to 80%, unlocks better rates, and avoids private mortgage insurance (PMI) in the US.</p></div>
-<div class="info-block"><h4>1 Extra EMI / Year</h4><p>Paying just 1 extra monthly installment per year on a 20-year 8.5% loan shaves ~3.2 years off your mortgage.</p></div>
+<div class="info-block"><h4>A 20% Down Payment</h4><p>Paying 20% yourself often gets you a better rate. In the US it also means you normally don't need private mortgage insurance.</p></div>
+<div class="info-block"><h4>One Extra Payment a Year</h4><p>On a 20-year loan at 8.5%, one extra monthly payment each year ends the loan 3 years and 3 months early.</p></div>
         </div>
         <div class="related-panel">
           <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.65rem">Related Calculators</div>
           <div style="display:flex;flex-direction:column;gap:8px"><a class="related-link" href="/emi-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
-        <span><strong style="display:block;font-size:13px;color:var(--ink)">EMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Compute exact Equated Monthly Installments (EMI), total interest cos</span></span>
+        <span><strong style="display:block;font-size:13px;color:var(--ink)">EMI Calculator</strong><span style="font-size:11.5px;color:var(--ink3)">Find the monthly payment on any loan, the total interest, and how mu</span></span>
       </a>
 <a class="related-link" href="/debt-calculator">
         <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0"></span>
@@ -200,37 +208,52 @@
 
   <article class="aeo-guide">
     <div class="aeo-card">
-      <h2>What Is the Mortgage / Home Loan Calculator &amp; How Does It Work?</h2>
-      <p>A mortgage calculator computes the monthly principal-and-interest payment on real estate financing after subtracting your upfront down payment from the purchase price.</p>
+      <h2>About This Calculator</h2>
+      <p>A home loan, or mortgage, covers the part of the price you don't pay yourself. You pay it back in equal monthly payments over many years. Each payment covers that month's interest first, and the rest lowers what you owe. If you stop paying, the lender can take the home.</p>
       <div class="formula-callout">
-        <div class="formula-callout-label">Verified Formula</div>
+        <div class="formula-callout-label">Formula</div>
         <code>Loan = Price − Down Payment   |   M = Loan × [r(1 + r)^n] / [(1 + r)^n − 1]</code>
-        <div class="formula-example">Worked example: Buying a 5,000,000 home with a 20% down payment (1,000,000) leaves a 4,000,000 loan. At 8.5% over 20 years (240 months), the monthly payment is 34,713 and total interest is 4,331,103.</div>
+        <div class="formula-example">A home costs 5,000,000 and you pay 1,000,000 yourself, so the loan is 4,000,000. At 8.5% over 20 years (240 payments), you pay 34,713 a month. The total interest is 4,331,103, which is more than the loan itself.</div>
       </div>
 
-      <h2>15-Year vs 20-Year vs 30-Year Term Comparison (per 1,000,000 Loan at 8.5%)</h2>
+      <h2>The same loan over 15, 20, 25 and 30 years (for every 1,000,000 borrowed at 8.5%)</h2>
       <div class="aeo-table-wrap">
         <table class="aeo-table">
-          <thead><tr><th>Loan Term</th><th>Monthly Payment</th><th>Total Paid</th><th>Total Interest</th><th>Interest vs Principal</th></tr></thead>
+          <thead><tr><th>Loan length</th><th>Monthly payment</th><th>Total interest</th><th>Interest compared with the loan</th></tr></thead>
           <tbody>
-            <tr><td>15 Years (180 mos)</td><td>9,847</td><td>1,772,531</td><td>772,531</td><td>77.3% of loan</td></tr>
-<tr><td>20 Years (240 mos)</td><td>8,678</td><td>2,082,776</td><td>1,082,776</td><td>108.3% of loan</td></tr>
-<tr><td>30 Years (360 mos)</td><td>7,689</td><td>2,768,089</td><td>1,768,089</td><td>176.8% of loan</td></tr>
+            <tr><td>15 years</td><td>9,847</td><td>772,531</td><td>77%</td></tr>
+<tr><td>20 years</td><td>8,678</td><td>1,082,776</td><td>108%</td></tr>
+<tr><td>25 years</td><td>8,052</td><td>1,415,681</td><td>142%</td></tr>
+<tr><td>30 years</td><td>7,689</td><td>1,768,089</td><td>177%</td></tr>
           </tbody>
         </table>
       </div>
 
+      <h2>How to use the calculator</h2>
+      <ol class="aeo-steps"><li><strong>Price:</strong> the price of the home, without taxes and fees.</li><li><strong>Down payment:</strong> the part you pay yourself. Keep some savings back for moving, repairs and the costs listed below.</li><li><strong>Interest rate:</strong> the yearly rate. If it is fixed for only a few years, try a higher rate as well.</li><li><strong>Loan length:</strong> in years. Compare two or three lengths before you decide.</li></ol>
+      <h2>How slowly a home loan goes down</h2>
+      <p>This is the 4,000,000 loan at 8.5% over 20 years.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>After</th><th>Paid to the lender</th><th>Of that, interest</th><th>Still owed</th></tr></thead><tbody><tr><td>1 year</td><td>416,555</td><td>336,946</td><td>3,920,391</td></tr><tr><td>5 years</td><td>2,082,776</td><td>1,607,863</td><td>3,525,087</td></tr><tr><td>10 years</td><td>4,165,552</td><td>2,965,304</td><td>2,799,753</td></tr><tr><td>15 years</td><td>6,248,327</td><td>3,940,277</td><td>1,691,949</td></tr><tr><td>20 years</td><td>8,331,103</td><td>4,331,103</td><td>0</td></tr></tbody></table></div><p>After 10 years you are halfway through the loan, but you still owe 70% of it. You only pay off half in year 14. Keep this in mind if you may sell after a few years: you will own less of the home than you might expect.</p>
+      <h2>What a bigger down payment does</h2>
+      <div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Down payment on 5,000,000</th><th>Loan</th><th>Monthly payment</th><th>Total interest</th></tr></thead><tbody><tr><td>10%</td><td>4,500,000</td><td>39,052</td><td>4,872,491</td></tr><tr><td>20%</td><td>4,000,000</td><td>34,713</td><td>4,331,103</td></tr><tr><td>30%</td><td>3,500,000</td><td>30,374</td><td>3,789,715</td></tr><tr><td>40%</td><td>3,000,000</td><td>26,035</td><td>3,248,327</td></tr></tbody></table></div><p>These figures use the same rate in every row. In real life a bigger down payment may also get you a lower rate.</p>
+      <h2>What if the rate goes up?</h2>
+      <p>Many home loans have a rate that can change. Before you sign, check that you could still pay if it rose by one or two points.</p><div class="aeo-table-wrap"><table class="aeo-table"><thead><tr><th>Rate</th><th>Monthly payment</th><th>Change</th></tr></thead><tbody><tr><td>7.5%</td><td>32,224</td><td>−2,489</td></tr><tr><td>8.5%</td><td>34,713</td><td>—</td></tr><tr><td>9.5%</td><td>37,285</td><td>+2,572</td></tr><tr><td>10.5%</td><td>39,935</td><td>+5,222</td></tr></tbody></table></div><p>Some lenders keep your payment the same when the rate rises and make the loan longer instead. That feels easier, but you pay much more interest. Ask your lender what they do.</p>
+      <h2>Paying the loan off early</h2>
+      <p>Make one extra monthly payment each year on this loan and it ends after 16 years and 9 months instead of 20 years. You save 823,311 in interest.</p><p>Check three things first: whether there is a fee for paying early, whether the extra money goes towards the loan and not future payments, and whether you have a more expensive debt, such as a credit card, to clear before this one.</p>
+      <h2>Costs to add to your budget</h2>
+      <ul class="aeo-steps"><li>Property tax and home insurance</li><li>Repairs, and building or society charges</li><li>Stamp duty or transfer tax, registration and legal fees, which are usually paid at the start</li><li>Mortgage insurance, if your down payment is small</li></ul><p>This calculator covers only the loan and its interest. Add these costs to see what the home will really cost each month.</p>
+
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
-        <details class="faq-details" open><summary>What costs are not included in principal-and-interest EMI?</summary><p>Property taxes, homeowner insurance, HOA/maintenance dues, stamp duty, and registration fees are paid on top of loan EMI.</p></details>
-<details class="faq-details"><summary>Why does total interest exceed principal on a 20-year home loan?</summary><p>Over 240 months at 8.5%, compound interest accrues on a large unpaid balance during the first decade, making total interest ~108% of the borrowed amount.</p></details>
-<details class="faq-details"><summary>Should I choose a 15-year or 20-year mortgage?</summary><p>A 15-year term raises monthly EMI by ~13.5% at 8.5% but cuts total lifetime interest by nearly 29%. Another flexible approach is taking a 20-year term and making voluntary principal prepayments.</p></details>
-<details class="faq-details"><summary>How does switching currency in the top bar affect this calculator?</summary><p>Selecting $, ₹, €, or £ scales default examples and formats numbers in your local currency convention using the exact same mortgage math.</p></details>
+        <details class="faq-details" open><summary>Why is the interest more than the loan?</summary><p>You borrow a large amount for a long time. At 8.5% over 20 years, the interest comes to about 108% of the loan. Over 15 years it is about 77%.</p></details>
+<details class="faq-details"><summary>Is a 15-year or a 20-year loan better?</summary><p>At 8.5%, the 15-year payment is about 13% higher, but the total interest is about 29% lower. If the higher payment feels tight, take the longer loan and pay extra when you can.</p></details>
+<details class="faq-details"><summary>What is loan-to-value (LTV)?</summary><p>It is the loan as a share of the home's price. A 4,000,000 loan on a 5,000,000 home has an LTV of 80%. Lenders often give better rates when it is lower.</p></details>
+<details class="faq-details"><summary>Is a fixed or a floating rate better?</summary><p>A fixed rate keeps your payment the same, which makes planning easier, but it often starts higher. A floating rate can go down or up. If a higher payment would cause you real trouble, the fixed rate is safer.</p></details>
+<details class="faq-details"><summary>Can I use this calculator in any country?</summary><p>Yes, for an ordinary loan with equal monthly payments. Choose your currency at the top. Some countries work out interest differently, so your lender's figure may be a little different.</p></details>
       </div>
 
       <div class="methodology-box">
-        <span><strong>Methodology &amp; Source:</strong> Fixed-Rate Mortgage Amortization Formula</span>
-        <span>Last verified: December 2026</span>
+        <span><strong>Where this comes from:</strong> Standard reducing-balance loan formula, with monthly payments and a rate that stays the same.</span>
+        <span>Last checked: December 2026</span>
       </div>
     </div>
   </article>
@@ -275,6 +298,6 @@
     <span>100% Free · Zero Signup</span>
   </div>
 </footer>
-<script src="/app.js?v=e617246111"></script>
+<script src="/app.js?v=4e02b958a6"></script>
 </body>
 </html>
