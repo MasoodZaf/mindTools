@@ -46,6 +46,11 @@
 - [All-in-One Unit Converter](https://thecalchive.com/unit-calculator): Convert weight, length, temperature, volume, speed and area between metric and imperial units, all at once, with exact conversion figures. Formula: `°F = °C × 9 ÷ 5 + 32   |   °C = (°F − 32) × 5 ÷ 9   |   K = °C + 273.15`
 
 ## Guides & Worked Examples
+- [Salary Tax in Pakistan 2026-27, Explained | CalcHive](https://thecalchive.com/blog/pakistan-salary-tax-2026-27-explained): How your employer works out income tax on your salary in Pakistan for 2026-27, with three full examples, what a mid-year raise does, and how to pay less.
+- [Old or New Tax Regime? India 2026-27 Guide | CalcHive](https://thecalchive.com/blog/old-vs-new-tax-regime-india-2026-27): A quick way to choose between India's old and new tax regimes for FY 2026-27, with three worked examples and the deductions you need at each salary.
+- [How to Convert CGPA to Percentage in India | CalcHive](https://thecalchive.com/blog/how-to-convert-cgpa-to-percentage): Convert CGPA to percentage the right way for your university, work out CGPA from SGPA and credits, and see the CGPA you need for 60%, 70% or 75%.
+- [How SIP Returns Work: XIRR, CAGR and Real Examples | CalcHive](https://thecalchive.com/blog/how-sip-returns-work): Why a SIP at 12% doesn't double your money as fast as you expect, what XIRR means, and how good and bad years change your result. With worked examples.
+- [Paying a Loan Off Early: How Much You Save | CalcHive](https://thecalchive.com/blog/prepay-loan-how-much-you-save): What a lump sum or a little extra each month saves on a home loan, whether to cut the EMI or the years, and when investing the money is better.
 - [How Is EMI Calculated? Formula and Worked Example | CalcHive](https://thecalchive.com/blog/emi-calculated-formula-worked-example): How EMI is worked out, step by step: the formula, a worked example for 1,00,000 at 12%, where each payment goes, and a spreadsheet check for your bank's figure.
 
 ## Reference & Policy

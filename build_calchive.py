@@ -11,6 +11,7 @@ import os
 import re
 
 from calchive_content import CONTENT
+import calchive_guides
 from site_common import (COMPANY, FONT_CACHE_HEADERS, FONT_HEAD, MAILTO, ORGANIZATION, ORG_ID,
                          PUBLISHER, copy_fonts, privacy_html, terms_end, terms_intro, write_ads_txt)
 
@@ -1411,7 +1412,7 @@ FOOTER_HTML = """<footer>
     <div class="footer-col">
       <h4>Company & Info</h4>
       <a href="/about">About CalcHive</a>
-      <a href="/blog/emi-calculated-formula-worked-example">Guide: How EMI Is Calculated</a>
+      <a href="/guides">Guides</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms & Disclaimer</a>
       <a href="/contact">Contact</a>
@@ -1494,6 +1495,7 @@ def build_index():
       </div>"""
       for t in TOOLS
     )
+    guide_items = "".join(f'<li><a href="/blog/{slug}">{h1}</a></li>' for slug, h1, _ in GUIDE_CARDS)
     html = f"""{head_meta("CalcHive — 33 Free Finance, Health & GPA Calculators", "Fast, accurate, signup-free online calculators for EMI, India FY 2026-27 Income Tax, SIP, BMI, TDEE Calories, GPA, CGPA to Percentage, Age, and Unit Conversion.", "", schema)}
 <body>
 {nav_html('all')}
@@ -1563,6 +1565,11 @@ def build_index():
     <div class="calc-grid" id="calc-grid">
       {cards_static}
     </div>
+  </section>
+
+  <section class="cats home-guides" aria-labelledby="home-guides-title">
+    <h2 class="section-title" id="home-guides-title">Guides</h2>
+    <ul>{guide_items}</ul>
   </section>
 </main>
 {FOOTER_HTML}
@@ -1668,7 +1675,7 @@ def build_tool_page(t):
           </tbody>
         </table>
       </div>
-{sections}
+{sections}{guide_links(t['id'])}
 
       <h2>Frequently Asked Questions</h2>
       <div class="faq-list">
@@ -1789,6 +1796,63 @@ def build_404():
 
 BLOG_DIR = os.path.join(OUT_DIR, "blog")
 
+GUIDE_CARDS = [(g["slug"], g["h1"], g["card"]) for g in calchive_guides.GUIDES] + [
+  ("emi-calculated-formula-worked-example", "How Is EMI Calculated? The Formula and a Worked Example", "The EMI formula by hand, where each payment goes, and how to check your bank's figure in a spreadsheet."),
+]
+
+def guide_links(tool_id):
+    """The "Read more" links on a calculator page. They sit in the part of the page the apps leave out."""
+    names = {slug: h1 for slug, h1, _ in GUIDE_CARDS}
+    slugs = calchive_guides.FOR_CALCULATOR.get(tool_id, [])
+    if not slugs:
+        return ""
+    items = "".join(f'<li><a href="/blog/{s}">{names[s]}</a></li>' for s in slugs)
+    return f"\n      <h2>Read more</h2>\n      <ul>{items}</ul>"
+
+def guide_posts(style):
+    """The guides written in calchive_guides.py, in the same shape as load_blog_posts()."""
+    year, month, day = calchive_guides.PUBLISHED.split("-")
+    shown = f"{int(day)} {'January February March April May June July August September October November December'.split()[int(month) - 1]} {year}"
+    posts = []
+    for g in calchive_guides.GUIDES:
+        article = f'''<article class="seo-post">
+<h1>{g["h1"]}</h1>
+<p class="seo-post-byline">By Masood Zafar · <time datetime="{calchive_guides.PUBLISHED}">{shown}</time></p>
+{g["body"].strip()}
+
+<p class="seo-post-source"><strong>Where this comes from:</strong> {g["source"]}</p>
+<p><a href="/guides">All guides</a></p>
+</article>'''
+        posts.append({"slug": g["slug"], "title": g["title"], "desc": g["desc"], "style": style, "article": article, "date": calchive_guides.PUBLISHED, "schema": {
+          "@context": "https://schema.org", "@type": "BlogPosting", "headline": g["h1"], "description": g["desc"],
+          "author": {"@type": "Person", "name": "Masood Zafar"}, "datePublished": calchive_guides.PUBLISHED, "dateModified": calchive_guides.PUBLISHED,
+          "mainEntityOfPage": f"{BASE_URL}/blog/{g['slug']}", "image": f"{BASE_URL}/og-image.png",
+          "publisher": {"@type": "Organization", "name": "CalcHive", "url": BASE_URL}, "about": {"@type": "Thing", "name": g["about"]}}})
+    return posts
+
+def build_guides_page():
+    cards = "".join(f'<h2><a href="/blog/{slug}">{h1}</a></h2><p>{card}</p>' for slug, h1, card in GUIDE_CARDS)
+    desc = "Plain-English guides to salary tax in Pakistan, India's tax regimes, CGPA to percentage, SIP returns, EMI and paying a loan off early, with worked examples."
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "CalcHive guides", "url": f"{BASE_URL}/guides", "description": desc, "publisher": ORGANIZATION,
+              "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": h1, "url": f"{BASE_URL}/blog/{slug}"} for i, (slug, h1, _) in enumerate(GUIDE_CARDS)]}}
+    html = f"""{head_meta("Guides: Tax, Loans, SIP and CGPA Explained | CalcHive", desc, "guides", schema)}
+<body>
+{nav_html()}
+<main class="prose-page">
+  <div class="prose-card">
+    <h1>Guides</h1>
+    <p>These guides explain the sums behind our calculators, with examples you can check yourself. The figures are worked out with the same rules as the calculators.</p>
+    {cards}
+  </div>
+</main>
+{FOOTER_HTML}
+<script src="{JS_URL}"></script>
+</body>
+</html>
+"""
+    with open(os.path.join(OUT_DIR, "guides.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
 def load_blog_posts():
     """Blog posts live in CalcHive/blog/<slug>.html (some are written by an SEO tool in an
     older page layout). Each build keeps a post's article, scoped styles and JSON-LD, and
@@ -1797,7 +1861,7 @@ def load_blog_posts():
     if not os.path.isdir(BLOG_DIR):
         return posts
     for name in sorted(os.listdir(BLOG_DIR)):
-        if not name.endswith(".html"):
+        if not name.endswith(".html") or name[:-5] in {g["slug"] for g in calchive_guides.GUIDES}:
             continue
         src = open(os.path.join(BLOG_DIR, name), encoding="utf-8").read()
         article = re.search(r'<article class="seo-post">.*?</article>', src, re.S)
@@ -1867,6 +1931,7 @@ def build_seo_and_aeo_files(posts=()):
     for slug, prio in urls:
         loc = f"{BASE_URL}/{slug}" if slug else f"{BASE_URL}/"
         sm.append(f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>{prio}</priority>\n  </url>")
+    sm.append(f"  <url>\n    <loc>{BASE_URL}/guides</loc>\n    <lastmod>{calchive_guides.PUBLISHED}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>")
     for post in posts:
         sm.append(f"  <url>\n    <loc>{BASE_URL}/blog/{post['slug']}</loc>\n    <lastmod>{post['date']}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>")
     sm.append("</urlset>\n")
@@ -1951,6 +2016,8 @@ Sitemap: {BASE_URL}/sitemap.xml
         for q, a in t["faqs"]:
             full_lines.append(f"  - **Q: {plain(q)}** — {plain(a)}")
         full_lines.append("")
+    for g in calchive_guides.GUIDES:
+        full_lines += [f"## Guide: {g['h1']} ({BASE_URL}/blog/{g['slug']})", plain(re.sub(r"</h[23]>", ": ", g["body"])), f"- **Source:** {g['source']}", ""]
     with open(os.path.join(OUT_DIR, "llms-full.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(full_lines) + "\n")
 
@@ -1974,6 +2041,8 @@ if __name__ == "__main__":
     build_legal_pages()
     build_404()
     posts = load_blog_posts()
+    posts = guide_posts(next(p["style"] for p in posts if ".seo-table" in p["style"])) + posts
     build_blog_posts(posts)
+    build_guides_page()
     build_seo_and_aeo_files(posts)
     print(f"Built CalcHive: index + {len(TOOLS)} calculators + {len(posts)} blog posts + 4 legal pages + 404 + sitemap/robots/llms.txt")
