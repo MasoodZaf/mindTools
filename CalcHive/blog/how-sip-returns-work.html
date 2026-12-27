@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243A">
+<title>How SIP Returns Work: XIRR, CAGR and Real Examples | CalcHive</title>
+<meta name="description" content="Why a SIP at 12% doesn't double your money as fast as you expect, what XIRR means, and how good and bad years change your result. With worked examples.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://thecalchive.com/blog/how-sip-returns-work">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:site_name" content="CalcHive">
+<meta property="og:title" content="How SIP Returns Work: XIRR, CAGR and Real Examples | CalcHive">
+<meta property="og:description" content="Why a SIP at 12% doesn't double your money as fast as you expect, what XIRR means, and how good and bad years change your result. With worked examples.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://thecalchive.com/blog/how-sip-returns-work">
+<meta property="og:image" content="https://thecalchive.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How SIP Returns Work: XIRR, CAGR and Real Examples | CalcHive">
+<meta name="twitter:description" content="Why a SIP at 12% doesn't double your money as fast as you expect, what XIRR means, and how good and bad years change your result. With worked examples.">
+<meta name="twitter:image" content="https://thecalchive.com/og-image.png">
+<meta name="twitter:image:alt" content="CalcHive — 33 free calculators for EMI, income tax, BMI, SIP, GPA and more">
+<link rel="preload" href="/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(/fonts/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu6-K6z9mXgjU0.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(/fonts/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<link rel="stylesheet" href="/style.css?v=3664f20df0">
+<script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('ch-theme'))||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How SIP Returns Really Work",
+  "description": "Why a SIP at 12% doesn't double your money as fast as you expect, what XIRR means, and how good and bad years change your result. With worked examples.",
+  "author": {
+    "@type": "Person",
+    "name": "Masood Zafar"
+  },
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "mainEntityOfPage": "https://thecalchive.com/blog/how-sip-returns-work",
+  "image": "https://thecalchive.com/og-image.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "CalcHive",
+    "url": "https://thecalchive.com"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Returns on a systematic investment plan (SIP)"
+  }
+}
+</script>
+<style>.seo-post{max-width:760px;margin:3rem auto 4rem;padding:0 1.5rem;box-sizing:border-box;color:var(--ink2,inherit);font-family:var(--font-sans,inherit);font-size:16px;line-height:1.75;overflow-wrap:break-word}.seo-post h1,.seo-post h2,.seo-post h3{font-family:var(--font-serif,inherit);color:var(--ink,inherit);line-height:1.2;text-wrap:balance}.seo-post h1{font-size:clamp(28px,4vw,40px);margin:0 0 .5rem}.seo-post h2{font-size:24px;margin:2.5rem 0 .75rem}.seo-post h3{font-size:19px;margin:2rem 0 .5rem}.seo-post p,.seo-post ul,.seo-post ol,.seo-post pre{margin:0 0 1.25rem}.seo-post .seo-post-byline{color:var(--ink3,inherit);font-size:14px;margin-bottom:2rem}.seo-post ul,.seo-post ol{padding-left:1.5rem}.seo-post li{margin:.35rem 0}.seo-post li>ul,.seo-post li>ol{margin:.35rem 0 0}.seo-post pre{overflow-x:auto;padding:1rem 1.25rem;border:1px solid var(--border,currentColor);border-radius:var(--radius-sm,6px);background:var(--surface,transparent);line-height:1.5}.seo-post code{font-family:var(--font-mono,ui-monospace,monospace);font-size:.9em}.seo-post a{color:var(--accent,inherit);text-decoration:underline;text-underline-offset:2px}.seo-post .seo-answer{border:1px solid var(--accent-border,currentColor);background:var(--accent-soft,transparent);border-radius:var(--radius-sm,6px);padding:1rem 1.25rem;margin:0 0 1.5rem}.seo-post .seo-answer p{margin:0;color:var(--ink,inherit)}.seo-post .seo-table{overflow-x:auto;margin:0 0 1.25rem;border:1px solid var(--border,currentColor);border-radius:var(--radius-sm,6px)}.seo-post table{width:100%;border-collapse:collapse;font-size:14px}.seo-post th,.seo-post td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--border,currentColor);white-space:nowrap}.seo-post th:first-child,.seo-post td:first-child{text-align:left}.seo-post th{color:var(--ink,inherit)}</style>
+</head>
+<body>
+<nav aria-label="Primary">
+  <a class="logo" href="/"><span class="logo-dot"></span>CalcHive</a>
+  <div class="nav-right">
+    <a class="nav-btn" data-nav-cat="all" href="/">All Tools</a>
+    <a class="nav-btn" data-nav-cat="finance" href="/?cat=finance">Finance</a>
+    <a class="nav-btn" data-nav-cat="health" href="/?cat=health">Health</a>
+    <a class="nav-btn" data-nav-cat="student" href="/?cat=student">Student</a>
+    <a class="nav-btn" data-nav-cat="utility" href="/?cat=utility">Utility</a>
+    <select id="global-cur" class="cur-select" aria-label="Display currency" onchange="setGlobalCurrency(this.value)">
+      <option value="INR">₹ INR</option>
+      <option value="USD">$ USD</option>
+      <option value="EUR">€ EUR</option>
+      <option value="GBP">£ GBP</option>
+      <option value="PKR">Rs PKR</option>
+      <option value="AED">AED</option>
+      <option value="SAR">SAR</option>
+    </select>
+    <button type="button" class="theme-btn" id="theme-btn" onclick="toggleTheme()">◑ Dark</button>
+  </div>
+</nav>
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span class="streak-pill" id="streak-el"></span>
+    <div class="top-bar-right" id="recent-row"></div>
+  </div>
+</div>
+<main>
+<article class="seo-post">
+<h1>How SIP Returns Really Work</h1>
+<p class="seo-post-byline">By Masood Zafar · <time datetime="2026-12-27">27 December 2026</time></p>
+<div class="seo-answer"><p><strong>In short:</strong> each SIP payment is invested for a different length of time, so you can't judge a SIP by its total gain. Use the XIRR, the yearly return that takes the date of each payment into account. ₹10,000 a month at a steady 12% for 10 years turns ₹12,00,000 into about ₹23,23,391. Real funds don't grow steadily, so your result will be different.</p></div>
+<p>A SIP, or systematic investment plan, puts the same amount into a mutual fund every month. The idea is simple, but the numbers in fund apps confuse many people. This guide explains what they mean, with sums you can check. To try your own amounts, use the <a href="/sip-calculator">SIP calculator</a>.</p>
+
+<h2>Why 12% for 10 years doesn't triple your money</h2>
+<p>₹1,00,000 invested once at 12% a year grows to ₹3,10,585 in 10 years, more than three times the start. A SIP at the same 12% grows to only 1.94 times what you paid in. Nothing is wrong. Most of your money simply wasn't there for 10 years.</p>
+<ul>
+<li>Your first ₹10,000 grows for 120 months and becomes ₹33,004.</li>
+<li>Your last ₹10,000 grows for one month and becomes ₹10,100.</li>
+<li>On average, your money is invested for about 5 years, not 10.</li>
+</ul>
+<p>This is why SIPs look slow at first. In a 20-year SIP at 12%, the value after 10 years is ₹23,23,391, and after 20 years it is ₹99,91,479. The second ten years add more than three times as much as the first.</p>
+
+<h2>Total gain, CAGR and XIRR</h2>
+<ul>
+<li><strong>Total gain (absolute return)</strong> is the profit as a share of what you paid in. It ignores time, so it can't tell you if a SIP did well.</li>
+<li><strong>CAGR</strong> is the steady yearly growth of one amount between two dates. It suits a lump sum, and it is what funds show for past performance. You can work it out with the <a href="/roi-calculator">ROI and CAGR calculator</a>.</li>
+<li><strong>XIRR</strong> is the yearly return when money goes in on many dates. This is the right figure for a SIP.</li>
+</ul>
+<p>Look at how little a total gain tells you. All of these SIPs of ₹10,000 a month have gained exactly 50%:</p>
+<div class="seo-table"><table><thead><tr><th>Years</th><th>Paid in</th><th>Value</th><th>Yearly return (XIRR)</th></tr></thead><tbody><tr><td>3</td><td>₹3,60,000</td><td>₹5,40,000</td><td>28.2%</td></tr><tr><td>5</td><td>₹6,00,000</td><td>₹9,00,000</td><td>16.2%</td></tr><tr><td>10</td><td>₹12,00,000</td><td>₹18,00,000</td><td>7.9%</td></tr><tr><td>15</td><td>₹18,00,000</td><td>₹27,00,000</td><td>5.2%</td></tr></tbody></table></div>
+<p>After 3 years, a 50% gain is excellent. After 15 years, it is about what a bank deposit might have paid.</p>
+
+<h2>The order of good and bad years matters</h2>
+<p>Calculators assume the same return every year. Here are two made-up funds with the same five yearly returns in the opposite order.</p>
+<div class="seo-table"><table><thead><tr><th></th><th>Fund A</th><th>Fund B</th></tr></thead><tbody><tr><td>Returns, year 1 to 5</td><td>28%, 22%, 18%, −12%, 9%</td><td>9%, −12%, 18%, 22%, 28%</td></tr><tr><td>Lump sum of ₹1,00,000</td><td>₹1,76,751</td><td>₹1,76,751</td></tr><tr><td>Fund's CAGR</td><td>12.1%</td><td>12.1%</td></tr><tr><td>SIP of ₹10,000 a month, paid in</td><td>₹6,00,000</td><td>₹6,00,000</td></tr><tr><td>SIP value after 5 years</td><td>₹7,15,353</td><td>₹9,24,482</td></tr><tr><td>Your XIRR</td><td>7.0%</td><td>17.3%</td></tr></tbody></table></div>
+<p>Someone who invested once gets the same amount from both. The SIP investor gets ₹2,09,129 more from Fund B, because the bad year came early, when little money was invested, and the good years came when there was a lot.</p>
+<p>Two lessons follow from this:</p>
+<ul>
+<li>Your own return can be far from the figure in the fund's advert, even if you never miss a payment.</li>
+<li>A fall near the end hurts most. If you need the money on a fixed date, such as for school fees, start moving it into something safer a few years before.</li>
+</ul>
+
+<h2>Small costs add up</h2>
+<p>A fund takes its yearly charge, the expense ratio, before it shows you a return. Suppose two funds hold the same shares and earn 12% before a 1% difference in charges. Over 20 years at ₹10,000 a month, 12% gives ₹99,91,479 and 11% gives ₹87,35,731. The extra 1% costs ₹12,55,748.</p>
+<p>In India, “direct” plans have lower charges than “regular” plans of the same fund, because no commission is paid to a seller. The other side is that you choose and manage the fund yourself.</p>
+
+<h2>Why two calculators give different answers</h2>
+<p>There are two ways to turn 12% a year into a monthly rate:</p>
+<ul>
+<li><strong>Divide by 12</strong>, which gives 1% a month. This is the most common way, and the one our calculator uses. It gives ₹23,23,391 after 10 years.</li>
+<li><strong>Use the exact monthly rate</strong> that adds up to 12% over a year, which is 0.949%. It gives ₹22,40,359.</li>
+</ul>
+<p>The first is ₹83,032 higher, because 1% a month is really 12.68% a year. Neither is a mistake, but use the same method when you compare plans. If you want the careful answer from our calculator, enter 11.4% instead of 12%.</p>
+
+<h2>Find your own XIRR in a spreadsheet</h2>
+<ol>
+<li>In column A, put the date of each payment, and today's date in the last row.</li>
+<li>In column B, put each payment as a minus number, such as −10000. In the last row, put today's value as a plus number.</li>
+<li>If you have 24 payments and one value, type:</li>
+</ol>
+<pre><code>=XIRR(B1:B25, A1:A25)</code></pre>
+<p>Show the answer as a percentage. This works in Excel and Google Sheets. For a SIP that is less than a year old, ignore the result, because a small change looks huge when it is turned into a yearly rate.</p>
+
+<h2>Common questions</h2>
+<h3>Is 12% a safe number to plan with?</h3>
+<p>No. It is a guess that many adverts use. Plan with 8% or 10% as well, and check that you could live with the lower result.</p>
+<h3>My SIP shows a loss after a year. Should I stop?</h3>
+<p>A year is short for a fund that invests in shares, and losses over such a time are common. If you won't need the money for many years, the payments you make now buy more units at lower prices. If you will need it soon, a share fund was the wrong place for it.</p>
+<h3>Does the day of the month matter?</h3>
+<p>Very little over many years. Choose a day just after your salary arrives, so the payment never fails.</p>
+
+<p class="seo-post-source"><strong>Where this comes from:</strong> Standard formulas for the future value of regular payments and the internal rate of return. Funds A and B are invented to show the effect. This guide explains the maths and isn't investment advice.</p>
+<p><a href="/guides">All guides</a></p>
+</article>
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">CalcHive</div>
+      <div class="footer-desc">33 free calculators for money, health, study and everyday sums. Your numbers stay on your device, and you don't need an account.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tools</h4>
+      <a href="/emi-calculator">EMI Calculator</a>
+      <a href="/tax-calculator">India Income Tax</a>
+      <a href="/salary-calculator">India Salary</a>
+      <a href="/pakistan-income-tax-calculator">Pakistan Income Tax</a>
+      <a href="/pakistan-salary-calculator">Pakistan Salary</a>
+      <a href="/sip-calculator">SIP Calculator</a>
+      <a href="/bmi-calculator">BMI Calculator</a>
+      <a href="/gpa-calculator">GPA Calculator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <a href="/?cat=finance">Finance Calculators</a>
+      <a href="/?cat=health">Health & Fitness</a>
+      <a href="/?cat=student">Student & Math</a>
+      <a href="/?cat=utility">Everyday Utility</a>
+      <a href="/?cat=fun">Fun & Lifestyle</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company & Info</h4>
+      <a href="/about">About CalcHive</a>
+      <a href="/guides">Guides</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms & Disclaimer</a>
+      <a href="/contact">Contact</a>
+      <a href="/llms.txt">AI / LLMs Guide</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Oryxen Labs. Results are estimates for planning and learning.</span>
+    <span>Free · No account needed</span>
+  </div>
+</footer>
+<script src="/app.js?v=cbdffc74da"></script>
+</body>
+</html>
